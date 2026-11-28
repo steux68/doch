@@ -14,7 +14,11 @@ BLK=('<style id="look-css">/* 28.11. Look-Audit */'
  'html body .mrow.mrow.mrow{margin-top:-14px!important;position:relative!important;z-index:2!important;background-size:100% 0,100% 0,auto!important}'
  'html body .mrow.mrow .mt small{display:none!important}html body .mrow.mrow .l1 .cvt,html body .mrow.mrow .l1 b{font-size:12px!important;letter-spacing:.12em!important;text-transform:uppercase!important;font-weight:700!important;color:#222!important}'
  'html body .gs{white-space:normal!important}html body #bT#bT{height:32px!important;font-size:14px!important}html body .lvb.lvb,html body [id^=lv-]{height:32px!important}</style>')
+s=re.sub(r'\n?<script id="usw-js">.*?</script>','',s,flags=re.S)
 if 'id="look-css"' in s: s=re.sub(r'<style id="look-css">.*?</style>',lambda m:BLK,s,flags=re.S)
 else: s=s.rstrip('\n')+'\n'+BLK+'\n'
+s=s.replace(BLK,BLK+'<script id="usw-js">'+open('src/usw.js',encoding='utf-8').read().strip()+'</script>',1)
+# Staunen-/Studieren-Balken: ein Wort weniger, dafür „usw.“ (Steuart 28.11.)
+s=s.replace('zitate · redewendungen · grammatikwörter · geschichte','zitate · redewendungen · grammatikwörter usw.').replace('grammatik · tests · hilfsmittel','grammatik · tests usw.')
 s=re.sub(r'(<meta name="app-version" content=")[^"]+(")',lambda m:m.group(1)+VER+m.group(2),s,count=1)
 open(f,'w',encoding='utf-8').write(s);print(f,'ok',VER)
