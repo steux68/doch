@@ -3,6 +3,11 @@
   "datei": "0010_kopf.html"
  },
  {
+  "tag": "<script id=\"tabs-vorne\">",
+  "datei": "0015_tabs-vorne.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<style>",
   "datei": "0020_basis.css"
  },
@@ -246,16 +251,6 @@
   "danach": "\n"
  },
  {
-  "tag": "<script id=\"wischen-js\">",
-  "datei": "0810_wischen.js",
-  "danach": "\n"
- },
- {
-  "tag": "<script id=\"autosnap-js\">",
-  "datei": "0820_autosnap.js",
-  "danach": "\n"
- },
- {
   "tag": "<script id=\"spiel-js\">",
   "datei": "0830_spiel.js",
   "danach": "\n"
@@ -389,11 +384,6 @@
  {
   "tag": "<style id=\"barfx-css\">",
   "datei": "1100_barfx.css",
-  "danach": "\n"
- },
- {
-  "tag": "<script id=\"barfx-js\">",
-  "datei": "1110_barfx.js",
   "danach": "\n"
  },
  {
@@ -550,11 +540,6 @@
  },
  {
   "datei": "1440_stnt.html"
- },
- {
-  "tag": "<script id=\"stn-bottom-js\">",
-  "datei": "1450_stn-bottom.js",
-  "danach": "\n"
  },
  {
   "tag": "<script id=\"stn-rot-js\">",
@@ -777,10 +762,6 @@
   "datei": "1910_th3c-mark.html"
  },
  {
-  "tag": "<script id=\"stn-swipe\">",
-  "datei": "1920_stn-swipe.js"
- },
- {
   "tag": "<script id=\"gram-js\">",
   "datei": "1930_gram.js"
  },
@@ -831,6 +812,16 @@
  {
   "tag": "<style id=\"bar-inset-css\">",
   "datei": "2040_bar-inset.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"tabs-css\">",
+  "datei": "2050_tabs.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"tabs-js\">",
+  "datei": "2060_tabs.js",
   "danach": "\n"
  }
 ]

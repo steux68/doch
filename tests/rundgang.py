@@ -37,22 +37,35 @@ def klick(sel):
 
 
 # (Name, Schritte) – Schritt = klick(...) oder JS, das im Browser läuft; danach kurz warten
+def tab(alt, neu):
+    """Bereich öffnen: neue Tab-Leiste (nav.tabA) oder – in alten Ständen – die Balken .hb"""
+    return klick('nav.tabA button[data-k="%s"], .hb[data-k="%s"]' % (neu, alt))
+
+
+def schalter():
+    return klick('#dsw4')
+
+
+def zu(id_):
+    return "()=>{const e=document.getElementById('%s');const s=document.getElementById('hscroll');if(e&&s&&document.documentElement.classList.contains('tabs'))s.scrollTo(0,e.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop-4)}" % id_
+
+
 ANSICHTEN = [
     ('01_start', []),
-    ('02_grammatik', [klick('.hb[data-k="home"]')]),
-    ('03_tests', [klick('.hb[data-k="test"]')]),
-    ('04_hilfsmittel', [klick('.hb[data-k="links"]')]),
-    ('05_staunen', [klick('.hb[data-k="wow"]')]),
-    ('06_zitate', [klick('.hb[data-k="wow"]'), klick('.hb[data-k="quotes"]')]),
-    ('07_redewendungen', [klick('.hb[data-k="wow"]'), klick('.hb[data-k="rede"]')]),
-    ('08_grammatikwoerter', [klick('.hb[data-k="wow"]'), klick('.hb[data-k="gram"]')]),
-    ('09_geschichte', [klick('.hb[data-k="wow"]'), klick('.hb[data-k="hist"]')]),
-    ('10_gruppe_satz', [klick('.hb[data-k="home"]'), klick('#g0')]),
+    ('02_grammatik', [tab('home', 'g')]),
+    ('03_tests', [tab('test', 't')]),
+    ('04_hilfsmittel', [tab('links', 'h')]),
+    ('05_staunen', [schalter()]),
+    ('06_zitate', [schalter(), "()=>document.getElementById('hscroll').scrollTo(0,400)"]),
+    ('07_redewendungen', [tab('wow', 'w'), zu('p-rede')]),
+    ('08_grammatikwoerter', [tab('wow', 'w')]),
+    ('09_geschichte', [tab('hist', 'z')]),
+    ('10_gruppe_satz', [tab('home', 'g'), klick('#g0')]),
     ('11_thema', ["()=>openTopic(Object.keys(GT)[0])"]),
-    ('12_lueckentext', [klick('.hb[data-k="test"]'), klick('#goLueck')]),
-    ('13_text_pruefen', [klick('.hb[data-k="test"]'), klick('#goWrite')]),
-    ('14_einstellungen', [klick('.hb[data-k="test"]'), klick('#goSet')]),
-    ('15_impressum', [klick('#infoLink')]),
+    ('12_lueckentext', [tab('test', 't'), klick('#goLueck')]),
+    ('13_text_pruefen', [tab('test', 't'), klick('#goWrite')]),
+    ('14_einstellungen', [tab('test', 't'), klick('#goSet')]),
+    ('15_impressum', ["()=>document.getElementById('cogb').click()"]),
 ]
 
 
