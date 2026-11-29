@@ -1,0 +1,2 @@
+(function(){if(typeof sbGame!=="function")return;const base=sbGame;
+sbGame=function(){base.apply(this,arguments);try{const g=document.getElementById("gk"),L=sbList();if(g)g.innerHTML='Satzbau <b>'+String(gi%L.length+1).padStart(2,"0")+'</b> / '+String(L.length).padStart(2,"0");const e=document.getElementById("popE"),w=document.getElementById("popA");if(e)e.hidden=false;if(w)w.hidden=true;}catch(x){}};})();

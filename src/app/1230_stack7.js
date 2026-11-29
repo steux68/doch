@@ -1,0 +1,2 @@
+(function(){if(DMODE!=="s")return;const c=document.querySelector("#hscroll>.capm.p-hist"),b=document.querySelectorAll("#hscroll>.hb")[3];
+if(c&&b)c.addEventListener("click",e=>{e.stopImmediatePropagation();e.preventDefault();b.click();},true);})();

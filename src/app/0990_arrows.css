@@ -1,0 +1,22 @@
+
+/* alle Pfeile wie in Sehen: nur der Pfeilkopf auf einem runden, leicht durchsichtigen 30-px-Kreis; kein Ring, kein W/O/N */
+.ar .rg,.ar text{display:none!important}
+.tlar,.rnd{width:30px!important;height:30px!important}
+.tlar .ar,.rnd .ar{width:30px;height:30px}
+.abar .ar{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.82)}
+/* 17.11: ein einziger sehr heller Säure-Lime-Ton, durchsichtig; Antippfläche grösser, Pfeil gleich gross */
+.tlar,.rnd,.svar,.abar .ar{background:rgba(255,255,255,.6)!important;box-shadow:0 0 0 1px rgba(0,0,0,.1)!important}
+.tlar::before,.rnd::before,.svar::before,#thQe::before{content:"";position:absolute;inset:-8px}
+.rnd,#thQe{position:relative}
+.app[data-mode="game"] #gbar .tlar{background:rgba(255,255,255,.6)!important;box-shadow:0 0 0 1px rgba(0,0,0,.1)!important}
+#gnA .ar,#gnE .ar{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+/* 17.11 (2): Kreis 26 px (Pfeil gleich gross), näher an den Rand */
+.tlar,.rnd,.svar,#thVa,#thVe,#thFa,#thFe,#thQe{width:26px!important;height:26px!important}
+.tlar,#thVa,#thVe,#thFa,#thFe{margin-top:-13px!important}
+.tlar.pw,.svar.l{left:2px!important}.tlar.pe,.svar.r{right:2px!important}
+.tlar::before,.rnd::before,.svar::before,#thQe::before{inset:-10px!important}
+.abar .ar,#gnA .ar,#gnE .ar{background:radial-gradient(circle 13px at 50% 50%,rgba(255,255,255,.6) 0 12px,rgba(0,0,0,.1) 12px 13px,transparent 13px)!important;box-shadow:none!important;border-radius:0!important}
+/* 25.11: Geschichte-Zeitleiste wie in PASSAGE: Pfeile auf der Höhe der Jahresleiste (Mitte), weiss mit feinem Rand; am Ende nur der Pfeil blasser */
+.tlw>.tlar{top:calc(50% + 5.5px)!important;background:#fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.18)!important}
+.tlw>.tlar[data-off]{opacity:1}
+.tlw>.tlar[data-off] svg{opacity:.3}

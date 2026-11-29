@@ -1,0 +1,1 @@
+#p-home{background:#fff!important;gap:8px!important;padding-top:8px!important}#cockpit{order:1;background:#f4f4f2;display:flex;flex-direction:column;padding:0 0 8px;margin:0}#p-home #cockpit>.lvsel{margin:0 0 4px!important}#p-home #cockpit>.rcb{margin:0 0 4px!important}#p-home #cockpit>#sehb{margin:0!important}#cockpit .rcb:not(:has(button:not([hidden]))){display:none}

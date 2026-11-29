@@ -1,0 +1,13 @@
+
+/* schlanke "mehr"-Zeile: grosser limettengruener Pfeil-Kreis (pulsiert), dicht daneben Text + kleiner Hinweis */
+html body .mrow.capm,html body .mrow#qmore{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;height:auto;min-height:44px;margin:8px 0 12px!important;padding:6px 2px;text-align:left;text-transform:none;
+ background:var(--df) left top/100% 1px no-repeat,var(--df) left bottom/100% 1px no-repeat,var(--bg,#fff)!important}
+.mrow.p-links,.mrow.p-hist,.mrow.p-home,.mrow#qmore{--bg:#f4f4f2}
+.mrow .pl{width:30px!important;height:30px!important}
+.mrow .pl .c{fill:#cdff3e!important;stroke:var(--red);stroke-width:1.5}
+.mrow .pl path{stroke:var(--red)!important;stroke-width:1.9!important}
+.mrow .mt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.mrow .l1{display:block;white-space:nowrap}
+.mrow .cvt{font-size:13px!important;font-weight:400!important;letter-spacing:.08em}
+.mrow .mt b{font-size:13px;letter-spacing:.08em;margin-left:0}
+.mrow .mt small{display:block;flex:none;margin:1px 0 0;font-size:12px;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

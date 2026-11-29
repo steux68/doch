@@ -1,0 +1,1 @@
+(function(){var h=document.getElementById("p-home");if(!h)return;var l=h.querySelector(".lvsel"),r=h.querySelector(".rcb"),e=document.getElementById("sehb");if(!l||!r||!e||document.getElementById("cockpit"))return;var c=document.createElement("div");c.id="cockpit";h.insertBefore(c,h.firstChild);c.appendChild(l);c.appendChild(r);c.appendChild(e);})();

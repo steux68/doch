@@ -1,0 +1,188 @@
+/* ---------- data: Die vier Fälle ---------- */
+const BOX=`<div class="box" role="img" aria-label="Artikel nach Fall und Genus">
+<span class="bh"></span><span class="bh">mask.</span><span class="bh">neutr.</span><span class="bh">fem.</span><span class="bh">Plural</span>
+<span class="bl" style="grid-row:2">Nom</span><span class="bl" style="grid-row:3">Akk</span><span class="bl" style="grid-row:4">Dat</span><span class="bl" style="grid-row:5">Gen</span>
+<b class="c nom" style="grid-area:2/2/3/3">der</b><b class="c akk" style="grid-area:3/2/4/3">den</b>
+<b class="c same" style="grid-area:2/3/4/4">das</b><b class="c same" style="grid-area:2/4/4/6">die</b>
+<b class="c dat" style="grid-area:4/2/5/4">dem</b><b class="c gen" style="grid-area:5/2/6/4">des</b>
+<b class="c dat" style="grid-area:4/4/5/5">der</b><b class="c dat" style="grid-area:4/5/5/6">den <small>+n</small></b>
+<b class="c gen" style="grid-area:5/4/6/6">der</b></div>`;
+const BOXE=`<div class="box" role="img" aria-label="ein und kein nach Fall">
+<span class="bh"></span><span class="bh">mask.</span><span class="bh">neutr.</span><span class="bh">fem.</span><span class="bh">Pl. (kein)</span>
+<span class="bl" style="grid-row:2">Nom</span><span class="bl" style="grid-row:3">Akk</span><span class="bl" style="grid-row:4">Dat</span><span class="bl" style="grid-row:5">Gen</span>
+<b class="c nom" style="grid-area:2/2/3/3">ein</b><b class="c akk" style="grid-area:3/2/4/3">einen</b>
+<b class="c same" style="grid-area:2/3/4/4">ein</b><b class="c same" style="grid-area:2/4/4/5">eine</b><b class="c same" style="grid-area:2/5/4/6">keine</b>
+<b class="c dat" style="grid-area:4/2/5/4">einem</b><b class="c gen" style="grid-area:5/2/6/4">eines</b>
+<b class="c dat" style="grid-area:4/4/5/5">einer</b><b class="c dat" style="grid-area:4/5/5/6">keinen</b>
+<b class="c gen" style="grid-area:5/4/6/5">einer</b><b class="c gen" style="grid-area:5/5/6/6">keiner</b></div>`;
+const qcard=(cls,q,name,job,ex)=>'<div class="qc '+cls+'"><span class="qq">'+q+'</span><b>'+name+'</b><span class="job">'+job+'</span><p>'+ex+'</p></div>';
+const FALL_CARDS=[
+ {b:"Überblick",st:BOX,tx:"Jeder Artikel in einer Zeichnung",gt:"Nur das Maskulinum ändert sich im Akkusativ. Neutrum, Femininum und Plural sehen in Nominativ und Akkusativ gleich aus.",say:"der den dem des"},
+ {b:"Wer?",st:qcard("nom","Wer? Was?","Nominativ","Subjekt: wer es tut","<b>Der Architekt</b> zeichnet."),tx:"Nominativ: das Subjekt",gt:"Auch nach sein, werden, bleiben: Er ist <b>ein</b> guter Lehrer."},
+ {b:"Wen?",st:qcard("akk","Wen? Was?","Akkusativ","direktes Objekt: worauf sich die Handlung richtet","Er zeichnet <mark class=\"a\">den Plan</mark>."),tx:"Akkusativ: das direkte Objekt",gt:"Die meisten Verben haben eines: sehen, haben, brauchen, kaufen, zeichnen."},
+ {b:"Wem?",st:qcard("dat","Wem?","Dativ","indirektes Objekt: wer etwas bekommt","Er gibt <mark class=\"d\">dem Bauherrn</mark> den Plan."),tx:"Dativ: der Empfänger",gt:"Dazu helfen, danken, gefallen, gehören … und die Dativ-Präpositionen."},
+ {b:"Wessen?",st:qcard("gen","Wessen?","Genitiv","Besitz: wessen?","Der Plan <b class=\"gn\">des Hauses</b>."),tx:"Genitiv: wessen?",gt:"Schriftliches und formelles Deutsch. Gesprochen oft von + Dativ."},
+ {b:"Ein Satz",st:'<div class="all4"><span class="nom">Der Architekt</span> zeigt <span class="dat">dem Bauherrn</span> <span class="akk">den Plan</span> <span class="gen">des Hauses</span>.</div><div class="all4k"><span class="nom">Nom: wer?</span><span class="dat">Dat: wem?</span><span class="akk">Akk: was?</span><span class="gen">Gen: wessen?</span></div>',tx:"Alle vier in einem Satz",gt:"Zwei Nomen: Dativ vor Akkusativ. Bauherr ist ein schwaches Nomen: dem Bauherrn."},
+ {b:"ein · kein",st:BOXE,tx:"ein, kein, mein funktionieren genauso",gt:"An drei Stellen keine Endung: ein Mann, ein Kind, ein Kind (Akk). Einen Plural gibt es nur bei kein, mein, dein …",say:"ein einen einem eines"},
+ {b:"Fallen",st:ruleSt("Den Plan zeichnet der Architekt.",["Er ist ein guter Lehrer.","dem Kollegen, des Kollegen","mit den Kindern"]),tx:"Drei Fallen",gt:"Der Fall, nicht die Stellung, zeigt das Subjekt. sein steht mit Nominativ. Im Dativ Plural kommt -n dazu: den Kindern."}
+];
+const FALL_Q=[
+ {s:"[Der Architekt] zeichnet den Plan.",c:0,why:"Wer zeichnet? → Subjekt → Nominativ.",lv:"A1"},
+ {s:"Der Architekt zeichnet [den Plan].",c:1,why:"Was zeichnet er? → Akkusativ.",lv:"A1"},
+ {s:"Ich gebe [dem Bauherrn] die Unterlagen.",c:2,why:"Wer bekommt etwas? → Dativ. Bauherr ist ein schwaches Nomen: dem Bauherrn.",lv:"A2"},
+ {s:"Das ist das Büro [meines Kollegen].",c:3,why:"Wessen Büro? → Genitiv.",lv:"B1"},
+ {s:"[Das Pferd] steht im Stall.",c:0,why:"Subjekt → Nominativ.",lv:"A1"},
+ {s:"Wir sehen [den Hengst] auf der Weide.",c:1,why:"sehen + Akkusativ.",lv:"A1"},
+ {s:"Der Entwurf gefällt [der Kundin].",c:2,why:"gefallen + Dativ: die Person, der es gefällt.",lv:"A2"},
+ {s:"Die Fassade [des Gebäudes] ist neu.",c:3,why:"Wessen Fassade? → Genitiv.",lv:"B1"},
+ {s:"Ich helfe [meinem Nachbarn].",c:2,why:"helfen + Dativ.",lv:"A2"},
+ {s:"Morgen besuche ich [meine Schwester].",c:1,why:"besuchen + Akkusativ. Das Femininum sieht aus wie der Nominativ.",lv:"A1"},
+ {s:"Heute ist [ein schöner Tag].",c:0,why:"sein steht mit Nominativ, nicht mit Akkusativ.",lv:"A2"},
+ {s:"Er wird [ein guter Lehrer].",c:0,why:"werden steht mit Nominativ.",lv:"B1"},
+ {s:"Wir fahren mit [dem Zug].",c:2,why:"mit hat immer den Dativ.",lv:"A1"},
+ {s:"Ich warte auf [den Bus].",c:1,why:"warten auf + Akkusativ.",lv:"A2"},
+ {s:"Trotz [des Regens] reiten wir aus.",c:3,why:"trotz + Genitiv.",lv:"B1"},
+ {s:"Das Fohlen folgt [seiner Mutter].",c:2,why:"folgen + Dativ.",lv:"B1"},
+ {s:"Kannst du [mir] helfen?",c:2,why:"helfen + Dativ: mir.",lv:"A1"},
+ {s:"Ich kenne [ihn] schon lange.",c:1,why:"kennen + Akkusativ: ihn.",lv:"A1"},
+ {s:"[Wem] gehört das Fahrrad?",c:2,why:"gehören + Dativ: Auch das Fragewort steht im Dativ.",lv:"A2"},
+ {s:"[Wen] hast du gestern getroffen?",c:1,why:"treffen + Akkusativ: Wen?",lv:"A2"},
+ {s:"Den Plan zeichnet [der Architekt].",c:0,why:"Das Subjekt kann nach dem Verb stehen. der = Nominativ.",lv:"B1"},
+ {s:"Dem Kind schenkt [die Oma] ein Buch.",c:0,why:"die Oma schenkt: Subjekt, Nominativ.",lv:"B1"},
+ {s:"Ich schicke [Ihnen] die Rechnung morgen.",c:2,why:"Ihnen bekommt etwas: Dativ.",lv:"A2"},
+ {s:"Wir gedenken [der Opfer].",c:3,why:"gedenken + Genitiv (formal, C1).",lv:"C1"},
+ {s:"Er schenkt [seiner Tochter] ein Fahrrad.",c:2,why:"schenken: Die Person, die etwas bekommt, steht im Dativ.",lv:"A2"},
+ {s:"Wir senden [Ihnen] die Unterlagen bis Freitag.",c:2,why:"senden: Ihnen bekommt etwas, Dativ. Bürodeutsch.",lv:"A2"},
+ {s:"Ich empfehle Ihnen [eine Begehung] vor Ort.",c:1,why:"empfehlen: Das Empfohlene steht im Akkusativ.",lv:"B1"}
+].map(q=>Object.assign({k:"c",o:["Nominativ","Akkusativ","Dativ","Genitiv"]},q)).concat([
+ {s:"Ich sehe ___ Mann.",n:"der Mann",cs:"Akkusativ",o:["den","der","dem"],why:"sehen + Akkusativ: der → den.",lv:"A1"},
+ {s:"Das Handy gehört ___ Frau.",n:"die Frau",cs:"Dativ",o:["der","die","den"],why:"gehören + Dativ: die → der.",lv:"A2"},
+ {s:"Wir danken ___ Team.",n:"das Team",cs:"Dativ",o:["dem","das","den"],why:"danken + Dativ: das → dem.",lv:"A2"},
+ {s:"Das ist der Hut ___ Mannes.",n:"der Mann",cs:"Genitiv",o:["des","dem","den"],why:"Genitiv: des Mannes.",lv:"B1"},
+ {s:"Ich gebe ___ Kindern Schokolade.",n:"die Kinder",cs:"Dativ",o:["den","die","der"],why:"Dativ Plural: den Kindern (Nomen + n).",lv:"A2"},
+ {s:"Er hat ___ Hund.",n:"ein Hund",cs:"Akkusativ",o:["einen","ein","einem"],why:"haben + Akkusativ: ein → einen.",lv:"A1"},
+ {s:"Sie wohnt bei ___ Freundin.",n:"eine Freundin",cs:"Dativ",o:["einer","eine","einem"],why:"bei + Dativ: eine → einer.",lv:"A2"},
+ {s:"Das Auto ___ Kollegin ist rot.",n:"die Kollegin",cs:"Genitiv",o:["der","die","des"],why:"Genitiv feminin: der.",lv:"B1"},
+ {s:"Ich habe heute ___ Zeit.",n:"keine Zeit",cs:"Akkusativ",o:["keine","keinen","keiner"],why:"Das Femininum im Akkusativ bleibt keine.",lv:"A1"},
+ {s:"Mit ___ Pferden reiten wir aus.",n:"die Pferde",cs:"Dativ",o:["den","die","der"],why:"mit + Dativ Plural: den Pferden.",lv:"A2"},
+ {s:"Wir danken ___ Kollegen für die Hilfe.",n:"die Kollegen",cs:"Dativ",o:["den","die","der"],why:"danken + Dativ Plural: den Kollegen. Das Wort endet schon auf -n, also kein zweites -n.",lv:"A2"},
+ {s:"Ohne ___ Laptop kann ich nicht arbeiten.",n:"mein Laptop",cs:"Akkusativ",o:["meinen","mein","meinem"],why:"ohne hat immer den Akkusativ: mein → meinen.",lv:"A2"},
+ {s:"Seit ___ Jahr wohne ich in Wien.",n:"ein Jahr",cs:"Dativ",o:["einem","ein","einen"],why:"seit steht immer mit Dativ: ein → einem. Präsens, wo das Englische „have lived“ sagt.",lv:"A2"},
+ {s:"Der Mantel gefällt ___ Frau.",n:"die Frau",cs:"Dativ",o:["der", "die", "den"],why:"gefallen + Dativ: Wem es gefällt, steht im Dativ. die → der.",lv:"A2"},
+ {s:"Ich helfe ___ Nachbarn.",n:"der Nachbar",cs:"Dativ",o:["dem", "den", "der"],why:"helfen + Dativ. Nachbar ist ein n-Nomen: dem Nachbarn.",lv:"A2"},
+ {s:"Wir gratulieren ___ Chefin zum Geburtstag.",n:"die Chefin",cs:"Dativ",o:["der", "die", "den"],why:"gratulieren + Dativ: die → der.",lv:"A2"},
+ {s:"Ich frage ___ Lehrer.",n:"der Lehrer",cs:"Akkusativ",o:["den", "dem", "der"],why:"fragen + Akkusativ, wie im Englischen „ask someone“.",lv:"A2"},
+ {s:"Das Kleid steht ___ Tochter gut.",n:"deine Tochter",cs:"Dativ",o:["deiner", "deine", "deinen"],why:"stehen (= gut aussehen an) + Dativ.",lv:"B1"},
+ {s:"Der Hund folgt ___ Kind.",n:"das Kind",cs:"Dativ",o:["dem", "das", "den"],why:"folgen + Dativ.",lv:"A2"},
+ {s:"Er ruft ___ Mutter an.",n:"seine Mutter",cs:"Akkusativ",o:["seine", "seiner", "seinen"],why:"anrufen + Akkusativ, wie im Englischen „call someone“.",lv:"A2"},
+ {s:"Ich schicke ___ Kunden das Angebot.",n:"der Kunde",cs:"Dativ",o:["dem", "den", "der"],why:"schicken: Person im Dativ, Sache im Akkusativ. Kunde ist ein n-Nomen: dem Kunden.",lv:"B1"},
+ {s:"Sie erklärt ___ Studenten die Aufgabe.",n:"die Studenten",cs:"Dativ",o:["den", "die", "der"],why:"erklären: Person im Dativ (Plural den), Sache im Akkusativ.",lv:"B1"},
+ {s:"Kannst du ___ Kollegin den Schlüssel geben?",n:"die Kollegin",cs:"Dativ",o:["der", "die", "den"],why:"geben: Person im Dativ, Sache im Akkusativ.",lv:"A2"},
+ {s:"Ich zeige dir ___ Garten.",n:"der Garten",cs:"Akkusativ",o:["den", "dem", "der"],why:"zeigen: dir ist die Person im Dativ, das Gezeigte steht im Akkusativ.",lv:"A2"},
+ {s:"Das Fahrrad gehört ___ Bruder.",n:"mein Bruder",cs:"Dativ",o:["meinem", "meinen", "mein"],why:"gehören + Dativ.",lv:"A2"},
+ {s:"Wir brauchen ___ Termin.",n:"ein Termin",cs:"Akkusativ",o:["einen", "einem", "ein"],why:"brauchen + Akkusativ: ein → einen.",lv:"A1"},
+ {s:"Ich empfehle ___ Gästen das Restaurant.",n:"die Gäste",cs:"Dativ",o:["den", "die", "der"],why:"empfehlen: Person im Dativ. Dativ Plural: den Gästen (+n).",lv:"B1"},
+ {s:"Hast du ___ Großeltern geschrieben?",n:"deine Großeltern",cs:"Dativ",o:["deinen", "deine", "deiner"],why:"jemandem schreiben: Die Person steht im Dativ.",lv:"B1"},
+ {s:"Der Lehrer glaubt ___ Schüler nicht.",n:"der Schüler",cs:"Dativ",o:["dem", "den", "der"],why:"jemandem glauben: Die Person steht im Dativ.",lv:"B1"},
+ {s:"Ich besuche ___ Tante in Graz.",n:"meine Tante",cs:"Akkusativ",o:["meine", "meiner", "meinen"],why:"besuchen + Akkusativ: Das Femininum bleibt meine.",lv:"A1"},
+ {s:"Wir laden ___ Nachbarn zum Essen ein.",n:"die Nachbarn",cs:"Akkusativ",o:["die", "den", "der"],why:"einladen + Akkusativ: Plural die.",lv:"A2"},
+ {s:"Das Essen schmeckt ___ Kindern.",n:"die Kinder",cs:"Dativ",o:["den", "die", "der"],why:"schmecken + Dativ. Dativ Plural: den Kindern.",lv:"A2"},
+ {s:"Bitte antworte ___ Kundin heute noch.",n:"die Kundin",cs:"Dativ",o:["der", "die", "den"],why:"antworten + Dativ.",lv:"B1"},
+ {s:"Die Stadt erteilt ___ Bauherrn die Genehmigung.",n:"der Bauherr",cs:"Dativ",o:["dem", "den", "der"],why:"erteilen: Person im Dativ, Sache im Akkusativ. Bauherr ist ein n-Nomen: dem Bauherrn.",lv:"B2"},
+ {s:"Ich vertraue ___ Ärztin.",n:"meine Ärztin",cs:"Dativ",o:["meiner", "meine", "meinen"],why:"vertrauen + Dativ.",lv:"B1"},
+ {s:"Er widerspricht ___ Chef nie.",n:"sein Chef",cs:"Dativ",o:["seinem", "seinen", "sein"],why:"widersprechen + Dativ.",lv:"B2"},
+ {s:"Wir bitten ___ Gemeinde um Unterstützung.",n:"die Gemeinde",cs:"Akkusativ",o:["die", "der", "den"],why:"jemanden um etwas bitten: Die Person steht im Akkusativ.",lv:"B1"},
+ {s:"Ich danke ___ Team für die Arbeit.",n:"das Team",cs:"Dativ",o:["dem", "das", "den"],why:"danken + Dativ.",lv:"A2"},
+ {s:"Der Architekt überreicht ___ Bürgermeisterin die Pläne.",n:"die Bürgermeisterin",cs:"Dativ",o:["der", "die", "den"],why:"überreichen: Person im Dativ, Sache im Akkusativ.",lv:"B2"},
+ {s:"Ich habe ___ Freund mein Auto geliehen.",n:"mein Freund",cs:"Dativ",o:["meinem", "meinen", "mein"],why:"leihen: Person im Dativ, Sache im Akkusativ.",lv:"B1"},
+ {s:"Wir unterstützen ___ Projekt gern.",n:"das Projekt",cs:"Akkusativ",o:["das", "dem", "des"],why:"unterstützen + Akkusativ.",lv:"A2"},
+ {s:"Das Ergebnis überrascht ___ Experten.",n:"die Experten",cs:"Akkusativ",o:["die", "den", "der"],why:"überraschen + Akkusativ: Plural die.",lv:"B2"},
+ {s:"Der Sattel passt ___ Pferd nicht.",n:"das Pferd",cs:"Dativ",o:["dem", "das", "den"],why:"passen (= die richtige Größe haben) + Dativ.",lv:"B1"},
+ {s:"Peter repariert ___ Fahrrad. (er)",n:"sein Fahrrad",cs:"Akkusativ",o:["sein","seine","ihr"],why:"Besitzer er → sein. Fahrrad ist im Akkusativ ein Neutrum: keine Endung.",lv:"A1"},
+ {s:"Anna liest ___ Buch. (sie)",n:"ihr Buch",cs:"Akkusativ",o:["ihr","sein","ihre"],why:"Besitzerin sie → ihr. Buch ist im Akkusativ ein Neutrum: keine Endung.",lv:"A1"},
+ {s:"Ich vermisse ___ Familie. (ich)",n:"meine Familie",cs:"Akkusativ",o:["meine","meinen","meiner"],why:"vermissen + Akkusativ. Familie ist feminin: meine.",lv:"A1"},
+ {s:"Hast du ___ Schlüssel gefunden? (du)",n:"dein Schlüssel",cs:"Akkusativ",o:["deinen","dein","deinem"],why:"Das Maskulinum im Akkusativ nimmt -en: dein → deinen.",lv:"A1"},
+ {s:"Wir machen ___ Hausaufgaben. (wir)",n:"unsere Hausaufgaben",cs:"Akkusativ",o:["unsere","unseren","unser"],why:"Plural im Akkusativ: unsere.",lv:"A1"},
+ {s:"Ich helfe ___ Schwester beim Umzug. (ich)",n:"meine Schwester",cs:"Dativ",o:["meiner","meine","meinem"],why:"helfen + Dativ. Femininum im Dativ: meine → meiner.",lv:"A2"},
+ {s:"Er wohnt bei ___ Großmutter. (er)",n:"seine Großmutter",cs:"Dativ",o:["seiner","seine","ihrer"],why:"bei + Dativ. Besitzer er → sein-, Dativ feminin: seiner.",lv:"A2"},
+ {s:"Wir fahren mit ___ Kindern in den Urlaub. (wir)",n:"unsere Kinder",cs:"Dativ",o:["unseren","unsere","unserer"],why:"mit + Dativ Plural: unseren Kindern.",lv:"A2"},
+ {s:"Ihr habt ___ Auto vergessen. (ihr)",n:"euer Auto",cs:"Akkusativ",o:["euer","unser","eure"],why:"Besitzer ihr → euer. Auto ist im Akkusativ ein Neutrum: keine Endung.",lv:"A2"},
+ {s:"Kinder, habt ihr ___ Jacken mitgenommen? (ihr)",n:"eure Jacken",cs:"Akkusativ",o:["eure","euer","euren"],why:"Plural im Akkusativ: eure. Das e vor dem r fällt weg, wenn eine Endung folgt: eure, nicht euere.",lv:"A2"},
+ {s:"Sie ruft ___ Mann an. (sie)",n:"ihr Mann",cs:"Akkusativ",o:["ihren","ihr","seinen"],why:"Besitzerin sie → ihr-. anrufen + Akkusativ, maskulin: ihren.",lv:"A2"},
+ {s:"Frau Berger, ist das ___ Tasche? (Sie)",n:"Ihre Tasche",cs:"Nominativ",o:["Ihre","Ihr","Deine"],why:"Formelles Sie → Ihr-, mit großem Buchstaben. Tasche ist feminin: Ihre.",lv:"A2"},
+ {s:"Ohne ___ Hilfe schaffe ich das nicht. (du)",n:"deine Hilfe",cs:"Akkusativ",o:["deine","dein","deiner"],why:"ohne hat immer den Akkusativ. Hilfe ist feminin: deine.",lv:"A2"},
+ {s:"Sie erklärt ___ Kollegen den Plan. (sie)",n:"ihr Kollege",cs:"Dativ",o:["ihrem","ihren","seinem"],why:"erklären: Die Person steht im Dativ. Besitzerin sie → ihr-, maskulin Dativ: ihrem.",lv:"B1"},
+ {s:"Der Architekt zeigt ___ Kunden den Entwurf. (er)",n:"sein Kunde",cs:"Dativ",o:["seinem","seinen","ihrem"],why:"zeigen: Die Person steht im Dativ. Besitzer er → sein-, maskulin Dativ: seinem. (Kunde bekommt -n nur in Akkusativ, Dativ und Genitiv: seinem Kunden.)",lv:"B1"}
+].map(q=>Object.assign({k:"f",c:0},q)));
+/* ---------- data: Adjektivendungen ---------- */
+const ADJ_T={best:[["e","e","e","en"],["en","e","e","en"],["en","en","en","en"],["en","en","en","en"]],unb:[["er","es","e","en"],["en","es","e","en"],["en","en","en","en"],["en","en","en","en"]],ohne:[["er","es","e","e"],["en","es","e","e"],["em","em","er","en"],["en","en","er","er"]]};
+function adjTab(k,ex){const R=["Nom","Akk","Dat","Gen"];return '<div class="adjt"><span></span><span class="h">mask.</span><span class="h">neutr.</span><span class="h">fem.</span><span class="h">Pl.</span>'+ADJ_T[k].map((r,i)=>'<span class="h">'+R[i]+'</span>'+r.map(e=>'<b class="'+(e==="en"?"en":"x")+'">-'+e+'</b>').join("")).join("")+'</div>'+(ex?'<p class="adjx">'+ex+'</p>':'');}
+const ADJ_CARDS=[
+ {b:"der · die · das",st:adjTab("best","der neu<b>e</b> Plan · den neu<b>en</b> Plan"),tx:"Nach der, die, das: nur -e oder -en",gt:"-e in den fünf hellen Feldern, überall sonst -en.",say:"der neue Plan, den neuen Plan, mit dem neuen Plan"},
+ {b:"ein · kein · mein",st:adjTab("unb","ein neu<b>er</b> Plan · ein schön<b>es</b> Haus"),tx:"Nach ein, kein, mein: Das Adjektiv zeigt das Genus",gt:"ein hat im maskulinen Nominativ und im Neutrum keine Endung, also übernimmt das Adjektiv sie: -er, -es. Sonst -e oder -en wie vorher.",say:"ein neuer Plan, ein schönes Haus, einen neuen Plan"},
+ {b:"ohne Artikel",st:adjTab("ohne","frisch<b>es</b> Brot · mit groß<b>er</b> Freude"),tx:"Ohne Artikel: Das Adjektiv übernimmt die Aufgabe des Artikels",gt:"Die Endungen kopieren der, das, die, dem: -er, -es, -e, -em. Ausnahme: Genitiv maskulin und Neutrum -en (trotz schlecht<b>en</b> Wetters).",say:"frisches Brot, kaltes Wasser, mit großer Freude"},
+ {b:"Merkhilfe",st:ruleSt("Einer muss den Fall zeigen.",["der → neu<b>e</b>","ein → neu<b>er</b>","– → neu<b>er</b>"]),tx:"Jemand muss den Fall zeigen",gt:"Zeigt der Artikel den Fall schon deutlich, braucht das Adjektiv nur -e oder -en. Sonst zeigt ihn das Adjektiv."},
+ {b:"Plural",st:ruleSt("die neu<b>en</b> Pläne",["keine neu<b>en</b> Pläne","neu<b>e</b> Pläne"]),tx:"Plural: -en nach einem Artikel, -e ohne",gt:"Dativ Plural ohne Artikel: mit neu<b>en</b> Plänen."},
+ {b:"Komparativ",st:ruleSt("alt · älter · am ältesten",["groß · größer · am größten","gut · besser · am besten","viel · mehr · am meisten","gern · lieber · am liebsten","hoch · höher · am höchsten"]),tx:"Vergleichen: -er und am -sten",gt:"Kurze Wörter bekommen oft einen Umlaut: alt → älter, jung → jünger. Vor einem Nomen brauchen sie trotzdem eine Endung: das ältere Haus."}
+];
+const ADJ_Q=[
+ ["Der neu___ Plan liegt auf dem Tisch.",["e","en","er"],"der, Nominativ maskulin: -e.","A2"],
+ ["Ich sehe den neu___ Plan.",["en","e","er"],"den, Akkusativ maskulin: -en.","A2"],
+ ["Mit dem neu___ Plan sind wir zufrieden.",["en","em","e"],"dem zeigt schon den Dativ: -en.","B1"],
+ ["Ein neu___ Plan liegt auf dem Tisch.",["er","e","en"],"ein zeigt kein Genus: Das Adjektiv nimmt -er.","A2"],
+ ["Ich brauche einen neu___ Plan.",["en","er","e"],"einen, Akkusativ: -en.","B1"],
+ ["Das ist ein schön___ Haus.",["es","e","en"],"ein, Neutrum: Das Adjektiv nimmt -es.","A2"],
+ ["Sie wohnt in einem alt___ Haus.",["en","em","es"],"einem zeigt schon den Dativ: -en.","B1"],
+ ["Die alt___ Fassade wird renoviert.",["e","en","er"],"die, Nominativ feminin: -e.","A2"],
+ ["Das Dach der alt___ Scheune ist kaputt.",["en","e","er"],"der, Genitiv: -en.","B2"],
+ ["Frisch___ Brot schmeckt gut.",["es","e","en"],"Ohne Artikel, Neutrum: -es wie das.","B1"],
+ ["Ich trinke gern kalt___ Wasser.",["es","em","e"],"Ohne Artikel, Neutrum Akkusativ: -es.","B1"],
+ ["Mit groß___ Freude nehmen wir teil.",["er","e","en"],"Ohne Artikel, Femininum Dativ: -er wie der.","B2"],
+ ["Wir suchen erfahren___ Mitarbeiter.",["e","en","er"],"Ohne Artikel, Plural Akkusativ: -e.","B2"],
+ ["Die neu___ Pläne sind fertig.",["en","e","er"],"die, Plural: -en.","B1"],
+ ["Das ist mein neu___ Pferd.",["es","e","en"],"mein funktioniert wie ein: neutral -es.","B1"],
+ ["Wir reiten mit unserem jung___ Pferd aus.",["en","em","es"],"unserem zeigt den Dativ: -en.","B1"],
+ ["Wegen des stark___ Regens bleiben wir drinnen.",["en","es","e"],"des zeigt den Genitiv: -en.","B2"],
+ ["Trotz schlecht___ Wetters reiten wir aus.",["en","es","em"],"Ohne Artikel, Genitiv Neutrum: -en (das Nomen hat -s).","C1"],
+ ["Das ist ein gut___ Entwurf.",["er","en","e"],"ein, maskulin Nominativ: -er.","A2"],
+ ["Wir wohnen in einer klein___ Wohnung.",["en","er","e"],"einer zeigt den Dativ: -en.","B1"],
+ ["Ich kaufe eine neu___ Jacke.", ["e", "en", "er"], "die, Akkusativ Femininum: weiterhin -e.", "A2"],
+ ["Der alt___ Mann wohnt nebenan.", ["e", "en", "er"], "der, Nominativ maskulin: -e.", "A2"],
+ ["Das klein___ Kind schläft.", ["e", "es", "en"], "das, Nominativ neutral: -e.", "A2"],
+ ["Ich habe ein klein___ Problem.", ["es", "e", "en"], "ein, Akkusativ neutral: ein zeigt kein Genus, also -es.", "A2"],
+ ["Er hat einen groß___ Hund.", ["en", "er", "e"], "einen, Akkusativ maskulin: -en.", "A2"],
+ ["Sie trägt ein rot___ Kleid.", ["es", "e", "en"], "ein + neutral: -es.", "A2"],
+ ["Das ist eine gut___ Idee.", ["e", "en", "er"], "eine, Nominativ feminin: -e.", "A2"],
+ ["Wo ist der blau___ Stift?", ["e", "en", "er"], "der, Nominativ maskulin: -e.", "A2"],
+ ["Kennst du die neu___ Kollegin?", ["e", "en", "er"], "die, Akkusativ feminin: -e.", "A2"],
+ ["Ich wohne in der neu___ Wohnung.", ["en", "e", "er"], "der ist hier Dativ (in + Wo?): -en.", "B1"],
+ ["Wir sprechen mit dem jung___ Architekten.", ["en", "em", "e"], "dem zeigt den Dativ: -en.", "B1"],
+ ["Das ist kein schlecht___ Vorschlag.", ["er", "en", "e"], "kein funktioniert wie ein: maskulin Nominativ -er.", "B1"],
+ ["Ich habe keine neu___ Nachrichten.", ["en", "e", "er"], "keine + Plural: -en.", "B1"],
+ ["Neu___ Besen kehren gut.", ["e", "en", "er"], "Ohne Artikel, Plural Nominativ: -e wie die.", "B1"],
+ ["Er trinkt gern schwarz___ Kaffee.", ["en", "er", "es"], "Ohne Artikel, Maskulinum Akkusativ: -en wie den.", "B1"],
+ ["Bei schön___ Wetter reiten wir aus.", ["em", "en", "es"], "Ohne Artikel, Neutrum Dativ: -em wie dem.", "B1"],
+ ["Lieb___ Anna, danke für deinen Brief.", ["e", "er", "en"], "Ohne Artikel, Femininum Nominativ: -e. Bei einem Mann: Lieber Thomas.", "B1"],
+ ["Sehr geehrt___ Damen und Herren,", ["e", "en", "er"], "Ohne Artikel, Plural Nominativ: -e.", "B1"],
+ ["Wir fahren mit unseren klein___ Kindern ans Meer.", ["en", "e", "em"], "unseren zeigt Dativ Plural: -en.", "B1"],
+ ["Danke für den nett___ Brief.", ["en", "e", "er"], "für + Akkusativ, den: -en.", "B1"],
+ ["Wir haben einen langen, anstrengend___ Tag hinter uns.", ["en", "er", "e"], "Zwei Adjektive hintereinander haben dieselbe Endung: einen langen, anstrengenden Tag.", "B1"],
+ ["In einem modern___ Büro arbeitet man gern.", ["en", "em", "es"], "einem zeigt den Dativ: -en.", "B1"],
+ ["Bei der nächst___ Sitzung besprechen wir das.", ["en", "e", "er"], "der ist hier Dativ (bei): -en.", "B1"],
+ ["Das ist das Haus meines alt___ Freundes.", ["en", "es", "e"], "meines zeigt den Genitiv: -en.", "B2"],
+ ["Trotz des schlecht___ Wetters reiten wir aus.", ["en", "es", "e"], "des zeigt den Genitiv: -en.", "B2"],
+ ["Mit freundlich___ Grüßen", ["en", "e", "er"], "Ohne Artikel, Dativ Plural: -en wie den.", "B2"],
+ ["Nach lang___ Diskussion haben wir entschieden.", ["er", "e", "en"], "Ohne Artikel, Femininum Dativ: -er wie der.", "B2"],
+ ["Die Wände des alt___ Hauses sind feucht.", ["en", "es", "e"], "des zeigt den Genitiv: -en.", "B2"],
+ ["Viele jung___ Leute ziehen nach Wien.", ["e", "en", "er"], "viele verhält sich wie „ohne Artikel“: Plural -e.", "B2"],
+ ["Alle neu___ Mitarbeiter bekommen einen Laptop.", ["en", "e", "er"], "alle verhält sich wie die: Plural -en.", "B2"],
+ ["Ich wünsche dir alles Gut___.", ["e", "es", "en"], "alles funktioniert wie das: Das Adjektiv als Nomen nimmt -e.", "B2"],
+ ["Das gesamt___ Team dankt Ihnen.", ["e", "es", "en"], "das, Nominativ neutral: -e.", "B2"],
+ ["Eine Stadt mit zahlreich___ historischen Gebäuden.", ["en", "e", "er"], "Ohne Artikel, Dativ Plural: beide Adjektive -en.", "B2"],
+ ["Er ist ein Mann von groß___ Erfahrung.", ["er", "e", "en"], "Ohne Artikel, Femininum Dativ: -er.", "C1"],
+ ["Angesichts steigend___ Kosten verschieben wir das Projekt.", ["er", "en", "e"], "Ohne Artikel, Genitiv Plural: -er wie der.", "C1"],
+ ["Der Bau des geplant___ Museums beginnt im Mai.", ["en", "es", "e"], "Ein Partizip als Adjektiv folgt denselben Regeln: des → -en.", "C1"],
+ ["Die von der Stadt beauftragt___ Architektin stellt den Entwurf vor.", ["e", "en", "er"], "Lange Partizipialgruppe, aber die Regel ist einfach: die, Nominativ feminin → -e.", "C1"],
+ ["Das ist das Ergebnis langjährig___ Forschung.", ["er", "e", "en"], "Ohne Artikel, Femininum Genitiv: -er wie der.", "C1"]
+].map(([s,o,why,lv])=>({s,o,c:0,why,lv}));
+

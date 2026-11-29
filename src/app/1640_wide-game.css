@@ -1,0 +1,3 @@
+
+.app[data-mode="game"] #panel{margin-left:-12px!important;margin-right:-12px!important}
+.app[data-mode="game"] #panel #gt,.app[data-mode="game"] #panel #nf{padding:0 10px}

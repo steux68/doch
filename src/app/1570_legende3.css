@@ -1,0 +1,4 @@
+
+.app[data-mode="learn"] #lg:has(.lgk),.app[data-mode="learn"] #lg:has(.lgc){display:flex!important;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 12px;width:100%;max-width:none;margin:0;box-sizing:border-box;padding:8px 0;min-height:0;font-size:12px;color:var(--fg);white-space:normal;
+ background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat}
+.app[data-mode="learn"] #lg:has(.lgk) span,.app[data-mode="learn"] #lg:has(.lgc) span{display:inline-flex;align-items:center;gap:4px}

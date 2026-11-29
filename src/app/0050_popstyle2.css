@@ -1,0 +1,27 @@
+
+/* Popup-Look 2 (PASSAGE): Theorie-Popup, Geschichte, Zitate, Lueckentext, Text pruefen */
+.rnd{width:42px;height:42px;min-height:0;padding:0;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.82)!important;display:flex;align-items:center;justify-content:center;flex:none;-webkit-tap-highlight-color:transparent}
+.rnd:disabled{opacity:.28}
+#pt,.tlbody h4,#theo:has(#ltx) .tc>h3,#theo:has(#wprompt) .tc>h3{color:#e30613;text-transform:uppercase;font-weight:700;font-size:1.35rem;line-height:1.15;letter-spacing:0}
+#theo:has(#ltx) .tc>h3,#theo:has(#wprompt) .tc>h3{background:none;padding-bottom:0}
+#theo:has(#ltx) .tc>h3 small,#theo:has(#wprompt) .tc>h3 small{text-transform:none;letter-spacing:0;font-size:12px;font-weight:400;color:#6e6e6a}
+/* Theorie-Popup */
+#pb{color:#222}
+#pb p:not([class]){font-size:16px;line-height:1.4}
+#pb p.tline{font-size:14px;color:#555}
+.pnav,.qnav{flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid transparent;background-image:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px);background-position:left top;background-size:100% 1px;background-repeat:no-repeat;background-origin:border-box}
+.pnav .count,.qnav .count{font-size:12px;color:#6e6e6a;font-variant-numeric:tabular-nums}
+/* Geschichte und Zitate: gemeinsame Karte */
+.tlbody{color:#222}
+.tlbody p{font-size:16px;line-height:1.4}
+.tlbody p.tline{font-size:14px;color:#555}
+.tlbody .gs{order:9;margin-top:8px;padding-top:8px;border-top:1px solid transparent;font-size:12px;letter-spacing:0;color:#6e6e6a;background-image:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px);background-position:left top;background-size:100% 1px;background-repeat:no-repeat;background-origin:border-box}
+.tlbody .gs b{color:#222;font-weight:400}
+.tlbody .qq{font-size:16px;line-height:1.4}
+.tlbody .qen2{font-size:14px;color:#555}
+.qnav{border-top:0;border-bottom:0}
+.tlcard .qnav{border-top:1px solid transparent;background-image:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px);background-position:left top;background-size:100% 1px;background-repeat:no-repeat;background-origin:border-box}
+/* Lueckentext und Text pruefen */
+#theo:has(#ltx) .tc p,#theo:has(#wprompt) .tc p{font-size:16px;line-height:1.4;color:#222}
+#theo:has(#ltx) .tc>.tline,#theo:has(#wprompt) .tc>.tline{margin-top:4px;padding-top:8px;border-top:1px solid transparent;font-size:14px;color:#555;background-image:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px);background-position:left top;background-size:100% 1px;background-repeat:no-repeat;background-origin:border-box}
+#lres .tc>p:not(.tline),#wres .tc>p:not(.tline){color:#1a7f37;font-weight:700}

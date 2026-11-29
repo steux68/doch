@@ -1,0 +1,5 @@
+
+.dayb .ser{display:flex;gap:3px;margin-top:4px}
+.dayb .ser i{width:7px;height:7px;border-radius:50%;border:1px solid #b8b8b8;background:#fff}
+.dayb .ser i.on{background:#cdff3e;border-color:#9fbf2a}
+.dayb small .ok{color:#1a1a1a;font-weight:700}

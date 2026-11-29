@@ -1,0 +1,836 @@
+[
+ {
+  "datei": "0010_kopf.html"
+ },
+ {
+  "tag": "<style>",
+  "datei": "0020_basis.css"
+ },
+ {
+  "datei": "0030_kopf-links.html"
+ },
+ {
+  "tag": "<style id=\"logo-doch\">",
+  "datei": "0040_logo-doch.css"
+ },
+ {
+  "tag": "<style id=\"popstyle2-css\">",
+  "datei": "0050_popstyle2.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"spiel-css\">",
+  "datei": "0060_spiel.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"look-css\">",
+  "datei": "0070_look.css"
+ },
+ {
+  "tag": "<script id=\"usw-js\">",
+  "datei": "0080_usw.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"look2-css\">",
+  "datei": "0090_look2.css"
+ },
+ {
+  "datei": "0100_type-scale.html"
+ },
+ {
+  "tag": "<style id=\"cog-left-css\">",
+  "datei": "0110_cog-left.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stack-css\">",
+  "datei": "0120_stack.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stackpolish-css\">",
+  "datei": "0130_stackpolish.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"a11y-css\">",
+  "datei": "0140_a11y.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"titlesnap-css\">",
+  "datei": "0150_titlesnap.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"safe-ui\">",
+  "datei": "0160_safe-ui.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"test-farbe\">",
+  "datei": "0170_test-farbe.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"legende-lernen-css\">",
+  "datei": "0180_legende-lernen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"legende2-css\">",
+  "datei": "0190_legende2.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"popup-einheit-css\">",
+  "datei": "0200_popup-einheit.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"zitate-pfeile-css\">",
+  "datei": "0210_zitate-pfeile.css"
+ },
+ {
+  "datei": "0220_skala2.html"
+ },
+ {
+  "tag": "<style id=\"schliessen-css\">",
+  "datei": "0230_schliessen.css"
+ },
+ {
+  "tag": "<style id=\"spiel-glitch-css\">",
+  "datei": "0240_spiel-glitch.css"
+ },
+ {
+  "tag": "<style id=\"side-credit\">",
+  "datei": "0250_side-credit.css"
+ },
+ {
+  "tag": "<style id=\"titel-home-css\">",
+  "datei": "0260_titel-home.css"
+ },
+ {
+  "tag": "<style id=\"tabs-hit-css\">",
+  "datei": "0270_tabs-hit.css"
+ },
+ {
+  "tag": "<style id=\"regal-css\">",
+  "datei": "0280_regal.css"
+ },
+ {
+  "tag": "<style id=\"regal2-css\">",
+  "datei": "0290_regal2.css"
+ },
+ {
+  "tag": "<style id=\"entd2-css\">",
+  "datei": "0300_entd2.css"
+ },
+ {
+  "tag": "<style id=\"bk-css\">",
+  "datei": "0310_bk.css"
+ },
+ {
+  "tag": "<style id=\"lesbar-css\">",
+  "datei": "0320_lesbar.css"
+ },
+ {
+  "tag": "<style id=\"spielbk-css\">",
+  "datei": "0330_spielbk.css"
+ },
+ {
+  "tag": "<style id=\"goGame-css\">",
+  "datei": "0340_gogame.css"
+ },
+ {
+  "tag": "<style id=\"cockpit-css\">",
+  "datei": "0350_cockpit.css"
+ },
+ {
+  "datei": "0360_version.html"
+ },
+ {
+  "tag": "<script id=\"start-top\">",
+  "datei": "0370_start-top.js"
+ },
+ {
+  "datei": "0380_titel.html"
+ },
+ {
+  "tag": "<style>",
+  "dateien": [
+   "0390_basis2-schriften.css",
+   "0400_basis2-schriften.css",
+   "0410_basis2-html.css",
+   "0420_basis2-pbar.css",
+   "0430_basis2-home.css",
+   "0440_basis2-hbody.css",
+   "0450_basis2-schriften.css",
+   "0460_basis2-hp.css",
+   "0470_basis2-tlth.css"
+  ],
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"set-btn2-css\">",
+  "datei": "0480_set-btn2.css"
+ },
+ {
+  "datei": "0490_home.html"
+ },
+ {
+  "tag": "<script>",
+  "datei": "0500_app.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script>",
+  "dateien": [
+   "0510_app2-sb.js",
+   "0520_app2.js",
+   "0530_app2-chipa.js",
+   "0540_app2-box.js",
+   "0550_app2-th-fall.js",
+   "0560_app2-tl.js",
+   "0570_app2-relt.js",
+   "0580_app2-konjunktiv-i.js",
+   "0590_app2-l.js",
+   "0600_app2-wortschatz.js",
+   "0610_app2-lang.js",
+   "0620_app2-komp.js",
+   "0630_app2-konn-zwei.js",
+   "0640_app2-fragen-mehr.js",
+   "0650_app2-tname.js",
+   "0660_app2-nl.js",
+   "0670_app2-mount.js",
+   "0680_app2-zu-infinitiv-30-oct.js",
+   "0690_app2-ls.js",
+   "0700_app2-rwt.js",
+   "0710_app2-rs.js",
+   "0720_app2-eras.js",
+   "0730_app2-dedupline.js",
+   "0740_app2-verbmsg.js"
+  ],
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"sw-reg\">",
+  "datei": "0750_sw-reg.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"pop-js\">",
+  "datei": "0760_pop.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"qslider-js\">",
+  "datei": "0770_qslider.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"qpop-js\">",
+  "datei": "0780_qpop.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"qbox-css\">",
+  "datei": "0790_qbox.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"qbox-js\">",
+  "datei": "0800_qbox.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"wischen-js\">",
+  "datei": "0810_wischen.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"autosnap-js\">",
+  "datei": "0820_autosnap.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"spiel-js\">",
+  "datei": "0830_spiel.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"look-js\">",
+  "datei": "0840_look.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"look2-js\">",
+  "datei": "0850_look2.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"upd-js\">",
+  "datei": "0860_upd.js"
+ },
+ {
+  "datei": "0870_totop.html"
+ },
+ {
+  "tag": "<script id=\"totop-js\">",
+  "datei": "0880_totop.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"credit-corner-js\">",
+  "datei": "0890_credit-corner.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"ticks-js\">",
+  "datei": "0900_ticks.js"
+ },
+ {
+  "tag": "<script id=\"hit-areas\">",
+  "datei": "0910_hit-areas.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"kompakt-js\">",
+  "datei": "0920_kompakt.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"popup-js\">",
+  "datei": "0930_popup.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"elegant-js\">",
+  "datei": "0940_elegant.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"aufgabe2-js\">",
+  "datei": "0950_aufgabe2.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"textkb-js\">",
+  "datei": "0960_textkb.js",
+  "danach": "\n\n\n\n\n\n\n\n"
+ },
+ {
+  "tag": "<style id=\"onebar-css\">",
+  "datei": "0970_onebar.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"onebar-js\">",
+  "datei": "0980_onebar.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"arrows-css\">",
+  "datei": "0990_arrows.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"testpage-css\">",
+  "datei": "1000_testpage.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"scorerow-css\">",
+  "datei": "1010_scorerow.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"scorerow-js\">",
+  "datei": "1020_scorerow.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"cog-css\">",
+  "datei": "1030_cog.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"grp-gap-css\">",
+  "datei": "1040_grp-gap.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"dim-css\">",
+  "datei": "1050_dim.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"cards-css\">",
+  "datei": "1060_cards.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"tests-page-css\">",
+  "datei": "1070_tests-page.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"scrollhint-css\">",
+  "datei": "1080_scrollhint.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"scrollhint-js\">",
+  "datei": "1090_scrollhint.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"barfx-css\">",
+  "datei": "1100_barfx.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"barfx-js\">",
+  "datei": "1110_barfx.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stack3-css\">",
+  "datei": "1120_stack3.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"stack3-js\">",
+  "datei": "1130_stack3.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stack3-foot-css\">",
+  "datei": "1140_stack3-foot.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"stack3-foot\">",
+  "datei": "1150_stack3-foot.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stack3-pins-css\">",
+  "datei": "1160_stack3-pins.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"stack3-pins\">",
+  "datei": "1170_stack3-pins.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stack3-lines-css\">",
+  "datei": "1180_stack3-lines.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stack4-css\">",
+  "datei": "1190_stack4.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stack6-css\">",
+  "datei": "1200_stack6.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"stack4-js\">",
+  "datei": "1210_stack4.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stack7-css\">",
+  "datei": "1220_stack7.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"stack7-js\">",
+  "datei": "1230_stack7.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"info-link-js\">",
+  "datei": "1240_info-link.js"
+ },
+ {
+  "tag": "<script id=\"infolink2\">",
+  "datei": "1250_infolink2.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"a11y-js\">",
+  "datei": "1260_a11y.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script>",
+  "datei": "1270_app3.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"pre-css\">",
+  "datei": "1280_pre.css"
+ },
+ {
+  "tag": "<script id=\"pre-js\">",
+  "datei": "1290_pre.js"
+ },
+ {
+  "tag": "<style id=\"wx2-css\">",
+  "datei": "1300_wx2.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"wx-data\">",
+  "datei": "1310_wx-data.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"wx3-css\">",
+  "datei": "1320_wx3.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"wx2-js\">",
+  "datei": "1330_wx2.js"
+ },
+ {
+  "tag": "<style id=\"st-css\">",
+  "datei": "1340_st.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"st-js\">",
+  "datei": "1350_st.js"
+ },
+ {
+  "datei": "1360_th3-mark.html"
+ },
+ {
+  "tag": "<style id=\"xfer-css\">",
+  "datei": "1370_xfer.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"typ-wx-js\">",
+  "datei": "1380_typ-wx.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"xfer-js\">",
+  "datei": "1390_xfer.js",
+  "danach": "\n\n"
+ },
+ {
+  "tag": "<style id=\"ux-css\">",
+  "datei": "1400_ux.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"cog-row-css\">",
+  "datei": "1410_cog-row.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"ux-js\">",
+  "datei": "1420_ux.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stn-bottom-css\">",
+  "datei": "1430_stn-bottom.css"
+ },
+ {
+  "datei": "1440_stnt.html"
+ },
+ {
+  "tag": "<script id=\"stn-bottom-js\">",
+  "datei": "1450_stn-bottom.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"stn-rot-js\">",
+  "datei": "1460_stn-rot.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"sehen-ordnung-css\">",
+  "datei": "1470_sehen-ordnung.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"sehen-neu2-css\">",
+  "datei": "1480_sehen-neu2.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"acc-offen-css\">",
+  "datei": "1490_acc-offen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"linien-css\">",
+  "datei": "1500_linien.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"lernen-weiss-css\">",
+  "datei": "1510_lernen-weiss.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"abstand-marker\">",
+  "datei": "1520_abstand-marker.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"streifen-css\">",
+  "datei": "1530_streifen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"kommando-css\">",
+  "datei": "1540_kommando.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"fortschritt-css\">",
+  "datei": "1550_fortschritt.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"fortschritt-js\">",
+  "datei": "1560_fortschritt.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"legende3-css\">",
+  "datei": "1570_legende3.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"gruppennr-css\">",
+  "datei": "1580_gruppennr.css"
+ },
+ {
+  "tag": "<style id=\"num12-css\">",
+  "datei": "1590_num12.css"
+ },
+ {
+  "tag": "<script id=\"more-q\">",
+  "dateien": [
+   "1600_more-q-n.js",
+   "1610_more-q-norm.js"
+  ],
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"sb-css\">",
+  "datei": "1620_sb.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"art-tidy\">",
+  "datei": "1630_art-tidy.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"wide-game\">",
+  "datei": "1640_wide-game.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"edge-fix\">",
+  "datei": "1650_edge-fix.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"titel-home-js\">",
+  "datei": "1660_titel-home.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"wunder-logo-js\">",
+  "datei": "1670_wunder-logo.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"regal2-js\">",
+  "datei": "1680_regal2.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"entd2-js\">",
+  "datei": "1690_entd2.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"bk2-js\">",
+  "datei": "1700_bk2.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"goGame-js\">",
+  "datei": "1710_gogame.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"cockpit-js\">",
+  "datei": "1720_cockpit.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"cockpit2-css\">",
+  "datei": "1730_cockpit2.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"cockpit3-css\">",
+  "datei": "1740_cockpit3.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"cockpit3-js\">",
+  "datei": "1750_cockpit3.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"gruppen-zu-css\">",
+  "datei": "1760_gruppen-zu.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"gruppen-zu-js\">",
+  "datei": "1770_gruppen-zu.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"test-unten-css\">",
+  "datei": "1780_test-unten.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"bundig-css\">",
+  "datei": "1790_bundig.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"bundig-js\">",
+  "datei": "1800_bundig.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"tests-zeilen-css\">",
+  "datei": "1810_tests-zeilen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"menue-linien-css\">",
+  "datei": "1820_menue-linien.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"header-einheit-css\">",
+  "datei": "1830_header-einheit.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"common-wire\">",
+  "datei": "1840_common-wire.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"aktiv2-css\">",
+  "datei": "1850_aktiv2.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"audit-rest\">",
+  "datei": "1860_audit-rest.css",
+  "danach": "\n\n"
+ },
+ {
+  "tag": "<style id=\"serie-css\">",
+  "datei": "1870_serie.css"
+ },
+ {
+  "tag": "<style id=\"bandtest\">",
+  "datei": "1880_bandtest.css"
+ },
+ {
+  "tag": "<style id=\"gram-css\">",
+  "datei": "1890_gram.css"
+ },
+ {
+  "tag": "<script id=\"serie-js\">",
+  "datei": "1900_serie.js"
+ },
+ {
+  "datei": "1910_th3c-mark.html"
+ },
+ {
+  "tag": "<script id=\"stn-swipe\">",
+  "datei": "1920_stn-swipe.js"
+ },
+ {
+  "tag": "<script id=\"gram-js\">",
+  "datei": "1930_gram.js"
+ },
+ {
+  "tag": "<style id=\"gw-teaser-css\">",
+  "datei": "1940_gw-teaser.css"
+ },
+ {
+  "tag": "<script id=\"gw-teaser-js\">",
+  "datei": "1950_gw-teaser.js"
+ },
+ {
+  "tag": "<style id=\"karte-reihe-css\">",
+  "datei": "1960_karte-reihe.css"
+ },
+ {
+  "tag": "<style id=\"rahmen-css\">",
+  "datei": "1970_rahmen.css"
+ },
+ {
+  "tag": "<script id=\"rahmen-js\">",
+  "datei": "1980_rahmen.js"
+ },
+ {
+  "tag": "<style id=\"gwu-css\">",
+  "datei": "1990_gwu.css"
+ },
+ {
+  "tag": "<script id=\"gwu-js\">",
+  "datei": "2000_gwu.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"reiter-linien\">",
+  "datei": "2010_reiter-linien.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"kapitel-css\">",
+  "datei": "2020_kapitel.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"kapitel-js\">",
+  "datei": "2030_kapitel.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"bar-inset-css\">",
+  "datei": "2040_bar-inset.css",
+  "danach": "\n"
+ }
+]

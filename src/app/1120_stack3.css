@@ -1,0 +1,26 @@
+
+/* Schalter oben rechts: STUDIEREN / Flagge / STAUNEN uebereinander */
+#dsw{flex:none;display:flex;flex-direction:column;align-items:stretch;width:66px;margin-left:auto;align-self:center;background:#fff;position:relative}
+#dsw>button[data-m]{height:11px;padding:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.9px;text-transform:uppercase;line-height:1;font-weight:400;color:#222;background:transparent;white-space:nowrap;position:relative}
+#dsw>button[data-m][aria-pressed="true"]{background:transparent;color:#e30613;font-weight:700}
+#dsw>button[data-m]::before{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+#dsw .markb{margin:2px 0;padding:0;height:16px;justify-content:center;align-items:center}
+#dsw .mark{width:46px;height:16px}
+@keyframes flP{0%,100%{opacity:0}50%{opacity:1}}
+#dsw .mark .fl{animation:flP 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#dsw .mark .fl{animation:none;opacity:1}}
+/* etwas mehr Luft um den Titelblock, mittig */
+.home .titlebar{height:54px!important;padding-top:0!important;padding-bottom:0!important;align-items:center!important}
+.home .brand{align-items:center!important}
+/* Logo ganz links, rechts Flagge + Schalter; die Flagge blinkt mit dem Modus: Umriss = STUDIEREN, Farbe = STAUNEN */
+.home h1.logo{justify-content:flex-start!important}
+.home .brand{gap:8px;align-items:center}
+.home #markb{display:flex}
+.home #markb{margin:0}
+.mark .fl{transition:opacity .6s}
+/* Abschnitte des anderen Modus ausblenden */
+html[data-dmode="d"] #p-quotes,html[data-dmode="d"] #p-rede,html[data-dmode="d"] #p-hist,html[data-dmode="d"] #p-gram,html[data-dmode="d"] #p-study,
+html[data-dmode="s"] #p-home,html[data-dmode="s"] #p-test,html[data-dmode="s"] #p-links,html[data-dmode="s"] #p-wow{display:none!important}
+/* der vierte Balken: Name + kleine Kleinbuchstaben-Liste, kein [04] */
+.hb[data-k="wow"] small,.hb[data-k="study"] small{text-transform:none;letter-spacing:.2px;font-size:10px!important;margin-left:auto!important;margin-right:8px!important;opacity:.75}
+/* Farben: bleiben wie bisher nach Platz (rosa, gruen, blau, gelb), der vierte Balken ist in beiden Modi gelb */

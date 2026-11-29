@@ -1,0 +1,28 @@
+
+/* Staunen: title stage + the three bars resting at the bottom (like 1-2-3 in Studieren); a tap lifts the bars to the top and opens the section */
+html[data-dmode="s"] #hscroll>.capm{order:9!important}
+html[data-dmode="s"] #hscroll>.hb{margin:0 0 -1px 0!important}
+#stnT{display:none}
+html[data-dmode="s"] #hscroll>#stnT{display:none}
+html[data-dmode="s"] #hscroll[data-n="0"]>#stnT{display:flex;order:5;flex:1 1 0;min-height:0;align-items:center;justify-content:center;margin:0 0 12px;border:1px dotted #b8b8b8}
+html[data-dmode="s"] #hscroll[data-n="0"] #p-gram,html[data-dmode="s"] #hscroll[data-n="0"] #p-quotes,html[data-dmode="s"] #hscroll[data-n="0"] #p-rede,html[data-dmode="s"] #hscroll[data-n="0"] #p-hist,html[data-dmode="s"] #hscroll[data-n="0"]>.capm{display:none!important}
+html[data-dmode="s"] #hscroll>.hb[data-i="0"]{order:11}
+html[data-dmode="s"] #hscroll>.hb[data-i="1"]{order:12}
+html[data-dmode="s"] #hscroll>.hb[data-i="2"]{order:13}
+html[data-dmode="s"] #hscroll[data-n="1"]>.hb[data-i="0"]{order:0}
+html[data-dmode="s"] #hscroll[data-n="2"]>.hb[data-i="0"]{order:0}
+html[data-dmode="s"] #hscroll[data-n="2"]>.hb[data-i="1"]{order:1}
+html[data-dmode="s"] #hscroll[data-n="3"]>.hb[data-i="0"]{order:0}
+html[data-dmode="s"] #hscroll[data-n="3"]>.hb[data-i="1"]{order:1}
+html[data-dmode="s"] #hscroll[data-n="3"]>.hb[data-i="2"]{order:2}
+html[data-dmode="s"] #hscroll>.hb[data-i="3"]{order:14}
+html[data-dmode="s"] #hscroll[data-n="4"]>.hb[data-i="0"]{order:0}html[data-dmode="s"] #hscroll[data-n="4"]>.hb[data-i="1"]{order:1}html[data-dmode="s"] #hscroll[data-n="4"]>.hb[data-i="2"]{order:2}html[data-dmode="s"] #hscroll[data-n="4"]>.hb[data-i="3"]{order:3}
+html[data-dmode="s"] #hscroll>.hb[data-i="4"]{order:20;margin-top:12px!important}
+html[data-dmode="s"] #hscroll>.capm.p-gram{display:none!important}
+@keyframes stnFade{from{opacity:0}to{opacity:1}}
+html[data-dmode="s"] #hscroll[data-n="0"]>#stnT{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}#stnT::-webkit-scrollbar{display:none}
+#stnT .stq{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 22px;color:inherit;text-decoration:none}
+#stnT .pic{width:132px;height:132px;flex:none;margin-bottom:8px;display:grid;place-items:center;font-size:16px;font-weight:700;position:relative;background:var(--pale);overflow:hidden}
+#stnT .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;filter:grayscale(1)}#stnT .pic.has img{opacity:1}#stnT .pic.has i{visibility:hidden}#stnT .pic i{font-style:normal}
+#stnT q{font-size:19px;line-height:1.4;color:#1a1a1a;quotes:"„" "“"}
+#stnT b{font-size:16px}#stnT small{font-size:12px;color:#666;letter-spacing:0}

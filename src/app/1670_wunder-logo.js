@@ -1,0 +1,1 @@
+(function(){document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#home h1.logo,#markb,#markL"))return;if(!document.querySelector('button[data-m="s"][aria-pressed="true"]'))return;var d=document.querySelector('button[data-m="d"]');if(d)d.click();},true);})();

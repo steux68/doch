@@ -1,0 +1,1 @@
+(function(){var bar=document.querySelector("#topic .titlebar"),back=document.getElementById("back");if(!bar||!back)return;bar.addEventListener("click",function(e){if(e.target.closest("#back"))return;back.click();});var t=document.getElementById("ttl");if(t){t.setAttribute("role","button");t.setAttribute("aria-label","Zurück zum Start");}})();

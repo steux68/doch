@@ -1,0 +1,4 @@
+
+#home .grp,#home .grp:nth-child(odd),#home .grp:nth-child(even){margin:0 0 4px!important;background:#fff;min-height:58px}
+#home .grp.open,#home .grp.open:nth-child(odd){background:rgba(205,255,62,.45)!important}
+#home .grp .grh{min-height:54px!important}

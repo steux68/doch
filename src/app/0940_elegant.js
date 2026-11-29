@@ -1,0 +1,1 @@
+setInterval(function(){var c=document.getElementById("ct"),t=c&&c.parentNode;if(!t)return;var m=/(\d+)\s*\/\s*(\d+)/.exec(c.textContent);if(!m)return;var h="<b>"+("0"+m[1]).slice(-2)+"</b> / "+m[2],s=t.querySelector("#pcn");if(!s){s=document.createElement("span");s.id="pcn";t.appendChild(s);}if(s.innerHTML!==h)s.innerHTML=h;},150);

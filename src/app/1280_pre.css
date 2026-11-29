@@ -1,0 +1,9 @@
+
+#pre{display:flex;align-items:center;gap:0;height:23px;margin:0;padding:0 12px;overflow:hidden;white-space:nowrap;font-size:12px;color:#6b6b6b;position:relative}
+#pre[hidden]{display:none}
+#pre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px)}
+#pre .pl{color:#e30613;font-weight:700;font-size:12px;letter-spacing:.12em;margin-right:8px;text-transform:uppercase}
+#pre button{all:unset;cursor:pointer;color:#3a3c37;padding:0 0;position:relative}
+#pre button::before{content:"";position:absolute;inset:-10px -4px}
+#pre button+button::before{left:-10px}
+#pre .ps{margin:0 8px;color:#b8b8b8}

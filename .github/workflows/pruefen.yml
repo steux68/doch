@@ -1,0 +1,37 @@
+name: Prüfen
+# Bei jedem Push: passt index.html zu den Teilen? Läuft der Rundgang ohne JS-Fehler?
+# Die Bilder (neu & vorher, dazu *_diff.png) liegen danach unter "Artifacts" zum Herunterladen.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Werkzeuge
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Bau prüfen (index.html = Teile, CSS-Klammern)
+        run: python3 src/bauen.py --pruefen
+      - name: Rundgang & Vergleich mit dem Stand davor
+        run: |
+          if git cat-file -e HEAD~1:index.html 2>/dev/null; then
+            git show HEAD~1:index.html > /tmp/vorher.html
+            python3 tests/rundgang.py --vergleich /tmp/vorher.html
+          else
+            python3 tests/rundgang.py
+          fi
+      - name: Bilder hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rundgang-bilder
+          path: tests/bilder/

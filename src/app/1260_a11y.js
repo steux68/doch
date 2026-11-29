@@ -1,0 +1,1 @@
+(function(){var a=document.querySelector(".app");if(a&&!a.getAttribute("role"))a.setAttribute("role","main");})();

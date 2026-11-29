@@ -1,0 +1,19 @@
+
+.app[data-mode="learn"] #lg:not(:has(button)){display:none}
+.app[data-mode="learn"] .tlar{display:none!important}
+.app[data-mode="learn"] #panel .card .top .count,.app[data-mode="learn"] #panel #pcn{display:none!important}
+.app[data-mode="learn"] #panel .btns,.app[data-mode="learn"] #tabar{display:none!important}
+#obar,#obar2{display:none}
+.app[data-mode="learn"] #obar{display:flex;flex:none;position:relative;margin:0;background:#fff}
+.app[data-mode="learn"] #obar2:not(:empty){display:flex;flex:none;position:relative;margin:0 0 8px;background:#fff}
+#obar>*,#obar2>*{position:relative;flex:1 1 0;min-width:0;height:23px;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0 4px;font:inherit;font-size:12px;letter-spacing:.06em;color:inherit;white-space:nowrap;text-decoration:none;border-radius:0}
+#obar2>*::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:var(--df) left bottom/100% 1px no-repeat,var(--dfv) right top/1px 100% no-repeat}
+#obar2>*:last-child::after{background:var(--df) left bottom/100% 1px no-repeat}
+#obar>*::after{content:"";position:absolute;top:3px;bottom:3px;right:0;width:1px;pointer-events:none;z-index:3;background:var(--dfv)}
+#obar>*:last-child::after{display:none}
+#obar .ob-a{flex:0 0 64px}
+#obar .ar{pointer-events:none}
+#obar .ob-n{color:#555;font-variant-numeric:tabular-nums}
+#obar .ob-n b{font-weight:700;color:#3a3c37}
+#obar button:disabled{opacity:.35}
+#obar2 .ob-t{height:34px}

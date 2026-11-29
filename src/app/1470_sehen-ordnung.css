@@ -1,0 +1,5 @@
+
+#sv:has(>.svtg){margin-top:46px}
+#sv>.svtg{position:absolute;left:0;right:0;top:-38px}
+#sv>.svtg .svb:not(.on){background:rgba(255,255,255,.82)}
+#sv .svln{z-index:2}

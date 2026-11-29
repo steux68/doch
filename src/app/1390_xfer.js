@@ -1,0 +1,13 @@
+(function(){function go(){var sb=document.getElementById("setb");if(!sb||document.getElementById("xfer"))return !!document.getElementById("xfer");
+var d=document.createElement("div");d.id="xfer";d.innerHTML='<b>Fortschritt übertragen</b><small>Dein Fortschritt liegt nur auf diesem Gerät. Code kopieren, auf dem anderen Gerät hier einfügen.</small><button type="button" id="xc">Code kopieren</button><button type="button" id="xi">Code einfügen</button><textarea id="xt" hidden placeholder="Code hier einfügen" spellcheck="false"></textarea><button type="button" id="xg" hidden>Übernehmen</button><div class="xm" id="xm"></div>';sb.appendChild(d);
+var m=function(t){document.getElementById("xm").textContent=t};
+function enc(){var o={v:1,s:JSON.parse(localStorage.getItem("deutsch.v1")||"{}"),b:localStorage.getItem("doch-best")||""};return "DOCH1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+document.getElementById("xc").onclick=function(){var c;try{c=enc()}catch(e){m("Kein Fortschritt gefunden.");return}
+var t=document.getElementById("xt");t.hidden=false;t.value=c;t.focus();t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(function(){m("Code kopiert.")},function(){m(ok?"Code kopiert.":"Code markiert: bitte selbst kopieren.")})}else m(ok?"Code kopiert.":"Code markiert: bitte selbst kopieren.")};
+document.getElementById("xi").onclick=function(){var t=document.getElementById("xt");t.hidden=false;t.value="";document.getElementById("xg").hidden=false;m("Code einfügen und Übernehmen tippen. Der Fortschritt auf diesem Gerät wird ersetzt.");t.focus()};
+var armed=false;document.getElementById("xg").onclick=function(){var v=document.getElementById("xt").value.trim();if(v.indexOf("DOCH1:")!==0){m("Das ist kein DOCH-Code.");return}
+var o;try{o=JSON.parse(decodeURIComponent(escape(atob(v.slice(6)))))}catch(e){m("Code beschädigt.");return}if(!o||o.v!==1||typeof o.s!=="object"){m("Code beschädigt.");return}
+if(!armed){armed=true;m("Nochmal tippen: Fortschritt auf diesem Gerät wird ersetzt.");return}
+try{localStorage.setItem("deutsch.v1",JSON.stringify(o.s));if(o.b)localStorage.setItem("doch-best",o.b)}catch(e){m("Speichern nicht möglich.");return}m("Übernommen. Die Seite lädt neu.");setTimeout(function(){location.reload()},700)};
+return true}
+if(!go()){var n=0,iv=setInterval(function(){if(go()||++n>40)clearInterval(iv)},500)}})();

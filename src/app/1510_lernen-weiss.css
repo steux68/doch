@@ -1,0 +1,4 @@
+
+.app[data-mode="learn"] #stagew{flex:0 0 auto!important}
+.app[data-mode="learn"] #stage{min-height:0!important;flex:0 0 auto!important;justify-content:flex-start!important;padding-top:8px!important;padding-bottom:8px!important}
+.app[data-mode="learn"] #panel{margin-bottom:auto!important}

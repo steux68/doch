@@ -1,0 +1,7 @@
+
+.app[data-mode="learn"] #lg:has(.sw){display:flex!important;justify-content:center;align-items:center;gap:0 12px;flex-wrap:wrap;white-space:normal;padding:8px 0;min-height:0;font-size:12px;color:var(--fg);
+ background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat}
+.app[data-mode="learn"] #lg .sw{width:14px;height:10px}
+.mo,.lg .sw.mo,.tkm .mo{background:#fff;
+ background-image:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px),repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px);
+ background-size:100% 1px,100% 1px;background-position:left top,left bottom;background-repeat:no-repeat}

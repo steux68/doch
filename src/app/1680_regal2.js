@@ -1,0 +1,5 @@
+(function(){var sb=document.getElementById("sehb");if(!sb)return;var ARL='<svg class="ar" viewBox="-12 -12 24 24" aria-hidden="true"><path class="dt" transform="rotate(180)" d="M5.4 0L-4.6 -4.9L-2.2 0L-4.6 4.9Z"/></svg>',ARR='<svg class="ar" viewBox="-12 -12 24 24" aria-hidden="true"><path class="dt" d="M5.4 0L-4.6 -4.9L-2.2 0L-4.6 4.9Z"/></svg>';
+function mk(c,svg,lbl,dir){var b=document.createElement("button");b.type="button";b.className="rgl "+c;b.setAttribute("aria-label",lbl);b.innerHTML=svg;b.addEventListener("click",function(e){e.stopPropagation();sb.scrollBy({left:dir*sb.clientWidth*0.66,behavior:"smooth"});});return b;}
+var R=mk("r",ARR,"weiter wischen",1);sb.appendChild(R);
+function upd(){var m=sb.scrollWidth-sb.clientWidth;R.hidden=m<6||sb.scrollLeft>m-6;}
+sb.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();setTimeout(upd,600);})();

@@ -1,0 +1,2 @@
+(function(){var b=document.getElementById("gwTeaser");if(!b)return;
+b.addEventListener("click",function(){try{sessionStorage.setItem("dochMode","s");sessionStorage.setItem("dochSwitched","1");sessionStorage.setItem("dochTarget","2");}catch(e){}location.reload();});})();

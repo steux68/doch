@@ -1,0 +1,17 @@
+
+/* Spiel: Buehne so hoch wie ihr Inhalt, Frage direkt darunter, nichts springt */
+.app[data-mode="game"] .stagew{flex:0 0 auto;min-height:0}
+.app[data-mode="game"] .stage{flex:none;height:var(--sh,150px);min-height:84px;gap:8px}
+.app[data-mode="game"] .stage.meas{height:auto;min-height:0}
+.app[data-mode="game"] .stage>*{zoom:var(--sk,1)}
+.app[data-mode="game"] .stage>.pict{padding:0 48px}
+.app[data-mode="game"] .stage>:not(.pict){padding-right:48px;box-sizing:border-box}
+.app[data-mode="game"] .stage .noun .star{right:52px}
+.app[data-mode="game"] .panel,.app[data-mode="game"].typ .panel{flex:1 1 auto;height:auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);align-content:start;gap:8px}
+.app[data-mode="game"] .panel>.card{grid-column:1/-1;min-height:0}
+.app[data-mode="game"] .panel>.btns{display:contents}.app[data-mode="game"] .panel>.btns>*{align-self:end}
+.app[data-mode="game"] .lg{min-height:var(--hl,0)}
+.app[data-mode="game"] #panel #tx{min-height:var(--hx,0)}
+.app[data-mode="game"] #panel .opts{min-height:var(--ho,0)}
+.app[data-mode="game"] #panel .card.df #cardbody{padding-bottom:8px}
+.app[data-mode="game"] #panel .card.df .top{margin-top:8px}

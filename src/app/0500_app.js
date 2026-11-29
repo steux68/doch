@@ -1,0 +1,2 @@
+(function(){var m="d";try{m=sessionStorage.getItem("dochMode")==="s"?"s":"d";}catch(e){}
+([]).forEach(function(k){var p=document.querySelector('#tstage .pin[data-k="'+k+'"]');if(p&&p.parentNode)p.parentNode.removeChild(p);});})();

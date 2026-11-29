@@ -1,0 +1,4 @@
+(function(){var b=document.getElementById('toTop'),h=document.getElementById('hscroll');if(!b||!h)return;
+function vis(){return h.offsetParent!==null&&h.getBoundingClientRect().height>0;}
+function upd(){var y=innerHeight-10;[].forEach.call(h.querySelectorAll('.hb'),function(x){var r=x.getBoundingClientRect();if(r.top>innerHeight*.5&&r.top<y)y=r.top;});b.style.bottom=Math.max(10,innerHeight-y+8)+'px';b.classList.toggle('on',vis()&&h.scrollTop>260);}
+b.onclick=function(){h.scrollTo({top:0,behavior:'smooth'});};h.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setInterval(upd,500);upd();})();

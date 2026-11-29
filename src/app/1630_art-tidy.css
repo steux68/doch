@@ -1,0 +1,7 @@
+
+.app[data-mode="game"] #panel .card.df{overflow:visible!important}
+.app[data-mode="game"]:has(.stage .noun) #panel #tx{display:none!important}
+.app[data-mode="game"]:has(.stage .noun) #panel #gt{margin-top:14px}
+.app[data-mode="game"]:has(.stage .noun) #panel .nf{margin-top:6px}
+.app[data-mode="game"]:has(.stage .noun) #lg{justify-content:center;text-align:center}
+.app[data-mode="game"]:has(.stage .noun) #artNbar{justify-content:center}

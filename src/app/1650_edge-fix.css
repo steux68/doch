@@ -1,0 +1,7 @@
+
+.app[data-mode="game"] #gqpop{margin-left:-4px!important;margin-right:-4px!important}
+.app[data-mode="game"] #panel{margin-left:-8px!important;margin-right:-8px!important}
+.app[data-mode="game"] #stagew:has(.sbq){margin-left:-8px!important;margin-right:-8px!important}
+.app[data-mode="game"] #panel .opt{background-image:none!important;box-shadow:none!important;border:1px solid transparent!important;outline:0!important;background-clip:padding-box}
+.app[data-mode="game"] #panel .opt.ok{border:1px solid #3f8f1f!important;background:#ebf6e1!important}
+.app[data-mode="game"] #panel .opt.bad{border:1px solid #e30613!important;background:#fbe3e1!important}

@@ -1,0 +1,11 @@
+/* 28.11.2026 Einheit "Cockpit": graue Kacheln, 2px Abstand, gewaehlt = Lime + schwarze Unterkante, volle Breite, keine Nummern */
+#seg{gap:2px!important;margin-top:4px!important}
+#seg button,#seg button:first-child,#seg button:last-child,#seg button:not([aria-pressed="true"]),#seg button:first-child:not([aria-pressed="true"]),#seg button:last-child:not([aria-pressed="true"]){height:32px!important;justify-content:center!important;text-align:center!important;font-size:14px!important;background:#ebebeb!important;background-image:none!important;border:0!important;box-shadow:none!important}
+#seg button[aria-pressed="true"],#seg button:first-child[aria-pressed="true"],#seg button:last-child[aria-pressed="true"]{background:#cdff3e!important;background-image:none!important;font-weight:700!important;box-shadow:inset 0 -2px 0 #1a1a1a!important}
+#seg small.n{display:none!important}
+#pre{flex:none!important;height:23px!important;min-height:23px!important}
+#lvs,.lvsel,.lvsel>div,#p-test .bk,.bk,#srow,.tlen,.tlen2,.wchips,.timer,#wlv,#llv{gap:2px!important;column-gap:2px!important;row-gap:2px!important}
+#lvs .lvb:not([aria-pressed="true"]){background:#ebebeb!important}
+html .opts,html .opts.three,html #opts,html .app[data-mode] #panel .opts{gap:2px!important;row-gap:2px!important}
+html .opts>*,html #opts>*{margin-top:0!important;margin-bottom:0!important}
+html .sehg{gap:4px!important;column-gap:4px!important}

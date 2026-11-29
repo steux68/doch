@@ -1,0 +1,4 @@
+(function(){var app=document.querySelector(".app"),vv=window.visualViewport;
+function kt(){var a=document.activeElement,ok=a&&(a.id==="wtx"||(a.classList&&a.classList.contains("lg")))&&app.dataset.mode==="theo";
+var h=vv?vv.height:innerHeight,open=!!ok&&h<innerHeight*.8;document.documentElement.style.setProperty("--vvh",Math.round(h)+"px");app.classList.toggle("kbt",open);if(open){scrollTo(0,0);if(a.scrollIntoView)a.scrollIntoView({block:"center"});}}
+if(vv)vv.addEventListener("resize",kt);addEventListener("focusin",function(){setTimeout(kt,350)});addEventListener("focusout",function(){setTimeout(kt,350)});})();

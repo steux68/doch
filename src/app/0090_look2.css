@@ -1,0 +1,10 @@
+
+.app[data-mode="game"]:has(#ans) .stage{height:auto;min-height:84px;overflow:visible;padding:12px 0}
+.app[data-mode="game"]:has(#ans) .stage>*{zoom:1}
+.app[data-mode="game"]:has(#ans) .stage .en.big{font-size:16px;font-weight:400;color:#222}
+.app[data-mode="game"] .stage .answer input{background:#fff;border:0;outline:0;border-radius:0;font-size:16px;box-shadow:none;background-image:repeating-linear-gradient(to right,var(--dot) 0 1px,transparent 1px 3px),repeating-linear-gradient(to right,var(--dot) 0 1px,transparent 1px 3px),repeating-linear-gradient(to bottom,var(--dot) 0 1px,transparent 1px 3px),repeating-linear-gradient(to bottom,var(--dot) 0 1px,transparent 1px 3px);background-position:left top,left bottom,left top,right top;background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-repeat:no-repeat;background-origin:border-box}
+.app[data-mode="game"] .stage .answer .mic{background:none;outline:0;box-shadow:none;background-image:repeating-linear-gradient(to right,var(--dot) 0 1px,transparent 1px 3px),repeating-linear-gradient(to right,var(--dot) 0 1px,transparent 1px 3px),repeating-linear-gradient(to bottom,var(--dot) 0 1px,transparent 1px 3px),repeating-linear-gradient(to bottom,var(--dot) 0 1px,transparent 1px 3px);background-position:left top,left bottom,left top,right top;background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-repeat:no-repeat;background-origin:border-box}
+.app[data-mode="game"] .stage .tip{font-size:12px;color:#6e6e6a}
+.app[data-mode="game"]:has(#ans) .panel,.app[data-mode="game"].typ:has(#ans) .panel{grid-template-columns:repeat(4,1fr)}
+.app[data-mode="game"]:has(#ans) .panel .btns button{padding:12px 0;white-space:nowrap}
+.app[data-mode="game"] #panel .btns button.primary{color:#e30613;font-weight:700}

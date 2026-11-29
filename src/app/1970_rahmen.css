@@ -1,0 +1,14 @@
+
+html[data-dmode="s"] #hscroll[data-n="0"]>#stnT{align-items:safe center}
+#stnT .hang{position:relative;margin:14px auto 22px;padding-top:44px;transform-origin:50% 6px;will-change:transform}
+#stnT .hang .nail{position:absolute;left:50%;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;z-index:3;
+ background:radial-gradient(circle at 35% 30%,#fff 0 1px,#b9bcc0 2px,#6d7176 5px,#3d4044 6px);box-shadow:1px 2px 2px rgba(0,0,0,.35)}
+#stnT .hang .wire{position:absolute;left:0;top:0;width:100%;height:170px;z-index:0;overflow:visible}
+#stnT .gf{position:relative;z-index:1;aspect-ratio:2387/3600;width:100%}
+#stnT .gf::before{content:"";position:absolute;inset:0;background:url(img/rahmen-papier.webp) center/100% 100% no-repeat;z-index:0}
+#stnT .gf::after{content:"";position:absolute;inset:0;background:url(img/rahmen-gold.webp) center/100% 100% no-repeat;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+#stnT .gf .stq{position:absolute;left:21%;right:20.5%;top:31%;bottom:19%;transition:opacity .22s;z-index:2;justify-content:center;padding:0;gap:4px;overflow:hidden;font-size:var(--fz,16px)}
+#stnT .gf .pic{width:4.6em;height:4.6em;margin-bottom:2px;box-shadow:0 0 0 1px #8a6212}
+#stnT .gf .tap{position:absolute;right:22%;top:32%;width:16px;height:16px;margin:-8px -8px 0 0;border-radius:50%;background:#cdff3e;border:1.5px solid #1a1a1a;z-index:3;pointer-events:none}
+#stnT .gf .tap::after{content:"";position:absolute;inset:-7px;border:1.5px solid rgba(227,6,19,.55);border-radius:50%;animation:dsRing 2.4s ease-out infinite}
+#stnT .gf q{font-size:1em;line-height:1.3}#stnT .gf b{font-size:.92em}#stnT .gf small{font-size:.74em;line-height:1.3}#stnT .gf .stq.tight .pic{width:3.4em;height:3.4em}

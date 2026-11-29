@@ -1,0 +1,3 @@
+
+html[data-dmode="s"] #hscroll>.capm{order:3;position:relative!important;top:auto!important;bottom:auto!important;flex:none;margin:0!important}
+html[data-dmode="s"] #hscroll[data-sec="hist"]>.capm{display:none!important}

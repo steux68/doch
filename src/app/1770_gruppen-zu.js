@@ -1,0 +1,1 @@
+(function(){try{if(typeof store!=="undefined"&&typeof renderHome==="function"){store.grp=-1;if(typeof save==="function")save();renderHome();}}catch(e){}})();
