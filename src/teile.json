@@ -823,5 +823,15 @@
   "tag": "<script id=\"tabs-js\">",
   "datei": "2060_tabs.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"tabs-extra-css\">",
+  "datei": "2070_tabs-extra.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"tabs-extra-js\">",
+  "datei": "2080_tabs-extra.js",
+  "danach": "\n"
  }
 ]

@@ -1,0 +1,14 @@
+/* Schritt 3: Copyright senkrecht auf der Titelseite, Impressum-Kapitel, rote Scroll-Anzeige */
+html.tabs footer.copy,html.tabs[data-dmode] #home:not([hidden]) ~ footer.copy,html.tabs #home:not([hidden]) ~ footer.copy{display:flex!important;position:fixed;left:auto;top:auto;right:14px;bottom:var(--cb,140px);width:270px;height:24px;z-index:46;border:0;padding:0;margin:0;background:none;
+ align-items:center;justify-content:center;gap:8px;white-space:nowrap;transform-origin:100% 100%;transform:translateY(-270px) rotate(-90deg);opacity:0;pointer-events:none;transition:opacity .35s}
+html.tabs #topic:not([hidden]) ~ footer.copy{display:none!important}
+html.tabs footer.copy.cv img,html.tabs footer.copy img{display:block!important}
+html.tabs footer.copy.cv,html.tabs[data-dmode] #home:not([hidden]) ~ footer.copy.cv,html.tabs #home:not([hidden]) ~ footer.copy.cv{opacity:1;pointer-events:auto}
+html.tabs footer.copy img{height:20px;width:auto;max-width:none}
+html.tabs footer.copy .ilink{pointer-events:auto;position:relative}
+html.tabs footer.copy .ilink::after{content:"";position:absolute;left:-8px;right:-8px;top:-14px;bottom:-14px}
+.scrR{position:fixed;width:3px;background:#e30613;z-index:61;pointer-events:none;transition:opacity .3s;opacity:0}
+.scrR.on{opacity:.9}
+.impM{font-size:14px;line-height:1.45;color:#444}
+.impM p{font-size:14px;margin:0 0 8px}
+.impM a{color:#1a5fd0;word-break:break-word}
