@@ -36,3 +36,9 @@ html.tabs #hscroll .qbw,html.tabs #hscroll .qbs{height:auto!important;max-height
 html.tabs #hscroll>section>.tc{height:auto!important;max-height:none!important}
 /* Goldrahmen so groß wie im Original: Kasten mit fester Höhe, Rahmen mittig (passt sich der Höhe an & schwingt) */
 html.tabs.zit #hscroll>#stnT#stnT{display:flex!important;align-items:center;justify-content:center;height:min(612px,72svh);overflow:hidden}
+/* Redewendungen gekürzt: Zeile „mehr Redewendungen“ wie bei den anderen „mehr“-Zeilen */
+#p-rede .rwcut{display:none!important}
+html body #p-rede .mrow.rwmehr.rwmehr{margin:6px 0 0!important;background:var(--df) left top/100% 1px no-repeat,var(--df) left 29px/100% 1px no-repeat,#fff!important}
+#p-rede .rwmehr small{display:inline!important;margin:0 0 0 8px;line-height:20px;font-size:12px;color:var(--muted,#777)}
+#p-rede .rwmehr.auf .pl{transform:rotate(180deg)}
+#p-rede .rwmehr.auf .pl .r1,#p-rede .rwmehr.auf .pl .r2{display:none}
