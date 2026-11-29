@@ -6668,7 +6668,7 @@ html.tabs #hscroll>#p-quotes,html.tabs #hscroll>#p-wow,html.tabs #hscroll>#p-stu
 html.tabs #hscroll::after{content:"";display:block;height:var(--sp,0px)}
 /* Staunen-Schalter: nur die Zitate mit dem Goldrahmen */
 html.tabs.zit #hscroll>*,html.tabs.zit #hscroll>#p-title,html.tabs.zit #hscroll>#p-home,html.tabs.zit #hscroll>#p-test,html.tabs.zit #hscroll>#p-rede,html.tabs.zit #hscroll>#p-gram,html.tabs.zit #hscroll>#p-hist,html.tabs.zit #hscroll>#p-links{display:none!important}
-html.tabs.zit #hscroll>#stnT#stnT,html.tabs.zit #hscroll>#p-quotes#p-quotes,html.tabs.zit #hscroll>.secH.zq{display:block!important}
+html.tabs.zit #hscroll>#p-quotes#p-quotes,html.tabs.zit #hscroll>.secH.zq{display:block!important}
 html.tabs.zit #hscroll::after{display:none}
 /* Seitentitel wie PASSAGE */
 html.tabs .secH{font:700 20px/1 Carlito,Lato,sans-serif;color:#444;letter-spacing:.04em;text-transform:uppercase;margin:22px 0 6px;padding:0 0 7px;border-bottom:1.5px dotted #b8b8b8}
@@ -6693,6 +6693,8 @@ html.tabs .secH:first-child{margin-top:10px}
 /* Listen (Redewendungen, Zitate) hatten im Staunen-Modus einen eigenen Scrollbereich: hier frei untereinander */
 html.tabs #hscroll .qbw,html.tabs #hscroll .qbs{height:auto!important;max-height:none!important;flex:none!important;overflow:visible!important}
 html.tabs #hscroll>section>.tc{height:auto!important;max-height:none!important}
+/* Goldrahmen so groß wie im Original: Kasten mit fester Höhe, Rahmen mittig (passt sich der Höhe an & schwingt) */
+html.tabs.zit #hscroll>#stnT#stnT{display:flex!important;align-items:center;justify-content:center;height:min(612px,72svh);overflow:hidden}
 </style>
 <script id="tabs-js">/* Muster 29.11.: Tab-Leiste unten (Grammatik · Tests · Wörter · Geschichte · Hilfsmittel), Durchlauf wie PASSAGE.
    Ein Tab springt zum Anfang seiner Seite, beim Scrollen wandert die Markierung mit. Beim Öffnen ist kein Tab markiert.
@@ -6735,7 +6737,7 @@ html.tabs #hscroll>section>.tc{height:auto!important;max-height:none!important}
   const fix=()=>{if(Math.abs(el.getBoundingClientRect().top-SC.getBoundingClientRect().top-4)>3)SC.scrollTo({top:Math.max(0,topOf(el)-4)});};setTimeout(fix,700);setTimeout(fix,1150);}
  function zurueckMerken(){if(!tg){try{history.pushState({tabs:1},'');tg=1;}catch(e){}}}
  function setZit(on){zit=on;document.documentElement.classList.toggle('zit',on);const sw=$('dsw4');if(sw){sw.dataset.m=on?'s':'d';sw.setAttribute('aria-checked',String(on));}
-  SC.scrollTop=0;if(on){try{loadPics(T)}catch(e){}zurueckMerken();}mark();}
+  SC.scrollTop=0;if(on){try{loadPics(T)}catch(e){}zurueckMerken();requestAnimationFrame(()=>dispatchEvent(new Event('resize')));}mark();}
  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;frei=false;
   if(zit)setZit(false);tab=k;mark();zurueckMerken();setTimeout(()=>jump(k,true),zit?60:0);});
  /* Schalter Studieren/Staunen: ohne Neuladen */

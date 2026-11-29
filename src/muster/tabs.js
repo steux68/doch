@@ -39,7 +39,7 @@
   const fix=()=>{if(Math.abs(el.getBoundingClientRect().top-SC.getBoundingClientRect().top-4)>3)SC.scrollTo({top:Math.max(0,topOf(el)-4)});};setTimeout(fix,700);setTimeout(fix,1150);}
  function zurueckMerken(){if(!tg){try{history.pushState({tabs:1},'');tg=1;}catch(e){}}}
  function setZit(on){zit=on;document.documentElement.classList.toggle('zit',on);const sw=$('dsw4');if(sw){sw.dataset.m=on?'s':'d';sw.setAttribute('aria-checked',String(on));}
-  SC.scrollTop=0;if(on){try{loadPics(T)}catch(e){}zurueckMerken();}mark();}
+  SC.scrollTop=0;if(on){try{loadPics(T)}catch(e){}zurueckMerken();requestAnimationFrame(()=>dispatchEvent(new Event('resize')));}mark();}
  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;frei=false;
   if(zit)setZit(false);tab=k;mark();zurueckMerken();setTimeout(()=>jump(k,true),zit?60:0);});
  /* Schalter Studieren/Staunen: ohne Neuladen */

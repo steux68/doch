@@ -9,7 +9,7 @@ html.tabs #hscroll>#p-quotes,html.tabs #hscroll>#p-wow,html.tabs #hscroll>#p-stu
 html.tabs #hscroll::after{content:"";display:block;height:var(--sp,0px)}
 /* Staunen-Schalter: nur die Zitate mit dem Goldrahmen */
 html.tabs.zit #hscroll>*,html.tabs.zit #hscroll>#p-title,html.tabs.zit #hscroll>#p-home,html.tabs.zit #hscroll>#p-test,html.tabs.zit #hscroll>#p-rede,html.tabs.zit #hscroll>#p-gram,html.tabs.zit #hscroll>#p-hist,html.tabs.zit #hscroll>#p-links{display:none!important}
-html.tabs.zit #hscroll>#stnT#stnT,html.tabs.zit #hscroll>#p-quotes#p-quotes,html.tabs.zit #hscroll>.secH.zq{display:block!important}
+html.tabs.zit #hscroll>#p-quotes#p-quotes,html.tabs.zit #hscroll>.secH.zq{display:block!important}
 html.tabs.zit #hscroll::after{display:none}
 /* Seitentitel wie PASSAGE */
 html.tabs .secH{font:700 20px/1 Carlito,Lato,sans-serif;color:#444;letter-spacing:.04em;text-transform:uppercase;margin:22px 0 6px;padding:0 0 7px;border-bottom:1.5px dotted #b8b8b8}
@@ -34,3 +34,5 @@ html.tabs .secH:first-child{margin-top:10px}
 /* Listen (Redewendungen, Zitate) hatten im Staunen-Modus einen eigenen Scrollbereich: hier frei untereinander */
 html.tabs #hscroll .qbw,html.tabs #hscroll .qbs{height:auto!important;max-height:none!important;flex:none!important;overflow:visible!important}
 html.tabs #hscroll>section>.tc{height:auto!important;max-height:none!important}
+/* Goldrahmen so groß wie im Original: Kasten mit fester Höhe, Rahmen mittig (passt sich der Höhe an & schwingt) */
+html.tabs.zit #hscroll>#stnT#stnT{display:flex!important;align-items:center;justify-content:center;height:min(612px,72svh);overflow:hidden}
