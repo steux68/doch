@@ -11,7 +11,7 @@
   h:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5v14c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5zM12 6v14"/></svg>'};
  const TABS=[['g','Grammatik'],['t','Tests'],['w','Wörter'],['z','Geschichte'],['h','Hilfsmittel']];
  /* Reihenfolge im Durchlauf & Seitentitel (als eigenes Element vor dem Abschnitt, damit Neuzeichnen ihn nicht löscht) */
- const ORDER=[['p-title'],['p-home','Grammatik','g'],['p-test','Tests','t'],['p-rede','Redewendungen','w'],['p-gram','Grammatikwörter'],['p-hist','Geschichte','z'],['p-links','Hilfsmittel','h']];
+ const ORDER=[['p-title'],['p-home','Grammatik','g'],['p-test','Tests','t'],['p-gram','Grammatikwörter','w'],['p-rede','Redewendungen'],['p-hist','Geschichte','z'],['p-links','Hilfsmittel','h']];
  const START={};
  ORDER.forEach(([id,t,k])=>{const s=$(id);if(!s)return;let h=null;
   if(t){h=document.createElement('h2');h.className='secH';h.textContent=t;SC.appendChild(h);if(k)START[k]=h;}
@@ -80,4 +80,24 @@
  P.addEventListener('click',e=>{if(e.target.closest('#rchips button')){auf=false;setTimeout(cap,30);}},true);
  let mt=0;new MutationObserver(()=>{if(busy)return;clearTimeout(mt);mt=setTimeout(cap,0);}).observe(P,{childList:true,subtree:true});
  cap();setTimeout(cap,500);
+})();
+
+/* Grammatikwörter als Schachbrett (2 Spalten, grau/weiß); Antippen öffnet die ganze Karte im Pop-up (Steuart 29.11.) */
+(function(){
+ const P=document.getElementById('p-gram');if(!P||typeof openPop!=='function'||typeof GP==='undefined')return;
+ const arts=[...P.querySelectorAll('article.fwc')];if(!arts.length)return;
+ const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const items=arts.map(a=>{const w=a.querySelector('.fwt b').textContent,d=document.createElement('div');
+  const c=a.cloneNode(true);const t=c.querySelector('.fwt');if(t)t.remove();
+  d.innerHTML='<h3>'+E(w)+'</h3><div class="fwc fwpop"'+(a.getAttribute('style')?' style="'+E(a.getAttribute('style'))+'"':'')+'>'+c.innerHTML+'</div>';return d;});
+ const g=document.createElement('div');g.className='gwgrid';
+ arts.forEach((a,i)=>{const w=a.querySelector('.fwt b').textContent,m=w.match(/^(der|die|das) (.+)$/),lv=(a.querySelector('.lv')||{}).textContent||'',hk=(a.querySelector('.fwk')||{}).textContent||'';
+  const cc=a.style.getPropertyValue('--cc');const b=document.createElement('button');b.type='button';b.className='gwz';
+  b.innerHTML=(cc?'<span class="gwf" style="background:'+E(cc)+'"></span>':'')+'<i>'+E(lv)+'</i><b>'+(m?'<span class="art">'+m[1]+'</span> '+E(m[2]):E(w))+'</b><small>'+E(hk)+'</small>';
+  b.addEventListener('click',()=>{GP.items=items;GP.after=null;openPop(i);});g.appendChild(b);});
+ P.appendChild(g);
+ /* Kartenstil gilt sonst nur in #p-gram: Regeln für das Pop-up (#pb) mitnehmen */
+ const neu=[];for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}
+  for(const r of rs){if(r.selectorText&&/#p-gram \.fw/.test(r.selectorText))neu.push(r.cssText.replace(/#p-gram /g,'#pb '));}}
+ const st=document.createElement('style');st.id='gw-pop-css';st.textContent=neu.join('\n');document.head.appendChild(st);
 })();
