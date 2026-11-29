@@ -14,7 +14,7 @@ function step(t){var dt=Math.min(.04,(t-last)/1000||.016);last=t;om+=(-K*th-C*om
  if(th>MAX){th=MAX;om=-om*.3}else if(th<-MAX){th=-MAX;om=-om*.3}
  H.style.transform="rotate("+th.toFixed(3)+"deg)";
  if(Math.abs(th)<.03&&Math.abs(om)<.05){th=0;om=0;H.style.transform="";run=0;return;}requestAnimationFrame(step);}
-function kick(v){if(RM||SC.getAttribute("data-n")!=="0")return;om+=v;if(om>60)om=60;if(om<-60)om=-60;if(!run){run=1;last=performance.now();requestAnimationFrame(step);}}
+function kick(v){if(RM||(SC.getAttribute("data-n")||"0")!=="0")return;om+=v;if(om>60)om=60;if(om<-60)om=-60;if(!run){run=1;last=performance.now();requestAnimationFrame(step);}}
 var y=0,x=0,sgn=1;
 SC.addEventListener("touchstart",function(e){var t=e.touches[0];y=t.clientY;x=t.clientX;},{passive:true});
 SC.addEventListener("touchmove",function(e){var t=e.touches[0],dy=t.clientY-y,dx=t.clientX-x;y=t.clientY;x=t.clientX;

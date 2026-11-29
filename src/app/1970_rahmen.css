@@ -12,3 +12,4 @@ html[data-dmode="s"] #hscroll[data-n="0"]>#stnT{align-items:safe center}
 #stnT .gf .tap{position:absolute;right:22%;top:32%;width:16px;height:16px;margin:-8px -8px 0 0;border-radius:50%;background:#cdff3e;border:1.5px solid #1a1a1a;z-index:3;pointer-events:none}
 #stnT .gf .tap::after{content:"";position:absolute;inset:-7px;border:1.5px solid rgba(227,6,19,.55);border-radius:50%;animation:dsRing 2.4s ease-out infinite}
 #stnT .gf q{font-size:1em;line-height:1.3}#stnT .gf b{font-size:.92em}#stnT .gf small{font-size:.74em;line-height:1.3}#stnT .gf .stq.tight .pic{width:3.4em;height:3.4em}
+#stnT .gf .tap::before{content:"tippen";position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font:600 10px/1 Lato,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#555;white-space:nowrap}

@@ -5593,7 +5593,8 @@ function place(){var t=q('.tk.t'),b=q('.tk.b'),m=q('.tk.m');if(!t||!b)return;
  function set(e,top,h){if(top===null){e.style.removeProperty('top');e.style.removeProperty('height');e.style.removeProperty('bottom');return;}e.style.setProperty('top',Math.round(top-off(e))+'px','important');e.style.setProperty('bottom','auto','important');e.style.setProperty('height',h+'px','important');e.style.setProperty('display','block','important');}
  if(hl!==null)set(t,hl-(tbs.length?1:0),11);
  set(m,innerHeight/2-5.5,11);
- var bl=null;bars.forEach(function(x){var l=x.getBoundingClientRect().left;if(bl===null||l<bl)bl=l;});if(bl!==null)document.documentElement.style.setProperty('--tw',Math.max(4,Math.round(bl-8))+'px');if(last){var rh=Math.round(last.getBoundingClientRect().height),bt=hs&&vis(hs)&&!last.classList.contains('pbar')?hs.getBoundingClientRect().bottom:innerHeight-(parseFloat(getComputedStyle(last).bottom)||0);set(b,bt-11,11);}else set(b,null);}
+ var nv=q('nav.tabA');if(nv&&(nv.hidden||!nv.getBoundingClientRect().height))nv=null;if(nv&&hl!==null){var nt=nv.getBoundingClientRect().top;set(b,nt-11,11);set(m,Math.round((hl+nt)/2-5.5),11);}
+ var bl=null;bars.forEach(function(x){var l=x.getBoundingClientRect().left;if(bl===null||l<bl)bl=l;});if(bl!==null)document.documentElement.style.setProperty('--tw',Math.max(4,Math.round(bl-8))+'px');if(last&&!nv){var rh=Math.round(last.getBoundingClientRect().height),bt=hs&&vis(hs)&&!last.classList.contains('pbar')?hs.getBoundingClientRect().bottom:innerHeight-(parseFloat(getComputedStyle(last).bottom)||0);set(b,bt-11,11);}else if(!nv)set(b,null);}
 place();addEventListener('resize',place);setInterval(place,600);
 })();</script><script id="hit-areas">/* UI audit C3 (11 Nov): small buttons get an invisible tap area of about 44 px; the look stays the same */
 (function(){var st=document.createElement('style');st.textContent='.hitx{position:relative}.hitx::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:var(--hh,44px);transform:translateY(-50%)}';document.head.appendChild(st);
@@ -6562,6 +6563,7 @@ html[data-dmode="s"] #hscroll[data-n="0"]>#stnT{align-items:safe center}
 #stnT .gf .tap{position:absolute;right:22%;top:32%;width:16px;height:16px;margin:-8px -8px 0 0;border-radius:50%;background:#cdff3e;border:1.5px solid #1a1a1a;z-index:3;pointer-events:none}
 #stnT .gf .tap::after{content:"";position:absolute;inset:-7px;border:1.5px solid rgba(227,6,19,.55);border-radius:50%;animation:dsRing 2.4s ease-out infinite}
 #stnT .gf q{font-size:1em;line-height:1.3}#stnT .gf b{font-size:.92em}#stnT .gf small{font-size:.74em;line-height:1.3}#stnT .gf .stq.tight .pic{width:3.4em;height:3.4em}
+#stnT .gf .tap::before{content:"tippen";position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font:600 10px/1 Lato,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#555;white-space:nowrap}
 </style><script id="rahmen-js">(function(){try{var T=document.getElementById("stnT"),SC=document.getElementById("hscroll");if(!T||!SC)return;
 function wrap(){var a=T.querySelector(":scope>a.stq");if(!a)return null;var h=document.createElement("div");h.className="hang";
  h.innerHTML='<svg class="wire" viewBox="0 0 100 170" preserveAspectRatio="none" aria-hidden="true"><path d="M20 168 L50 6 L80 168" fill="none" stroke="#55585c" stroke-width="1.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="nail" aria-hidden="true"></span><div class="gf"><span class="tap" aria-hidden="true"></span></div>';
@@ -6578,7 +6580,7 @@ function step(t){var dt=Math.min(.04,(t-last)/1000||.016);last=t;om+=(-K*th-C*om
  if(th>MAX){th=MAX;om=-om*.3}else if(th<-MAX){th=-MAX;om=-om*.3}
  H.style.transform="rotate("+th.toFixed(3)+"deg)";
  if(Math.abs(th)<.03&&Math.abs(om)<.05){th=0;om=0;H.style.transform="";run=0;return;}requestAnimationFrame(step);}
-function kick(v){if(RM||SC.getAttribute("data-n")!=="0")return;om+=v;if(om>60)om=60;if(om<-60)om=-60;if(!run){run=1;last=performance.now();requestAnimationFrame(step);}}
+function kick(v){if(RM||(SC.getAttribute("data-n")||"0")!=="0")return;om+=v;if(om>60)om=60;if(om<-60)om=-60;if(!run){run=1;last=performance.now();requestAnimationFrame(step);}}
 var y=0,x=0,sgn=1;
 SC.addEventListener("touchstart",function(e){var t=e.touches[0];y=t.clientY;x=t.clientX;},{passive:true});
 SC.addEventListener("touchmove",function(e){var t=e.touches[0],dy=t.clientY-y,dx=t.clientX-x;y=t.clientY;x=t.clientX;
