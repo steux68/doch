@@ -15,6 +15,11 @@ Prüfungen (Abbruch bei Fehler):
   - in jedem CSS-Block gehen { } auf (Kommentare & Zeichenketten werden übersprungen)
   - kein Teil enthält selbst ein schließendes </style> bzw. </script>
 Danach: Version aus <meta name="app-version"> nach version.txt & common.js?v=…
+
+Testkopie:  python3 src/bauen.py --muster NAME  -> baut aus src/muster/NAME.json eine eigene Seite
+  (z. B. muster-tabs.html). NAME.json: {"ziel": "muster-tabs.html", "ohne": [Dateien aus src/app, die
+  wegfallen], "vorne": [Einträge gleich nach dem ersten Teil], "hinten": [Einträge am Ende]}.
+  Die Muster-Dateien liegen in src/muster/. index.html & version.txt bleiben unberührt.
 """
 import os, re, sys, json
 
@@ -22,8 +27,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, 'src', 'app')
 
 
-def lies(f):
-    with open(os.path.join(APP, f), encoding='utf-8', newline='') as h:
+def lies(f, ordner=APP):
+    with open(os.path.join(ordner, f), encoding='utf-8', newline='') as h:
         return h.read()
 
 
@@ -52,16 +57,29 @@ def css_klammern(text):
     return None if tiefe == 0 else ('%d { nicht geschlossen' % tiefe, None)
 
 
-def bauen():
+def bauen(muster=None):
     teile = json.load(open(os.path.join(ROOT, 'src', 'teile.json'), encoding='utf-8'))
+    MU = os.path.join(ROOT, 'src', 'muster')
+    if muster:
+        for e in teile:
+            e['ordner'] = APP
+        mj = json.load(open(os.path.join(MU, muster + '.json'), encoding='utf-8'))
+        ohne = set(mj.get('ohne', []))
+        for e in mj.get('vorne', []) + mj.get('hinten', []):
+            e['ordner'] = MU
+        teile = ([e for e in teile[:1]] + mj.get('vorne', []) +
+                 [e for e in teile[1:] if not (set(e.get('dateien') or [e['datei']]) & ohne)] + mj.get('hinten', []))
     fehler, benutzt, out = [], set(), []
     for e in teile:
         dateien = e.get('dateien') or [e['datei']]
+        ordner = e.get('ordner', APP)
         stuecke = []
         for f in dateien:
-            if not os.path.exists(os.path.join(APP, f)):
-                fehler.append('fehlt: src/app/' + f); continue
-            benutzt.add(f); stuecke.append((f, lies(f)))
+            if not os.path.exists(os.path.join(ordner, f)):
+                fehler.append('fehlt: ' + os.path.relpath(os.path.join(ordner, f), ROOT)); continue
+            if ordner == APP:
+                benutzt.add(f)
+            stuecke.append((f, lies(f, ordner)))
         inhalt = ''.join(t for _, t in stuecke)
         tag = e.get('tag')
         if tag:
@@ -82,7 +100,7 @@ def bauen():
             out.append(inhalt)
         out.append(e.get('danach', ''))
     uebrig = sorted(set(os.listdir(APP)) - benutzt)
-    if uebrig:
+    if uebrig and not muster:
         fehler.append('nicht in teile.json: ' + ', '.join(uebrig))
     if fehler:
         sys.exit('Bau abgebrochen:\n  ' + '\n  '.join(fehler))
@@ -93,6 +111,12 @@ def bauen():
 
 
 def main():
+    if '--muster' in sys.argv:
+        name = sys.argv[sys.argv.index('--muster') + 1]
+        s, v = bauen(name)
+        ziel = json.load(open(os.path.join(ROOT, 'src', 'muster', name + '.json'), encoding='utf-8'))['ziel']
+        open(os.path.join(ROOT, ziel), 'w', encoding='utf-8', newline='').write(s)
+        print('Testkopie %s (%d Zeichen)' % (ziel, len(s))); return
     s, v = bauen()
     ziel = os.path.join(ROOT, 'index.html')
     alt = open(ziel, encoding='utf-8', newline='').read() if os.path.exists(ziel) else None

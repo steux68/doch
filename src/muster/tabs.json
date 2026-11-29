@@ -1,0 +1,11 @@
+{
+ "ziel": "muster-tabs.html",
+ "ohne": ["0820_autosnap.js", "0810_wischen.js", "1920_stn-swipe.js", "1450_stn-bottom.js", "1110_barfx.js"],
+ "vorne": [
+  {"tag": "<script id=\"tabs-vorne\">", "datei": "tabs-vorne.js", "danach": "\n"}
+ ],
+ "hinten": [
+  {"tag": "<style id=\"tabs-css\">", "datei": "tabs.css", "danach": "\n"},
+  {"tag": "<script id=\"tabs-js\">", "datei": "tabs.js", "danach": "\n"}
+ ]
+}

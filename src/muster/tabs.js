@@ -1,0 +1,62 @@
+/* Muster 29.11.: Tab-Leiste unten (Grammatik · Tests · Wörter · Geschichte · Hilfsmittel), Durchlauf wie PASSAGE.
+   Ein Tab springt zum Anfang seiner Seite, beim Scrollen wandert die Markierung mit. Beim Öffnen ist kein Tab markiert.
+   Schalter oben: Staunen = Zitate mit Goldrahmen. Zurück-Taste: von weiter unten nach oben. */
+(function(){
+ const $=id=>document.getElementById(id),SC=$('hscroll');if(!SC)return;
+ const ICON={
+  g:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5H5v17h3M16 3.5h3v17h-3M9.5 12h5"/></svg>',
+  t:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg>',
+  w:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+  z:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5.5 8 9s-8 4-8 9M16 3c0 5-8 5.5-8 9s8 4 8 9"/></svg>',
+  h:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5v14c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5zM12 6v14"/></svg>'};
+ const TABS=[['g','Grammatik'],['t','Tests'],['w','Wörter'],['z','Geschichte'],['h','Hilfsmittel']];
+ /* Reihenfolge im Durchlauf & Seitentitel (als eigenes Element vor dem Abschnitt, damit Neuzeichnen ihn nicht löscht) */
+ const ORDER=[['p-title'],['p-home','Grammatik','g'],['p-test','Tests','t'],['p-rede','Redewendungen','w'],['p-gram','Grammatikwörter'],['p-hist','Geschichte','z'],['p-links','Hilfsmittel','h']];
+ const START={};
+ ORDER.forEach(([id,t,k])=>{const s=$(id);if(!s)return;let h=null;
+  if(t){h=document.createElement('h2');h.className='secH';h.textContent=t;SC.appendChild(h);if(k)START[k]=h;}
+  SC.appendChild(s);
+  const more=SC.querySelector(':scope>.mrow.'+id);if(more)SC.appendChild(more);});
+ [...SC.querySelectorAll(':scope>.mrow')].forEach(m=>{if(!ORDER.some(o=>m.classList.contains(o[0])))m.remove();});
+ /* Zitate (Staunen) */
+ const zq=document.createElement('h2');zq.className='secH zq';zq.textContent='Zitate';
+ const T=$('stnT'),PQ=$('p-quotes');if(T)SC.appendChild(T);SC.appendChild(zq);if(PQ)SC.appendChild(PQ);
+ /* Leiste */
+ const nav=document.createElement('nav');nav.className='tabA';nav.setAttribute('aria-label','Bereiche');
+ TABS.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML=ICON[k]+'<span>'+n+'</span>';nav.appendChild(b);});
+ document.body.appendChild(nav);
+ let tab=null,frei=true,lock=0,tg=0,zit=false;
+ const topOf=el=>el.getBoundingClientRect().top-SC.getBoundingClientRect().top+SC.scrollTop;
+ function offen(){const tp=$('topic');if(tp&&getComputedStyle(tp).display!=='none')return true;
+  return !!document.querySelector('.pop:not([hidden]):not([style*="none"]),.tlpop:not([hidden])')&&[...document.querySelectorAll('.pop,.tlpop')].some(e=>getComputedStyle(e).display!=='none');}
+ function mark(){nav.querySelectorAll('button').forEach(b=>{const on=!frei&&!zit&&tab===b.dataset.k;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});nav.hidden=offen();}
+ function sp(){const last=START.h;if(!last||zit)return;const old=parseFloat(SC.style.getPropertyValue('--sp'))||0;
+  SC.style.setProperty('--sp',Math.max(0,Math.ceil(SC.clientHeight-(SC.scrollHeight-old-topOf(last))-84))+'px');}
+ function tph(){const pt=$('p-title');if(!pt)return;SC.style.setProperty('--tph',Math.max(0,nav.getBoundingClientRect().top-SC.getBoundingClientRect().top)+'px');}
+ function jump(k,sm){const el=START[k];if(!el)return;sp();lock=Date.now()+1200;
+  SC.scrollTo({top:Math.max(0,topOf(el)-4),behavior:sm&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
+  /* Bilder, die noch nachladen, verschieben das Ziel: nachrücken */
+  const fix=()=>{if(Math.abs(el.getBoundingClientRect().top-SC.getBoundingClientRect().top-4)>3)SC.scrollTo({top:Math.max(0,topOf(el)-4)});};setTimeout(fix,700);setTimeout(fix,1150);}
+ function zurueckMerken(){if(!tg){try{history.pushState({tabs:1},'');tg=1;}catch(e){}}}
+ function setZit(on){zit=on;document.documentElement.classList.toggle('zit',on);const sw=$('dsw4');if(sw){sw.dataset.m=on?'s':'d';sw.setAttribute('aria-checked',String(on));}
+  SC.scrollTop=0;if(on){try{loadPics(T)}catch(e){}zurueckMerken();}mark();}
+ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;frei=false;
+  if(zit)setZit(false);tab=k;mark();zurueckMerken();setTimeout(()=>jump(k,true),zit?60:0);});
+ /* Schalter Studieren/Staunen: ohne Neuladen */
+ const sw0=$('dsw4');if(sw0){const sw=sw0.cloneNode(true);sw0.replaceWith(sw);sw.dataset.m='d';sw.setAttribute('aria-checked','false');sw.addEventListener('click',()=>setZit(!zit));}
+ /* Stecknadeln auf der Karte führen zum Tab */
+ const PIN={home:'g',test:'t',links:'h',rede:'w',gram:'w',hist:'z'};
+ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.pin[data-k]');if(!p)return;const k=p.dataset.k;
+  e.stopImmediatePropagation();e.preventDefault();if(k==='quotes'){setZit(true);return;}if(PIN[k]){frei=false;tab=PIN[k];mark();zurueckMerken();jump(PIN[k],true);}},true);
+ /* beim Scrollen: Markierung wandert mit */
+ let spyR=0;function spy(){spyR=0;if(Date.now()<lock||zit)return;const y=SC.getBoundingClientRect().top+90;let k=null;
+  TABS.forEach(([x])=>{const e=START[x];if(e&&e.getBoundingClientRect().top<=y)k=x;});
+  if(k)frei=false;if(k&&k!==tab)tab=k;if(!k&&SC.scrollTop<40){tab=null;}mark();}
+ SC.addEventListener('scroll',()=>{if(!spyR)spyR=requestAnimationFrame(spy);if(SC.scrollTop>SC.clientHeight*.6)zurueckMerken();},{passive:true});
+ addEventListener('popstate',()=>{if(!tg)return;tg=0;
+  if(offen())return;
+  if(zit){setZit(false);return;}
+  lock=Date.now()+900;SC.scrollTo({top:0,behavior:'smooth'});tab=null;frei=true;mark();});
+ setInterval(()=>{const h=offen();if(nav.hidden!==h)nav.hidden=h;},400);
+ addEventListener('resize',()=>{tph();sp();});setTimeout(()=>{tph();sp();},300);setTimeout(sp,1500);tph();mark();
+})();

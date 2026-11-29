@@ -1,0 +1,36 @@
+/* Muster 29.11.: Tab-Leiste unten wie PASSAGE, alle Seiten untereinander (Durchlauf) */
+html.tabs #hscroll>.hb,html.tabs #sbt,html.tabs #sbb,html.tabs #abar,html.tabs .endblk{display:none!important}
+html.tabs #hscroll{display:block!important;overflow-y:auto!important;overflow-x:hidden!important;scroll-snap-type:none!important;padding-bottom:84px!important;box-sizing:border-box}
+html.tabs #hscroll>section{height:auto!important;max-height:none!important;overflow:visible!important;flex:none!important;margin:0!important;scroll-snap-align:none!important;scroll-margin-top:0!important;position:relative!important;top:auto!important;bottom:auto!important}
+html.tabs #hscroll>#p-title{display:block!important;min-height:var(--tph,0px)!important;box-sizing:border-box}
+html.tabs #hscroll>#p-home,html.tabs #hscroll>#p-test,html.tabs #hscroll>#p-links{display:flex!important;flex-direction:column}
+html.tabs #hscroll>#p-rede,html.tabs #hscroll>#p-gram,html.tabs #hscroll>#p-hist{display:block!important}
+html.tabs #hscroll>#p-quotes,html.tabs #hscroll>#p-wow,html.tabs #hscroll>#p-study,html.tabs #hscroll>#stnT{display:none!important}
+html.tabs #hscroll::after{content:"";display:block;height:var(--sp,0px)}
+/* Staunen-Schalter: nur die Zitate mit dem Goldrahmen */
+html.tabs.zit #hscroll>*,html.tabs.zit #hscroll>#p-title,html.tabs.zit #hscroll>#p-home,html.tabs.zit #hscroll>#p-test,html.tabs.zit #hscroll>#p-rede,html.tabs.zit #hscroll>#p-gram,html.tabs.zit #hscroll>#p-hist,html.tabs.zit #hscroll>#p-links{display:none!important}
+html.tabs.zit #hscroll>#stnT#stnT,html.tabs.zit #hscroll>#p-quotes#p-quotes,html.tabs.zit #hscroll>.secH.zq{display:block!important}
+html.tabs.zit #hscroll::after{display:none}
+/* Seitentitel wie PASSAGE */
+html.tabs .secH{font:700 20px/1 Carlito,Lato,sans-serif;color:#444;letter-spacing:.04em;text-transform:uppercase;margin:22px 0 6px;padding:0 0 7px;border-bottom:1.5px dotted #b8b8b8}
+html.tabs .secH:first-child{margin-top:10px}
+/* Leiste */
+.tabA{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:calc(min(100%,484px) - 14px);height:64px;z-index:60;box-sizing:content-box;
+ background:#fbfbf8;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 7px env(safe-area-inset-bottom,0px)}
+.tabA[hidden]{display:none}
+.tabA button{all:unset;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-bottom:6px;
+ font:500 12px/1 Carlito,Lato,sans-serif;color:#3a3c37;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1px solid rgba(0,0,0,.08)}
+.tabA button:focus-visible{outline:2px solid #1a1a1a;outline-offset:-2px}
+.tabA svg{width:22px;height:22px;fill:none;stroke:#2a2b27;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabA button[data-k=g]{--c:#cfe2f9;--d:#9fc3ee}
+.tabA button[data-k=t]{--c:#f2e2b0;--d:#f0d54f}
+.tabA button[data-k=w]{--c:#bfe3d4;--d:#8fcfb4}
+.tabA button[data-k=z]{--c:#ddd3ef;--d:#bba9e0}
+.tabA button[data-k=h]{--c:#fff;--d:#d4d4d0;border-color:#d4d4d0}
+.tabA button{background:var(--c);background:color-mix(in srgb,var(--c) 72%,#fff)}
+.tabA button[aria-current=page]{background:var(--d);background:color-mix(in srgb,var(--d) 80%,#fff);font-weight:700;color:#111}
+.tabA button[aria-current=page]::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:#1a1a1a}
+@media (prefers-reduced-motion:reduce){#hscroll{scroll-behavior:auto!important}}
+/* Listen (Redewendungen, Zitate) hatten im Staunen-Modus einen eigenen Scrollbereich: hier frei untereinander */
+html.tabs #hscroll .qbw,html.tabs #hscroll .qbs{height:auto!important;max-height:none!important;flex:none!important;overflow:visible!important}
+html.tabs #hscroll>section>.tc{height:auto!important;max-height:none!important}
