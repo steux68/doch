@@ -5,3 +5,4 @@ a.qt{position:relative}a.qt>.fvh{position:absolute;right:2px;top:2px;margin:0;z-
 #favL .rows>div>span:last-child{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 #favL .fvn{color:#777;font-size:14px}
 #favL .rows>div{grid-template-columns:minmax(0,1fr)!important}#favL .rows>div>span:first-child{font-weight:700}#favL .rows>div>span+span{background:none!important;padding-top:0}
+.gwz>.fvh{position:absolute;right:2px;bottom:2px;margin:0;width:30px;height:30px}.gwz>.fvh svg{width:17px;height:17px}
