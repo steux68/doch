@@ -834,5 +834,25 @@
   "tag": "<script id=\"tabs-extra-js\">",
   "datei": "2080_tabs-extra.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"stufe-css\">",
+  "datei": "2090_stufe.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"stufe-js\">",
+  "datei": "2090_stufe.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"fav-css\">",
+  "datei": "2100_fav.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"fav-js\">",
+  "datei": "2100_fav.js",
+  "danach": "\n"
  }
 ]
