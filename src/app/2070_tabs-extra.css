@@ -14,3 +14,9 @@ html.tabs footer.copy .ilink::after{content:"";position:absolute;left:-8px;right
 .impM a{color:#1a5fd0;word-break:break-word}
 html.tabs.zit #hscroll>#p-quotes{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
 html.tabs:not(.zit) #hscroll>#p-quotes,html.tabs:not(.zit) #hscroll>.secH.zq{display:none!important}
+
+/* 30.11. Block über dem Impressum = wie oben im Info-Fenster */
+.impTop{padding:18px 0 4px}
+.impTop .ucr{margin:6px auto 0}
+.impTop .utl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.impTop .tline{font-size:14px;color:#555;margin:0}
