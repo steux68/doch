@@ -854,5 +854,10 @@
   "tag": "<script id=\"fav-js\">",
   "datei": "2100_fav.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"titel-abstand\">",
+  "datei": "2110_titel-abstand.css",
+  "danach": "\n"
  }
 ]
