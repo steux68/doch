@@ -17,3 +17,4 @@
 #obar .ob-n b{font-weight:700;color:#3a3c37}
 #obar button:disabled{opacity:.35}
 #obar2 .ob-t{height:34px}
+.app[data-mode="learn"] #gnav{display:none!important} /* Lernen: nur die Pfeilzeile oben */
