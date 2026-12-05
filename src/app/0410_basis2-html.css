@@ -26,7 +26,7 @@ small.n{font-size:.62em;font-weight:400;margin-left:4px;color:var(--muted)}
 /* title */
 .titlebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;height:44px;
  background:var(--df) left bottom/100% 1px no-repeat}
-h1{font-weight:700;font-size:1.25rem;color:var(--fg);margin:0;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;text-align:center}
+h1,h2#ttl{font-weight:700;font-size:1.25rem;color:var(--fg);margin:0;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;text-align:center}
 h1.logo{text-align:left;font-size:1.85rem;font-weight:400;color:var(--red);letter-spacing:-.01em}
 h1.logo b{font-weight:700}
 .back{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 8px;font-size:14px;background:transparent}
