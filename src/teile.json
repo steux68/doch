@@ -859,5 +859,10 @@
   "tag": "<style id=\"titel-abstand\">",
   "datei": "2110_titel-abstand.css",
   "danach": "\n"
- }
+ },
+ {
+ "tag": "<style id=\"karte-aufbau\">",
+ "datei": "2200_karte-aufbau.css",
+ "danach": "\n"
+}
 ]
