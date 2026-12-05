@@ -149,11 +149,14 @@ const QUOTES=[
  {pic:"JFK",w:["en:Ich_bin_ein_Berliner","en:John_F._Kennedy"],who:"John F. Kennedy",when:"Rede in West-Berlin, 26. Juni 1963",
   q:"Ich bin ein Berliner.",en:"No, he did not call himself a doughnut: in Berlin that pastry is a Pfannkuchen. The grammar is fine.",u:"https://de.wikipedia.org/wiki/Ich_bin_ein_Berliner"}];
 function loadPics(root){const cache=store.pics2||(store.pics2={});root.querySelectorAll("img[data-w]").forEach(im=>{const list=im.dataset.w.split("|"),key=list.join("|"),show=u=>{im.onload=()=>im.parentNode.classList.add("has");im.src=u;};
-  if(list[0].indexOf("img/")===0){show(list[0]);return;}
+  const go=()=>{if(list[0].indexOf("img/")===0){show(list[0]);return;}
   if(cache[key]===-1)return;if(cache[key]){show(cache[key]);return;}
   const next=(i,bad)=>{if(i>=list.length){if(!bad){cache[key]=-1;save();}return;}const [lg,t]=list[i].split(":");
     fetch("https://"+lg+".wikipedia.org/api/rest_v1/page/summary/"+t).then(r=>r.ok?r.json():r.status===404?null:Promise.reject(r.status)).then(j=>{const u=j&&(j.thumbnail&&j.thumbnail.source||j.originalimage&&j.originalimage.source);if(u){cache[key]=u;save();show(u);}else next(i+1,bad);},()=>next(i+1,1));};
-  next(0);});}
+  next(0);};
+  /* Bild erst holen, wenn es in die Nähe des Bildschirms kommt */
+  if(!window.IntersectionObserver){go();return;}
+  const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go();}},{rootMargin:"200px"});o.observe(im.parentNode);});}
 /* Zitate (Steuart, 30 Oct): one striped list, grey / white, a single dotted line between quotes; filter chips by topic (like the Wonder categories of dasein-design); in "Alle" the first 8, then "mehr" */
 const QS={f:"Alle",all:false};
 const PLUS='<svg class="pl" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="r1" r="8"/><circle class="r2" r="8"/><circle class="c" r="8"/><path d="M-3.8 -1.6L0 2.4L3.8 -1.6"/></svg>';
