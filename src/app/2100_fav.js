@@ -7,10 +7,12 @@
  function heart(k){var b=document.createElement("span");b.className="fvh";b.setAttribute("role","button");b.tabIndex=0;b.dataset.k=k;paint(b);b.innerHTML=SVG;return b;}
  function paint(b){var on=!!F()[b.dataset.k];b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Aus Favoriten entfernen":"Zu Favoriten hinzufügen");b.title=b.getAttribute("aria-label");}
  function T(e){return e?e.textContent.trim():"";}
+ /* Herz neben die Karte statt hinein (kein Knopf im Knopf/Link); die Hülle hält es an derselben Stelle */
+ function huelle(a,h){var d=document.createElement("div");d.className="fvw";a.parentNode.insertBefore(d,a);d.appendChild(a);d.appendChild(h);}
  function deco(){
   document.querySelectorAll("#p-rede .rwi:not([data-fv])").forEach(function(r){r.dataset.fv="1";var p=T(r.querySelector(".rwp")),h=heart("r:"+p);h.dataset.t=p;h.dataset.s=T(r.querySelector(".rwd"));var w=r.querySelector(".rwr");if(w)w.insertBefore(h,w.firstChild);});
-  document.querySelectorAll("#p-gram .gwz:not([data-fv])").forEach(function(a){a.dataset.fv="1";var w=T(a.querySelector("b")),h=heart("w:"+w);h.dataset.t=w;h.dataset.s=T(a.querySelector("small"));a.appendChild(h);});
-  document.querySelectorAll("#p-quotes a.qt:not([data-fv])").forEach(function(a){a.dataset.fv="1";var w=T(a.querySelector(".who")),q=T(a.querySelector("q")),h=heart("z:"+w+":"+q.slice(0,40));h.dataset.t="„"+q+"“";h.dataset.s=w;a.appendChild(h);});}
+  document.querySelectorAll("#p-gram .gwz:not([data-fv])").forEach(function(a){a.dataset.fv="1";var w=T(a.querySelector("b")),h=heart("w:"+w);h.dataset.t=w;h.dataset.s=T(a.querySelector("small"));huelle(a,h);});
+  document.querySelectorAll("#p-quotes a.qt:not([data-fv])").forEach(function(a){a.dataset.fv="1";var w=T(a.querySelector(".who")),q=T(a.querySelector("q")),h=heart("z:"+w+":"+q.slice(0,40));h.dataset.t="„"+q+"“";h.dataset.s=w;huelle(a,h);});}
  function list(){var L=document.getElementById("p-links");if(!L)return;var box=document.getElementById("favL");
   if(!box){box=document.createElement("div");box.className="tc df";box.id="favL";var f=L.querySelector(".tc");f?L.insertBefore(box,f):L.appendChild(box);}
   var ks=Object.keys(F()),h='<h3>Meine Favoriten</h3>';

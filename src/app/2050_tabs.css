@@ -47,8 +47,8 @@ html.tabs #p-gram>:not(.gwgrid){display:none!important}
 html.tabs #p-gram{padding:0!important;background:none!important}
 .gwgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #d6d6d2;margin:2px 0 8px}
 .gwgrid .gwz{all:unset;font-family:Carlito,Lato,sans-serif;letter-spacing:0;text-transform:none;box-sizing:border-box;position:relative;display:block;min-height:58px;padding:8px 30px 9px 11px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
-.gwgrid .gwz:nth-child(4n+1),.gwgrid .gwz:nth-child(4n+4){background:#f1f1ee}
-.gwgrid .gwz:nth-child(4n+2),.gwgrid .gwz:nth-child(4n+3){background:#fff}
+.gwgrid>:nth-child(4n+1) .gwz,.gwgrid>.gwz:nth-child(4n+1),.gwgrid>:nth-child(4n+4) .gwz,.gwgrid>.gwz:nth-child(4n+4){background:#f1f1ee}
+.gwgrid>:nth-child(4n+2) .gwz,.gwgrid>.gwz:nth-child(4n+2),.gwgrid>:nth-child(4n+3) .gwz,.gwgrid>.gwz:nth-child(4n+3){background:#fff}
 .gwgrid .gwz:focus-visible{outline:2px solid #1a1a1a;outline-offset:-2px}
 .gwgrid .gwz b,.gwgrid .gwz small{letter-spacing:0!important;text-transform:none!important}
 .gwgrid .gwz b{display:block;font-size:16px;font-weight:700;color:#1a1a1a;overflow-wrap:anywhere;hyphens:auto}

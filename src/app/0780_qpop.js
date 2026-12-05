@@ -7,7 +7,7 @@ p.innerHTML='<div class="tlcard qv2"><div class="tltop"><span class="qvc"><span 
 document.body.appendChild(p);QO.upd=window.qSlider?window.qSlider($("qb"),$("qvsl")):null;
 const items=()=>Array.prototype.slice.call(document.querySelectorAll("#p-quotes a.qt"));
 function show(i){const L=items(),n=L.length;if(!n)return;i=(i%n+n)%n;QO.i=i;const a=L[i],g=(sel)=>{const x=a.querySelector(sel);return x?x.textContent:"";};
- let sec="",el=a.previousElementSibling;while(el){if(el.classList.contains("qsec")){sec=el.textContent;break;}el=el.previousElementSibling;}
+ let sec="",el=(a.closest(".fvw")||a).previousElementSibling;while(el){if(el.classList.contains("qsec")){sec=el.textContent;break;}el=el.previousElementSibling;}
  if(!sec){const c=document.querySelector('#qchips button[aria-pressed="true"]');if(c&&c.dataset.f!=="Alle")sec=c.dataset.f;}
  const im=a.querySelector("img[data-w]"),wimg=im?im.dataset.w:"",qv=$("qv");
  qv.classList.remove("has");qv.innerHTML='<i>'+E(g(".pic i"))+'</i>'+(wimg?'<img alt="" data-w="'+E(wimg)+'">':'');qv.insertAdjacentHTML("beforeend",'<button type="button" class="tlar pw" id="qw" aria-label="Zurück">'+W+'</button><button type="button" class="tlar pe" id="qe" aria-label="Weiter">'+EE+'</button>');$("qw").onclick=()=>show(QO.i-1);$("qe").onclick=()=>show(QO.i+1);

@@ -1,6 +1,6 @@
 const RS={f:"Alle"};
 function rwRow(r,i){const has=!!r[6];
-  return '<div class="rwi" role="button" tabindex="0" aria-expanded="false" aria-controls="rwe'+i+'"><span class="rwt"><b class="rwp">'+esc(r[2])+'</b><span class="rwr"><span class="rwl">'+r[1]+'</span><button type="button" class="rwb" aria-expanded="false" aria-controls="rwe'+i+'" aria-label="English">EN</button></span></span><span class="rwd">'+esc(r[3])+'</span>'+
+  return '<div class="rwi"><span class="rwt"><b class="rwp">'+esc(r[2])+'</b><span class="rwr"><span class="rwl">'+r[1]+'</span><button type="button" class="rwb" aria-expanded="false" aria-controls="rwe'+i+'" aria-label="EN – English: '+esc(r[2])+'">EN</button></span></span><span class="rwd">'+esc(r[3])+'</span>'+
   '<span class="rwe" id="rwe'+i+'" hidden><span class="rwen">EN</span> '+esc(r[4])+'<i>'+esc(r[5])+'</i>'+(has?'<span class="rwo">'+esc(r[6])+(r[7]?' <a class="wk" href="'+r[7][0]+'" target="_blank" rel="noopener" aria-label="Mehr bei '+r[7][1]+'" title="'+r[7][1]+'">mehr ↗</a>':'')+'</span>':'')+'</span></div>';}
 function rwHTML(){const items=[];
   RWT.forEach(([k,n])=>{if(RS.f!=="Alle"&&RS.f!==k)return;if(RS.f==="Alle")items.push('<h4 class="qsec">'+esc(n)+'</h4>');
@@ -8,7 +8,8 @@ function rwHTML(){const items=[];
   return '<div class="tc df"><div class="wchips qchips" id="rchips">'+[["Alle","Alle"]].concat(RWT).map(([k,n])=>'<button data-f="'+k+'" aria-pressed="'+(RS.f===k)+'">'+esc(k==="Alle"?"Alle":n.split(" ")[0])+'</button>').join("")+'</div><div class="qbw"><div class="qbs" tabindex="0" role="region" aria-label="Redewendungen">'+items.join("")+'</div><div class="qsl" aria-hidden="true"><i></i></div></div>'+'</div>';}
 function renderRede(){const P=$("p-rede");P.innerHTML=rwHTML();
   P.querySelectorAll("#rchips button").forEach(b=>b.onclick=()=>{RS.f=b.dataset.f;P.dataset.more="";renderRede();});
-  P.querySelectorAll(".rwi").forEach(b=>{const tg=ev=>{if(ev.target.closest&&ev.target.closest("a"))return;const e=document.getElementById(b.getAttribute("aria-controls")),o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",o?"false":"true");const bt=b.querySelector(".rwb");if(bt)bt.setAttribute("aria-expanded",o?"false":"true");e.hidden=o;};b.onclick=tg;b.onkeydown=ev=>{if(ev.target.closest&&ev.target.closest(".rwb"))return;if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg(ev);}};});}
+  /* Zeile selbst ist kein Knopf (sonst Knopf im Knopf): Tippen auf die Zeile bleibt, Tastatur & Vorlese-Hilfe nehmen EN */
+  P.querySelectorAll(".rwi").forEach(b=>{b.onclick=ev=>{if(ev.target.closest&&ev.target.closest("a"))return;const bt=b.querySelector(".rwb"),o=bt.getAttribute("aria-expanded")==="true";bt.setAttribute("aria-expanded",o?"false":"true");document.getElementById(bt.getAttribute("aria-controls")).hidden=o;};});}
 function renderQuotes(){$("p-quotes").innerHTML='<div class="tc df"><h3>Über die deutsche Sprache</h3>'+quotesHTML()+'</div>';loadPics($("p-quotes"));
   $("p-quotes").querySelectorAll("#qchips button").forEach(b=>b.onclick=()=>{QS.f=b.dataset.f;QS.all=false;renderQuotes();});
   const m=$("qmore");if(m)m.onclick=()=>{QS.all=true;renderQuotes();};}
