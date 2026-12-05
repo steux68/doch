@@ -3,7 +3,7 @@ function rwRow(r,i){const has=!!r[6];
   return '<div class="rwi"><span class="rwt"><b class="rwp">'+esc(r[2])+'</b><span class="rwr"><span class="rwl">'+r[1]+'</span><button type="button" class="rwb" aria-expanded="false" aria-controls="rwe'+i+'" aria-label="EN – English: '+esc(r[2])+'">EN</button></span></span><span class="rwd">'+esc(r[3])+'</span>'+
   '<span class="rwe" id="rwe'+i+'" hidden><span class="rwen">EN</span> '+esc(r[4])+'<i>'+esc(r[5])+'</i>'+(has?'<span class="rwo">'+esc(r[6])+(r[7]?' <a class="wk" href="'+r[7][0]+'" target="_blank" rel="noopener" aria-label="Mehr bei '+r[7][1]+'" title="'+r[7][1]+'">mehr ↗</a>':'')+'</span>':'')+'</span></div>';}
 function rwHTML(){const items=[];
-  RWT.forEach(([k,n])=>{if(RS.f!=="Alle"&&RS.f!==k)return;if(RS.f==="Alle")items.push('<h4 class="qsec">'+esc(n)+'</h4>');
+  RWT.forEach(([k,n])=>{if(RS.f!=="Alle"&&RS.f!==k)return;if(RS.f==="Alle")items.push('<h4 class="qsec" aria-level="3">'+esc(n)+'</h4>');
     items.push('<div class="rwlist">'+RW.map((r,i)=>r[0]===k?rwRow(r,i):"").join("")+'</div>');});
   return '<div class="tc df"><div class="wchips qchips" id="rchips">'+[["Alle","Alle"]].concat(RWT).map(([k,n])=>'<button data-f="'+k+'" aria-pressed="'+(RS.f===k)+'">'+esc(k==="Alle"?"Alle":n.split(" ")[0])+'</button>').join("")+'</div><div class="qbw"><div class="qbs" tabindex="0" role="region" aria-label="Redewendungen">'+items.join("")+'</div><div class="qsl" aria-hidden="true"><i></i></div></div>'+'</div>';}
 function renderRede(){const P=$("p-rede");P.innerHTML=rwHTML();
