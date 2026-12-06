@@ -103,5 +103,5 @@
 })();
 
 /* Bänder: Schrift füllt die Bandhöhe (knapp darüber hinaus), lange Titel werden schmaler gestaucht statt kleiner */
-(function(){function fit(){document.querySelectorAll('.secH').forEach(h=>{if(!h.clientWidth)return;h.classList.toggle('um',/[ÄÖÜ]/i.test(h.textContent));if(!h.firstElementChild)h.innerHTML='<span>'+h.textContent+'</span>';const sp=h.firstElementChild;sp.style.transform='none';const w=sp.getBoundingClientRect().width,av=h.clientWidth-16;sp.style.transform=w>av?'scaleX('+(av/w).toFixed(3)+')':'none';});}
+(function(){function fit(){document.querySelectorAll('.secH').forEach(h=>{if(!h.clientWidth)return;if(!h.firstElementChild){const t=h.textContent;h.dataset.t=t;h.innerHTML='<span>'+t.replace(/[äöüÄÖÜ]/g,m=>'<span class="u">'+({ä:'a',ö:'o',ü:'u',Ä:'A',Ö:'O',Ü:'U'})[m]+'</span>')+'</span>';}const sp=h.firstElementChild;sp.style.transform='none';const w=sp.getBoundingClientRect().width,av=h.clientWidth-16;sp.style.transform=w>av?'scaleX('+(av/w).toFixed(3)+')':'none';});}
  window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,1500);})();
