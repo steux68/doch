@@ -12,7 +12,9 @@ html.tabs.zit #hscroll>*,html.tabs.zit #hscroll>#p-title,html.tabs.zit #hscroll>
 html.tabs.zit #hscroll>#p-quotes#p-quotes,html.tabs.zit #hscroll>.secH.zq{display:block!important}
 html.tabs.zit #hscroll::after{display:none}
 /* Seitentitel wie PASSAGE */
-html.tabs .secH{--b:#444;font:700 50px/34px Carlito,Lato,sans-serif;color:#fff;background:var(--b);letter-spacing:.02em;text-transform:uppercase;margin:22px 0 10px;padding:0 8px;height:34px;overflow:hidden;white-space:nowrap;border:0;box-sizing:border-box}
+html.tabs .secH{--b:#444;font:700 56px/32px Carlito,Lato,sans-serif;color:#fff;background:var(--b);letter-spacing:.02em;text-transform:uppercase;margin:22px 0 10px;padding:0 8px;height:34px;overflow:hidden;white-space:nowrap;border:0;box-sizing:border-box}
+html.tabs .secH.um{font-size:36px;line-height:42px}
+html.tabs .secH>span{display:inline-block;transform-origin:0 0}
 html.tabs .secH[data-k=g]{--b:#2f6fb5}html.tabs .secH[data-k=t]{--b:#b8860b}html.tabs .secH[data-k=w]{--b:#2e8b6a}html.tabs .secH[data-k=z]{--b:#7a5fb8}html.tabs .secH[data-k=h]{--b:#666}html.tabs .secH[data-k=q]{--b:#b8860b}
 html.tabs .secH:first-child{margin-top:10px}
 /* Leiste */
