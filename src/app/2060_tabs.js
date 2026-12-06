@@ -103,5 +103,10 @@
 })();
 
 /* Bänder: Schrift füllt die Bandhöhe (knapp darüber hinaus), lange Titel werden schmaler gestaucht statt kleiner */
-(function(){function fit(){document.querySelectorAll('.secH').forEach(h=>{if(!h.clientWidth)return;if(!h.firstElementChild){const t=h.textContent;h.dataset.t=t;h.innerHTML='<span>'+t.replace(/[äöüÄÖÜ]/g,m=>'<span class="u">'+({ä:'a',ö:'o',ü:'u',Ä:'A',Ö:'O',Ü:'U'})[m]+'</span>')+'</span>';}const sp=h.firstElementChild;sp.style.transform='none';const w=sp.getBoundingClientRect().width,av=h.clientWidth*.8;sp.style.transform=w>av?'scaleX('+(av/w).toFixed(3)+')':'none';});}
+(function(){function fit(){document.querySelectorAll('.secH').forEach(h=>{if(!h.clientWidth)return;if(!h.firstElementChild){const t=h.textContent;h.dataset.t=t;h.innerHTML='<span>'+t.replace(/[äöüÄÖÜ]/g,m=>'<span class="u">'+({ä:'a',ö:'o',ü:'u',Ä:'A',Ö:'O',Ü:'U'})[m]+'</span>')+'</span>';}const sp=h.firstElementChild;sp.style.transform='none';const w=sp.getBoundingClientRect().width,av=h.clientWidth*.8;sp.style.transform=w>av?'scaleX('+(av/w).toFixed(3)+')':'none';
+  /* erster Buchstabe bündig an den linken Bandrand (I, E, H … haben sonst einen Spalt) */
+  const k=w>av?av/w:1,cs=getComputedStyle(h),cx=document.createElement('canvas').getContext('2d');cx.font='700 '+cs.fontSize+' '+cs.fontFamily;
+  const F4=parseFloat(cs.fontSize)*4,cv=document.createElement('canvas');cv.width=Math.ceil(F4*1.5);cv.height=Math.ceil(F4*1.6);const c2=cv.getContext('2d');c2.font='700 '+F4+'px '+cs.fontFamily;c2.fillStyle='#000';c2.fillText(h.dataset.t.charAt(0).toUpperCase(),40,F4*1.2);
+  const id=c2.getImageData(0,0,cv.width,cv.height).data;let x0=cv.width;for(let y=0;y<cv.height;y+=2){for(let x=0;x<x0;x++){if(id[(y*cv.width+x)*4+3]>128){x0=x;break;}}}
+  const b=(x0-40)/4;sp.style.marginLeft=(-1-b*k).toFixed(2)+'px';});}
  window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,1500);})();
