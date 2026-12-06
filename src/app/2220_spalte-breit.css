@@ -1,0 +1,7 @@
+/* 6.12.2026 (UX-Pickle-Audit, wie in der dasein-App): auf breiten Bildschirmen bleiben Impressum-Chip und Nach-oben-Knopf in der 520-px-Spalte statt am Fensterrand */
+@media (min-width:561px){
+:root{--ci:calc((100vw - 520px) / 2)}
+footer.copy{right:calc(var(--ci) + 14px)!important}
+footer.copy.ch{right:calc(var(--ci) + 18px)!important;width:calc(520px - 36px)!important}
+#toTop{right:calc(var(--ci) + 18px)!important}
+}
