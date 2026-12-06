@@ -247,6 +247,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<style id=\"weiter-css\">",
+  "datei": "0795_weiter-ergebnis.css",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"qbox-js\">",
   "datei": "0800_qbox.js",
   "danach": "\n"

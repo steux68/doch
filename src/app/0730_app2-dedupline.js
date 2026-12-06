@@ -114,9 +114,9 @@ function mcTyped(){if(!MC||MC.done)return;const q=MC.list[MC.i],inp=$("ans").val
   const ok=r==="ok";if(!MC.rp){if(ok)MC.score++;const p=MC.per[q.t]||(MC.per[q.t]=[0,0]);p[1]++;if(ok)p[0]++;noteResult(q,ok);}
   {const g=$("gap");if(g)g.textContent=q.o[q.c];}{const u=document.querySelector(".uml");if(u)u.hidden=true;}$("ans").disabled=true;$("ans").classList.add(ok?"ok":r==="near"?"near":"bad");
   $("res").innerHTML=ok?"":r==="near"?'<p class="nr"><b>Fast richtig.</b> Du: '+markDiff(inp.trim(),q.o[q.c])+' · richtig: <b>'+esc(q.o[q.c])+'</b>. '+why+'</p>':'<p class="nr bad">Richtig: <b>'+esc(q.o[q.c])+'</b></p>';
-  $("gt").textContent=(ok?"Richtig. ":"")+q.why;mcCount();(STAGE[q.t]||gStage)(q,true);$("bW").className="primary";if(MC.i===MC.list.length-1)$("bW").textContent="Ergebnis →";}
+  $("gt").textContent=(ok?"Richtig. ":"")+q.why;mcCount();(STAGE[q.t]||gStage)(q,true);$("bW").className="primary";if(MC.i===MC.list.length-1)$("bW").textContent="Ergebnis →";if(!$("wBig")){const w=document.createElement("button");w.type="button";w.id="wBig";w.className="wbig";w.textContent=MC.i===MC.list.length-1?"Ergebnis →":"Weiter →";w.onclick=mcNext;$("cardbody").appendChild(w);}}
 function mcCount(){const q=MC.list[MC.i];$("ct").innerHTML=(q&&q.lv?'<span class="lv">'+q.lv+'</span> ':"")+(MC.i+1)+" / "+MC.list.length+" · "+MC.score+" richtig";}
-function mcRender(){if(!MC||MC.t!==T)mcStart(T);clearTimeout(MC.tm);const q=MC.list[MC.i];MC.done=false;const typed=canType(q);document.querySelector(".app").classList.toggle("typ",!!typed);
+function mcRender(){if(!MC||MC.t!==T)mcStart(T);clearTimeout(MC.tm);$("stage").classList.remove("res");const q=MC.list[MC.i];MC.done=false;const typed=canType(q);document.querySelector(".app").classList.toggle("typ",!!typed);
   if(q.t==="prep")prLegend(false);else $("lg").innerHTML=LG[q.t]||(GT[q.t]&&GT[q.t].lg)||"";
     (STAGE[q.t]||gStage)(q,false);$("bd").textContent=(BADGE[q.t]||(q=>GT[q.t].badge))(q);mcCount();
   {const need=(["art","fall","prep","adj","pron","gen"].includes(T)||(typeof GT!=="undefined"&&GT[T]))&&!ERRMODE;let bar=$("artNbar");
@@ -128,7 +128,7 @@ function mcRender(){if(!MC||MC.t!==T)mcStart(T);clearTimeout(MC.tm);const q=MC.l
   if(typed){const a=$("ans");$("chk").onclick=mcTyped;a.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();MC.done?mcNext():mcTyped();}};
     document.querySelectorAll(".uml button").forEach(b=>b.onclick=()=>{if(a.disabled)return;const p=a.selectionStart??a.value.length;a.value=a.value.slice(0,p)+b.dataset.c+a.value.slice(a.selectionEnd??p);a.focus();a.setSelectionRange(p+1,p+1);});
     setTimeout(()=>a.focus(),60);}
-  const old=MC.i<MC.old;if(old)$("bd").textContent="↻ Wiederholung · "+$("bd").textContent;
+  const old=MC.i<MC.old;if(old)$("bd").textContent="↻ Wiederholung · "+$("bd").textContent;$("bd").textContent+=" · Frage "+(MC.i+1)+" von "+MC.list.length;
   setBtns("btns1",[btn("bW","Weiter →","",mcNext),btn("bR","Neu starten","",()=>{MC=null;render()})]);
   setBtns("btns2",ERRMODE?[]:[btn("bT",store.typ?"Ergänzen: an":"Ergänzen: aus",store.typ?"on":"",()=>{store.typ=!store.typ;save();MC=null;render();})]);
   if(store.timer&&!typed){const el=$("tbi");el.style.width="100%";setTimeout(()=>{el.style.transition="width 15s linear";el.style.width="0%";},30);MC.tm=setTimeout(()=>mcAnswer(-1),15000);}}
@@ -136,11 +136,11 @@ function mcAnswer(i){if(!MC||MC.done)return;MC.done=true;clearTimeout(MC.tm);con
   document.querySelectorAll(".opt").forEach((b,k)=>{if(k===q.c)b.classList.add("ok");else if(k===i)b.classList.add("bad");});
   {const g=$("gap");if(g)g.textContent=q.o[q.c];}const ok=i===q.c;(MC.hist||(MC.hist={}))[MC.i]={c:i};if(!MC.rp){if(ok)MC.score++;const p=MC.per[q.t]||(MC.per[q.t]=[0,0]);p[1]++;if(ok)p[0]++;noteResult(q,ok);}
   $("gt").textContent=(i<0?"Zeit ist um. ":ok?"Richtig. ":"Nicht ganz. ")+q.why;mcCount();if(baseOf(q)&&q.t!=="art")$("nf").innerHTML="Grundform: <b>"+esc(baseOf(q))+"</b>";
-  (STAGE[q.t]||gStage)(q,true);$("bW").className="primary";if(MC.i===MC.list.length-1)$("bW").textContent="Ergebnis →";}
+  (STAGE[q.t]||gStage)(q,true);$("bW").className="primary";if(MC.i===MC.list.length-1)$("bW").textContent="Ergebnis →";if(!$("wBig")){const w=document.createElement("button");w.type="button";w.id="wBig";w.className="wbig";w.textContent=MC.i===MC.list.length-1?"Ergebnis →":"Weiter →";w.onclick=mcNext;$("cardbody").appendChild(w);}}
 function mcNext(){if(!MC.done){if($("ans")&&!$("ans").disabled){mcTyped();return;}mcAnswer(-1);return;}if(MC.i<MC.list.length-1){MC.i++;mcRender();return;}
   const n=MC.list.length,s=MC.score,b=store.best||(store.best={});if(!ERRMODE&&(b[MC.t]==null||s/n>b[MC.t]))b[MC.t]=s/n;save();
   const per=Object.entries(MC.per).map(([t,[a,m]])=>'<div><span>'+(TNAME[t]||GT[t].name)+'</span><span>'+a+' / '+m+'</span></div>').join("");
-  $("lg").innerHTML="";$("stage").innerHTML='<p class="en big">'+s+' von '+n+' richtig</p><p class="en">'+(s/n>=.85?"Sehr gut!":s/n>=.6?"Gut. Noch eine Runde?":"Schau dir Lernen und Theorie noch einmal an.")+'</p>'+(MC.t==="test"?'<div class="rows" style="max-width:320px;margin:0 auto;width:100%">'+per+'</div>':'')+(Object.keys(mistakes()).length?'<p class="en">Deine Fehler: '+Object.keys(mistakes()).length+'. Sie kommen in den nächsten Runden wieder.</p>':'');
+  $("lg").innerHTML="";$("stage").classList.add("res");$("stage").innerHTML='<p class="en big">'+s+' von '+n+' richtig</p><p class="en">'+(s/n>=.85?"Sehr gut!":s/n>=.6?"Gut. Noch eine Runde?":"Schau dir Lernen und Theorie noch einmal an.")+'</p>'+(MC.t==="test"?'<div class="rows" style="max-width:320px;margin:0 auto;width:100%">'+per+'</div>':'')+(Object.keys(mistakes()).length?'<p class="en">Deine Fehler: '+Object.keys(mistakes()).length+'. Sie kommen in den nächsten Runden wieder.</p>':'');
   $("bd").textContent="Ergebnis"+((TESTLV||store.level)&&(TESTLV||store.level)!=="all"?" · "+(TESTLV||store.level):"");$("cardbody").innerHTML='<p id="tx">Runde fertig</p><p id="gt">'+esc(TIP[MC.t]||(GT[MC.t]&&GT[MC.t].tip)||"")+'</p>';
   setBtns("btns1",[btn("bR","Noch eine Runde","primary",()=>{MC=null;render()}),btn("bL",MC.t==="test"?"Start":"Zu Lernen","",()=>MC.t==="test"?goHome():setMode("learn"))]);}
 
