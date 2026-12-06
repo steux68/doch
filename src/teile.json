@@ -864,5 +864,10 @@
  "tag": "<style id=\"karte-aufbau\">",
  "datei": "2200_karte-aufbau.css",
  "danach": "\n"
+},
+{
+ "tag": "<style id=\"tippflaechen\">",
+ "datei": "2210_tippflaechen.css",
+ "danach": "\n"
 }
 ]
