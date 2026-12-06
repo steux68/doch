@@ -14,12 +14,12 @@
  const ORDER=[['p-title'],['p-home','Grammatik','g'],['p-test','Tests','t'],['p-gram','Grammatikwörter','w'],['p-rede','Redewendungen'],['p-hist','Geschichte','z'],['p-links','Hilfsmittel','h']];
  const START={};
  ORDER.forEach(([id,t,k])=>{const s=$(id);if(!s)return;let h=null;
-  if(t){h=document.createElement('h2');h.className='secH';h.textContent=t;SC.appendChild(h);if(k)START[k]=h;}
+  if(t){h=document.createElement('h2');h.className='secH';h.dataset.k=k||'w';h.textContent=t;SC.appendChild(h);if(k)START[k]=h;}
   SC.appendChild(s);
   const more=SC.querySelector(':scope>.mrow.'+id);if(more)SC.appendChild(more);});
  [...SC.querySelectorAll(':scope>.mrow')].forEach(m=>{if(!ORDER.some(o=>m.classList.contains(o[0])))m.remove();});
  /* Zitate (Staunen) */
- const zq=document.createElement('h2');zq.className='secH zq';zq.textContent='Zitate';
+ const zq=document.createElement('h2');zq.className='secH zq';zq.dataset.k='q';zq.textContent='Zitate';
  const T=$('stnT'),PQ=$('p-quotes');if(T)SC.appendChild(T);SC.appendChild(zq);if(PQ)SC.appendChild(PQ);
  /* Leiste */
  const nav=document.createElement('nav');nav.className='tabA';nav.setAttribute('aria-label','Bereiche');
@@ -101,3 +101,7 @@
   for(const r of rs){if(r.selectorText&&/#p-gram \.fw/.test(r.selectorText))neu.push(r.cssText.replace(/#p-gram /g,'#pb '));}}
  const st=document.createElement('style');st.id='gw-pop-css';st.textContent=neu.join('\n');document.head.appendChild(st);
 })();
+
+/* Bänder: Schrift füllt die Bandhöhe, bei langen Titeln kleiner bis sie in die Breite passt */
+(function(){function fit(){document.querySelectorAll('.secH').forEach(h=>{if(!h.clientWidth)return;let z=50;h.style.fontSize=z+'px';while(h.scrollWidth>h.clientWidth&&z>14){z--;h.style.fontSize=z+'px';}});}
+ window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,1500);})();
