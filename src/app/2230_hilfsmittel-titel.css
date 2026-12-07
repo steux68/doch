@@ -7,3 +7,11 @@
 #p-links .tc>.tline{margin-bottom:14px}
 .hp .tc>h3,.hp .qsec{margin:-1px 0 0;padding-top:24px;padding-bottom:8px;font-size:15px;line-height:1.2;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--red);background:var(--df) left top/100% 1px no-repeat,#fff}
 .hp .rwlist+.qsec{margin-top:-1px}
+html.tabs #hscroll>.capm.p-rede{display:none!important}
+html.tabs #hscroll>#p-rede{padding-bottom:0!important;background:none!important}
+html.tabs #hscroll>#p-rede+.secH{margin-top:16px!important}
+/* Bildnachweise: zugeklappt, kleiner Pfeil */
+#bnD>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+#bnD>summary::-webkit-details-marker{display:none}
+#bnD>summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none;margin:0 2px 0 1px}
+#bnD[open]>summary::before{transform:rotate(45deg)}

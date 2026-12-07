@@ -16,7 +16,7 @@
  function list(){var L=document.getElementById("p-links");if(!L)return;var box=document.getElementById("favL");
   if(!box){box=document.createElement("div");box.className="tc df";box.id="favL";var f=L.querySelector(".tc");f?L.insertBefore(box,f):L.appendChild(box);}
   var ks=Object.keys(F()),h='<h3>Meine Favoriten</h3>';
-  if(!ks.length)h+='<p class="memo">Tippe auf das Herz bei Redewendungen oder Zitaten. Deine Favoriten stehen dann hier und bleiben auf diesem Gerät.</p>';
+  if(!ks.length)h+='<p class="memo">Tippe bei Redewendungen oder Zitaten auf ♡. Deine Favoriten erscheinen hier.</p>';
   else{h+='<div class="rows">'+ks.map(function(k){var v=F()[k];return '<div><span>'+esc(v.t)+'</span><span><span class="fvn">'+esc(v.s||"")+'</span><span class="fvh" role="button" tabindex="0" data-k="'+esc(k)+'" aria-pressed="true" aria-label="Aus Favoriten entfernen" title="Aus Favoriten entfernen">'+SVG+'</span></span></div>';}).join("")+'</div>';}
   box.innerHTML=h;}
  function toggle(b){var k=b.dataset.k,f=F();if(f[k])delete f[k];else{var src=document.querySelector('.fvh[data-k="'+k.replace(/"/g,'\\"')+'"][data-t]');f[k]={t:(src&&src.dataset.t)||k.slice(2),s:(src&&src.dataset.s)||""};}

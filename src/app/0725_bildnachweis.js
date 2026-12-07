@@ -101,10 +101,11 @@
   const B=document.getElementById("setb");if(!B||document.getElementById("bnH"))return;
   const dh=[].slice.call(B.querySelectorAll("p.ih")).filter(p=>p.textContent==="Datenschutz")[0];if(!dh)return;
   let last=dh;while(last.nextElementSibling&&!/^Version /.test(last.nextElementSibling.textContent))last=last.nextElementSibling;
-  const h=document.createElement("p");h.className="ih";h.id="bnH";h.textContent="Bildnachweise";
+  const dt=document.createElement("details");dt.className="bnd";dt.id="bnD";
+  const h=document.createElement("summary");h.className="ih";h.id="bnH";h.textContent="Bildnachweise";
   const t=document.createElement("p");t.className="tline";t.textContent="Bilder: Wikipedia / Wikimedia Commons. Autor und Lizenz stehen hier, wie auf Wikimedia Commons angegeben. „Original“ öffnet die Bildseite.";
   const l=document.createElement("p");l.className="tline";l.id="bnList";
-  last.after(h,t,l);
+  dt.append(h,t,l);last.after(dt);
   render("");
   const sp=document.getElementById("setpop");
   if(sp)new MutationObserver(()=>{if(!sp.hidden)bnLoad();}).observe(sp,{attributes:true,attributeFilter:["hidden"]});
