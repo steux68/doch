@@ -44,8 +44,11 @@ const TH_PREP=`
 <div class="tc df"><h3>Das Verb verrät den Fall</h3>
 <div class="rows"><div><span style="color:var(--dat)">liegen</span><span>Das Buch liegt auf <mark class="d">dem</mark> Tisch.</span></div><div><span style="color:var(--akk)">legen</span><span>Ich lege das Buch auf <mark class="a">den</mark> Tisch.</span></div>
 <div><span style="color:var(--dat)">stehen</span><span>Die Vase steht auf <mark class="d">dem</mark> Regal.</span></div><div><span style="color:var(--akk)">stellen</span><span>Ich stelle die Vase auf <mark class="a">das</mark> Regal.</span></div>
-<div><span style="color:var(--dat)">sitzen</span><span>Ich sitze auf <mark class="d">dem</mark> Pferd.</span></div><div><span style="color:var(--akk)">setzen</span><span>Ich setze mich auf <mark class="a">das</mark> Pferd.</span></div></div>
+<div><span style="color:var(--dat)">sitzen</span><span>Ich sitze auf <mark class="d">dem</mark> Pferd.</span></div><div><span style="color:var(--akk)">setzen</span><span>Ich setze mich auf <mark class="a">das</mark> Pferd.</span></div>
+<div><span style="color:var(--dat)">hängen</span><span>Das Bild hängt an <mark class="d">der</mark> Wand.</span></div><div><span style="color:var(--akk)">hängen</span><span>Ich hänge das Bild an <mark class="a">die</mark> Wand.</span></div>
+<div><span style="color:var(--dat)">lehnen</span><span>Die Leiter lehnt an <mark class="d">der</mark> Wand.</span></div><div><span style="color:var(--akk)">lehnen</span><span>Ich lehne die Leiter an <mark class="a">die</mark> Wand.</span></div></div>
 <p class="tline">Positionsverben sind stark (lag, stand, saß). Verben des Hinlegens und Hinstellens sind schwach (legte, stellte, setzte).</p>
+<p class="tline">hängen und lehnen gehören zu beiden Gruppen: ohne Objekt zeigen sie den Ort (Dativ), mit Objekt oder reflexiv die Richtung (Akkusativ). Ich lehne mich an die Wand.</p>
 <p class="memo">Österreich: liegen, stehen, sitzen nehmen <b>sein</b> im Perfekt: Ich <b>bin</b> lange gesessen. In Deutschland: Ich habe lange gesessen.</p></div>
 
 <div class="tc df kzk wp"><h3>Satz korrigieren <small>A2–B1</small></h3>
