@@ -1,2 +1,8 @@
 /* 6.12.2026 UX-Pickle-Audit (aus der dasein-App übernommen): Mail- und Web-Links mit echter Tippfläche von mindestens 44 px; Polster ändert den Zeilenabstand nicht */
-a[href^="mailto"],a[href^="http"]:not(.go):not(.brand){padding-block:15px}
+a[href^="mailto"],a[href^="http"]:not(.go):not(.brand):not(.wk){padding-block:15px}
+/* 7.12.2026 „mehr ↗“ (a.wk): klein lassen – die 44-px-Tippfläche kommt unsichtbar aus ::after, nicht aus Polster */
+a.wk{position:relative}
+a.wk::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+/* Geschichte: „mehr ↗“ steht klein hinter dem letzten Wort, Einträge rücken enger zusammen */
+.hi,.hp .hi,.hp .hi:nth-child(odd){padding-top:6px;padding-bottom:6px}
+.hi a.wk,.hp .hi a.wk{display:inline;width:auto;margin:0 0 0 .4em;padding:0 5px 1px;font-size:12px;line-height:1.3;white-space:nowrap;vertical-align:baseline}
