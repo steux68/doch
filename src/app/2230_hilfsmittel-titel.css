@@ -15,3 +15,4 @@ html.tabs #hscroll>#p-rede+.secH{margin-top:16px!important}
 #bnD>summary::-webkit-details-marker{display:none}
 #bnD>summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none;margin:0 2px 0 1px}
 #bnD[open]>summary::before{transform:rotate(45deg)}
+html body #p-rede .mrow.rwmehr.rwmehr{min-height:48px!important;padding-top:9px!important;padding-bottom:9px!important;box-sizing:border-box}
