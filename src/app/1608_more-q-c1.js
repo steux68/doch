@@ -56,3 +56,14 @@
 (N.dopp=N.dopp||[]).push(
 {"s":"Nicht nur ___ das Wetter schlecht, auch die Stimmung sank.","o":["war","hatte","gab"],"why":"Nach nicht nur am Satzanfang steht das Verb direkt dahinter (Inversion): Nicht nur war das Wetter schlecht.","lv":"C1"}
 );
+(N.nebs=N.nebs||[]).push(
+{"s":"Ich weiß nicht, ob der Antrag schon genehmigt ___ ___.","o":["worden ist","ist worden","worden hat"],"why":"Passiv Perfekt im Nebensatz: Partizip II + worden, dann am Ende das konjugierte ist.","lv":"C1"},
+{"s":"Je nachdem, ___ das Wetter wird, entscheiden wir am Freitag.","o":["wie","dass","denn"],"why":"je nachdem + wie leitet einen Nebensatz ein, der eine Abhängigkeit zeigt.","lv":"C1"}
+);
+(N.perf=N.perf||[]).push(
+{"s":"Nachdem das Gebäude saniert worden ___, zog die Firma ein.","o":["war","ist","wurde"],"why":"Plusquamperfekt Passiv: saniert worden war. Es liegt vor dem Einzug.","lv":"C1"},
+{"s":"Er ___ jetzt wohl im Büro sein. (Vermutung)","o":["wird","wurde","würde"],"why":"Futur I kann eine Vermutung über die Gegenwart ausdrücken: Er wird jetzt im Büro sein.","lv":"B2"}
+);
+(N.komp=N.komp||[]).push(
+{"s":"Sie arbeitet ___ von allen. (sorgfältig)","o":["am sorgfältigsten","sorgfältigste","am sorgfältigsten Weise"],"why":"Nach dem Verb steht der Superlativ mit am: am sorgfältigsten.","lv":"B2"}
+);
