@@ -1,0 +1,8 @@
+/* 7.12.2026 Hilfsmittel: Abschnittstitel als weißer Streifen (Variante B, mit Steuart abgestimmt)
+   Titel rot, fett, Großbuchstaben, 15 px (10 % kleiner als im Muster mit 17 px).
+   Gepunktete Linie liegt direkt oben auf dem Streifen, kein grauer Spalt, keine Linie darunter. */
+#p-links{gap:0}
+#p-links .tc{padding-bottom:0}
+#p-links .tc:last-child{padding-bottom:18px}
+#p-links .tc>.tline{margin-bottom:14px}
+#p-links .tc>h3{margin:-1px 0 0;padding-top:24px;padding-bottom:8px;font-size:15px;line-height:1.2;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--red);background:var(--df) left top/100% 1px no-repeat,#fff}

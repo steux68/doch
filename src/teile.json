@@ -881,5 +881,10 @@
  "tag": "<style id=\"spalte-breit\">",
  "datei": "2220_spalte-breit.css",
  "danach": "\n"
+},
+{
+ "tag": "<style id=\"hilfsmittel-titel\">",
+ "datei": "2230_hilfsmittel-titel.css",
+ "danach": "\n"
 }
 ]
