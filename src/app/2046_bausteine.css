@@ -36,3 +36,6 @@
 @media (prefers-reduced-motion:reduce){#p-bau .bzf.no{animation:none}}
 #p-bau .bzs.err{outline:3px dashed #1a1a1a!important;outline-offset:-3px!important}
 #p-bau .bzs.err::before{content:"✕ ";font-weight:700}
+#p-bau .bzs{touch-action:none;-webkit-user-select:none;user-select:none}
+#p-bau .bzf.ueber,#bzT.ueber{border-style:solid!important;border-color:#1a1a1a!important}#p-bau .bzf.k.ueber{border-color:#e30613!important}
+.bzs.zug{opacity:.92;outline:3px solid #1a1a1a!important;outline-offset:-3px}

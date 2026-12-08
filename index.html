@@ -7241,6 +7241,9 @@ html .sehg{gap:4px!important;column-gap:4px!important}
 @media (prefers-reduced-motion:reduce){#p-bau .bzf.no{animation:none}}
 #p-bau .bzs.err{outline:3px dashed #1a1a1a!important;outline-offset:-3px!important}
 #p-bau .bzs.err::before{content:"✕ ";font-weight:700}
+#p-bau .bzs{touch-action:none;-webkit-user-select:none;user-select:none}
+#p-bau .bzf.ueber,#bzT.ueber{border-style:solid!important;border-color:#1a1a1a!important}#p-bau .bzf.k.ueber{border-color:#e30613!important}
+.bzs.zug{opacity:.92;outline:3px solid #1a1a1a!important;outline-offset:-3px}
 </style>
 <script id="bausteine-js">/* 08.12. Bausteine: Sätze aus farbigen Steinen bauen (Modul Satzbau). Bildsprache: claude/bildsprache-bausteine.md
    Steht vor 2060_tabs.js, damit der Abschnitt p-bau in die Reihenfolge der Seiten einsortiert wird (unter Grammatik). */
@@ -7297,10 +7300,28 @@ html .sehg{gap:4px!important;column-gap:4px!important}
   if(id==='KJ'){b.className='bzs kj';b.textContent='weil';return b;}
   const s=S[id];b.className='bzs '+s.k+(sel===id?' sel':'')+(ERR[id]?' err':'');b.textContent=f==='vf'?cap(s.t):s.t;
   b.setAttribute('aria-label',b.textContent+', '+FALL[s.k]+(f?', liegt im '+FN[f]:''));
-  b.onclick=e=>{e.stopPropagation();if(neb)return;
+  b.onpointerdown=e=>drag(e,b,id,f);
+  b.onclick=e=>{e.stopPropagation();if(neb||Date.now()<noClick)return;
    if(f&&sel&&sel!==id){place(f);return;}
    if(f){F[f].splice(F[f].indexOf(id),1);sel=null;ERR={};msg('Zurück zu den Steinen.');}
    else{sel=sel===id?null:id;if(sel)msg(hint(s));}render();};return b;}
+ /* Ziehen mit dem Finger (oder der Maus); Tippen geht weiter wie bisher */
+ let noClick=0;
+ function zielBei(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;
+  const fd=el.closest&&el.closest('#p-bau .bzf');if(fd)return fd;return el.closest&&el.closest('#bzT');}
+ function drag(e,b,id,f){if(neb||e.button>0)return;const x0=e.clientX,y0=e.clientY;let g=null,ziel=null,dx=0,dy=0;
+  const mv=ev=>{if(!g){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<8)return;
+    const r=b.getBoundingClientRect();dx=x0-r.left;dy=y0-r.top;g=b.cloneNode(true);g.classList.add('zug');
+    g.style.cssText='position:fixed;z-index:9999;pointer-events:none;margin:0;width:'+r.width+'px;left:'+r.left+'px;top:'+r.top+'px';
+    document.body.appendChild(g);b.style.opacity='.3';}
+   ev.preventDefault();g.style.left=(ev.clientX-dx)+'px';g.style.top=(ev.clientY-dy)+'px';
+   const z=zielBei(ev.clientX,ev.clientY);if(z!==ziel){if(ziel)ziel.classList.remove('ueber');ziel=z;if(ziel)ziel.classList.add('ueber');}};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+   if(!g)return;g.remove();b.style.opacity='';if(ziel)ziel.classList.remove('ueber');noClick=Date.now()+400;
+   if(ziel&&ziel.classList.contains('bzf')){const nf=ziel.dataset.f;if(f)F[f].splice(F[f].indexOf(id),1);sel=id;place(nf);}
+   else if(ziel&&f){F[f].splice(F[f].indexOf(id),1);sel=null;ERR={};msg('Zurück zu den Steinen.');render();}
+   else render();};
+  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);}
  function wackel(f){const el=P.querySelector('.bzf[data-f="'+f+'"]');if(!el)return;el.classList.remove('no');void el.offsetWidth;el.classList.add('no');}
  let ERR={};
  function pruef(){ERR={};const out=[];const add=(id,t)=>{if(!ERR[id]){ERR[id]=1;out.push(t);}};
