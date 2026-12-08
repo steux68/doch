@@ -130,7 +130,8 @@
    if(e.length)msg((e.length>1?e.length+' Fehler. ':'Noch ein Fehler. ')+e[0]+' Tippe den markierten Stein an und lege ihn neu.');
    else{const m=F.mf.filter(i=>S[i].k==='dat'||S[i].k==='akk');const pro=m.some(i=>PRO.test(S[i].t));
     const tk=F.mf.filter(i=>S[i].a).map(i=>TO[S[i].a]),tkOk=tk.every((v,k)=>!k||tk[k-1]<=v);
-    msg((!tkOk?'Richtig, aber üblicher klingt: wann – warum – wie – wo (TeKaMoLo).':m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig. Üblicher klingt es so: Dativ vor Akkusativ.':(fr?'Richtig – eine Ja/Nein-Frage. Das Verb steht ganz vorne, das Vorfeld bleibt leer.':typ()==='w'?'Richtig – eine W-Frage. Das Fragewort steht vorne, das Verb auf Platz 2.':typ()==='ns'?'Richtig – ein Nebensatz. Die Konjunktion steht vorne, das gebeugte Verb ganz am Ende.':'Richtig!'))+note+(note||fr||typ()?'':' Probier Umstellen, Frage oder Nebensatz.'));}}
+    const ob=F.mf.filter(i=>S[i].k==='dat'||S[i].k==='akk'),proSpaet=ob.some((i,k)=>PRO.test(S[i].t)&&ob.slice(0,k).some(j=>!PRO.test(S[j].t)));
+    msg((proSpaet?'Richtig, aber üblicher klingt: Kurze Pronomen (mir, dich …) kommen vor die Nomen.':!tkOk?'Richtig, aber üblicher klingt: wann – warum – wie – wo (TeKaMoLo).':m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig. Üblicher klingt es so: Dativ vor Akkusativ.':(fr?'Richtig – eine Ja/Nein-Frage. Das Verb steht ganz vorne, das Vorfeld bleibt leer.':typ()==='w'?'Richtig – eine W-Frage. Das Fragewort steht vorne, das Verb auf Platz 2.':typ()==='ns'?'Richtig – ein Nebensatz. Die Konjunktion steht vorne, das gebeugte Verb ganz am Ende.':'Richtig!'))+note+(note||fr||typ()?'':' Probier Umstellen, Frage oder Nebensatz.'));}}
   else msg('Gelegt.');render();}
  function satz(Lx){const w=[];['vf','v1','mf','v2'].forEach(f=>Lx[f].forEach(id=>{
    if(id==='KJ'){w.push(kj());return;}const s=S[id],t=capV(f,s);
