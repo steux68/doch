@@ -10,11 +10,12 @@
  /* Steine direkt unter die Felder, Rückmeldung danach */
  const vor=(tray,ziel)=>{const t=$(tray),z=$(ziel);if(!t||!z)return;const lb=t.previousElementSibling;if(lb&&lb.classList.contains('bzl'))z.before(lb);z.before(t);};
  vor('bzT','bzM');vor('fzT','fzM');vor('zzTr','zzMsg');
- /* Kachel auf der Grammatik-Seite */
- const home=$('p-home'),gw=$('gwTeaser');
- if(home){const k=document.createElement('button');k.type='button';k.className='gwt bztile';k.id='bzTile';
-  k.innerHTML='<i class="gws" aria-hidden="true"></i><span class="gwm"><b>Bausteine</b><small>Sätze bauen · Fälle · Zeiten</small></span><span class="gwk">Öffnen →</span>';
-  if(gw)gw.before(k);else home.appendChild(k);k.onclick=auf;}
+ /* Karte oben bei Zeiten / Fälle / Artikel (gleicher Stil wie diese) */
+ const art=$('goArtH');
+ if(art){const k=document.createElement('div');k.className='sehk bzk0';k.id='bzTile';k.setAttribute('role','button');k.tabIndex=0;
+  k.setAttribute('aria-label','Bausteine: Sätze bauen, Fälle, Zeiten');
+  k.innerHTML='<b>Bausteine</b><i><s style="background:#ededeb">ICH</s><s style="background:#fff;box-shadow:inset 0 0 0 1.5px #e30613;color:#e30613;font-weight:700">GEBE</s><s style="background:#c3ccfc">DEM KIND</s><s style="background:#f0be83">DEN BALL</s></i>';
+  art.before(k);k.onclick=auf;k.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auf();}};}
  let tick=0,hist=false;
  function modus(){const d=P.querySelector('[data-mod]:not([hidden])');return d?d.dataset.mod:'s';}
  function sync(){const m=modus(),go=$('bzGo'),T=$('bzGoT');let lab='',ok=false;
