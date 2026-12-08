@@ -43,7 +43,7 @@
   return !PRO.test(S[m[i]].t)&&m.slice(0,i).every(x=>PRO.test(S[x].t)&&S[x].k!=='ang');}
  function msg(t){$('bzM').textContent=t;}
  function merk(){try{st.bau={i:si};if(typeof save==='function')save();}catch(e){}}
- function load(){S={};L[si].st.forEach(x=>{S[x[0]]={id:x[0],t:x[1],k:x[2],zus:!!x[3]};});F={vf:[],v1:[],mf:[],v2:[]};sel=null;neb=false;
+ function load(){S={};L[si].st.forEach(x=>{S[x[0]]={id:x[0],t:x[1],k:x[2],zus:!!x[3]};});F={vf:[],v1:[],mf:[],v2:[]};sel=null;neb=false;ERR={};
   $('bzSt').textContent=SN[L[si].s];$('bzN').textContent='Satz '+(si+1)+' / '+L.length;msg('Tippe einen Stein an, dann ein Feld.');merk();render();}
  function lay(){if(!neb)return F;
   const v1=ids().filter(i=>S[i].k==='v1'),v2=ids().filter(i=>S[i].k==='v2');
@@ -51,26 +51,29 @@
  function hint(s){return s.k==='v1'?'Das gebeugte Verb. Wohin gehört es?':s.k==='v2'?'Der zweite Verbteil. Wohin gehört er?':s.k==='ang'?'Eine Angabe (wann, wo, wie). Sie kann vorne oder in der Mitte stehen.':'Ein Mitspieler des Verbs ('+(s.k==='akk'&&L[si].need.indexOf('akkp')>=0?'Wen?':W[s.k])+'). Wohin?';}
  function stone(id,f){const b=document.createElement('button');b.type='button';b.dataset.id=id;
   if(id==='KJ'){b.className='bzs kj';b.textContent='weil';return b;}
-  const s=S[id];b.className='bzs '+s.k+(sel===id?' sel':'');b.textContent=f==='vf'?cap(s.t):s.t;
+  const s=S[id];b.className='bzs '+s.k+(sel===id?' sel':'')+(ERR[id]?' err':'');b.textContent=f==='vf'?cap(s.t):s.t;
   b.setAttribute('aria-label',b.textContent+', '+FALL[s.k]+(f?', liegt im '+FN[f]:''));
   b.onclick=e=>{e.stopPropagation();if(neb)return;
    if(f&&sel&&sel!==id){place(f);return;}
-   if(f){F[f].splice(F[f].indexOf(id),1);sel=null;msg('Zurück zu den Steinen.');}
+   if(f){F[f].splice(F[f].indexOf(id),1);sel=null;ERR={};msg('Zurück zu den Steinen.');}
    else{sel=sel===id?null:id;if(sel)msg(hint(s));}render();};return b;}
  function wackel(f){const el=P.querySelector('.bzf[data-f="'+f+'"]');if(!el)return;el.classList.remove('no');void el.offsetWidth;el.classList.add('no');}
- function place(f){const s=S[sel];let why='';
-  if(s.k==='v1'&&f!=='v1')why='„'+s.t+'“ ist das gebeugte Verb. Es steht im Hauptsatz immer auf Platz 2.';
-  else if(s.k==='v2'&&f!=='v2')why='„'+s.t+'“ ist der zweite Verbteil. Er schließt die Klammer am Ende.';
-  else if((f==='v1'||f==='v2')&&!isV(sel))why='In die Satzklammer gehören nur Verben.';
-  else if(f==='vf'&&F.vf.length)why='Ins Vorfeld passt nur ein Satzglied. Sonst rutscht das Verb von Platz 2.';
-  if(why){wackel(f);msg(why);return;}
-  F[f].push(sel);sel=null;
-  if(all()){if(!F.vf.length)msg('Das Vorfeld ist leer. Im Aussagesatz steht dort genau ein Satzglied.');
-   else if(!mfOk())msg('Fast. Im Mittelfeld steht das Subjekt (Wer?) meist ganz vorne. Tippe einen Stein an und lege ihn neu.');
-   else{const m=F.mf.filter(i=>S[i].k==='dat'||S[i].k==='akk');
-    const pro=m.some(i=>/^(mir|dir|ihm|ihr|uns|euch|ihnen|mich|dich|ihn|es|sie)$/.test(S[i].t));
-    msg(m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig gebaut. Üblicher klingt es so: Dativ vor Akkusativ.':'Der Satz steht. Probier Umstellen oder Nebensatz.');}}
-  else msg('Eingerastet.');render();}
+ let ERR={};
+ function pruef(){ERR={};const out=[];const add=(id,t)=>{if(!ERR[id]){ERR[id]=1;out.push(t);}};
+  for(const f in F)F[f].forEach(id=>{const s=S[id];
+   if(s.k==='v1'&&f!=='v1')add(id,'„'+s.t+'“ ist das gebeugte Verb. Im Hauptsatz steht es immer auf Platz 2.');
+   else if(s.k==='v2'&&f!=='v2')add(id,'„'+s.t+'“ ist der zweite Verbteil. Er schließt die Klammer am Ende.');
+   else if((f==='v1'||f==='v2')&&!isV(id))add(id,'„'+s.t+'“ ist kein Verb. Auf Platz 2 und ans Ende gehören nur Verben.');});
+  if(F.vf.length>1)F.vf.slice(1).forEach(id=>add(id,'Im Vorfeld steht genau ein Satzglied. „'+S[id].t+'“ gehört woandershin.'));
+  if(!F.vf.length)out.push('Das Vorfeld ist leer. Im Aussagesatz steht dort genau ein Satzglied.');
+  if(!out.length&&!mfOk()){const n=F.mf.find(x=>S[x].k==='nom');add(n,'Im Mittelfeld steht das Subjekt („'+S[n].t+'“) meist ganz vorne.');}
+  return out;}
+ function place(f){F[f].push(sel);sel=null;ERR={};
+  if(all()){const e=pruef();
+   if(e.length)msg((e.length>1?e.length+' Fehler. ':'Noch ein Fehler. ')+e[0]+' Tippe den markierten Stein an und lege ihn neu.');
+   else{const m=F.mf.filter(i=>S[i].k==='dat'||S[i].k==='akk');const pro=m.some(i=>PRO.test(S[i].t));
+    msg(m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig. Üblicher klingt es so: Dativ vor Akkusativ.':'Richtig! Probier Umstellen oder Nebensatz.');}}
+  else msg('Gelegt.');render();}
  function satz(Lx){const w=[];['vf','v1','mf','v2'].forEach(f=>Lx[f].forEach(id=>{
    if(id==='KJ'){w.push('weil');return;}const s=S[id],t=f==='vf'?cap(s.t):s.t;
    if(neb&&f==='v2'&&w.length&&Lx.v2.indexOf(id)>0&&S[Lx.v2[0]].zus)w[w.length-1]+=t;else w.push(t);}));return w.join(' ');}
@@ -86,7 +89,7 @@
   const V=$('bzV');V.innerHTML='<span class="bzp vb">'+E(L[si].v)+'</span>';
   L[si].need.forEach(n=>{const k=n==='akkp'?'akk':n,ok=ids().some(id=>S[id].k===k&&where(id));
    const p=document.createElement('span');p.className='bzp '+(ok?'ok '+k:'');p.textContent=W[n];V.appendChild(p);});
-  const done=all()&&F.vf.length&&(neb||mfOk());$('bzD').hidden=!done;$('bzA').hidden=!done;
+  const done=neb||(all()&&!pruef().length);$('bzD').hidden=!done;$('bzA').hidden=!done;
   if(done)$('bzD').textContent=(neb?'…, ':'')+satz(Lx)+'.';
   $('bzNs').textContent=neb?'Hauptsatz':'Nebensatz';$('bzU').hidden=neb;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;

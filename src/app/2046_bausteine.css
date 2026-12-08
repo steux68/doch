@@ -34,3 +34,5 @@
 #p-bau .bzg i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
 #p-bau .bzg i.v{background:#fff;outline:2px solid #e30613;outline-offset:-2px}#p-bau .bzg i.g{background:#fff;outline:1px dotted #777;outline-offset:-1px}
 @media (prefers-reduced-motion:reduce){#p-bau .bzf.no{animation:none}}
+#p-bau .bzs.err{outline:3px dashed #1a1a1a!important;outline-offset:-3px!important}
+#p-bau .bzs.err::before{content:"✕ ";font-weight:700}
