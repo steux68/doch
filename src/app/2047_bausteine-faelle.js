@@ -162,7 +162,7 @@
   $('fzBild').innerHTML=bild+'</span></div>';
   /* Nomen */
   const T=$('fzT');T.innerHTML='';r().n.forEach((x,k)=>{if(pos[k])return;const b=document.createElement('button');b.type='button';
-   b.className='bzst'+(sel===k?' sel':'');b.dataset.k=k;b.innerHTML=E(x[0])+' <small>'+GK[x[1]]+'</small>';b.setAttribute('aria-label',x[0]+', '+GN[x[1]]);
+   b.className='bzno'+(sel===k?' sel':'');b.dataset.k=k;b.innerHTML=E(x[0])+' <small>'+GK[x[1]]+'</small>';b.setAttribute('aria-label',x[0]+', '+GN[x[1]]);
    b.onpointerdown=e=>drag(e,b,k);
    b.onclick=e=>{e.stopPropagation();if(Date.now()<noClick)return;sel=sel===k?null:k;if(sel!==null)msg('„'+x[0]+'“ ist '+GN[x[1]]+'. In welche Rolle gehört es? Tippe ein Feld im grauen Band.');render();};
    T.appendChild(b);});

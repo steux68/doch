@@ -159,8 +159,8 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
 #p-bau .bzsv .snf{font-size:18px;line-height:1.4}
 #p-bau .bzgr{color:#777;font-size:15px}
 #p-bau .bztr{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 10px;min-height:46px}
-#p-bau .bzst{min-height:44px;padding:6px 12px;border:0;outline:2px solid #1a1a1a;outline-offset:-2px;background:#fff;font:400 16px/1 Carlito,Lato,sans-serif;color:#1a1a1a;cursor:pointer;touch-action:none}
-#p-bau .bzst small{font-size:11px;color:#777}#p-bau .bzst.sel{background:#cdff3e;outline-width:3px}
+#p-bau .bzno{min-height:44px;padding:6px 12px;border:0;outline:2px solid #1a1a1a;outline-offset:-2px;background:#fff;font:400 16px/1 Carlito,Lato,sans-serif;color:#1a1a1a;cursor:pointer;touch-action:none}
+#p-bau .bzno small{font-size:11px;color:#777}#p-bau .bzno.sel{background:#cdff3e;outline-width:3px}
 #p-bau #fzCh .svb{height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:#1a1a1a;background:#fff}
 #p-bau #fzCh{background:var(--df) left top/100% 1px no-repeat}
 #p-bau #fzCh .svb.on{background:#1a1a1a;color:#fff}#p-bau #fzCh .svb.on.err{background:#fff;color:#1a1a1a;outline:3px dashed #1a1a1a;outline-offset:-3px}
@@ -168,3 +168,42 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
 #p-bau .bzsvr span:first-child{flex:0 0 72px}
 #bzPop #fzTab .fztab{margin:8px 0}
 #p-bau .svar{border-radius:50%!important;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08)!important;background:#fff}
+/* 08.12. Satzbau und Zeiten in der Sehen-Schablone */
+#bzPop #bzSatz,#bzPop #bzZeit{outline:1px dotted #b8b8b8;outline-offset:-1px;padding:0 0 6px;background:#fff}
+#bzPop #p-bau .bzk{padding:10px 8px 8px;border:0}
+#bzPop #p-bau .bzk .bzst{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613}
+#bzPop #p-bau .bzl{margin:0;padding:10px 8px 6px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#e30613;background:var(--df) left top/100% 1px no-repeat}
+#bzPop #p-bau .bzv{padding:0 8px 8px}
+/* Satz-Schiene: Kopfband (Feldnamen) + graues Band mit weißen Feldern */
+#bzPop #p-bau .bzr{gap:4px;padding:0 6px 6px;background:#e9e9e6}
+#bzPop #p-bau .bzf{border:0!important;padding:34px 3px 4px;min-height:96px;background:#fff;box-shadow:inset 0 -3px 0 #c9c9c4}
+#bzPop #p-bau .bzf.k{box-shadow:inset 0 -3px 0 #e30613}
+#bzPop #p-bau .bzf .lb{top:0;left:-4px;right:-4px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e30613;background:#ededeb;padding:0 2px}
+#bzPop #p-bau .bzf.vf .lb{left:-6px}#bzPop #p-bau .bzf.v2 .lb{right:-6px}
+#bzPop #p-bau .bzf.k .lb{background:#fbe3e1}
+#bzPop #p-bau .bzf.hot,#bzPop #p-bau .bzf.ueber{outline:2px solid #1a1a1a;outline-offset:-2px}
+#bzPop #p-bau .bzr{padding-top:0}
+#bzPop #p-bau .bzt{border:0;padding:0 8px 8px;min-height:50px}
+#bzPop #p-bau .bzm{margin:0;padding:8px;font-size:14px;line-height:1.35;color:#444;background:var(--df) left top/100% 1px no-repeat}
+#bzPop #p-bau .bzm::before{content:"HINWEIS";display:inline-block;width:72px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#e30613}
+#bzPop #p-bau .bztk{margin:0;padding:6px 8px;background:var(--df) left top/100% 1px no-repeat}
+/* fertiger Satz groß wie in Sehen */
+#bzPop #p-bau .bzd{margin:0;padding:16px 10px;border:0;background:var(--df) left top/100% 1px no-repeat;text-align:center;font-size:22px;line-height:1.35;color:#1a1a1a}
+#bzPop #p-bau .bzd::before{content:"✓ ";color:#1e7d34;font-weight:700}
+/* Knöpfe als Zellen */
+#bzPop #p-bau .bza{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0 8px}
+#bzPop #p-bau .bza .bzb{position:relative;min-height:40px;padding:0 4px;background:#fff;border:0;font:400 11px/1 Carlito,Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#555}
+#bzPop #p-bau .bza .bzb::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--df) left bottom/100% 1px no-repeat,var(--df) left top/100% 1px no-repeat,var(--dfv) right top/1px 100% no-repeat}
+#bzPop #p-bau .bza .bzb:first-child::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--dfv) left top/1px 100% no-repeat}
+#bzPop #p-bau .bzkj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 8px;gap:0}
+#bzPop #p-bau .bzkj button{min-height:40px;border:0;background:#fff;font:400 15px Carlito,Lato,sans-serif;color:#1a1a1a;box-shadow:inset -1px -1px 0 #d8d8d4}
+#bzPop #p-bau .bzkj button.on{background:#1a1a1a;color:#fff}
+#bzPop #p-bau .bzg{margin:8px 8px 0;padding-top:8px}
+/* Zeiten */
+#bzPop #p-bau .zzt{padding:0 8px 8px;margin:0;font-size:18px}
+#bzPop #p-bau .zzband{padding:0 0 8px}
+#bzPop #p-bau .zzband .svbn{height:30px;color:#e30613;font-size:10px}
+#bzPop #p-bau #zzZ .svb{height:30px;font-size:10px;background:#fff}
+#bzPop #p-bau #zzZ .svb.on{color:#1a1a1a;font-weight:700}
+#bzPop #p-bau .zzl{margin:0;padding:8px}
+#bzPop #bzX:focus:not(:focus-visible){outline:none}

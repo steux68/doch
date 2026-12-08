@@ -31,13 +31,7 @@
  let ri=Math.min(RD.length-1,Math.max(0,+(st.bau&&st.bau.z)||0)),F,sel,done,ERR,blick;
  Z.innerHTML='<div class="bzk"><span class="bzst" id="zzSt"></span><span class="bzn" id="zzN"></span></div>'+
   '<div class="bzl">Gesucht</div><p class="zzt" id="zzT"></p>'+
-  '<svg class="zzs" id="zzS" viewBox="0 0 340 74" role="img" aria-label="Zeitstrahl"><line x1="8" y1="30" x2="332" y2="30" stroke="#1a1a1a" stroke-width="1.5"/>'+
-   '<path d="M326 25l7 5-7 5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>'+
-   '<line x1="228" y1="18" x2="228" y2="42" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 2"/>'+
-   '<path id="zzA1" d="M60 22 Q96 6 132 22" fill="none" stroke="#b8b8b8" stroke-width="1.5"/><path d="M128 17l5 5-7 2" fill="none" stroke="#b8b8b8" stroke-width="1.5" id="zzA1h"/>'+
-   '<g font-family="Carlito,Lato,sans-serif" font-size="11" fill="#666" text-anchor="middle"><text x="52" y="56">Plusq.</text><text x="140" y="56">Perfekt</text><text x="140" y="69">Präteritum</text><text x="228" y="56">Präsens</text><text x="228" y="69">jetzt</text><text x="300" y="56">Futur</text></g>'+
-   '<g fill="#fff" stroke="#b8b8b8" stroke-width="1.5"><circle cx="52" cy="30" r="5"/><circle cx="140" cy="30" r="5"/><circle cx="228" cy="30" r="5"/><circle cx="300" cy="30" r="5"/></g>'+
-   '<g id="zzM" class="zzm"><circle cx="0" cy="30" r="8" fill="#1a1a1a"/></g></svg>'+
+  '<div class="sn zzband"><div class="svg" style="--n:5"><span class="svb svbn" style="grid-column:span 3;background:#e6dccb">Vergangenheit</span><span class="svb svbn" style="background:#e4f7a0">Jetzt</span><span class="svb svbn" style="background:#a9d3f0">Zukunft</span></div>'+'<div class="svg" id="zzZ" style="--n:5"><span class="svb svo fr" data-t="plusq">Plusq.</span><span class="svb svo fr" data-t="praet">Prät.</span><span class="svb svo fr" data-t="perf">Perf.</span><span class="svb svo fr" data-t="pres">Präs.</span><span class="svb svo fr" data-t="fut">Fut. I</span></div></div>'+
   '<div class="bzl">Der Satz</div><div class="bzr" id="zzR"></div>'+
   '<p class="bzm" id="zzMsg" aria-live="polite"></p>'+
   '<div class="bzl">Verbformen</div><div class="bzt" id="zzTr"></div>'+
@@ -56,7 +50,8 @@
  let FO=[];
  const fo=id=>FO.find(f=>f.id===id);
  function msg(t){$('zzMsg').textContent=t;}
- function marker(t){$('zzM').style.transform='translateX('+POS[t]+'px)';const on=t==='plusq';
+ const ZF={plusq:'#e6dccb',praet:'#e6dccb',perf:'#e6dccb',pres:'#e4f7a0',fut:'#a9d3f0'};
+ function marker(t){Z.querySelectorAll('#zzZ .svb').forEach(c=>{const on=c.dataset.t===t;c.classList.toggle('on',on);c.style.background=on?ZF[t]:'';});return;const on=t==='plusq';
   $('zzA1').setAttribute('stroke',on?'#1a1a1a':'#b8b8b8');$('zzA1h').setAttribute('stroke',on?'#1a1a1a':'#b8b8b8');}
  function load(){FO=formen();F={p2:null,end:null};sel=null;done=false;ERR={};blick=null;
   $('zzSt').textContent=SN[r()[2]];$('zzN').textContent='Satz '+(ri+1)+' / '+RD.length;

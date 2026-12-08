@@ -922,5 +922,15 @@
   "tag": "<style id=\"karte-rand\">",
   "datei": "2240_karte-rand.css",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"artikel-sehen-css\">",
+  "datei": "2250_artikel-sehen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"artikel-sehen-js\">",
+  "datei": "2250_artikel-sehen.js",
+  "danach": "\n"
  }
 ]

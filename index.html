@@ -7364,8 +7364,8 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
 #p-bau .bzsv .snf{font-size:18px;line-height:1.4}
 #p-bau .bzgr{color:#777;font-size:15px}
 #p-bau .bztr{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 10px;min-height:46px}
-#p-bau .bzst{min-height:44px;padding:6px 12px;border:0;outline:2px solid #1a1a1a;outline-offset:-2px;background:#fff;font:400 16px/1 Carlito,Lato,sans-serif;color:#1a1a1a;cursor:pointer;touch-action:none}
-#p-bau .bzst small{font-size:11px;color:#777}#p-bau .bzst.sel{background:#cdff3e;outline-width:3px}
+#p-bau .bzno{min-height:44px;padding:6px 12px;border:0;outline:2px solid #1a1a1a;outline-offset:-2px;background:#fff;font:400 16px/1 Carlito,Lato,sans-serif;color:#1a1a1a;cursor:pointer;touch-action:none}
+#p-bau .bzno small{font-size:11px;color:#777}#p-bau .bzno.sel{background:#cdff3e;outline-width:3px}
 #p-bau #fzCh .svb{height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:#1a1a1a;background:#fff}
 #p-bau #fzCh{background:var(--df) left top/100% 1px no-repeat}
 #p-bau #fzCh .svb.on{background:#1a1a1a;color:#fff}#p-bau #fzCh .svb.on.err{background:#fff;color:#1a1a1a;outline:3px dashed #1a1a1a;outline-offset:-3px}
@@ -7373,6 +7373,45 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
 #p-bau .bzsvr span:first-child{flex:0 0 72px}
 #bzPop #fzTab .fztab{margin:8px 0}
 #p-bau .svar{border-radius:50%!important;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08)!important;background:#fff}
+/* 08.12. Satzbau und Zeiten in der Sehen-Schablone */
+#bzPop #bzSatz,#bzPop #bzZeit{outline:1px dotted #b8b8b8;outline-offset:-1px;padding:0 0 6px;background:#fff}
+#bzPop #p-bau .bzk{padding:10px 8px 8px;border:0}
+#bzPop #p-bau .bzk .bzst{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613}
+#bzPop #p-bau .bzl{margin:0;padding:10px 8px 6px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#e30613;background:var(--df) left top/100% 1px no-repeat}
+#bzPop #p-bau .bzv{padding:0 8px 8px}
+/* Satz-Schiene: Kopfband (Feldnamen) + graues Band mit weißen Feldern */
+#bzPop #p-bau .bzr{gap:4px;padding:0 6px 6px;background:#e9e9e6}
+#bzPop #p-bau .bzf{border:0!important;padding:34px 3px 4px;min-height:96px;background:#fff;box-shadow:inset 0 -3px 0 #c9c9c4}
+#bzPop #p-bau .bzf.k{box-shadow:inset 0 -3px 0 #e30613}
+#bzPop #p-bau .bzf .lb{top:0;left:-4px;right:-4px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e30613;background:#ededeb;padding:0 2px}
+#bzPop #p-bau .bzf.vf .lb{left:-6px}#bzPop #p-bau .bzf.v2 .lb{right:-6px}
+#bzPop #p-bau .bzf.k .lb{background:#fbe3e1}
+#bzPop #p-bau .bzf.hot,#bzPop #p-bau .bzf.ueber{outline:2px solid #1a1a1a;outline-offset:-2px}
+#bzPop #p-bau .bzr{padding-top:0}
+#bzPop #p-bau .bzt{border:0;padding:0 8px 8px;min-height:50px}
+#bzPop #p-bau .bzm{margin:0;padding:8px;font-size:14px;line-height:1.35;color:#444;background:var(--df) left top/100% 1px no-repeat}
+#bzPop #p-bau .bzm::before{content:"HINWEIS";display:inline-block;width:72px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#e30613}
+#bzPop #p-bau .bztk{margin:0;padding:6px 8px;background:var(--df) left top/100% 1px no-repeat}
+/* fertiger Satz groß wie in Sehen */
+#bzPop #p-bau .bzd{margin:0;padding:16px 10px;border:0;background:var(--df) left top/100% 1px no-repeat;text-align:center;font-size:22px;line-height:1.35;color:#1a1a1a}
+#bzPop #p-bau .bzd::before{content:"✓ ";color:#1e7d34;font-weight:700}
+/* Knöpfe als Zellen */
+#bzPop #p-bau .bza{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0 8px}
+#bzPop #p-bau .bza .bzb{position:relative;min-height:40px;padding:0 4px;background:#fff;border:0;font:400 11px/1 Carlito,Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#555}
+#bzPop #p-bau .bza .bzb::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--df) left bottom/100% 1px no-repeat,var(--df) left top/100% 1px no-repeat,var(--dfv) right top/1px 100% no-repeat}
+#bzPop #p-bau .bza .bzb:first-child::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--dfv) left top/1px 100% no-repeat}
+#bzPop #p-bau .bzkj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 8px;gap:0}
+#bzPop #p-bau .bzkj button{min-height:40px;border:0;background:#fff;font:400 15px Carlito,Lato,sans-serif;color:#1a1a1a;box-shadow:inset -1px -1px 0 #d8d8d4}
+#bzPop #p-bau .bzkj button.on{background:#1a1a1a;color:#fff}
+#bzPop #p-bau .bzg{margin:8px 8px 0;padding-top:8px}
+/* Zeiten */
+#bzPop #p-bau .zzt{padding:0 8px 8px;margin:0;font-size:18px}
+#bzPop #p-bau .zzband{padding:0 0 8px}
+#bzPop #p-bau .zzband .svbn{height:30px;color:#e30613;font-size:10px}
+#bzPop #p-bau #zzZ .svb{height:30px;font-size:10px;background:#fff}
+#bzPop #p-bau #zzZ .svb.on{color:#1a1a1a;font-weight:700}
+#bzPop #p-bau .zzl{margin:0;padding:8px}
+#bzPop #bzX:focus:not(:focus-visible){outline:none}
 </style>
 <script id="bausteine-js">/* 08.12. Bausteine: Sätze aus farbigen Steinen bauen (Modul Satzbau). Bildsprache: claude/bildsprache-bausteine.md
    Steht vor 2060_tabs.js, damit der Abschnitt p-bau in die Reihenfolge der Seiten einsortiert wird (unter Grammatik). */
@@ -7717,7 +7756,7 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
   $('fzBild').innerHTML=bild+'</span></div>';
   /* Nomen */
   const T=$('fzT');T.innerHTML='';r().n.forEach((x,k)=>{if(pos[k])return;const b=document.createElement('button');b.type='button';
-   b.className='bzst'+(sel===k?' sel':'');b.dataset.k=k;b.innerHTML=E(x[0])+' <small>'+GK[x[1]]+'</small>';b.setAttribute('aria-label',x[0]+', '+GN[x[1]]);
+   b.className='bzno'+(sel===k?' sel':'');b.dataset.k=k;b.innerHTML=E(x[0])+' <small>'+GK[x[1]]+'</small>';b.setAttribute('aria-label',x[0]+', '+GN[x[1]]);
    b.onpointerdown=e=>drag(e,b,k);
    b.onclick=e=>{e.stopPropagation();if(Date.now()<noClick)return;sel=sel===k?null:k;if(sel!==null)msg('„'+x[0]+'“ ist '+GN[x[1]]+'. In welche Rolle gehört es? Tippe ein Feld im grauen Band.');render();};
    T.appendChild(b);});
@@ -7773,13 +7812,7 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
  let ri=Math.min(RD.length-1,Math.max(0,+(st.bau&&st.bau.z)||0)),F,sel,done,ERR,blick;
  Z.innerHTML='<div class="bzk"><span class="bzst" id="zzSt"></span><span class="bzn" id="zzN"></span></div>'+
   '<div class="bzl">Gesucht</div><p class="zzt" id="zzT"></p>'+
-  '<svg class="zzs" id="zzS" viewBox="0 0 340 74" role="img" aria-label="Zeitstrahl"><line x1="8" y1="30" x2="332" y2="30" stroke="#1a1a1a" stroke-width="1.5"/>'+
-   '<path d="M326 25l7 5-7 5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>'+
-   '<line x1="228" y1="18" x2="228" y2="42" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 2"/>'+
-   '<path id="zzA1" d="M60 22 Q96 6 132 22" fill="none" stroke="#b8b8b8" stroke-width="1.5"/><path d="M128 17l5 5-7 2" fill="none" stroke="#b8b8b8" stroke-width="1.5" id="zzA1h"/>'+
-   '<g font-family="Carlito,Lato,sans-serif" font-size="11" fill="#666" text-anchor="middle"><text x="52" y="56">Plusq.</text><text x="140" y="56">Perfekt</text><text x="140" y="69">Präteritum</text><text x="228" y="56">Präsens</text><text x="228" y="69">jetzt</text><text x="300" y="56">Futur</text></g>'+
-   '<g fill="#fff" stroke="#b8b8b8" stroke-width="1.5"><circle cx="52" cy="30" r="5"/><circle cx="140" cy="30" r="5"/><circle cx="228" cy="30" r="5"/><circle cx="300" cy="30" r="5"/></g>'+
-   '<g id="zzM" class="zzm"><circle cx="0" cy="30" r="8" fill="#1a1a1a"/></g></svg>'+
+  '<div class="sn zzband"><div class="svg" style="--n:5"><span class="svb svbn" style="grid-column:span 3;background:#e6dccb">Vergangenheit</span><span class="svb svbn" style="background:#e4f7a0">Jetzt</span><span class="svb svbn" style="background:#a9d3f0">Zukunft</span></div>'+'<div class="svg" id="zzZ" style="--n:5"><span class="svb svo fr" data-t="plusq">Plusq.</span><span class="svb svo fr" data-t="praet">Prät.</span><span class="svb svo fr" data-t="perf">Perf.</span><span class="svb svo fr" data-t="pres">Präs.</span><span class="svb svo fr" data-t="fut">Fut. I</span></div></div>'+
   '<div class="bzl">Der Satz</div><div class="bzr" id="zzR"></div>'+
   '<p class="bzm" id="zzMsg" aria-live="polite"></p>'+
   '<div class="bzl">Verbformen</div><div class="bzt" id="zzTr"></div>'+
@@ -7798,7 +7831,8 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
  let FO=[];
  const fo=id=>FO.find(f=>f.id===id);
  function msg(t){$('zzMsg').textContent=t;}
- function marker(t){$('zzM').style.transform='translateX('+POS[t]+'px)';const on=t==='plusq';
+ const ZF={plusq:'#e6dccb',praet:'#e6dccb',perf:'#e6dccb',pres:'#e4f7a0',fut:'#a9d3f0'};
+ function marker(t){Z.querySelectorAll('#zzZ .svb').forEach(c=>{const on=c.dataset.t===t;c.classList.toggle('on',on);c.style.background=on?ZF[t]:'';});return;const on=t==='plusq';
   $('zzA1').setAttribute('stroke',on?'#1a1a1a':'#b8b8b8');$('zzA1h').setAttribute('stroke',on?'#1a1a1a':'#b8b8b8');}
  function load(){FO=formen();F={p2:null,end:null};sel=null;done=false;ERR={};blick=null;
   $('zzSt').textContent=SN[r()[2]];$('zzN').textContent='Satz '+(ri+1)+' / '+RD.length;
@@ -8274,3 +8308,31 @@ html body #p-rede .mrow.rwmehr.rwmehr{min-height:48px!important;padding-top:9px!
 #p-title{overflow:hidden!important;overflow:clip!important}
 #p-title .tstage{overflow:hidden}
 </style>
+<style id="artikel-sehen-css">/* 08.12. Artikel-Spiel wie Sehen (Zeiten / Fälle): Reiter gepunktet, Kopfband DER · DIE · DAS in Artikelfarben, graues Band mit weißen Feldern */
+html .app[data-topic="art"] #seg{gap:0!important;background:none}
+html .app[data-topic="art"] #seg button{position:relative;background:#fff!important;border:0!important;border-radius:0!important;font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;color:#555;box-shadow:inset 0 0 0 1px #dcdcd8!important}
+html .app[data-topic="art"] #seg button[aria-pressed="true"]{background:#e4f7a0!important;color:#1a1a1a;font-weight:700}
+html .app[data-topic="art"][data-mode="game"] #lg{display:block!important;width:100%;max-width:none;margin:8px 0 0!important;padding:0!important}
+html .app[data-topic="art"][data-mode="game"] #lg span{display:flex!important;width:100%;gap:0!important;font-size:0}html .app[data-topic="art"][data-mode="game"] #lg span>*:not(b){display:none!important}html .app[data-topic="art"][data-mode="game"] #lg span>b{flex:1 1 0}
+html .app[data-topic="art"][data-mode="game"] #lg b{display:flex;align-items:center;justify-content:center;height:30px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613}
+html .app[data-topic="art"][data-mode="game"] #lg b:nth-of-type(1){background:#a9d3f0}
+html .app[data-topic="art"][data-mode="game"] #lg b:nth-of-type(2){background:#f4b6c0}
+html .app[data-topic="art"][data-mode="game"] #lg b:nth-of-type(3){background:#e4f7a0}
+html .app[data-topic="art"][data-mode="game"] #panel .opts.three{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:6px;margin:0 0 4px!important;background:#e9e9e6;min-height:0!important}
+html .app[data-topic="art"][data-mode="game"] #panel .opts.three .opt{height:56px;margin:0!important;text-align:center!important;justify-content:center;font-size:20px!important;border:0!important;background:linear-gradient(var(--ac),var(--ac)) left bottom/100% 3px no-repeat,#fff!important}
+html .app[data-topic="art"][data-mode="game"] #panel .opts.three .opt:nth-child(1){--ac:#6aa8dc}
+html .app[data-topic="art"][data-mode="game"] #panel .opts.three .opt:nth-child(2){--ac:#e08a9a}
+html .app[data-topic="art"][data-mode="game"] #panel .opts.three .opt:nth-child(3){--ac:#b8d06a}
+html .app[data-topic="art"][data-mode="game"] #panel .opts.three .opt.ok{background:linear-gradient(var(--ac),var(--ac)) left bottom/100% 3px no-repeat,#eef8e8!important;outline:2px solid #3f8f1f;outline-offset:-2px}
+html .app[data-topic="art"][data-mode="game"] #panel .opts.three .opt.bad{outline:2px solid #e30613;outline-offset:-2px}
+html .app[data-topic="art"][data-mode="game"] .noun .nw{font-size:26px}
+html .app[data-topic="art"][data-mode="game"] #panel #gt{margin:0;padding:8px 2px;font-size:14px;color:#444;background:var(--df) left top/100% 1px no-repeat}
+</style>
+<script id="artikel-sehen-js">/* 08.12. Artikel-Spiel im Stil der Sehen-Seite: merkt sich das offene Thema als data-topic an .app (nur für die Gestaltung). */
+(function(){
+ if(typeof openTopic!=='function')return;
+ const app=document.querySelector('.app');if(!app)return;
+ const o=openTopic;openTopic=function(t){app.dataset.topic=t;return o.apply(this,arguments);};
+ if(typeof goHome==='function'){const g=goHome;goHome=function(){delete app.dataset.topic;return g.apply(this,arguments);};}
+})();
+</script>
