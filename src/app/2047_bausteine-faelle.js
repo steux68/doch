@@ -139,7 +139,7 @@
   SL.forEach(s=>{const fest=s.id==='nom'&&r().fix,ks=inSlot(s.id),d=document.createElement('div');
    d.className='bzslot'+(sel!==null&&!fest?' hot':'')+(fest?' fest':'');d.dataset.id=fest?'':s.id;d.style.setProperty('--fc',COL[s.c]);
    if(fest)d.innerHTML='<span class="bzin" style="background:'+COL[s.c]+'">'+E(r().fix)+'</span>';
-   else if(!ks.length)d.innerHTML='<span class="bzph">'+(sel!==null?'hier antippen':'hierhin')+'</span>';
+   else if(!ks.length)d.innerHTML='<span class="bzhol">'+(sel!==null?'hier antippen':'hierhin')+'</span>';
    ks.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='bzin'+(aktiv===k?' akt':'')+(ERR[k]||AERR[k]?' err':'');b.dataset.k=k;
     b.style.background=COL[s.c];b.innerHTML=nounTxt(k,s.id);b.setAttribute('aria-label',r().n[k][0]+' in '+s.q);
     b.onpointerdown=e=>drag(e,b,k);

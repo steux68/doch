@@ -46,7 +46,7 @@
   '<p class="bzd" id="bzD" hidden></p>'+
   '<div class="bza" id="bzA" hidden><button type="button" class="bzb" id="bzU">Umstellen</button><button type="button" class="bzb" id="bzF">Frage</button><button type="button" class="bzb" id="bzNs">Nebensatz</button><button type="button" class="bzb" id="bzW">Nächster Satz →</button></div>'+
   '<div class="bzkj" id="bzKj" hidden><button type="button">weil</button><button type="button">dass</button><button type="button">obwohl</button><button type="button">wenn</button></div>'+
-  '<div class="bzg"><span><i style="background:#ededeb"></i>Nominativ</span><span><i style="background:#f0be83"></i>Akkusativ</span><span><i style="background:#c3ccfc"></i>Dativ</span><span><i class="v"></i>Verb</span><span><i class="g"></i>Angabe</span><span><i class="q"></i>Fragewort</span><span><i class="kk"></i>Konjunktion</span></div>';
+  '<div class="bzg"><span data-k="nom"><i style="background:#ededeb"></i>Nominativ</span><span data-k="akk"><i style="background:#f0be83"></i>Akkusativ</span><span data-k="dat"><i style="background:#c3ccfc"></i>Dativ</span><span data-k="v"><i class="v"></i>Verb</span><span data-k="ang"><i class="g"></i>Angabe</span><span data-k="w"><i class="q"></i>Fragewort</span><span data-k="kj"><i class="kk"></i>Konjunktion</span></div>';
  const $=id=>document.getElementById(id);
  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
  const where=id=>{for(const f in F)if(F[f].indexOf(id)>=0)return f;return null;};
@@ -141,7 +141,8 @@
   if(t==='w')return neb?{vf:'– leer',v1:'Fragew.',mf:'Mittelfeld',v2:'Ende'}[f]:(f==='vf'?'Fragewort':FN[f]);
   if(t==='ns')return FN[f];
   return neb&&f==='v1'?'Konj.':(neb||fr)&&f==='vf'?'– leer':fr&&f==='v1'?'Verb vorne':FN[f];}
- function render(){const first={};P.querySelectorAll('.bzs').forEach(e=>{first[e.dataset.id]=e.getBoundingClientRect();});
+ function legende(){const K=new Set(ids().map(i=>S[i].k==='v1'||S[i].k==='v2'?'v':S[i].k));P.querySelectorAll('.bzg>span').forEach(e=>{e.hidden=!K.has(e.dataset.k)});}
+ function render(){legende();const first={};P.querySelectorAll('.bzs').forEach(e=>{first[e.dataset.id]=e.getBoundingClientRect();});
   const Lx=lay(),R=$('bzR');R.innerHTML='';
   ['vf','v1','mf','v2'].forEach(f=>{const d=document.createElement('div');d.className='bzf '+f+(f==='v1'||f==='v2'?' k':'')+(sel&&!neb?' hot':'');d.dataset.f=f;
    d.innerHTML='<span class="lb">'+lab(f)+'</span>';

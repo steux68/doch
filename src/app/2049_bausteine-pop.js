@@ -32,7 +32,7 @@
   sync();$('bzPb').scrollTop=0;};
  function auf(){pop.hidden=false;document.documentElement.classList.add('bzauf');sync();clearInterval(tick);tick=setInterval(sync,250);
   try{history.pushState({bz:1},'');hist=true;}catch(e){hist=false;}
-  setTimeout(()=>{$('bzX').focus();dispatchEvent(new Event('resize'));},50);}
+  setTimeout(()=>{pop.setAttribute('tabindex','-1');pop.focus({preventScroll:true});dispatchEvent(new Event('resize'));},50);}
  function zu(){pop.hidden=true;document.documentElement.classList.remove('bzauf');clearInterval(tick);const k=$('bzTile');if(k)k.focus();}
  $('bzX').onclick=()=>{zu();if(hist){hist=false;try{history.back();}catch(e){}}};
  addEventListener('popstate',()=>{if(!pop.hidden){hist=false;zu();}});
