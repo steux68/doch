@@ -22,7 +22,7 @@
  const FN={vf:'Vorfeld',v1:'Platz 2',mf:'Mittelfeld',v2:'Ende'};
  const FALL={nom:'Nominativ',akk:'Akkusativ',dat:'Dativ',ang:'Angabe',v1:'Verb',v2:'Verb'};
  let st=(typeof store!=='undefined'&&store)||{};
- let si=Math.min(L.length-1,Math.max(0,+(st.bau&&st.bau.i)||0)),S,F,sel,neb;
+ let fr=false;let si=Math.min(L.length-1,Math.max(0,+(st.bau&&st.bau.i)||0)),S,F,sel,neb;
  const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  P.innerHTML='<p class="bzi">Sätze aus Steinen bauen. <b>Rot</b> ist das Verb, die <b>Farbe</b> zeigt den Fall.</p>'+
   '<div class="bzk"><span class="bzst" id="bzSt"></span><span class="bzn" id="bzN"></span></div>'+
@@ -31,7 +31,7 @@
   '<p class="bzm" id="bzM" aria-live="polite"></p>'+
   '<div class="bzl">Steine</div><div class="bzt" id="bzT"></div>'+
   '<p class="bzd" id="bzD" hidden></p>'+
-  '<div class="bza" id="bzA" hidden><button type="button" class="bzb" id="bzU">Umstellen</button><button type="button" class="bzb" id="bzNs">Nebensatz</button><button type="button" class="bzb" id="bzW">Nächster Satz →</button></div>'+
+  '<div class="bza" id="bzA" hidden><button type="button" class="bzb" id="bzU">Umstellen</button><button type="button" class="bzb" id="bzF">Frage</button><button type="button" class="bzb" id="bzNs">Nebensatz</button><button type="button" class="bzb" id="bzW">Nächster Satz →</button></div>'+
   '<div class="bzg"><span><i style="background:#ededeb"></i>Nominativ</span><span><i style="background:#f0be83"></i>Akkusativ</span><span><i style="background:#c3ccfc"></i>Dativ</span><span><i class="v"></i>Verb</span><span><i class="g"></i>Angabe</span></div>';
  const $=id=>document.getElementById(id);
  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -43,20 +43,22 @@
   return !PRO.test(S[m[i]].t)&&m.slice(0,i).every(x=>PRO.test(S[x].t)&&S[x].k!=='ang');}
  function msg(t){$('bzM').textContent=t;}
  function merk(){try{st.bau={i:si};if(typeof save==='function')save();}catch(e){}}
- function load(){S={};L[si].st.forEach(x=>{S[x[0]]={id:x[0],t:x[1],k:x[2],zus:!!x[3]};});F={vf:[],v1:[],mf:[],v2:[]};sel=null;neb=false;ERR={};
+ function load(){S={};L[si].st.forEach(x=>{S[x[0]]={id:x[0],t:x[1],k:x[2],zus:!!x[3]};});F={vf:[],v1:[],mf:[],v2:[]};sel=null;neb=false;fr=false;ERR={};
   $('bzSt').textContent=SN[L[si].s];$('bzN').textContent='Satz '+(si+1)+' / '+L.length;msg('Tippe einen Stein an, dann ein Feld.');merk();render();}
  function lay(){if(!neb)return F;
   const v1=ids().filter(i=>S[i].k==='v1'),v2=ids().filter(i=>S[i].k==='v2');
   return {vf:[],v1:['KJ'],mf:nOrder(),v2:v2.concat(v1)};}
+ const kj=()=>fr?'ob':'weil';
+ const capV=(f,s)=>f==='vf'||(fr&&!neb&&f==='v1'&&!F.vf.length)?cap(s.t):s.t;
  function hint(s){return s.k==='v1'?'Das gebeugte Verb. Wohin gehört es?':s.k==='v2'?'Der zweite Verbteil. Wohin gehört er?':s.k==='ang'?'Eine Angabe (wann, wo, wie). Sie kann vorne oder in der Mitte stehen.':'Ein Mitspieler des Verbs ('+(s.k==='akk'&&L[si].need.indexOf('akkp')>=0?'Wen?':W[s.k])+'). Wohin?';}
  function stone(id,f){const b=document.createElement('button');b.type='button';b.dataset.id=id;
-  if(id==='KJ'){b.className='bzs kj';b.textContent='weil';return b;}
-  const s=S[id];b.className='bzs '+s.k+(sel===id?' sel':'')+(ERR[id]?' err':'');b.textContent=f==='vf'?cap(s.t):s.t;
+  if(id==='KJ'){b.className='bzs kj';b.textContent=kj();return b;}
+  const s=S[id];b.className='bzs '+s.k+(sel===id?' sel':'')+(ERR[id]?' err':'');b.textContent=capV(f,s);
   b.setAttribute('aria-label',b.textContent+', '+FALL[s.k]+(f?', liegt im '+FN[f]:''));
   b.onpointerdown=e=>drag(e,b,id,f);
   b.onclick=e=>{e.stopPropagation();if(neb||Date.now()<noClick)return;
    if(f&&sel&&sel!==id){place(f);return;}
-   if(f){F[f].splice(F[f].indexOf(id),1);sel=null;ERR={};msg('Zurück zu den Steinen.');}
+   if(f){F[f].splice(F[f].indexOf(id),1);sel=null;ERR={};fr=false;msg('Zurück zu den Steinen.');}
    else{sel=sel===id?null:id;if(sel)msg(hint(s));}render();};return b;}
  /* Ziehen mit dem Finger (oder der Maus); Tippen geht weiter wie bisher */
  let noClick=0;
@@ -83,25 +85,29 @@
    else if(s.k==='v2'&&f!=='v2')add(id,'„'+s.t+'“ ist der zweite Verbteil. Er schließt die Klammer am Ende.');
    else if((f==='v1'||f==='v2')&&!isV(id))add(id,'„'+s.t+'“ ist kein Verb. Auf Platz 2 und ans Ende gehören nur Verben.');});
   if(F.vf.length>1)F.vf.slice(1).forEach(id=>add(id,'Im Vorfeld steht genau ein Satzglied. „'+S[id].t+'“ gehört woandershin.'));
-  if(!F.vf.length)out.push('Das Vorfeld ist leer. Im Aussagesatz steht dort genau ein Satzglied.');
+  if(!F.vf.length&&!fr)out.push('Das Vorfeld ist leer. Im Aussagesatz steht dort genau ein Satzglied.');
   if(!out.length&&!mfOk()){const n=F.mf.find(x=>S[x].k==='nom');add(n,'Im Mittelfeld steht das Subjekt („'+S[n].t+'“) meist ganz vorne.');}
   return out;}
  function place(f){F[f].push(sel);sel=null;ERR={};let note='';
   if(all()&&!ids().some(i=>S[i].k==='v2')){const weg=F.v2.filter(i=>!isV(i));
    if(weg.length){F.v2=F.v2.filter(i=>isV(i));F.mf=F.mf.concat(weg);
     note=' Ohne zweites Verb bleibt das Ende leer – „'+S[weg[0]].t+'“ steht dann ganz hinten im Mittelfeld.';}}
+  if(all()){const seq=F.vf.concat(F.v1,F.mf,F.v2),vv=seq.filter(i=>S[i].k==='v2');
+   fr=false;
+   if(S[seq[0]].k==='v1'&&(!vv.length||seq.slice(-vv.length).every(i=>S[i].k==='v2'))){
+    fr=true;F={vf:[],v1:[seq[0]],mf:seq.filter(i=>!isV(i)),v2:vv};}}
   if(all()){const e=pruef();
    if(e.length)msg((e.length>1?e.length+' Fehler. ':'Noch ein Fehler. ')+e[0]+' Tippe den markierten Stein an und lege ihn neu.');
    else{const m=F.mf.filter(i=>S[i].k==='dat'||S[i].k==='akk');const pro=m.some(i=>PRO.test(S[i].t));
-    msg((m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig. Üblicher klingt es so: Dativ vor Akkusativ.':'Richtig!')+note+(note?'':' Probier Umstellen oder Nebensatz.'));}}
+    msg((m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig. Üblicher klingt es so: Dativ vor Akkusativ.':(fr?'Richtig – eine Ja/Nein-Frage. Das Verb steht ganz vorne, das Vorfeld bleibt leer.':'Richtig!'))+note+(note||fr?'':' Probier Umstellen, Frage oder Nebensatz.'));}}
   else msg('Gelegt.');render();}
  function satz(Lx){const w=[];['vf','v1','mf','v2'].forEach(f=>Lx[f].forEach(id=>{
-   if(id==='KJ'){w.push('weil');return;}const s=S[id],t=f==='vf'?cap(s.t):s.t;
+   if(id==='KJ'){w.push(kj());return;}const s=S[id],t=capV(f,s);
    if(neb&&f==='v2'&&w.length&&Lx.v2.indexOf(id)>0&&S[Lx.v2[0]].zus)w[w.length-1]+=t;else w.push(t);}));return w.join(' ');}
  function render(){const first={};P.querySelectorAll('.bzs').forEach(e=>{first[e.dataset.id]=e.getBoundingClientRect();});
   const Lx=lay(),R=$('bzR');R.innerHTML='';
   ['vf','v1','mf','v2'].forEach(f=>{const d=document.createElement('div');d.className='bzf '+f+(f==='v1'||f==='v2'?' k':'')+(sel&&!neb?' hot':'');d.dataset.f=f;
-   d.innerHTML='<span class="lb">'+(neb&&f==='v1'?'Konjunktion':neb&&f==='vf'?'–':FN[f])+'</span>';
+   d.innerHTML='<span class="lb">'+(neb&&f==='v1'?'Konjunktion':(neb||fr)&&f==='vf'?'– leer':fr&&f==='v1'?'Verb vorne':FN[f])+'</span>';
    Lx[f].forEach(id=>d.appendChild(stone(id,f)));
    d.onclick=()=>{if(sel&&!neb)place(f);};
    if(sel&&!neb){d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Hierhin: '+FN[f]);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();place(f);}};}
@@ -111,15 +117,19 @@
   L[si].need.forEach(n=>{const k=n==='akkp'?'akk':n,ok=ids().some(id=>S[id].k===k&&where(id));
    const p=document.createElement('span');p.className='bzp '+(ok?'ok '+k:'');p.textContent=W[n];V.appendChild(p);});
   const done=neb||(all()&&!pruef().length);$('bzD').hidden=!done;$('bzA').hidden=!done;
-  if(done)$('bzD').textContent=(neb?'…, ':'')+satz(Lx)+'.';
-  $('bzNs').textContent=neb?'Hauptsatz':'Nebensatz';$('bzU').hidden=neb;
+  if(done)$('bzD').textContent=(neb?'…, ':'')+satz(Lx)+(fr&&!neb?'?':'.');
+  $('bzF').textContent=fr?'Aussage':'Frage';$('bzF').hidden=neb;
+  $('bzNs').textContent=neb?'Hauptsatz':'Nebensatz';$('bzU').hidden=neb||fr;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   P.querySelectorAll('.bzs').forEach(e=>{const a=first[e.dataset.id];if(!a)return;const b=e.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(!dx&&!dy)return;
    e.style.transition='none';e.style.transform='translate('+dx+'px,'+dy+'px)';
    requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transition='transform .55s cubic-bezier(.3,.8,.3,1)';e.style.transform='';}));});}
  $('bzU').onclick=()=>{const nv=nOrder(),i=nv.indexOf(F.vf[0]),nx=nv[(i+1)%nv.length];F.vf=[nx];F.mf=nv.filter(x=>x!==nx);
   msg('Ein anderes Satzglied steht vorne. Das Verb bleibt auf Platz 2.');render();};
- $('bzNs').onclick=()=>{neb=!neb;msg(neb?'Mit „weil“ wird es ein Nebensatz: Das gebeugte Verb wandert ganz ans Ende.':'Zurück zum Hauptsatz: Das Verb springt wieder auf Platz 2.');render();};
+ $('bzF').onclick=()=>{const nv=nOrder(),v1=ids().filter(i=>S[i].k==='v1'),v2=ids().filter(i=>S[i].k==='v2');fr=!fr;
+  F=fr?{vf:[],v1:v1,mf:nv,v2:v2}:{vf:[nv[0]],v1:v1,mf:nv.slice(1),v2:v2};
+  msg(fr?'Ja/Nein-Frage: Das Verb springt ganz nach vorne, das Vorfeld bleibt leer.':'Aussagesatz: Ein Satzglied steht vorne, das Verb auf Platz 2.');render();};
+ $('bzNs').onclick=()=>{neb=!neb;msg(neb?(fr?'Mit „ob“ wird die Frage zum Nebensatz: Das gebeugte Verb wandert ganz ans Ende.':'Mit „weil“ wird es ein Nebensatz: Das gebeugte Verb wandert ganz ans Ende.'):'Zurück zum Hauptsatz: Das Verb springt wieder auf Platz 2.');render();};
  $('bzW').onclick=()=>{si=(si+1)%L.length;load();};
  load();
 })();
