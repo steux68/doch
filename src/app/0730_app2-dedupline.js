@@ -141,7 +141,7 @@ function mcNext(){if(!MC.done){if($("ans")&&!$("ans").disabled){mcTyped();return
   const n=MC.list.length,s=MC.score,b=store.best||(store.best={});if(!ERRMODE&&(b[MC.t]==null||s/n>b[MC.t]))b[MC.t]=s/n;save();
   const per=Object.entries(MC.per).map(([t,[a,m]])=>'<div><span>'+(TNAME[t]||GT[t].name)+'</span><span>'+a+' / '+m+'</span></div>').join("");
   $("lg").innerHTML="";$("stage").classList.add("res");$("stage").innerHTML='<p class="en big">'+s+' von '+n+' richtig</p><p class="en">'+(s/n>=.85?"Sehr gut!":s/n>=.6?"Gut. Noch eine Runde?":"Schau dir Lernen und Theorie noch einmal an.")+'</p>'+(MC.t==="test"?'<div class="rows" style="max-width:320px;margin:0 auto;width:100%">'+per+'</div>':'')+(Object.keys(mistakes()).length?'<p class="en">Deine Fehler: '+Object.keys(mistakes()).length+'. Sie kommen in den nächsten Runden wieder.</p>':'');
-  $("bd").textContent="Ergebnis"+((TESTLV||store.level)&&(TESTLV||store.level)!=="all"?" · "+(TESTLV||store.level):"");$("cardbody").innerHTML='<p id="tx">Runde fertig</p><p id="gt">'+esc(TIP[MC.t]||(GT[MC.t]&&GT[MC.t].tip)||"")+'</p>';
+  $("bd").textContent="Ergebnis"+((TESTLV||store.level)&&(TESTLV||store.level)!=="all"?" · "+(TESTLV||store.level):"");$("cardbody").innerHTML='<p id="tx">Runde fertig</p><p id="gt">'+esc(TIP[MC.t]||(GT[MC.t]&&GT[MC.t].tip)||"")+'</p>';{const w=document.createElement("button");w.type="button";w.id="wNew";w.className="wbig";w.textContent="Noch eine Runde \u2192";w.onclick=()=>{const r=$("bR");if(r)r.click()};$("stage").appendChild(w)}
   setBtns("btns1",[btn("bR","Noch eine Runde","primary",()=>{MC=null;render()}),btn("bL",MC.t==="test"?"Start":"Zu Lernen","",()=>MC.t==="test"?goHome():setMode("learn"))]);}
 
 /* ---------- Satzbau ---------- */
