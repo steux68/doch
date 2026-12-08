@@ -1,0 +1,3 @@
+/* 08.12.: Die Karte der Titelseite darf nicht in das GRAMMATIK-Band ragen – unten abschneiden, weißer Streifen davor */
+#p-title{overflow:hidden!important;overflow:clip!important}
+#p-title .tstage{overflow:hidden}

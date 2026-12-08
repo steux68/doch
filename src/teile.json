@@ -917,5 +917,10 @@
   "tag": "<style id=\"hilfsmittel-titel\">",
   "datei": "2230_hilfsmittel-titel.css",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"karte-rand\">",
+  "datei": "2240_karte-rand.css",
+  "danach": "\n"
  }
 ]
