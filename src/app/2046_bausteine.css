@@ -122,6 +122,10 @@ html.bzauf,html.bzauf body{overflow:hidden}
 #p-home .gwt.bztile{margin-bottom:0}
 .sehk.bzk0 i s{flex:1 1 auto}
 
-#p-home .bzreihe{order:3;display:grid;grid-template-columns:66% 1fr;gap:8px;margin:8px 0 12px}
-#p-home .bzreihe #bzTile{background:#f6f6f4}#p-home .bzreihe #bzTile::after{display:none}
-#p-home .bzreihe #bzTile i{height:28px}
+/* Regal fest: 2×2 gleich große Karten statt Wischen */
+html #p-home #sehb{width:auto!important;max-width:none!important;align-self:stretch!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible!important;margin-right:0!important;padding-right:0!important;scroll-snap-type:none}
+html #p-home #sehb .sehk{flex:none!important;min-width:0;padding:8px}
+html #p-home #sehb .rgl{display:none!important}
+html #cockpit #sehb #bzTile.sehk{display:block!important}
+html #p-home #sehb .sehk i{gap:2px}html #p-home #sehb .sehk i s{flex:1 1 0;min-width:0;padding:0 1px;font-size:10px;overflow:hidden;white-space:nowrap}
+html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!important}

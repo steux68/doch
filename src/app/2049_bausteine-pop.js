@@ -10,14 +10,14 @@
  /* Steine direkt unter die Felder, Rückmeldung danach */
  const vor=(tray,ziel)=>{const t=$(tray),z=$(ziel);if(!t||!z)return;const lb=t.previousElementSibling;if(lb&&lb.classList.contains('bzl'))z.before(lb);z.before(t);};
  vor('bzT','bzM');vor('fzT','fzM');vor('zzTr','zzMsg');
- /* Karte fest unter dem Regal, unter Zeiten (gleicher Stil); rechts daneben Platz für eine vierte Karte */
- const sehb=$('sehb');
+ /* Karte im festen 2×2-Raster bei Zeiten / Fälle / Artikel (Steuart 08.12.: kein Wischen mehr, alle Karten gleich groß) */
+ const sehb=$('sehb'),art=$('goArtH');
  if(sehb){const k=document.createElement('div');k.className='sehk bzk0';k.id='bzTile';k.setAttribute('role','button');k.tabIndex=0;
   k.setAttribute('aria-label','Bausteine: Sätze bauen, Fälle, Zeiten');
-  k.innerHTML='<b>Bausteine</b><i><s style="background:#ededeb">ICH</s><s style="background:#fff;box-shadow:inset 0 0 0 1.5px #e30613;color:#e30613;font-weight:700">GEBE</s><s style="background:#c3ccfc">DEM KIND</s><s style="background:#f0be83">DEN BALL</s></i>';
-  const reihe=document.createElement('div');reihe.className='bzreihe';reihe.appendChild(k);
-  const frei=document.createElement('div');frei.className='bzfrei';frei.setAttribute('aria-hidden','true');reihe.appendChild(frei);
-  sehb.after(reihe);k.onclick=auf;k.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auf();}};}
+  k.innerHTML='<b>Bausteine</b><i><s style="background:#ededeb">ICH</s><s style="background:#fff;box-shadow:inset 0 0 0 1.5px #e30613;color:#e30613;font-weight:700">GEBE</s><s style="background:#c3ccfc">DIR</s><s style="background:#f0be83">ES</s></i>';
+  if(art)art.before(k);else sehb.appendChild(k);k.onclick=auf;k.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auf();}};}
+ /* Grammatikwörter-Zeile unten weg: es gibt den ganzen Abschnitt weiter unten */
+ const gwt=$('gwTeaser');if(gwt)gwt.remove();
  let tick=0,hist=false;
  function modus(){const d=P.querySelector('[data-mod]:not([hidden])');return d?d.dataset.mod:'s';}
  function sync(){const m=modus(),go=$('bzGo'),T=$('bzGoT');let lab='',ok=false;
