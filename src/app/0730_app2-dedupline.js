@@ -73,7 +73,7 @@ const STAGE={
  gen:(q,rev)=>{$("stage").innerHTML='<div class="pict gen"><b>'+esc(rev?q.r:q.h)+'</b><span class="case">'+(rev?"Genitiv":"→ Genitiv?")+'</span></div>';}
 };
 const BADGE={fall:q=>q.k==="c"?"Welcher Fall?":"Artikel",adj:q=>"Endung",prep:q=>q.x?q.a.split(" ")[0].toLowerCase():q.p==="fenster"?"an":(q.p||q.f||q.v.split(" ").pop()),art:q=>"Artikel",pron:q=>"Pronomen",gen:q=>"Genitiv"};
-const TIP={fall:"Frage nach dem Fall: Wer? Wen? Wem? Wessen? Die Antwort nennt den Fall.",adj:"Im Zweifel -en. Das deckt die meisten Felder ab.",prep:"Das Verb verrät den Fall: liegen, stehen, hängen → Dativ. legen, stellen, hängen → Akkusativ.",art:"Markiere schwere Wörter mit ☆. Sie kommen in der nächsten Runde zuerst.",pron:"helfen, danken, gefallen, gehören haben den Dativ: mir, dir, ihm.",gen:"des + -(e)s für Maskulinum und Neutrum, der für Femininum und Plural.",test:"Jedes Thema hat sein eigenes Lernen und seine Theorie zum Zurückgehen."};
+const TIP={fall:"Frage nach dem Fall: Wer? Wen? Wem? Wessen? Die Antwort nennt den Fall.",adj:"Im Zweifel -en. Das deckt die meisten Felder ab.",prep:"Das Verb verrät den Fall: liegen, stehen, hängen → Dativ. legen, stellen, hängen → Akkusativ.",art:"Markiere schwere Wörter mit ☆. Sie kommen in der nächsten Runde zuerst.",pron:"helfen, danken, gefallen, gehören haben den Dativ: mir, dir, ihm.",gen:"des + -(e)s für Maskulinum und Neutrum, der für Femininum und Plural.",test:"Falsche Antworten kommen in der nächsten Runde zuerst wieder."};
 /* ---------- mistakes list: every wrong answer is remembered; it comes back at the start of the next rounds
    and leaves the list after it has been answered right on two different days ---------- */
 const today=()=>new Date().toISOString().slice(0,10);
