@@ -6,3 +6,6 @@ a.wk::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44p
 /* Geschichte: „mehr ↗“ steht klein hinter dem letzten Wort, Einträge rücken enger zusammen */
 .hi,.hp .hi,.hp .hi:nth-child(odd){padding-top:6px;padding-bottom:6px}
 .hi a.wk,.hp .hi a.wk{display:inline;width:auto;margin:0 0 0 .4em;padding:0 5px 1px;font-size:12px;line-height:1.3;white-space:nowrap;vertical-align:baseline}
+/* 8.12.2026 Paket 8: kleine Knöpfe bekommen eine unsichtbare Tippfläche von mindestens 44 px (nur die zu kleine Richtung wächst), das Aussehen ändert sich nicht */
+.lvb,#gnE,#gnA,.bkb,#setx,#updbtn,#homebtn,#tmr,#ahp,.gc,.gn,#bHo{position:relative}
+.pin::after,#toTop::after,.lvb::after,#tNext::after,#gnE::after,#gnA::after,.bkb::after,#setx::after,#updbtn::after,#homebtn::after,#tmr::after,#ahp::after,.rwb::after,.tlar::after,.fvh::after,.svar::after,.gc::after,.gn::after,#bHo::after,#dsw4::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
