@@ -222,7 +222,8 @@
    "0725_bildnachweis.js",
    "0730_app2-dedupline.js",
    "0740_app2-verbmsg.js",
-   "0745_hoeren.js"
+   "0745_hoeren.js",
+   "0746_fehlerstatistik.js"
   ],
   "danach": "\n"
  },
