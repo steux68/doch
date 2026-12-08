@@ -119,7 +119,7 @@
 .fr::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--df) left bottom/100% 1px no-repeat,var(--dfv) right top/1px 100% no-repeat}.fr.fnr::after{background:var(--df) left bottom/100% 1px no-repeat}.fr::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none}.fr.ft::before{background:var(--df) left top/100% 1px no-repeat}.fr.fl::before{background:var(--dfv) left top/1px 100% no-repeat}.fr.ft.fl::before{background:var(--df) left top/100% 1px no-repeat,var(--dfv) left top/1px 100% no-repeat}/*svglue*/
 
 .svb.on{color:#2c2c2a;font-weight:700}
-.svo.on{background:#e4f7a0}
+.svo.on{background:#cdff3e;box-shadow:inset 0 -2px 0 #1a1a1a}
 .app[data-mode="theo"] #topic .theo:has(.sv){justify-content:flex-start;flex:1000 1 auto;margin-top:0;padding-top:8px}
 .svt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:24px}
 .svt::-webkit-scrollbar{display:none}
