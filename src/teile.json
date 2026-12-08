@@ -844,6 +844,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<script id=\"bausteine-zeiten-js\">",
+  "datei": "2048_bausteine-zeiten.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<style id=\"tabs-css\">",
   "datei": "2050_tabs.css",
   "danach": "\n"
