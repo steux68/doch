@@ -6,3 +6,9 @@
 #bzPop #bzGo.aus{border-bottom-color:#b8b8b8}
 /* Stand in einer Zeile */
 .app[data-mode="game"] #srow .gs{font-size:12px;white-space:nowrap}
+/* Paket 7: Zitat- & Geschichte-Karte eckig und flach: Schliessen als grauer eckiger Knopf (wie in Info), kein Weichzeichner-Schatten */
+.tlpop .tlx{position:relative;width:32px;height:32px;margin:0;padding:0;border:0;border-radius:0;background:#ebebeb;color:#1a1a1a;font-size:0;display:flex;align-items:center;justify-content:center}
+.tlpop .tlx svg{display:none}
+.tlpop .tlx::before{content:"\00d7";font-size:22px;line-height:1;font-weight:400}
+.tlpop .tlx::after{content:"";position:absolute;inset:-6px}
+.tlpop .tlcard{box-shadow:none!important}
