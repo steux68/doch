@@ -849,6 +849,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<script id=\"bausteine-pop-js\">",
+  "datei": "2049_bausteine-pop.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<style id=\"tabs-css\">",
   "datei": "2050_tabs.css",
   "danach": "\n"

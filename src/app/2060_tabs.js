@@ -11,7 +11,7 @@
   h:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5v14c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5zM12 6v14"/></svg>'};
  const TABS=[['g','Grammatik'],['t','Tests'],['w','Wörter'],['z','Geschichte'],['h','Hilfsmittel']];
  /* Reihenfolge im Durchlauf & Seitentitel (als eigenes Element vor dem Abschnitt, damit Neuzeichnen ihn nicht löscht) */
- const ORDER=[['p-title'],['p-home','Grammatik','g'],['p-bau','Bausteine','g'],['p-test','Tests','t'],['p-gram','Grammatikwörter','w'],['p-rede','Redewendungen'],['p-hist','Geschichte','z'],['p-links','Hilfsmittel','h']];
+ const ORDER=[['p-title'],['p-home','Grammatik','g'],['p-test','Tests','t'],['p-gram','Grammatikwörter','w'],['p-rede','Redewendungen'],['p-hist','Geschichte','z'],['p-links','Hilfsmittel','h']];
  const START={};
  ORDER.forEach(([id,t,k])=>{const s=$(id);if(!s)return;let h=null;
   if(t){h=document.createElement('h2');h.className='secH';h.dataset.k=k||'w';h.textContent=t;SC.appendChild(h);if(k&&!START[k])START[k]=h;}
@@ -105,7 +105,7 @@
 /* Bänder: Schrift füllt die Bandhöhe (knapp darüber hinaus), lange Titel werden schmaler gestaucht statt kleiner */
 (function(){/* gleiche Bandgröße in allen drei Apps: Größe so, dass das längste Wort aller Apps (und jedes sichtbare Band) gerade passt; nichts wird gestaucht */
 let capR=0;function CAP(){if(!capR){const m=document.createElement('canvas').getContext('2d');m.font='600 200px DdBand,Carlito,sans-serif';const t=m.measureText('H');capR=(t.actualBoundingBoxAscent||140)/200;if(capR<.5||capR>.9)capR=.7;}return capR;}
-const NAMES=['GRAMMATIK','BAUSTEINE','TESTS','GRAMMATIKWÖRTER','REDEWENDUNGEN','GESCHICHTE','HILFSMITTEL','ZITATE','IMPRESSUM','DRESSURAUFGABEN','PFERDEWISSEN','MATERIAL & LINKS','ÜBER UNS','LEISTUNGEN','PROJEKTE','DOWNLOADS','KONTAKT'];
+const NAMES=['GRAMMATIK','TESTS','GRAMMATIKWÖRTER','REDEWENDUNGEN','GESCHICHTE','HILFSMITTEL','ZITATE','IMPRESSUM','DRESSURAUFGABEN','PFERDEWISSEN','MATERIAL & LINKS','ÜBER UNS','LEISTUNGEN','PROJEKTE','DOWNLOADS','KONTAKT'];
 function BH(W){const cx=document.createElement('canvas').getContext('2d');cx.font='600 100px DdBand,Carlito,sans-serif';const all=NAMES.concat([...document.querySelectorAll('.secH')].map(x=>(x.dataset.t||x.dataset.bt||x.textContent||'').toUpperCase()));let m=0;all.forEach(n=>{m=Math.max(m,cx.measureText(n).width/100+n.length*.02);});return Math.min(34,W*.985/m/1.4286);}
 function fit(){document.querySelectorAll('.secH').forEach(h=>{if(!h.clientWidth)return;if(!h.firstElementChild){const t=h.textContent;h.dataset.t=t;h.innerHTML='<span>'+t.replace(/[äöüÄÖÜ]/g,m=>'<span class="u">'+({ä:'a',ö:'o',ü:'u',Ä:'A',Ö:'O',Ü:'U'})[m]+'</span>')+'</span>';}const sp=h.firstElementChild;sp.style.transform='none';h.style.setProperty('--bh',BH(h.clientWidth).toFixed(2)+'px');{const bhx=BH(h.clientWidth);h.style.setProperty('font-size',((bhx-1.2)/CAP()).toFixed(3)+'px','important');}const w=1,av=1;
   /* erster Buchstabe bündig an den linken Bandrand (I, E, H … haben sonst einen Spalt) */

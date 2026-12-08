@@ -89,7 +89,7 @@
  let noClick=0;
  function drag(e,b,id,f){if(blick||e.button>0)return;const x0=e.clientX,y0=e.clientY;let g=null,ziel=null,dx=0,dy=0;
   const mv=ev=>{if(!g){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<8)return;const rc=b.getBoundingClientRect();dx=x0-rc.left;dy=y0-rc.top;
-    g=b.cloneNode(true);g.classList.add('zug');g.style.cssText='position:fixed;z-index:9999;pointer-events:none;margin:0;width:'+rc.width+'px;left:'+rc.left+'px;top:'+rc.top+'px';document.body.appendChild(g);b.style.opacity='.3';}
+    g=b.cloneNode(true);g.classList.add('zug');g.style.cssText='position:fixed;z-index:10050;pointer-events:none;margin:0;width:'+rc.width+'px;left:'+rc.left+'px;top:'+rc.top+'px';document.body.appendChild(g);b.style.opacity='.3';}
    ev.preventDefault();g.style.left=(ev.clientX-dx)+'px';g.style.top=(ev.clientY-dy)+'px';
    const el=document.elementFromPoint(ev.clientX,ev.clientY),z=el&&(el.closest('#zzR .bzf.k')||el.closest('#zzTr'));
    if(z!==ziel){if(ziel)ziel.classList.remove('ueber');ziel=z;if(ziel)ziel.classList.add('ueber');}};

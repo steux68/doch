@@ -94,3 +94,29 @@
 #p-bau #fzT .fzn.sel{outline:3px solid #1a1a1a!important;background:#cdff3e}
 #p-bau .bzs.sel{background:#cdff3e!important;color:#1a1a1a!important}
 #p-bau .fzb.fest{cursor:default}
+/* Vollbildseite */
+#bzPop{position:fixed;inset:0;z-index:300;background:#fff}#bzPop[hidden]{display:none}
+#bzPop .bzpw{display:flex;flex-direction:column;height:100%;max-width:484px;margin:0 auto;background:#fff}
+#bzPop .bzph{flex:none;display:flex;align-items:center;gap:10px;height:48px;margin:8px 8px 0;padding:0 8px;background:#ebebeb;border-left:4px solid #1a1a1a;font:700 15px/1 Carlito,Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1a1a1a}
+#bzPop #bzX{width:44px;height:44px;margin:0;padding:0;border:0;border-right:1px solid #b8b8b8;background:none;font-size:22px;line-height:1;color:#1a1a1a;cursor:pointer}
+#bzPop .bzpb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 8px}
+#bzPop .bzpbar{flex:none;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+#bzPop #bzGo{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:0 14px;border:0;background:#ebebeb;font:700 16px/1.2 Carlito,Lato,sans-serif;color:#1a1a1a;text-align:left;cursor:pointer}
+#bzPop #bzGo.aus{color:#888;font-weight:400;cursor:default}
+html.bzauf,html.bzauf body{overflow:hidden}
+#bzPop #p-bau{padding:8px 0 12px;margin:0}
+#bzPop #p-bau .bzi,#bzPop #p-bau .fzhow{display:none}
+#bzPop #bzW,#bzPop #fzA,#bzPop #zzW,#bzPop #zzP{display:none!important}
+#bzPop #p-bau .bzmod{margin:0 0 8px}#bzPop #p-bau .bzmod button{min-height:44px}
+#bzPop #p-bau .bzl{margin:8px 0 3px}
+#bzPop #p-bau .bzf{min-height:84px}
+#bzPop #p-bau .bzm{min-height:0;margin:6px 0}
+#bzPop #p-bau .bzt{min-height:52px}
+#bzPop #p-bau .fzq{flex:0 0 84px;font-size:14px}
+#bzPop #p-bau .fzw{flex-direction:row;flex-wrap:wrap;align-items:center}
+#bzPop #p-bau .fzch{display:flex;flex-wrap:wrap;gap:3px}
+#bzPop #p-bau .fzch button{flex:0 0 40px;min-height:44px}
+#bzPop #p-bau .bzd{margin-top:8px}
+#bzPop #p-bau .bzg{margin-top:10px}
+#p-home .gwt.bztile .gws{background:#cfe2f9;box-shadow:inset 0 0 0 1px #9fc3ee}
+#p-home .gwt.bztile{margin-bottom:0}
