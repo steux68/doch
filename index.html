@@ -7312,11 +7312,14 @@ html .sehg{gap:4px!important;column-gap:4px!important}
   if(!F.vf.length)out.push('Das Vorfeld ist leer. Im Aussagesatz steht dort genau ein Satzglied.');
   if(!out.length&&!mfOk()){const n=F.mf.find(x=>S[x].k==='nom');add(n,'Im Mittelfeld steht das Subjekt („'+S[n].t+'“) meist ganz vorne.');}
   return out;}
- function place(f){F[f].push(sel);sel=null;ERR={};
+ function place(f){F[f].push(sel);sel=null;ERR={};let note='';
+  if(all()&&!ids().some(i=>S[i].k==='v2')){const weg=F.v2.filter(i=>!isV(i));
+   if(weg.length){F.v2=F.v2.filter(i=>isV(i));F.mf=F.mf.concat(weg);
+    note=' Ohne zweites Verb bleibt das Ende leer – „'+S[weg[0]].t+'“ steht dann ganz hinten im Mittelfeld.';}}
   if(all()){const e=pruef();
    if(e.length)msg((e.length>1?e.length+' Fehler. ':'Noch ein Fehler. ')+e[0]+' Tippe den markierten Stein an und lege ihn neu.');
    else{const m=F.mf.filter(i=>S[i].k==='dat'||S[i].k==='akk');const pro=m.some(i=>PRO.test(S[i].t));
-    msg(m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig. Üblicher klingt es so: Dativ vor Akkusativ.':'Richtig! Probier Umstellen oder Nebensatz.');}}
+    msg((m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig. Üblicher klingt es so: Dativ vor Akkusativ.':'Richtig!')+note+(note?'':' Probier Umstellen oder Nebensatz.'));}}
   else msg('Gelegt.');render();}
  function satz(Lx){const w=[];['vf','v1','mf','v2'].forEach(f=>Lx[f].forEach(id=>{
    if(id==='KJ'){w.push('weil');return;}const s=S[id],t=f==='vf'?cap(s.t):s.t;
