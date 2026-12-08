@@ -1,0 +1,101 @@
+/* 08.12. Bausteine: Sätze aus farbigen Steinen bauen (Modul Satzbau). Bildsprache: claude/bildsprache-bausteine.md
+   Steht vor 2060_tabs.js, damit der Abschnitt p-bau in die Reihenfolge der Seiten einsortiert wird (unter Grammatik). */
+(function(){
+ const SC=document.getElementById('hscroll');if(!SC||document.getElementById('p-bau'))return;
+ const P=document.createElement('section');P.className='hp bz';P.id='p-bau';SC.appendChild(P);
+ /* k: nom akk dat ang (Angabe) v1 (gebeugtes Verb) v2 (zweiter Verbteil) · n = Reihenfolge im Nebensatz/Mittelfeld · zus: Verbteil wird im Nebensatz angehängt (an+rufe) */
+ const W={nom:'Wer?',akk:'Was?',akkp:'Wen?',dat:'Wem?'};
+ const L=[
+  {s:1,v:'trinken',need:['nom','akk'],st:[['a','morgens','ang'],['b','Kaffee','akk'],['c','trinke','v1'],['d','ich','nom']],n:'dab'},
+  {s:1,v:'spielen',need:['nom'],st:[['a','im Garten','ang'],['b','spielen','v1'],['c','die Kinder','nom']],n:'ca'},
+  {s:1,v:'lesen',need:['nom','akk'],st:[['a','die Zeitung','akk'],['b','am Abend','ang'],['c','liest','v1'],['d','mein Vater','nom']],n:'dba'},
+  {s:2,v:'schicken',need:['nom','dat','akk'],st:[['c','dem Vater','dat'],['a','gestern','ang'],['f','geschickt','v2'],['b','habe','v1'],['e','einen Brief','akk'],['d','ich','nom']],n:'dace'},
+  {s:2,v:'machen',need:['nom','akk'],st:[['a','einen Ausflug','akk'],['b','wollen','v1'],['c','am Wochenende','ang'],['d','machen','v2'],['e','wir','nom']],n:'eca'},
+  {s:2,v:'ankommen',need:['nom'],st:[['a','pünktlich','ang'],['b','ist','v1'],['c','in Wien','ang'],['d','angekommen','v2'],['e','der Zug','nom']],n:'eac'},
+  {s:2,v:'anrufen',need:['nom','akkp'],st:[['a','an','v2',1],['b','morgen','ang'],['c','rufe','v1'],['d','dich','akk'],['e','ich','nom']],n:'edb'},
+  {s:3,v:'zeigen',need:['nom','dat','akk'],st:[['e','das Museum','akk'],['b','zeigt','v1'],['a','morgen','ang'],['c','die Lehrerin','nom'],['d','den Kindern','dat']],n:'cade'},
+  {s:3,v:'schenken',need:['nom','dat','akk'],st:[['a','ein Buch','akk'],['b','hat','v1'],['c','ihrer Freundin','dat'],['d','geschenkt','v2'],['e','sie','nom']],n:'eca'},
+  {s:3,v:'bringen',need:['nom','dat','akk'],st:[['a','die Rechnung','akk'],['b','gleich','ang'],['c','bringt','v1'],['d','uns','dat'],['e','der Kellner','nom']],n:'edba'},
+  {s:3,v:'helfen',need:['nom','dat'],st:[['a','seiner Nachbarin','dat'],['b','hilft','v1'],['c','jeden Samstag','ang'],['d','mein Bruder','nom']],n:'dca'},
+  {s:3,v:'erklären',need:['nom','dat','akk'],st:[['a','die Regel','akk'],['b','hat','v1'],['c','noch einmal','ang'],['d','erklärt','v2'],['e','uns','dat'],['f','der Lehrer','nom']],n:'feca'}];
+ const SN={1:'Stufe 1 · Verb auf Platz 2',2:'Stufe 2 · Die Satzklammer',3:'Stufe 3 · Wem? und Was?'};
+ const FN={vf:'Vorfeld',v1:'Platz 2',mf:'Mittelfeld',v2:'Ende'};
+ const FALL={nom:'Nominativ',akk:'Akkusativ',dat:'Dativ',ang:'Angabe',v1:'Verb',v2:'Verb'};
+ let st=(typeof store!=='undefined'&&store)||{};
+ let si=Math.min(L.length-1,Math.max(0,+(st.bau&&st.bau.i)||0)),S,F,sel,neb;
+ const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ P.innerHTML='<p class="bzi">Sätze aus Steinen bauen. <b>Rot</b> ist das Verb, die <b>Farbe</b> zeigt den Fall.</p>'+
+  '<div class="bzk"><span class="bzst" id="bzSt"></span><span class="bzn" id="bzN"></span></div>'+
+  '<div class="bzl">Das Verb braucht</div><div class="bzv" id="bzV"></div>'+
+  '<div class="bzl">Der Satz</div><div class="bzr" id="bzR"></div>'+
+  '<p class="bzm" id="bzM" aria-live="polite"></p>'+
+  '<div class="bzl">Steine</div><div class="bzt" id="bzT"></div>'+
+  '<p class="bzd" id="bzD" hidden></p>'+
+  '<div class="bza" id="bzA" hidden><button type="button" class="bzb" id="bzU">Umstellen</button><button type="button" class="bzb" id="bzNs">Nebensatz</button><button type="button" class="bzb" id="bzW">Nächster Satz →</button></div>'+
+  '<div class="bzg"><span><i style="background:#ededeb"></i>Nominativ</span><span><i style="background:#f0be83"></i>Akkusativ</span><span><i style="background:#c3ccfc"></i>Dativ</span><span><i class="v"></i>Verb</span><span><i class="g"></i>Angabe</span></div>';
+ const $=id=>document.getElementById(id);
+ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const where=id=>{for(const f in F)if(F[f].indexOf(id)>=0)return f;return null;};
+ const ids=()=>Object.keys(S),all=()=>ids().every(where),isV=id=>S[id].k==='v1'||S[id].k==='v2';
+ const nOrder=()=>L[si].n.split('');
+ const PRO=/^(ich|du|er|es|sie|wir|ihr|mir|dir|ihm|uns|euch|ihnen|mich|dich|ihn)$/;
+ function mfOk(){const m=F.mf,i=m.findIndex(x=>S[x].k==='nom');if(i<1)return true;
+  return !PRO.test(S[m[i]].t)&&m.slice(0,i).every(x=>PRO.test(S[x].t)&&S[x].k!=='ang');}
+ function msg(t){$('bzM').textContent=t;}
+ function merk(){try{st.bau={i:si};if(typeof save==='function')save();}catch(e){}}
+ function load(){S={};L[si].st.forEach(x=>{S[x[0]]={id:x[0],t:x[1],k:x[2],zus:!!x[3]};});F={vf:[],v1:[],mf:[],v2:[]};sel=null;neb=false;
+  $('bzSt').textContent=SN[L[si].s];$('bzN').textContent='Satz '+(si+1)+' / '+L.length;msg('Tippe einen Stein an, dann ein Feld.');merk();render();}
+ function lay(){if(!neb)return F;
+  const v1=ids().filter(i=>S[i].k==='v1'),v2=ids().filter(i=>S[i].k==='v2');
+  return {vf:[],v1:['KJ'],mf:nOrder(),v2:v2.concat(v1)};}
+ function hint(s){return s.k==='v1'?'Das gebeugte Verb. Wohin gehört es?':s.k==='v2'?'Der zweite Verbteil. Wohin gehört er?':s.k==='ang'?'Eine Angabe (wann, wo, wie). Sie kann vorne oder in der Mitte stehen.':'Ein Mitspieler des Verbs ('+(s.k==='akk'&&L[si].need.indexOf('akkp')>=0?'Wen?':W[s.k])+'). Wohin?';}
+ function stone(id,f){const b=document.createElement('button');b.type='button';b.dataset.id=id;
+  if(id==='KJ'){b.className='bzs kj';b.textContent='weil';return b;}
+  const s=S[id];b.className='bzs '+s.k+(sel===id?' sel':'');b.textContent=f==='vf'?cap(s.t):s.t;
+  b.setAttribute('aria-label',b.textContent+', '+FALL[s.k]+(f?', liegt im '+FN[f]:''));
+  b.onclick=e=>{e.stopPropagation();if(neb)return;
+   if(f&&sel&&sel!==id){place(f);return;}
+   if(f){F[f].splice(F[f].indexOf(id),1);sel=null;msg('Zurück zu den Steinen.');}
+   else{sel=sel===id?null:id;if(sel)msg(hint(s));}render();};return b;}
+ function wackel(f){const el=P.querySelector('.bzf[data-f="'+f+'"]');if(!el)return;el.classList.remove('no');void el.offsetWidth;el.classList.add('no');}
+ function place(f){const s=S[sel];let why='';
+  if(s.k==='v1'&&f!=='v1')why='„'+s.t+'“ ist das gebeugte Verb. Es steht im Hauptsatz immer auf Platz 2.';
+  else if(s.k==='v2'&&f!=='v2')why='„'+s.t+'“ ist der zweite Verbteil. Er schließt die Klammer am Ende.';
+  else if((f==='v1'||f==='v2')&&!isV(sel))why='In die Satzklammer gehören nur Verben.';
+  else if(f==='vf'&&F.vf.length)why='Ins Vorfeld passt nur ein Satzglied. Sonst rutscht das Verb von Platz 2.';
+  if(why){wackel(f);msg(why);return;}
+  F[f].push(sel);sel=null;
+  if(all()){if(!F.vf.length)msg('Das Vorfeld ist leer. Im Aussagesatz steht dort genau ein Satzglied.');
+   else if(!mfOk())msg('Fast. Im Mittelfeld steht das Subjekt (Wer?) meist ganz vorne. Tippe einen Stein an und lege ihn neu.');
+   else{const m=F.mf.filter(i=>S[i].k==='dat'||S[i].k==='akk');
+    const pro=m.some(i=>/^(mir|dir|ihm|ihr|uns|euch|ihnen|mich|dich|ihn|es|sie)$/.test(S[i].t));
+    msg(m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig gebaut. Üblicher klingt es so: Dativ vor Akkusativ.':'Der Satz steht. Probier Umstellen oder Nebensatz.');}}
+  else msg('Eingerastet.');render();}
+ function satz(Lx){const w=[];['vf','v1','mf','v2'].forEach(f=>Lx[f].forEach(id=>{
+   if(id==='KJ'){w.push('weil');return;}const s=S[id],t=f==='vf'?cap(s.t):s.t;
+   if(neb&&f==='v2'&&w.length&&Lx.v2.indexOf(id)>0&&S[Lx.v2[0]].zus)w[w.length-1]+=t;else w.push(t);}));return w.join(' ');}
+ function render(){const first={};P.querySelectorAll('.bzs').forEach(e=>{first[e.dataset.id]=e.getBoundingClientRect();});
+  const Lx=lay(),R=$('bzR');R.innerHTML='';
+  ['vf','v1','mf','v2'].forEach(f=>{const d=document.createElement('div');d.className='bzf '+f+(f==='v1'||f==='v2'?' k':'')+(sel&&!neb?' hot':'');d.dataset.f=f;
+   d.innerHTML='<span class="lb">'+(neb&&f==='v1'?'Konjunktion':neb&&f==='vf'?'–':FN[f])+'</span>';
+   Lx[f].forEach(id=>d.appendChild(stone(id,f)));
+   d.onclick=()=>{if(sel&&!neb)place(f);};
+   if(sel&&!neb){d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Hierhin: '+FN[f]);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();place(f);}};}
+   R.appendChild(d);});
+  const T=$('bzT');T.innerHTML='';ids().forEach(id=>{if(!where(id))T.appendChild(stone(id,null));});
+  const V=$('bzV');V.innerHTML='<span class="bzp vb">'+E(L[si].v)+'</span>';
+  L[si].need.forEach(n=>{const k=n==='akkp'?'akk':n,ok=ids().some(id=>S[id].k===k&&where(id));
+   const p=document.createElement('span');p.className='bzp '+(ok?'ok '+k:'');p.textContent=W[n];V.appendChild(p);});
+  const done=all()&&F.vf.length&&(neb||mfOk());$('bzD').hidden=!done;$('bzA').hidden=!done;
+  if(done)$('bzD').textContent=(neb?'…, ':'')+satz(Lx)+'.';
+  $('bzNs').textContent=neb?'Hauptsatz':'Nebensatz';$('bzU').hidden=neb;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  P.querySelectorAll('.bzs').forEach(e=>{const a=first[e.dataset.id];if(!a)return;const b=e.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(!dx&&!dy)return;
+   e.style.transition='none';e.style.transform='translate('+dx+'px,'+dy+'px)';
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transition='transform .55s cubic-bezier(.3,.8,.3,1)';e.style.transform='';}));});}
+ $('bzU').onclick=()=>{const nv=nOrder(),i=nv.indexOf(F.vf[0]),nx=nv[(i+1)%nv.length];F.vf=[nx];F.mf=nv.filter(x=>x!==nx);
+  msg('Ein anderes Satzglied steht vorne. Das Verb bleibt auf Platz 2.');render();};
+ $('bzNs').onclick=()=>{neb=!neb;msg(neb?'Mit „weil“ wird es ein Nebensatz: Das gebeugte Verb wandert ganz ans Ende.':'Zurück zum Hauptsatz: Das Verb springt wieder auf Platz 2.');render();};
+ $('bzW').onclick=()=>{si=(si+1)%L.length;load();};
+ load();
+})();

@@ -829,6 +829,16 @@
   "danach": "\n"
  },
  {
+  "tag": "<style id=\"bausteine-css\">",
+  "datei": "2046_bausteine.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"bausteine-js\">",
+  "datei": "2045_bausteine.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<style id=\"tabs-css\">",
   "datei": "2050_tabs.css",
   "danach": "\n"
@@ -874,23 +884,23 @@
   "danach": "\n"
  },
  {
- "tag": "<style id=\"karte-aufbau\">",
- "datei": "2200_karte-aufbau.css",
- "danach": "\n"
-},
-{
- "tag": "<style id=\"tippflaechen\">",
- "datei": "2210_tippflaechen.css",
- "danach": "\n"
-},
-{
- "tag": "<style id=\"spalte-breit\">",
- "datei": "2220_spalte-breit.css",
- "danach": "\n"
-},
-{
- "tag": "<style id=\"hilfsmittel-titel\">",
- "datei": "2230_hilfsmittel-titel.css",
- "danach": "\n"
-}
+  "tag": "<style id=\"karte-aufbau\">",
+  "datei": "2200_karte-aufbau.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"tippflaechen\">",
+  "datei": "2210_tippflaechen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"spalte-breit\">",
+  "datei": "2220_spalte-breit.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"hilfsmittel-titel\">",
+  "datei": "2230_hilfsmittel-titel.css",
+  "danach": "\n"
+ }
 ]
