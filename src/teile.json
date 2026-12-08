@@ -839,6 +839,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<script id=\"bausteine-faelle-js\">",
+  "datei": "2047_bausteine-faelle.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<style id=\"tabs-css\">",
   "datei": "2050_tabs.css",
   "danach": "\n"

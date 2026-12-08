@@ -47,3 +47,27 @@
 #p-bau .bzkj{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#p-bau .bzkj[hidden]{display:none}
 #p-bau .bzkj button{min-height:44px;padding:0 12px;font:400 15px/1 Carlito,Lato,sans-serif;color:#1a1a1a;background:#fff;border:1px dashed #b8b8b8;cursor:pointer}
 #p-bau .bzkj button.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a;font-weight:700}
+/* Umschalter Satzbau | Fälle */
+#p-bau .bzmod{display:flex;gap:4px;margin:0 0 12px}
+#p-bau .bzmod button{flex:1;min-height:44px;font:700 15px/1 Carlito,Lato,sans-serif;color:#1a1a1a;background:#ebebeb;border:0;border-bottom:3px solid transparent;cursor:pointer}
+#p-bau .bzmod button.on{background:#cdff3e;border-bottom-color:#1a1a1a}
+#bzSatz[hidden],#bzFall[hidden],#fzTab[hidden]{display:none!important}
+/* Modul Fälle */
+#p-bau .fzv{margin-bottom:6px}
+#p-bau .fzs{display:flex;gap:4px;align-items:stretch;margin-top:4px}
+#p-bau .fzq{flex:0 0 32%;display:flex;align-items:center;padding:6px 8px;font-size:13px;line-height:1.2;color:#1a1a1a}
+#p-bau .fzq.nom{background:#ededeb}#p-bau .fzq.akk{background:#f0be83}#p-bau .fzq.dat{background:#c3ccfc}
+#p-bau .fzb{flex:1;min-width:0;min-height:56px;padding:5px;display:flex;flex-direction:column;gap:6px;border:1px dashed #b8b8b8;background:#fff;cursor:pointer}
+#p-bau .fzb.hot{border-style:solid;border-color:#1a1a1a}#p-bau .fzb.ueber,#fzT.ueber{border-style:solid!important;border-color:#1a1a1a!important}
+#p-bau .fzw{display:flex;flex-direction:column;gap:4px}
+#p-bau .fzn i.fzl{font-style:normal;color:#666;letter-spacing:.05em}#p-bau .fzn u{text-decoration:none;border-bottom:2px solid #1a1a1a}
+#p-bau .fzfix{cursor:default;display:inline-block}
+#p-bau .fzch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+#p-bau .fzch button{min-height:44px;padding:0;font:400 14px/1 Carlito,Lato,sans-serif;color:#1a1a1a;background:#fff;border:1px dashed #b8b8b8;cursor:pointer}
+#p-bau .fzch button.on{background:#1a1a1a;color:#fff;border:1px solid #1a1a1a;font-weight:700}
+#p-bau .fzch button.on.err{background:#fff;color:#1a1a1a;border:3px dashed #1a1a1a}
+#p-bau .fztab{width:100%;margin-top:10px;border-collapse:collapse;table-layout:fixed;font-size:14px;text-align:center}
+#p-bau .fztab th{font-size:12px;font-weight:400;color:#666;padding:4px 2px}
+#p-bau .fztab th.nom,#p-bau .fztab td.nom{background:#ededeb}#p-bau .fztab th.akk,#p-bau .fztab td.akk{background:#f0be83}#p-bau .fztab th.dat,#p-bau .fztab td.dat{background:#c3ccfc}
+#p-bau .fztab td{padding:6px 2px;border:2px solid #fff;color:#666}
+#p-bau .fztab td.on{outline:2px solid #1a1a1a;outline-offset:-2px;color:#1a1a1a;font-weight:700}
