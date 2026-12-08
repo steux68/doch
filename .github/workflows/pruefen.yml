@@ -21,6 +21,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Bau prüfen (index.html = Teile, CSS-Klammern)
         run: python3 src/bauen.py --pruefen
+      - name: Design-Standard (keine neuen Farben, Schriftgrößen, Abstände)
+        run: python3 tests/standard_check.py
       - name: Rundgang & Vergleich mit dem Stand davor
         run: |
           if git cat-file -e HEAD~1:index.html 2>/dev/null; then
