@@ -207,3 +207,9 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
 #bzPop #p-bau #zzZ .svb.on{color:#1a1a1a;font-weight:700}
 #bzPop #p-bau .zzl{margin:0;padding:8px}
 #bzPop #bzX:focus:not(:focus-visible){outline:none}
+/* 08.12. abends: Satz-Schiene als Karte – oben graues Band mit den Feldnamen, unten graues Band leer, dazwischen nur gepunktete Trennlinien */
+#bzPop #p-bau .bzr{gap:0!important;padding:0!important;background:#fff!important;border-bottom:12px solid #ededeb}
+#bzPop #p-bau .bzf{box-shadow:none!important;background:#fff!important;padding:34px 4px 6px;background-image:var(--dfv)!important;background-position:left top!important;background-size:1px 100%!important;background-repeat:no-repeat!important}
+#bzPop #p-bau .bzf.vf{background-image:none!important}
+#bzPop #p-bau .bzf .lb{left:0!important;right:0!important;overflow:visible;text-overflow:clip;letter-spacing:.04em;z-index:2;background:#ededeb!important}
+#bzPop #p-bau .bzf.k .lb{background:#fbe3e1!important}
