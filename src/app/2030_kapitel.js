@@ -4,7 +4,7 @@
  const ST=['Staunen','#f2c14e'];
  let pos=0,sec=null,dl=0;const top=id=>{const P=$(id);return P?P.offsetTop-parseFloat(getComputedStyle(P).scrollMarginTop||0):0;};
  S.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('#hscroll > section');pos=S.scrollTop;sec=p?p.id:null;dl=sec?pos-top(sec):0;},true);
- const cur=()=>SEC[sec]||(sec&&sec!=='p-title'?ST:['Start','#e8e8e8']);window.chName=()=>cur()[0];
+ const cur=()=>SEC[sec]||(sec&&sec!=='p-title'?ST:['Start','#e4e4e0']);window.chName=()=>cur()[0];
  function label(){const v=cur();
   const txt=bk.lastChild;if(txt&&txt.nodeType===3)txt.textContent='\u2190\u2002'+v[0];else bk.append('\u2190\u2002'+v[0]);
   bk.setAttribute('aria-label','Zurück zu '+v[0]);$('topic').style.setProperty('--chc',v[1]);}

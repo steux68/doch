@@ -14,7 +14,7 @@ body:has(footer.copy.ch) #toTop{display:none!important}
 .qt .pic{width:92px!important;height:92px!important;border:0!important;align-self:start!important}
 .qt .qb{padding:8px 8px 8px 0}
 .tests{border:0!important;background:var(--df) left top/100% 1px no-repeat,var(--dfv) left top/1px 100% no-repeat!important}
-.tests .tst{border:0!important;background:var(--df) left bottom/100% 1px no-repeat,var(--dfv) right top/1px 100% no-repeat,#f6f6f6!important}
+.tests .tst{border:0!important;background:var(--df) left bottom/100% 1px no-repeat,var(--dfv) right top/1px 100% no-repeat,#f4f4f2!important}
 .tests .tst[data-l="mix"],.tests .tst:active{background:var(--df) left bottom/100% 1px no-repeat,var(--dfv) right top/1px 100% no-repeat,#cdff3e!important}
 
 /* flush-text */

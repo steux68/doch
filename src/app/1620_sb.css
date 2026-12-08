@@ -4,13 +4,13 @@
 .sbq{display:flex;flex-direction:column;gap:12px;padding:10px 0 0;text-align:center}
 .sbtag{display:flex;justify-content:center;align-items:baseline;gap:10px;font-size:12px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:#e30613;font-weight:700}
 .sbtag i{font-style:normal;color:#6e6e6a;font-weight:400;letter-spacing:0;text-transform:none;font-size:13px}
-.app[data-mode="game"] .stage .sben{margin:0!important;padding:18px 14px;background:#f3f3f1;color:#222!important;font-size:20px!important;font-weight:500!important;line-height:1.35!important;text-align:center;text-wrap:balance}
+.app[data-mode="game"] .stage .sben{margin:0!important;padding:18px 14px;background:#f4f4f2;color:#222!important;font-size:20px!important;font-weight:500!important;line-height:1.35!important;text-align:center;text-wrap:balance}
 .app[data-mode="game"] .stage .sbq .answer{display:flex;gap:8px;height:44px;margin:0}
 .app[data-mode="game"] .stage .sbq .answer input{flex:1;min-width:0;height:44px;box-sizing:border-box;font-size:16px;padding:0 12px;text-align:left}
 .app[data-mode="game"] .stage .sbq .answer .mic{flex:none;width:44px;height:44px;border-radius:0;display:grid;place-items:center;background:#fbe3e1!important;box-shadow:none}
 .app[data-mode="game"] .stage .sbq .answer .mic svg{width:22px;height:22px}
-.app[data-mode="game"] .stage .sbq .tip{margin:0;min-height:18px;font-size:13px;color:#666;text-align:left}
+.app[data-mode="game"] .stage .sbq .tip{margin:0;min-height:18px;font-size:13px;color:#6e6e6a;text-align:left}
 .app[data-mode="game"] .stage .sbq .tip b{color:#222}
-.app[data-mode="game"] #panel .sbnote{font-size:14px;line-height:1.4;color:#666;margin:0;text-align:left}
+.app[data-mode="game"] #panel .sbnote{font-size:14px;line-height:1.4;color:#6e6e6a;margin:0;text-align:left}
 .app[data-mode="game"] .stage .sbq #res{text-align:left}
 .app[data-mode="game"] .stage .sbq .mine{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin:4px 0 12px}

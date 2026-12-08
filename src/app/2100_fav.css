@@ -1,8 +1,8 @@
-.fvh{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:-6px -4px;cursor:pointer;color:#777;-webkit-tap-highlight-color:transparent;flex:none}
+.fvh{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:-6px -4px;cursor:pointer;color:#6e6e6a;-webkit-tap-highlight-color:transparent;flex:none}
 .fvh svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
 .fvh[aria-pressed="true"]{color:#e30613}.fvh[aria-pressed="true"] svg{fill:currentColor}
 .fvw{position:relative;min-width:0}.fvw>a.qt~.fvh{position:absolute;right:2px;top:2px;margin:0;z-index:2}
 #favL .rows>div>span:last-child{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-#favL .fvn{color:#777;font-size:14px}
+#favL .fvn{color:#6e6e6a;font-size:14px}
 #favL .rows>div{grid-template-columns:minmax(0,1fr)!important}#favL .rows>div>span:first-child{font-weight:700}#favL .rows>div>span+span{background:none!important;padding-top:0}
 .gwgrid .fvw{display:grid}.fvw>.gwz~.fvh{position:absolute;right:2px;bottom:2px;margin:0;width:30px;height:30px}.fvw>.gwz~.fvh svg{width:17px;height:17px}

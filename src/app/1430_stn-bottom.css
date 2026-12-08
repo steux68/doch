@@ -25,4 +25,4 @@ html[data-dmode="s"] #hscroll[data-n="0"]>#stnT{overflow-y:auto;overflow-x:hidde
 #stnT .pic{width:132px;height:132px;flex:none;margin-bottom:8px;display:grid;place-items:center;font-size:16px;font-weight:700;position:relative;background:var(--pale);overflow:hidden}
 #stnT .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;filter:grayscale(1)}#stnT .pic.has img{opacity:1}#stnT .pic.has i{visibility:hidden}#stnT .pic i{font-style:normal}
 #stnT q{font-size:19px;line-height:1.4;color:#1a1a1a;quotes:"„" "“"}
-#stnT b{font-size:16px}#stnT small{font-size:12px;color:#666;letter-spacing:0}
+#stnT b{font-size:16px}#stnT small{font-size:12px;color:#6e6e6a;letter-spacing:0}

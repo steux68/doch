@@ -13,10 +13,10 @@ html.tabs.zit #hscroll>*,html.tabs.zit #hscroll>#p-title,html.tabs.zit #hscroll>
 html.tabs.zit #hscroll>#p-quotes#p-quotes,html.tabs.zit #hscroll>.secH.zq{display:block!important}
 html.tabs.zit #hscroll::after{display:none}
 /* Seitentitel wie PASSAGE */
-html.tabs .secH{--bh:34px;--b:#a8a8a4;font:600 calc(var(--bh)*1.4286)/calc(var(--bh) - 2px) DdBand,Carlito,sans-serif;color:#fff;background:var(--b);letter-spacing:.02em;text-transform:uppercase;margin:calc(var(--bh)*2) 0 var(--bh);padding:0;height:calc(var(--bh) - 1.2px);overflow:visible;white-space:nowrap;border:0;box-sizing:border-box}
+html.tabs .secH{--bh:34px;--b:#9a9a96;font:600 calc(var(--bh)*1.4286)/calc(var(--bh) - 2px) DdBand,Carlito,sans-serif;color:#fff;background:var(--b);letter-spacing:.02em;text-transform:uppercase;margin:calc(var(--bh)*2) 0 var(--bh);padding:0;height:calc(var(--bh) - 1.2px);overflow:visible;white-space:nowrap;border:0;box-sizing:border-box}
 html.tabs .secH .u{position:relative}html.tabs .secH .u::before,html.tabs .secH .u::after{content:"";position:absolute;top:calc(var(--dy,0px) - .25em);width:.13em;height:.13em;border-radius:50%;background:var(--b)}html.tabs .secH .u::before{left:calc(33% - .065em)}html.tabs .secH .u::after{left:calc(67% - .065em)}
 html.tabs .secH>span{display:inline-block;transform-origin:0 0}
-html.tabs .secH[data-k=g]{--b:#9fc3ee}html.tabs .secH[data-k=t]{--b:#f0d54f}html.tabs .secH[data-k=w]{--b:#8fcfb4}html.tabs .secH[data-k=z]{--b:#bba9e0}html.tabs .secH[data-k=h]{--b:#a8a8a4}html.tabs .secH[data-k=q]{--b:#f0d54f}
+html.tabs .secH[data-k=g]{--b:#9fc3ee}html.tabs .secH[data-k=t]{--b:#f0d54f}html.tabs .secH[data-k=w]{--b:#8fcfb4}html.tabs .secH[data-k=z]{--b:#bba9e0}html.tabs .secH[data-k=h]{--b:#9a9a96}html.tabs .secH[data-k=q]{--b:#f0d54f}
 html.tabs .secH:first-child{margin-top:10px}
 /* Leiste */
 .tabA{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:calc(min(100%,484px) - 14px);height:64px;z-index:60;box-sizing:content-box;
@@ -25,14 +25,14 @@ html.tabs .secH:first-child{margin-top:10px}
 .tabA button{all:unset;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-bottom:6px;
  font:500 12px/1 Carlito,Lato,sans-serif;color:#3a3c37;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1px solid rgba(0,0,0,.08)}
 .tabA button:focus-visible{outline:2px solid #1a1a1a;outline-offset:-2px}
-.tabA svg{width:22px;height:22px;fill:none;stroke:#2a2b27;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabA svg{width:22px;height:22px;fill:none;stroke:#1a1a1a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabA button[data-k=g]{--c:#cfe2f9;--d:#9fc3ee}
 .tabA button[data-k=t]{--c:#f2e2b0;--d:#f0d54f}
 .tabA button[data-k=w]{--c:#bfe3d4;--d:#8fcfb4}
 .tabA button[data-k=z]{--c:#ddd3ef;--d:#bba9e0}
-.tabA button[data-k=h]{--c:#fff;--d:#d4d4d0;border-color:#d4d4d0}
+.tabA button[data-k=h]{--c:#fff;--d:#d6d6d2;border-color:#d6d6d2}
 .tabA button{background:var(--c);background:color-mix(in srgb,var(--c) 72%,#fff)}
-.tabA button[aria-current=page]{background:var(--d);background:color-mix(in srgb,var(--d) 80%,#fff);font-weight:700;color:#111}
+.tabA button[aria-current=page]{background:var(--d);background:color-mix(in srgb,var(--d) 80%,#fff);font-weight:700;color:#1a1a1a}
 .tabA button[aria-current=page]::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:#1a1a1a}
 @media (prefers-reduced-motion:reduce){#hscroll{scroll-behavior:auto!important}}
 /* Listen (Redewendungen, Zitate) hatten im Staunen-Modus einen eigenen Scrollbereich: hier frei untereinander */
@@ -43,7 +43,7 @@ html.tabs.zit #hscroll>#stnT#stnT{display:flex!important;align-items:center;just
 /* Redewendungen gekürzt: Zeile „mehr Redewendungen“ wie bei den anderen „mehr“-Zeilen */
 #p-rede .rwcut{display:none!important}
 html body #p-rede .mrow.rwmehr.rwmehr{margin:6px 0 0!important;background:var(--df) left top/100% 1px no-repeat,var(--df) left bottom/100% 1px no-repeat,#fff!important}
-#p-rede .rwmehr small{display:inline!important;margin:0 0 0 8px;line-height:20px;font-size:12px;color:var(--muted,#777)}
+#p-rede .rwmehr small{display:inline!important;margin:0 0 0 8px;line-height:20px;font-size:12px;color:var(--muted,#6e6e6a)}
 #p-rede .rwmehr.auf .pl{transform:rotate(180deg)}
 #p-rede .rwmehr.auf .pl .r1,#p-rede .rwmehr.auf .pl .r2{display:none}
 /* Grammatikwörter: nur das Schachbrett; die Karten öffnen im Pop-up */
@@ -51,13 +51,13 @@ html.tabs #p-gram>:not(.gwgrid){display:none!important}
 html.tabs #p-gram{padding:0!important;background:none!important}
 .gwgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #d6d6d2;margin:2px 0 8px}
 .gwgrid .gwz{all:unset;font-family:Carlito,Lato,sans-serif;letter-spacing:0;text-transform:none;box-sizing:border-box;position:relative;display:block;min-height:58px;padding:8px 30px 9px 11px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
-.gwgrid>:nth-child(4n+1) .gwz,.gwgrid>.gwz:nth-child(4n+1),.gwgrid>:nth-child(4n+4) .gwz,.gwgrid>.gwz:nth-child(4n+4){background:#f1f1ee}
+.gwgrid>:nth-child(4n+1) .gwz,.gwgrid>.gwz:nth-child(4n+1),.gwgrid>:nth-child(4n+4) .gwz,.gwgrid>.gwz:nth-child(4n+4){background:#f4f4f2}
 .gwgrid>:nth-child(4n+2) .gwz,.gwgrid>.gwz:nth-child(4n+2),.gwgrid>:nth-child(4n+3) .gwz,.gwgrid>.gwz:nth-child(4n+3){background:#fff}
 .gwgrid .gwz:focus-visible{outline:2px solid #1a1a1a;outline-offset:-2px}
 .gwgrid .gwz b,.gwgrid .gwz small{letter-spacing:0!important;text-transform:none!important}
 .gwgrid .gwz b{display:block;font-size:16px;font-weight:700;color:#1a1a1a;overflow-wrap:anywhere;hyphens:auto}
-.gwgrid .gwz b .art{font-weight:400;color:#888}
-.gwgrid .gwz small{display:block;font-size:12px;line-height:1.25;color:#666;margin-top:2px}
+.gwgrid .gwz b .art{font-weight:400;color:#9a9a96}
+.gwgrid .gwz small{display:block;font-size:12px;line-height:1.25;color:#6e6e6a;margin-top:2px}
 .gwgrid .gwz i{position:absolute;right:6px;top:8px;font:700 11px/1 Carlito,Lato,sans-serif;font-style:normal;color:#555;background:#e4e4e0;padding:2px 4px}
 .gwgrid .gwf{position:absolute;left:0;top:0;bottom:0;width:4px}
 .gwgrid .gwz:active{background:#e8f0d0}

@@ -1,5 +1,5 @@
 /* the usual periods of German, as coloured bands on the strip (name + colour, so colour is never the only cue) */
-const ERAS=[[-200,700,"Germanisch","#ececea","#6b6b66"],[700,1050,"Althochdeutsch","#e3efb4","#6f8a1a"],[1050,1350,"Mittelhochdeutsch","#f5efcf","#9a7d0a"],[1350,1650,"Frühneuhochdeutsch","#f4dcd8","#a3241c"],[1650,2040,"Neuhochdeutsch","#d3def0","#1d4f9e"]];
+const ERAS=[[-200,700,"Germanisch","#ebebeb","#6e6e6a"],[700,1050,"Althochdeutsch","#e3efb4","#6f8a1a"],[1050,1350,"Mittelhochdeutsch","#f5efcf","#9a7d0a"],[1350,1650,"Frühneuhochdeutsch","#f4dcd8","#a3241c"],[1650,2040,"Neuhochdeutsch","#d3def0","#1d4f9e"]];
 const eraOf=y=>ERAS.find(e=>y>=e[0]&&y<e[1])||ERAS[4];
 const tlCol=e=>e.h?"#3a3c37":eraOf(e.y)[4];
 /* geometry (Steuart, 30 Oct): as tall as the phone allows, two rows above and two below; the pictures as big as fit; entries spaced so no line crosses a card */

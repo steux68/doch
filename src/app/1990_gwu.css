@@ -6,7 +6,7 @@ html[data-dmode="s"] #hscroll[data-sec="gram"] #p-gram,html[data-dmode="s"] #hsc
 #p-gram .gwu .r{background:#f4f4f2;padding:6px 8px 8px;margin-top:4px}
 #p-gram .gwu .r>i{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:5px;line-height:1.2}
 #p-gram .gwu .r>span{display:flex;gap:2px}
-#p-gram .gwu button{flex:1 1 0;min-width:0;height:34px;padding:0 2px;border:0;border-radius:0;font:inherit;font-size:13px;color:#2c2c2a;background:var(--cc,#bfe4d6);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent}
+#p-gram .gwu button{flex:1 1 0;min-width:0;height:34px;padding:0 2px;border:0;border-radius:0;font:inherit;font-size:13px;color:#1a1a1a;background:var(--cc,#bfe4d6);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent}
 #p-gram .gwu button:active{outline:2px solid #1a1a1a;outline-offset:-2px}
 #p-gram .fwc.flash{animation:gwuF 1.2s ease-out}
 @keyframes gwuF{0%{box-shadow:0 0 0 3px #cdff3e}100%{box-shadow:0 0 0 3px transparent}}

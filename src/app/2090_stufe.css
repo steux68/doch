@@ -1,3 +1,3 @@
 .tt .lvs{display:flex;gap:3px;flex-wrap:wrap;margin-top:2px}
 .tt .lvs i{font:600 11px/1 Lato,system-ui,sans-serif;font-style:normal;padding:3px 5px;border:1px solid #b8b8b8;color:#555;background:#fff;letter-spacing:.02em}
-.tt .lvs i.ok{background:#cdf93b;border-color:#222;color:#111}
+.tt .lvs i.ok{background:#cdf93b;border-color:#222;color:#1a1a1a}

@@ -1,7 +1,7 @@
 
 .endblk{padding:20px 0 56px}
 .endblk .ucr{margin:0 0 12px}
-.endblk .endinfo{display:block;width:100%;height:25px;margin:0 0 12px;padding:0;border:0;background:#f2f2f2;color:#222;font:inherit;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;text-align:left;position:relative}
+.endblk .endinfo{display:block;width:100%;height:25px;margin:0 0 12px;padding:0;border:0;background:#f4f4f2;color:#222;font:inherit;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;text-align:left;position:relative}
 .endblk .endinfo::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left top/100% 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat}
 .endblk.enter{padding:8px 0 24px}
 #home{position:relative}
@@ -10,5 +10,5 @@
 #implink{border:0;background:none;padding:0;font:inherit;font-size:10px;line-height:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--red,#e30613);cursor:pointer;position:relative}
 #implink::before{content:"";position:absolute;left:-12px;right:-6px;top:-8px;bottom:-8px}
 .enterrow{display:flex;justify-content:space-between;align-items:center;width:100%;height:34px;padding:0;border:0;background:none;font:inherit;font-size:14px;text-transform:uppercase;letter-spacing:1.4px;color:#222;position:relative;text-align:left}
-.enterrow small{font-size:10px;letter-spacing:.5px;color:#777}
+.enterrow small{font-size:10px;letter-spacing:.5px;color:#6e6e6a}
 .enterrow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px)}

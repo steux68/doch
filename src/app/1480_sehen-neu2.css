@@ -24,7 +24,7 @@
 .sn .snans .disp{flex:1;min-width:0;overflow:hidden}
 .snt{--cs:38px;grid-template-columns:36px repeat(4,var(--cs));grid-template-rows:18px repeat(4,var(--cs))}
 .snt .tn{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--red);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.snt .tn.on{color:#111}
+.snt .tn.on{color:#1a1a1a}
 .snt .tq{font-size:16px}
 .snt .tq.grp,.snt .tq.sel{background:var(--cc,#e4f7a0)}
 .snt .tq.grp .tz,.snt .tq.sel .tz{font-weight:700}
@@ -38,7 +38,7 @@
 .zall{margin:0 0 8px;background:var(--dfv) left top/1px 100% no-repeat}
 .zall .zr{display:flex;align-items:center;gap:8px;min-height:30px;padding:0 8px;cursor:pointer;background-image:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px);background-position:left bottom;background-size:100% 1px;background-repeat:no-repeat}
 .zall .zl{flex:0 0 118px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#555}
-.zall .zf{font-size:16px;color:#222}.zall .zr.on .zl{color:#111;font-weight:700}.zall .zr.on .zf{font-weight:700}
+.zall .zf{font-size:16px;color:#222}.zall .zr.on .zl{color:#1a1a1a;font-weight:700}.zall .zr.on .zf{font-weight:700}
 mark.a{background:var(--makk);color:var(--ink);border-bottom:0;padding:0 3px}mark.d{background:var(--mdat);color:var(--ink);border-bottom:0;padding:0 3px}
 .trio .nom{background:var(--mnom)}.trio .akk{background:var(--makk);box-shadow:none;color:var(--akkt)}.trio .dat{background:var(--mdat);box-shadow:none;color:var(--datt)}
 /* [tabs-lime] aktiver Reiter immer Lime, wie Zeiten/Fälle */
@@ -49,7 +49,7 @@ mark.a{background:var(--makk);color:var(--ink);border-bottom:0;padding:0 3px}mar
 .rgc .svb{cursor:pointer;font-family:inherit}
 .rgc .snhw{position:relative}
 .rgc .rgsn{white-space:nowrap;overflow:hidden;color:#1a1a1a}
-.rgc button.svb{font-size:10px;letter-spacing:.06em;color:#2c2c2a;font-family:inherit}
+.rgc button.svb{font-size:10px;letter-spacing:.06em;color:#1a1a1a;font-family:inherit}
 .rgc .rgsn.wr{white-space:normal}
 .rgc .rgsn .t{color:#1a1a1a}
 .rgc .rgsn span{padding:0 3px;margin:0 -1px}.rgc .rgsn span.p{padding:0;margin:0}
@@ -58,7 +58,7 @@ mark.a{background:var(--makk);color:var(--ink);border-bottom:0;padding:0 3px}mar
 .rgc .rgsn .n0,.rgc .rgsn .n1,.rgc .rgsn .n2,.rgc .rgsn .n3{font-weight:700}
 .rgc .rgh{padding:8px 8px 0}
 .rgc .rgi>div{padding:8px 8px}
-.rgc .rgi>div.on{background-color:#f4f4f1}
+.rgc .rgi>div.on{background-color:#f4f4f2}
 .rgc .svln{z-index:2}
 /* [sehen-raten] */
 .sn .snhw .g.bk{background:none!important;border-bottom:1px solid #222;padding:0 22px!important}
@@ -66,10 +66,10 @@ mark.a{background:var(--makk);color:var(--ink);border-bottom:0;padding:0 3px}mar
 .sn .snant{display:block;padding:8px 8px 0}
 .sv>.sn>.snant{padding:8px 8px 5px}
 .snt{margin:2px 0 8px}
-.sn .snrat.on{background-color:transparent;font-weight:700;color:#111}
+.sn .snrat.on{background-color:transparent;font-weight:700;color:#1a1a1a}
 /* [linien-voll] */
-.seg button:not([aria-pressed="true"]){background:var(--df) left top/100% 1px no-repeat,var(--df) left bottom/100% 1px no-repeat,repeating-linear-gradient(to bottom,#b8b8b8 0 1px,transparent 1px 3px) left top/1px 100% no-repeat,#f2f2f2}
-.seg button:first-child:not([aria-pressed="true"]){background:var(--df) left top/100% 1px no-repeat,var(--df) left bottom/100% 1px no-repeat,#f2f2f2}
+.seg button:not([aria-pressed="true"]){background:var(--df) left top/100% 1px no-repeat,var(--df) left bottom/100% 1px no-repeat,repeating-linear-gradient(to bottom,#b8b8b8 0 1px,transparent 1px 3px) left top/1px 100% no-repeat,#f4f4f2}
+.seg button:first-child:not([aria-pressed="true"]){background:var(--df) left top/100% 1px no-repeat,var(--df) left bottom/100% 1px no-repeat,#f4f4f2}
 .seg button:active:not([aria-pressed="true"]){background:var(--hl),var(--lime)}
 .rgc .snctl{background:var(--df) left top/100% 1px no-repeat,var(--dfv) left top/1px 100% no-repeat}
 #gqpop:has(#stage .rgc) #panel{display:none}
