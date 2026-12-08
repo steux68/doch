@@ -9,7 +9,7 @@
  document.body.appendChild(pop);$('bzPb').appendChild(P);
  /* Steine direkt unter die Felder, Rückmeldung danach */
  const vor=(tray,ziel)=>{const t=$(tray),z=$(ziel);if(!t||!z)return;const lb=t.previousElementSibling;if(lb&&lb.classList.contains('bzl'))z.before(lb);z.before(t);};
- vor('bzT','bzM');vor('fzT','fzM');vor('zzTr','zzMsg');
+ vor('bzT','bzM');vor('zzTr','zzMsg');
  /* Karte im festen 2×2-Raster bei Zeiten / Fälle / Artikel (Steuart 08.12.: kein Wischen mehr, alle Karten gleich groß) */
  const sehb=$('sehb'),art=$('goArtH');
  if(sehb){const k=document.createElement('div');k.className='sehk bzk0';k.id='bzTile';k.setAttribute('role','button');k.tabIndex=0;

@@ -5,7 +5,7 @@
  const P=document.getElementById('p-bau'),sw=P&&P.querySelector('.bzmod');if(!P||!sw||document.getElementById('bzZeit'))return;
  const $=id=>document.getElementById(id);
  const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const ZB=document.createElement('button');ZB.type='button';ZB.setAttribute('role','tab');ZB.dataset.m='z';ZB.textContent='Zeiten';sw.appendChild(ZB);
+ const ZB=document.createElement('button');ZB.type='button';ZB.className='svb svo fr';ZB.setAttribute('role','tab');sw.style.setProperty('--n',3);ZB.dataset.m='z';ZB.textContent='Zeiten';sw.appendChild(ZB);
  const Z=document.createElement('div');Z.id='bzZeit';Z.dataset.mod='z';Z.hidden=true;P.querySelector('[data-mod="f"]').after(Z);
  let st=(typeof store!=='undefined'&&store)||{};
  const AUX={ich:{h:['habe','hatte'],s:['bin','war'],w:'werde'},du:{h:['hast','hattest'],s:['bist','warst'],w:'wirst'},er:{h:['hat','hatte'],s:['ist','war'],w:'wird'},sie:{h:['hat','hatte'],s:['ist','war'],w:'wird'},wir:{h:['haben','hatten'],s:['sind','waren'],w:'werden'}};
