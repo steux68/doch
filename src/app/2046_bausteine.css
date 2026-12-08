@@ -87,3 +87,10 @@
 #p-bau .zzl button.on{border:2px solid #1a1a1a}
 #p-bau .zzln{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#666}
 @media (prefers-reduced-motion:reduce){#p-bau .zzm{transition:none}}
+#p-bau .fzhow{margin:0 0 12px;padding:8px 10px 8px 28px;border:1px dashed #b8b8b8;font-size:14px;line-height:1.4;color:#1a1a1a}
+#p-bau .fzhow li{margin:2px 0}
+#p-bau .fzph{margin:auto;font-size:13px;color:#888}#p-bau .fzb.hot .fzph{color:#1a1a1a;font-weight:700}
+#p-bau #fzT .fzn{background:#fff;outline:2px solid #1a1a1a;outline-offset:-2px}
+#p-bau #fzT .fzn.sel{outline:3px solid #1a1a1a!important;background:#cdff3e}
+#p-bau .bzs.sel{background:#cdff3e!important;color:#1a1a1a!important}
+#p-bau .fzb.fest{cursor:default}

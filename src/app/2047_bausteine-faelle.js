@@ -59,7 +59,8 @@
  const SN={1:'Stufe 1 · Akkusativ: Wen? Was?',2:'Stufe 2 · Dativ: Wem?',3:'Stufe 3 · Wem? und Was? zusammen',4:'Stufe 4 · Präpositionen: mit, bei, für, ohne',5:'Stufe 5 · Wo? oder Wohin?',6:'Stufe 6 · Genitiv: wegen, trotz, statt',7:'Stufe 7 · Pronomen: mir, dich, ihm …'};
  const OK={4:'Richtig! Hier bestimmt die Präposition den Fall.',5:'Richtig! Gleiche Präposition – Wo? → Dativ, Wohin? → Akkusativ.',6:'Richtig! Diese Präpositionen verlangen den Genitiv.',7:'Richtig! Auch Pronomen ändern ihre Form mit dem Fall.'};
  let ri=Math.min(R.length-1,Math.max(0,+(st.bau&&st.bau.f)||0)),pos,art,sel,ERR,AERR,done,SL;
- FA.innerHTML='<div class="bzk"><span class="bzst" id="fzSt"></span><span class="bzn" id="fzN"></span></div>'+
+ FA.innerHTML='<ol class="fzhow"><li>Das <b>Verb</b> hat Rollen: Wer? Wen? Wem? …</li><li>Tippe ein <b>Nomen</b> an, dann die Rolle, in die es gehört – oder zieh es hinein.</li><li>Wähle den <b>Artikel</b>. Die Rolle bestimmt den Fall, der Fall den Artikel.</li></ol>'+
+  '<div class="bzk"><span class="bzst" id="fzSt"></span><span class="bzn" id="fzN"></span></div>'+
   '<div class="bzl">Das Verb und seine Rollen</div><div class="fzv" id="fzV"></div><div id="fzS"></div>'+
   '<p class="bzm" id="fzM" aria-live="polite"></p>'+
   '<div class="bzl">Nomen</div><div class="bzt" id="fzT"></div>'+
@@ -132,10 +133,11 @@
   const S=$('fzS');S.innerHTML='';
   SL.forEach(s=>{const row=document.createElement('div');row.className='fzs';
    row.innerHTML='<span class="fzq '+s.c+'"><span>'+(s.p?'<b>'+E(s.p)+'</b> · ':'')+E(s.q)+' · '+CN[s.c]+'</span></span>';
-   const box=document.createElement('div');box.className='fzb'+(sel!==null?' hot':'');box.dataset.id=s.id;
+   const box=document.createElement('div');const fest=s.id==='nom'&&r().fix;box.className='fzb'+(sel!==null&&!fest?' hot':'')+(fest?' fest':'');box.dataset.id=s.id;
    box.onclick=()=>{if(sel!==null)put(s.id);};
    if(sel!==null){box.setAttribute('role','button');box.tabIndex=0;box.setAttribute('aria-label','Hierhin: '+s.q);box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();put(s.id);}};}
    if(s.id==='nom'&&r().fix){const f=document.createElement('span');f.className='bzs nom fzfix';f.textContent=r().fix;box.appendChild(f);}
+   if(!inSlot(s.id).length&&!(s.id==='nom'&&r().fix)){const ph=document.createElement('span');ph.className='fzph';ph.textContent=sel!==null?'hier antippen':'hierhin legen';box.appendChild(ph);}
    inSlot(s.id).forEach(k=>{const w=document.createElement('div');w.className='fzw';w.appendChild(nounEl(k,true));
     const ch=document.createElement('div');ch.className='fzch'+(isPro(k)?' kurz':'');
     (isPro(k)?PCH[r().n[k][0]]:CH).forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.className=(art[k]===a?'on':'')+(art[k]===a&&AERR[k]?' err':'');
