@@ -1,0 +1,24 @@
+/* 08.12.2026 STANDARD (Grafik-Audit): einzige Stelle fuer Grundwerte. Neue Regeln benutzen diese Variablen; alte werden nach und nach darauf umgestellt. */
+:root{
+ /* Abstaende: 0 klebt · 4 im Stein · 8 zwischen Steinen/Zeilen · 12 Innenrand Karte · 18 Seitenrand · 24 zwischen Abschnitten */
+ --s4:4px;--s8:8px;--s12:12px;--s18:18px;--s24:24px;
+ /* Linien: L1 Geruest gestrichelt · L2 Trennung gepunktet · L4 aktiv unten */
+ --l-farbe:#b8b8b8;
+ --l1:repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px);
+ --l2:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px);
+ --l2v:repeating-linear-gradient(to bottom,#b8b8b8 0 1px,transparent 1px 3px);
+ --l4:inset 0 -2px 0 #1a1a1a;
+ /* Flaechen & Text */
+ --band:#e9e9e6;--flaeche:#f4f4f2;--weiss:#fff;
+ --t1:#1a1a1a;--t2:#555;--t3:#888;
+ /* Rollen */
+ --neon:#cdff3e;--rot:#e30613;--ok:#1e7d34;--ok-bg:#e8f3ea;--falsch-bg:#fbe3e1;
+ /* Faelle · Zeiten · Artikel */
+ --f-nom:#ededeb;--f-akk:#f0be83;--f-dat:#c3ccfc;--f-gen:#a98ae0;
+ --z-verg:#e6dccb;--z-jetzt:#e4f7a0;--z-zuk:#a9d3f0;
+ --a-der:#a9d3f0;--a-die:#f4b6c0;--a-das:#e4f7a0;
+ /* Kapitel */
+ --k-gramm:#cfe2f9;--k-tests:#f2e2b0;--k-woerter:#bfe3d4;--k-gesch:#ddd3ef;--k-hilf:#fff;
+ /* Schrift: Kapitel 35 · Satz 22 · Titel 16 · Text 16/14 · Klein 12 · Etikett 11 */
+ --fs-satz:22px;--fs-titel:16px;--fs-text:14px;--fs-klein:12px;--fs-etikett:11px;
+}

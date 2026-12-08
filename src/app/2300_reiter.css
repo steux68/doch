@@ -1,0 +1,10 @@
+/* 08.12.2026 Audit #9: ein Reiter fuer alle Arbeitsseiten - wie bei den Themen (32 px hoch, 14 px, grau, aktiv Neon + Linie unten, 2 px Abstand) */
+.svg.svtg{gap:2px}
+.svg.svtg>.svb.svo{height:32px!important;font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1!important;letter-spacing:0!important;text-transform:none!important;background:var(--bg-reiter,#ebebeb)!important;color:#222!important;box-shadow:none!important}
+.svg.svtg>.svb.svo::before,.svg.svtg>.svb.svo::after{display:none!important}
+.svg.svtg>.svb.svo.on{background:#cdff3e!important;font-weight:700!important;box-shadow:inset 0 -2px 0 #1a1a1a!important}
+#sv>.svtg{top:-44px}
+#sv:has(>.svtg){margin-top:52px}
+html .app[data-topic="art"] #seg{gap:2px!important}
+html .app[data-topic="art"] #seg button{background:#ebebeb!important;font-size:14px!important;font-weight:400;letter-spacing:0!important;text-transform:none!important;color:#222;box-shadow:none!important}
+html .app[data-topic="art"] #seg button[aria-pressed="true"]{background:#cdff3e!important;font-weight:700;box-shadow:inset 0 -2px 0 #1a1a1a!important}

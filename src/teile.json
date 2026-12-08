@@ -12,6 +12,10 @@
   "datei": "0020_basis.css"
  },
  {
+  "tag": "<style id=\"standard\">",
+  "datei": "0025_standard.css"
+ },
+ {
   "datei": "0030_kopf-links.html"
  },
  {
@@ -927,6 +931,10 @@
   "tag": "<style id=\"artikel-sehen-css\">",
   "datei": "2250_artikel-sehen.css",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"reiter\">",
+  "datei": "2300_reiter.css"
  },
  {
   "tag": "<script id=\"artikel-sehen-js\">",
