@@ -221,7 +221,8 @@
    "0720_app2-eras.js",
    "0725_bildnachweis.js",
    "0730_app2-dedupline.js",
-   "0740_app2-verbmsg.js"
+   "0740_app2-verbmsg.js",
+   "0745_hoeren.js"
   ],
   "danach": "\n"
  },
