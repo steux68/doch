@@ -128,7 +128,7 @@ function mcRender(){if(!MC||MC.t!==T)mcStart(T);clearTimeout(MC.tm);$("stage").c
   if(typed){const a=$("ans");$("chk").onclick=mcTyped;a.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();MC.done?mcNext():mcTyped();}};
     document.querySelectorAll(".uml button").forEach(b=>b.onclick=()=>{if(a.disabled)return;const p=a.selectionStart??a.value.length;a.value=a.value.slice(0,p)+b.dataset.c+a.value.slice(a.selectionEnd??p);a.focus();a.setSelectionRange(p+1,p+1);});
     setTimeout(()=>a.focus(),60);}
-  const old=MC.i<MC.old;if(old)$("bd").textContent="↻ Wiederholung · "+$("bd").textContent;$("bd").textContent+=" · Frage "+(MC.i+1)+" von "+MC.list.length;
+  const old=MC.i<MC.old;if(old)$("bd").textContent="↻ Wiederholung · "+$("bd").textContent;$("bd").textContent+=" · Frage "+(MC.i+1)+" / "+MC.list.length;
   setBtns("btns1",[btn("bW","Weiter →","",mcNext),btn("bR","Neu starten","",()=>{MC=null;render()})]);
   setBtns("btns2",ERRMODE?[]:[btn("bT",store.typ?"Ergänzen: an":"Ergänzen: aus",store.typ?"on":"",()=>{store.typ=!store.typ;save();MC=null;render();})]);
   if(store.timer&&!typed){const el=$("tbi");el.style.width="100%";setTimeout(()=>{el.style.transition="width 15s linear";el.style.width="0%";},30);MC.tm=setTimeout(()=>mcAnswer(-1),15000);}}

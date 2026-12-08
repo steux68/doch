@@ -937,6 +937,10 @@
   "datei": "2300_reiter.css"
  },
  {
+  "tag": "<style id=\"spiel-einheit\">",
+  "datei": "2310_spiel-einheit.css"
+ },
+ {
   "tag": "<script id=\"artikel-sehen-js\">",
   "datei": "2250_artikel-sehen.js",
   "danach": "\n"
