@@ -39,3 +39,5 @@
 #p-bau .bzs{touch-action:none;-webkit-user-select:none;user-select:none}
 #p-bau .bzf.ueber,#bzT.ueber{border-style:solid!important;border-color:#1a1a1a!important}#p-bau .bzf.k.ueber{border-color:#e30613!important}
 .bzs.zug{opacity:.92;outline:3px solid #1a1a1a!important;outline-offset:-3px}
+#p-bau .bzta{display:block;font-size:11px;line-height:1;color:#666;font-weight:400;margin:-1px 0 3px}
+#p-bau .bztk{margin:6px 0 0;font-size:12px;color:#666;line-height:1.4}#p-bau .bztk b{color:#1a1a1a}#p-bau .bztk[hidden]{display:none}

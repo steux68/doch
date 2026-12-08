@@ -7244,6 +7244,8 @@ html .sehg{gap:4px!important;column-gap:4px!important}
 #p-bau .bzs{touch-action:none;-webkit-user-select:none;user-select:none}
 #p-bau .bzf.ueber,#bzT.ueber{border-style:solid!important;border-color:#1a1a1a!important}#p-bau .bzf.k.ueber{border-color:#e30613!important}
 .bzs.zug{opacity:.92;outline:3px solid #1a1a1a!important;outline-offset:-3px}
+#p-bau .bzta{display:block;font-size:11px;line-height:1;color:#666;font-weight:400;margin:-1px 0 3px}
+#p-bau .bztk{margin:6px 0 0;font-size:12px;color:#666;line-height:1.4}#p-bau .bztk b{color:#1a1a1a}#p-bau .bztk[hidden]{display:none}
 </style>
 <script id="bausteine-js">/* 08.12. Bausteine: Sätze aus farbigen Steinen bauen (Modul Satzbau). Bildsprache: claude/bildsprache-bausteine.md
    Steht vor 2060_tabs.js, damit der Abschnitt p-bau in die Reihenfolge der Seiten einsortiert wird (unter Grammatik). */
@@ -7251,21 +7253,26 @@ html .sehg{gap:4px!important;column-gap:4px!important}
  const SC=document.getElementById('hscroll');if(!SC||document.getElementById('p-bau'))return;
  const P=document.createElement('section');P.className='hp bz';P.id='p-bau';SC.appendChild(P);
  /* k: nom akk dat ang (Angabe) v1 (gebeugtes Verb) v2 (zweiter Verbteil) · n = Reihenfolge im Nebensatz/Mittelfeld · zus: Verbteil wird im Nebensatz angehängt (an+rufe) */
+ const TK={te:'Te',ka:'Ka',mo:'Mo',lo:'Lo'},TO={te:0,ka:1,mo:2,lo:3};
  const W={nom:'Wer?',akk:'Was?',akkp:'Wen?',dat:'Wem?'};
  const L=[
-  {s:1,v:'trinken',need:['nom','akk'],st:[['a','morgens','ang'],['b','Kaffee','akk'],['c','trinke','v1'],['d','ich','nom']],n:'dab'},
-  {s:1,v:'spielen',need:['nom'],st:[['a','im Garten','ang'],['b','spielen','v1'],['c','die Kinder','nom']],n:'ca'},
-  {s:1,v:'lesen',need:['nom','akk'],st:[['a','die Zeitung','akk'],['b','am Abend','ang'],['c','liest','v1'],['d','mein Vater','nom']],n:'dba'},
-  {s:2,v:'schicken',need:['nom','dat','akk'],st:[['c','dem Vater','dat'],['a','gestern','ang'],['f','geschickt','v2'],['b','habe','v1'],['e','einen Brief','akk'],['d','ich','nom']],n:'dace'},
-  {s:2,v:'machen',need:['nom','akk'],st:[['a','einen Ausflug','akk'],['b','wollen','v1'],['c','am Wochenende','ang'],['d','machen','v2'],['e','wir','nom']],n:'eca'},
-  {s:2,v:'ankommen',need:['nom'],st:[['a','pünktlich','ang'],['b','ist','v1'],['c','in Wien','ang'],['d','angekommen','v2'],['e','der Zug','nom']],n:'eac'},
-  {s:2,v:'anrufen',need:['nom','akkp'],st:[['a','an','v2',1],['b','morgen','ang'],['c','rufe','v1'],['d','dich','akk'],['e','ich','nom']],n:'edb'},
-  {s:3,v:'zeigen',need:['nom','dat','akk'],st:[['e','das Museum','akk'],['b','zeigt','v1'],['a','morgen','ang'],['c','die Lehrerin','nom'],['d','den Kindern','dat']],n:'cade'},
+  {s:1,v:'trinken',need:['nom','akk'],st:[['a','morgens','ang',0,'te'],['b','Kaffee','akk'],['c','trinke','v1'],['d','ich','nom']],n:'dab'},
+  {s:1,v:'spielen',need:['nom'],st:[['a','im Garten','ang',0,'lo'],['b','spielen','v1'],['c','die Kinder','nom']],n:'ca'},
+  {s:1,v:'lesen',need:['nom','akk'],st:[['a','die Zeitung','akk'],['b','am Abend','ang',0,'te'],['c','liest','v1'],['d','mein Vater','nom']],n:'dba'},
+  {s:2,v:'schicken',need:['nom','dat','akk'],st:[['c','dem Vater','dat'],['a','gestern','ang',0,'te'],['f','geschickt','v2'],['b','habe','v1'],['e','einen Brief','akk'],['d','ich','nom']],n:'dace'},
+  {s:2,v:'machen',need:['nom','akk'],st:[['a','einen Ausflug','akk'],['b','wollen','v1'],['c','am Wochenende','ang',0,'te'],['d','machen','v2'],['e','wir','nom']],n:'eca'},
+  {s:2,v:'ankommen',need:['nom'],st:[['a','pünktlich','ang',0,'mo'],['b','ist','v1'],['c','in Wien','ang',0,'lo'],['d','angekommen','v2'],['e','der Zug','nom']],n:'eac'},
+  {s:2,v:'anrufen',need:['nom','akkp'],st:[['a','an','v2',1],['b','morgen','ang',0,'te'],['c','rufe','v1'],['d','dich','akk'],['e','ich','nom']],n:'edb'},
+  {s:3,v:'zeigen',need:['nom','dat','akk'],st:[['e','das Museum','akk'],['b','zeigt','v1'],['a','morgen','ang',0,'te'],['c','die Lehrerin','nom'],['d','den Kindern','dat']],n:'cade'},
   {s:3,v:'schenken',need:['nom','dat','akk'],st:[['a','ein Buch','akk'],['b','hat','v1'],['c','ihrer Freundin','dat'],['d','geschenkt','v2'],['e','sie','nom']],n:'eca'},
-  {s:3,v:'bringen',need:['nom','dat','akk'],st:[['a','die Rechnung','akk'],['b','gleich','ang'],['c','bringt','v1'],['d','uns','dat'],['e','der Kellner','nom']],n:'edba'},
-  {s:3,v:'helfen',need:['nom','dat'],st:[['a','seiner Nachbarin','dat'],['b','hilft','v1'],['c','jeden Samstag','ang'],['d','mein Bruder','nom']],n:'dca'},
-  {s:3,v:'erklären',need:['nom','dat','akk'],st:[['a','die Regel','akk'],['b','hat','v1'],['c','noch einmal','ang'],['d','erklärt','v2'],['e','uns','dat'],['f','der Lehrer','nom']],n:'feca'}];
- const SN={1:'Stufe 1 · Verb auf Platz 2',2:'Stufe 2 · Die Satzklammer',3:'Stufe 3 · Wem? und Was?'};
+  {s:3,v:'bringen',need:['nom','dat','akk'],st:[['a','die Rechnung','akk'],['b','gleich','ang',0,'te'],['c','bringt','v1'],['d','uns','dat'],['e','der Kellner','nom']],n:'edba'},
+  {s:3,v:'helfen',need:['nom','dat'],st:[['a','seiner Nachbarin','dat'],['b','hilft','v1'],['c','jeden Samstag','ang',0,'te'],['d','mein Bruder','nom']],n:'dca'},
+  {s:3,v:'erklären',need:['nom','dat','akk'],st:[['a','die Regel','akk'],['b','hat','v1'],['c','noch einmal','ang',0,'te'],['d','erklärt','v2'],['e','uns','dat'],['f','der Lehrer','nom']],n:'feca'},
+  {s:4,v:'fahren',need:['nom'],st:[['a','mit dem Zug','ang',0,'mo'],['b','fahre','v1'],['c','nach Berlin','ang',0,'lo'],['d','wegen der Arbeit','ang',0,'ka'],['e','morgen','ang',0,'te'],['f','ich','nom']],n:'fedac'},
+  {s:4,v:'warten',need:['nom'],st:[['a','im Zimmer','ang',0,'lo'],['b','hat','v1'],['c','leise','ang',0,'mo'],['d','gewartet','v2'],['e','aus Angst','ang',0,'ka'],['f','gestern','ang',0,'te'],['g','sie','nom']],n:'gfeca'},
+  {s:4,v:'gehen',need:['nom'],st:[['a','zu Fuß','ang',0,'mo'],['b','sind','v1'],['c','in die Stadt','ang',0,'lo'],['d','trotz des Regens','ang',0,'ka'],['e','gegangen','v2'],['f','am Sonntag','ang',0,'te'],['g','wir','nom']],n:'gfdac'},
+  {s:4,v:'geben',need:['nom','dat','akk'],st:[['a','die Spritze','akk'],['b','hat','v1'],['c','im Wartezimmer','ang',0,'lo'],['d','geduldig','ang',0,'mo'],['e','gegeben','v2'],['f','dem Kind','dat'],['g','gestern','ang',0,'te'],['h','der Arzt','nom']],n:'hfgdca'}];
+ const SN={1:'Stufe 1 · Verb auf Platz 2',2:'Stufe 2 · Die Satzklammer',3:'Stufe 3 · Wem? und Was?',4:'Stufe 4 · TeKaMoLo'};
  const FN={vf:'Vorfeld',v1:'Platz 2',mf:'Mittelfeld',v2:'Ende'};
  const FALL={nom:'Nominativ',akk:'Akkusativ',dat:'Dativ',ang:'Angabe',v1:'Verb',v2:'Verb'};
  let st=(typeof store!=='undefined'&&store)||{};
@@ -7275,6 +7282,7 @@ html .sehg{gap:4px!important;column-gap:4px!important}
   '<div class="bzk"><span class="bzst" id="bzSt"></span><span class="bzn" id="bzN"></span></div>'+
   '<div class="bzl">Das Verb braucht</div><div class="bzv" id="bzV"></div>'+
   '<div class="bzl">Der Satz</div><div class="bzr" id="bzR"></div>'+
+  '<p class="bztk" id="bzTk" hidden>Angaben im Mittelfeld: <b>Te</b> wann → <b>Ka</b> warum → <b>Mo</b> wie → <b>Lo</b> wo</p>'+
   '<p class="bzm" id="bzM" aria-live="polite"></p>'+
   '<div class="bzl">Steine</div><div class="bzt" id="bzT"></div>'+
   '<p class="bzd" id="bzD" hidden></p>'+
@@ -7290,7 +7298,7 @@ html .sehg{gap:4px!important;column-gap:4px!important}
   return !PRO.test(S[m[i]].t)&&m.slice(0,i).every(x=>PRO.test(S[x].t)&&S[x].k!=='ang');}
  function msg(t){$('bzM').textContent=t;}
  function merk(){try{st.bau={i:si};if(typeof save==='function')save();}catch(e){}}
- function load(){S={};L[si].st.forEach(x=>{S[x[0]]={id:x[0],t:x[1],k:x[2],zus:!!x[3]};});F={vf:[],v1:[],mf:[],v2:[]};sel=null;neb=false;fr=false;ERR={};
+ function load(){S={};L[si].st.forEach(x=>{S[x[0]]={id:x[0],t:x[1],k:x[2],zus:!!x[3],a:x[4]||''};});F={vf:[],v1:[],mf:[],v2:[]};sel=null;neb=false;fr=false;ERR={};
   $('bzSt').textContent=SN[L[si].s];$('bzN').textContent='Satz '+(si+1)+' / '+L.length;msg('Tippe einen Stein an, dann ein Feld.');merk();render();}
  function lay(){if(!neb)return F;
   const v1=ids().filter(i=>S[i].k==='v1'),v2=ids().filter(i=>S[i].k==='v2');
@@ -7300,7 +7308,7 @@ html .sehg{gap:4px!important;column-gap:4px!important}
  function hint(s){return s.k==='v1'?'Das gebeugte Verb. Wohin gehört es?':s.k==='v2'?'Der zweite Verbteil. Wohin gehört er?':s.k==='ang'?'Eine Angabe (wann, wo, wie). Sie kann vorne oder in der Mitte stehen.':'Ein Mitspieler des Verbs ('+(s.k==='akk'&&L[si].need.indexOf('akkp')>=0?'Wen?':W[s.k])+'). Wohin?';}
  function stone(id,f){const b=document.createElement('button');b.type='button';b.dataset.id=id;
   if(id==='KJ'){b.className='bzs kj';b.textContent=kj();return b;}
-  const s=S[id];b.className='bzs '+s.k+(sel===id?' sel':'')+(ERR[id]?' err':'');b.textContent=capV(f,s);
+  const s=S[id];b.className='bzs '+s.k+(sel===id?' sel':'')+(ERR[id]?' err':'');b.textContent=capV(f,s);if(s.a)b.innerHTML='<span class="bzta">'+TK[s.a]+'</span>'+E(capV(f,s));
   b.setAttribute('aria-label',b.textContent+', '+FALL[s.k]+(f?', liegt im '+FN[f]:''));
   b.onpointerdown=e=>drag(e,b,id,f);
   b.onclick=e=>{e.stopPropagation();if(neb||Date.now()<noClick)return;
@@ -7346,7 +7354,8 @@ html .sehg{gap:4px!important;column-gap:4px!important}
   if(all()){const e=pruef();
    if(e.length)msg((e.length>1?e.length+' Fehler. ':'Noch ein Fehler. ')+e[0]+' Tippe den markierten Stein an und lege ihn neu.');
    else{const m=F.mf.filter(i=>S[i].k==='dat'||S[i].k==='akk');const pro=m.some(i=>PRO.test(S[i].t));
-    msg((m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig. Üblicher klingt es so: Dativ vor Akkusativ.':(fr?'Richtig – eine Ja/Nein-Frage. Das Verb steht ganz vorne, das Vorfeld bleibt leer.':'Richtig!'))+note+(note||fr?'':' Probier Umstellen, Frage oder Nebensatz.'));}}
+    const tk=F.mf.filter(i=>S[i].a).map(i=>TO[S[i].a]),tkOk=tk.every((v,k)=>!k||tk[k-1]<=v);
+    msg((!tkOk?'Richtig, aber üblicher klingt: wann – warum – wie – wo (TeKaMoLo).':m.length===2&&S[m[0]].k==='akk'&&!pro?'Richtig. Üblicher klingt es so: Dativ vor Akkusativ.':(fr?'Richtig – eine Ja/Nein-Frage. Das Verb steht ganz vorne, das Vorfeld bleibt leer.':'Richtig!'))+note+(note||fr?'':' Probier Umstellen, Frage oder Nebensatz.'));}}
   else msg('Gelegt.');render();}
  function satz(Lx){const w=[];['vf','v1','mf','v2'].forEach(f=>Lx[f].forEach(id=>{
    if(id==='KJ'){w.push(kj());return;}const s=S[id],t=capV(f,s);
@@ -7359,6 +7368,7 @@ html .sehg{gap:4px!important;column-gap:4px!important}
    d.onclick=()=>{if(sel&&!neb)place(f);};
    if(sel&&!neb){d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Hierhin: '+FN[f]);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();place(f);}};}
    R.appendChild(d);});
+  $('bzTk').hidden=ids().filter(i=>S[i].a).length<2;
   const T=$('bzT');T.innerHTML='';ids().forEach(id=>{if(!where(id))T.appendChild(stone(id,null));});
   const V=$('bzV');V.innerHTML='<span class="bzp vb">'+E(L[si].v)+'</span>';
   L[si].need.forEach(n=>{const k=n==='akkp'?'akk':n,ok=ids().some(id=>S[id].k===k&&where(id));
