@@ -38,7 +38,7 @@ vor:["Der Wagen steht {vor} [NP].","Ich stelle den Wagen {vor} [NP].",["Baum","T
 zwischen:["Der Stuhl steht {zwischen} [NP] und der Tür.","Ich stelle den Stuhl {zwischen} [NP] und die Tür.",["Tisch","Wand","Sofa","Tische"]]};
 function svWS(w,wo,n){const d=SVWN[w];let no=d[2][n];if(!wo&&n===3&&!/[ns]$/.test(no))no+="n";return d[wo?1:0].replace("[NP]","["+SVW[n][wo?1:2]+" "+no+"]");}
 function svSub(){const V=[["bsp","Sätze"],["bau","Satz bauen"],["a","Artikel"],["p","Präp."],["r","Roller"]],cur=SNEW.view();
- return '<div class="snctl snans"><div class="snc1 rich" style="flex:1"><label class="snl3" for="snans">Ansicht</label><div class="disp">'+V.map(x=>x[0]==cur?'<b>'+x[1]+'</b>':x[1]).join('<i>/</i>')+'</div><select id="snans">'+V.map(x=>'<option value="'+x[0]+'"'+(x[0]==cur?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div></div>';}
+ return '<div class="snctl snans"><div class="snc1 rich" style="flex:1"><label class="snl3" for="snans">Ansicht</label><div class="disp">'+V.filter(x=>x[0]==cur).map(x=>'<b>'+x[1]+'</b>').join('')+'</div><select id="snans">'+V.map(x=>'<option value="'+x[0]+'"'+(x[0]==cur?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div></div>';}
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="snans")SNEW.setView(e.target.value);});
 function svFmt(t){return t.replace(/\{([^}]+)\}/g,(m,a)=>SVG_(a)).replace(/\[([^\]]+)\]/g,(m,a)=>SVY_(a));}
 function svInfoH(t,fill,rows){return '<div class="svb svti" style="background:'+fill+'">'+esc(t)+'</div>'+rows.map(r=>'<div class="svr"><span>'+r[0]+'</span><span>'+esc(r[1])+'</span></div>').join('');}
@@ -120,7 +120,7 @@ function setMode(m){closePop();mode=m;if(m!=="game")document.querySelector(".app
   if(m==="game"){gi=0;MC=null;}if(T&&T!=="test"&&T!=="links"&&T!=="write"&&T!=="lueck"&&T!=="sehen"){store.last={t:T,m};save();}tabarUpd();render();}
 /* arrow bar at the foot of a topic page: on to the next mode; after the last one (or where there is only one) back to the title page */
 function tabarUpd(){const b=$("tNext");if(!b)return;const nx=$("seg").hidden?null:mode==="learn"?"Spiel":mode==="game"?"Theorie":null;
-  $("tnw").textContent=nx||(window.chName?chName():"Start");b.setAttribute("aria-label",nx?"weiter zu "+nx:"zurück zu "+(window.chName?chName():"Start"));}
+  $("tnw").textContent=nx||(window.chName?chName():"Start");b.classList.toggle("zur",!nx&&T==="sehen");b.setAttribute("aria-label",nx?"weiter zu "+nx:"zurück zu "+(window.chName?chName():"Start"));}
 $("tNext").onclick=()=>{if(!$("seg").hidden){if(mode==="learn")return setMode("game");if(mode==="game")return setMode("theo");}$("back").onclick();};
 $("mLearn").onclick=()=>setMode("learn");$("mTheo").onclick=()=>setMode("theo");$("mGame").onclick=()=>setMode("game");
 const TH={satz:()=>TH_SATZ+srcCard("satz"),prep:()=>TH_PREP+srcCard("prep"),art:()=>TH_ART+ownHTML()+srcCard("art"),pron:()=>TH_PRON+srcCard("pron"),gen:()=>TH_GEN+srcCard("gen"),fall:()=>TH_FALL+srcCard("fall"),adj:()=>TH_ADJ+srcCard("adj"),links:()=>TH_LINKS};

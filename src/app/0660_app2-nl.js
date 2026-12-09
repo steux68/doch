@@ -110,7 +110,7 @@ function bildF(c,g,hide){
  return bildH(x.f,c==0?base:base+" → "+nounH(c,g,CC()[c],false,false));}
 const NSEL=NL.map(n=>ART[0][n.g]+" "+n.f[0]);
 function sel1(id,label,opts,cur,flex){return '<div class="snc1" style="flex:'+flex+'"><label class="snl3" for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map((o,i)=>'<option value="'+i+'"'+(i==cur?' selected':'')+'>'+o+'</option>').join("")+'</select></div>';}
-function selR(id,label,opts,cur,flex){return '<div class="snc1 rich" style="flex:'+flex+'"><label class="snl3" for="'+id+'">'+label+'</label><div class="disp">'+opts.map((o,i)=>i==cur?'<b>'+o+'</b>':o).join('<i>/</i>')+'</div><select id="'+id+'">'+opts.map((o,i)=>'<option value="'+i+'"'+(i==cur?' selected':'')+'>'+o+'</option>').join("")+'</select></div>';}
+function selR(id,label,opts,cur,flex){return '<div class="snc1 rich" style="flex:'+flex+'"><label class="snl3" for="'+id+'">'+label+'</label><div class="disp"><b>'+opts[cur]+'</b></div><select id="'+id+'">'+opts.map((o,i)=>'<option value="'+i+'"'+(i==cur?' selected':'')+'>'+o+'</option>').join("")+'</select></div>';}
 function zH(){
  const t=SV.cur.t,hide=st.rat&&st.ans==null,s=zSent(t,st.p,hide),x=SVT[t],f=FILL();
  let h='<div class="svg svbd" style="--n:6">'+SVCFG.t.bands.map(b=>'<span class="svb" style="grid-column:span '+b[1]+';background:'+b[2]+'">'+b[0]+'</span>').join("")+'</div>';
@@ -118,7 +118,7 @@ function zH(){
  h+='<div class="snhw" style="--hl:'+SOL(t)+'">'+hero(s,0,t>0,t<5)+'</div>'+optsH(plain(form(VZ[st.v],t,st.p)));
  h+=bildT(t,hide);
  h+='<div class="snctl">'+sel1("snzp","Person",PR,st.p,.7)+sel1("snzv","Verb",VZ.map(v=>v.inf),st.v,1)+selR("snzl","Satz",["Kurz","+ Nebensatz","Frage"],st.zl,2.3)+'</div>';
- h+='<div class="snc snant">Antippen</div>'+zAll(t,hide)+acc(x);
+ h+='<div class="snc snant">Alle Zeiten</div>'+zAll(t,hide)+acc(x);
  return h;}
 const ZNAME=["Plusquamperfekt","Präteritum","Perfekt","Präsens","Futur I","Futur II"];
 function zAll(t,hide){const v=VZ[st.v];
@@ -134,7 +134,7 @@ function fH(){
   h+='<div class="snhw">'+hero(fSent(c,g,hide),0,c>0,c<3)+'</div>'+optsH(ART[c][g]);
   h+=bildF(c,g,hide);
   h+='<div class="snctl">'+sel1("snfn","Nomen",NSEL,st.nn,1.1)+sel1("snfv","Satz",FRM[c].map(y=>y[0]),Math.min(st.fv,FRM[c].length-1),1.1)+selR("snff","Form",["Kurz","+ Nebensatz"],st.fl,1.3)+'</div>';
-  h+='<div class="snc snant">Antippen</div>'+table(c,g,hide)+acc(x);return h;}
+  h+='<div class="snc snant">Alle Artikel</div>'+table(c,g,hide)+acc(x);return h;}
  const v=VB[st.vb],b=build(),gr=[];
  VB.forEach((y,i)=>{let q=gr.find(z=>z.n==y.gr);if(!q){q={n:y.gr,it:[]};gr.push(q);}q.it.push([y.n,i]);});
  h+='<div class="snb snsel"><select id="snv" aria-label="Verb">'+gr.map(q=>'<optgroup label="'+q.n+'">'+q.it.map(y=>'<option value="'+y[1]+'"'+(y[1]==st.vb?' selected':'')+'>'+y[0]+'</option>').join("")+'</optgroup>').join("")+'</select></div>';

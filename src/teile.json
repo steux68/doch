@@ -941,6 +941,11 @@
   "datei": "2310_spiel-einheit.css"
  },
  {
+  "tag": "<style id=\"sehen-nachher\">",
+  "datei": "2320_sehen-nachher.css",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"artikel-sehen-js\">",
   "datei": "2250_artikel-sehen.js",
   "danach": "\n"
