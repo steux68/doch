@@ -103,7 +103,7 @@ const QUOTES=[
   q:"If he were to speak to his horse, it should be in High Dutch.",en:"Gulliver quotes Karl V. – the horse arrives.",u:"https://en.wikipedia.org/wiki/Gulliver%27s_Travels"},
  {pic:"GM",w:["en:The_Gentleman%27s_Magazine"],who:"The Gentleman's Magazine",when:"London, 1785",
   q:"Ich spreche Spanisch zu Gott, Italienisch zu den Frauen, Französisch zu den Männern und Deutsch zu meinem Pferd.",en:"The version everyone knows, plus English to the birds.",u:HORSE},
- {pic:"H O",w:["de:Heinrich_Gottfried_Ollendorff","fr:Heinrich_Gottfried_Ollendorff","en:Heinrich_Gottfried_Ollendorff","en:Ollendorff_method"],who:"Heinrich G. Ollendorff",when:"Sprachlehrer · 1850",
+ {pic:"H O",w:["de:Heinrich_Gottfried_Ollendorff","fr:Heinrich_Gottfried_Ollendorff","en:Heinrich_Gottfried_Ollendorff"],who:"Heinrich G. Ollendorff",when:"Sprachlehrer · 1850",
   q:"Deutsch zu den Soldaten, Ungarisch zu den Pferden, Englisch zu den Gänsen, Böhmisch zum Teufel.",en:"A grammar-book version: German goes to the soldiers.",u:HORSE},
  {sec:"Zu kurz, zu lang, zu schwer"},
  {pic:"T P",w:["en:Thomas_Love_Peacock"],who:"Thomas Love Peacock",when:"Gryll Grange, 1860, Kap. 3",
