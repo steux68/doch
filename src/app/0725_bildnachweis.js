@@ -78,9 +78,15 @@
   out.sort((a,b)=>a.label.localeCompare(b.label,"de"));
   return out;
  }
+ /* 09.12. Bilder, die lokal in img/ liegen: Nachweis fest eingetragen (von Wikimedia Commons) */
+ const LOKAL=[["Muster-Aufsätze, S. 42","Theodor Paul","Musteraufsätze_1913_von_Theodor_Paul_-_Seite_042.jpg"],
+  ["Rat für deutsche Rechtschreibung (Logo)","Rat für deutsche Rechtschreibung","Rat_für_deutsche_Rechtschreibung_-_Logo.png"],
+  ["Regeln für die deutsche Rechtschreibung 1902","Merker Berlin","RWS_1902_PAF1.jpg"],
+  ["Sendbrief vom Dolmetschen 1530","Martin Luther","Sendbrief_vom_Dolmetschen,_Martin_Luther,_02.jpg"]]
+  .map(x=>({label:x[0],c:{a:x[1],l:"Public domain",u:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(x[2])}}));
  function render(status){
   const el=document.getElementById("bnList");if(!el)return;
-  const r=rows();
+  const r=rows().concat(LOKAL).sort((a,b)=>a.label.localeCompare(b.label,"de"));
   const line=x=>E(x.label)+": "+(x.c?(x.c.a?E(x.c.a)+" · ":"")+(x.c.l?E(x.c.l)+" · ":"")+'<a href="'+E(x.c.u)+'" target="_blank" rel="noopener" aria-label="Bildquelle öffnen: '+E(x.label)+'">Original ↗</a>':"Wikipedia / Wikimedia Commons");
   el.innerHTML=r.map(line).join("<br>")+(status?(r.length?"<br>":"")+'<span class="bnst">'+E(status)+'</span>':"");
  }
