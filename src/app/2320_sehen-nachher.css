@@ -29,3 +29,4 @@
 /* [kein-systembalken] 09.12.2026: keine grauen System-Scrollbalken (Steuart: bei knapp zu langen Seiten unnötig). Der rote Balken (.scrR) erscheint nur bei deutlich längeren Seiten. */
 *{scrollbar-width:none}
 *::-webkit-scrollbar{display:none}
+#sv.sn::after{display:none!important}
