@@ -18,7 +18,7 @@ Danach: Version aus <meta name="app-version"> nach version.txt & common.js?v=…
 
 Testkopie:  python3 src/bauen.py --muster NAME  -> baut aus src/muster/NAME.json eine eigene Seite
   (z. B. muster-tabs.html). NAME.json: {"ziel": "muster-tabs.html", "ohne": [Dateien aus src/app, die
-  wegfallen], "vorne": [Einträge gleich nach dem ersten Teil], "hinten": [Einträge am Ende]}.
+  wegfallen], "ersetze": {Datei aus src/app: Ersatz aus src/muster, gleiche Stelle}, "vorne": [Einträge gleich nach dem ersten Teil], "hinten": [Einträge am Ende]}.
   Die Muster-Dateien liegen in src/muster/. index.html & version.txt bleiben unberührt.
 """
 import os, re, sys, json
@@ -65,6 +65,9 @@ def bauen(muster=None):
             e['ordner'] = APP
         mj = json.load(open(os.path.join(MU, muster + '.json'), encoding='utf-8'))
         ohne = set(mj.get('ohne', []))
+        for e in teile:  # "ersetze": {"datei.js": "andere.js"} -> gleiche Stelle, Inhalt aus src/muster
+            if e.get('datei') in mj.get('ersetze', {}):
+                e['datei'] = mj['ersetze'][e['datei']]; e['ordner'] = MU
         for e in mj.get('vorne', []) + mj.get('hinten', []):
             e['ordner'] = MU
         teile = ([e for e in teile[:1]] + mj.get('vorne', []) +

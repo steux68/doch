@@ -1,0 +1,7 @@
+{
+ "ziel": "muster-kern.html",
+ "ersetze": {
+  "1890_gram.css": "kern_gram.css",
+  "1930_gram.js": "kern_gram.js"
+ }
+}
