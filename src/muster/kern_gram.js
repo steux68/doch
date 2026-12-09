@@ -4,9 +4,33 @@ var G=[["Das Wort selbst", [{"w": "die Grammatik", "lv": "A1", "hook": "Die Kuns
 function E(t){return String(t==null?"":t).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
 function ort(w,cx,cy){return '<div class="kf"><svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"><path d="M4 36h40" stroke="#b8b8b8"/><path d="M8 20h28M10 20v16M34 20v16"/><circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="#e30613" stroke="none"/></svg><b>'+w+'</b><i></i></div>';}
 function art(a,n,c){return '<div class="kf art" style="--lc:'+c+'"><b>'+a+'</b><small>'+n+'</small><i></i></div>';}
-var K={"die Präposition":{s:"Ein kleines Wort, das sagt, wie zwei Dinge zueinander stehen.",l:"auf, unter, neben, über",b:ort("auf",22,15.5)+ort("unter",22,29)+ort("neben",43,32.5)+ort("über",22,6)},
- "der Artikel":{s:"Jedes Nomen gehört zu einer von drei Gruppen – der Artikel verrät, zu welcher.",l:"der Tisch, die Lampe, das Buch",b:art("der","Tisch","var(--a-der)")+art("die","Lampe","var(--a-die)")+art("das","Buch","var(--a-das)")}};
-function KERN(w){var k=K[w];return k?'<div class="kern"><p class="kk">Im Kern</p><p class="ks">'+k.s+'</p><div class="kb" role="img" aria-label="'+k.l+'">'+k.b+'</div></div>':'';}
+function sf(l,t,c){return '<div class="kf sf"'+(c?' style="--lc:'+c+'"':'')+'><em>'+l+'</em><p>'+t+'</p><i></i></div>';}
+function F(t,c,l){return '<span class="kc" style="--c:'+c+(l?';--l:'+l:'')+'">'+t+'</span>';}
+function V(t){return '<span class="kv">'+t+'</span>';}
+var NOM="var(--f-nom)",AKK="var(--f-akk)",DAT="var(--f-dat)",GEN="var(--f-gen)",GR="#8a8a86";
+var K={
+"die Grammatik":{s:"Die Regeln, die aus einzelnen Wörtern einen Satz machen.",l:"Hund, beißen, Mann ergibt: Der Hund beißt den Mann.",col:1,
+ b:sf("Wörter","Hund · beißen · Mann")+sf("Satz",F("Der Hund",NOM,GR)+" "+V("beißt")+" "+F("den Mann",AKK))},
+"der Nominativ":{s:"Der Hauptdarsteller im Satz: wer oder was etwas tut.",l:"Wer? Die Katze schläft.",col:1,
+ b:sf("Wer? Was?",F("Die Katze",NOM,GR)+" "+V("schläft")+".",GR)},
+"der Akkusativ":{s:"Der Fall für das, was die Handlung trifft: ihr Ziel.",l:"Wen? Die Katze fängt den Fisch.",col:1,
+ b:sf("Wen? Was?","Die Katze "+V("fängt")+" "+F("den Fisch",AKK)+".",AKK)},
+"der Dativ":{s:"Der Fall für den Empfänger: der, dem etwas gegeben wird.",l:"Wem? Ich schenke der Katze einen Fisch.",col:1,
+ b:sf("Wem?","Ich "+V("schenke")+" "+F("der Katze",DAT)+" einen Fisch.",DAT)},
+"der Genitiv":{s:"Der Fall des Besitzes: wem etwas gehört.",l:"Wessen? Das ist der Napf des Hundes.",col:1,
+ b:sf("Wessen?","Das "+V("ist")+" der Napf "+F("des Hundes",GEN)+".",GEN)},
+"das Verb":{s:"Das Wort, das sagt, was passiert.",l:"Der Hund läuft, schläft, frisst.",col:1,
+ b:sf("","Der Hund "+V("läuft")+".","var(--red)")+sf("","Der Hund "+V("schläft")+".","var(--red)")+sf("","Der Hund "+V("frisst")+".","var(--red)")},
+"der Artikel":{s:"Jedes Nomen gehört zu einer von drei Gruppen – der Artikel verrät, zu welcher.",l:"der Tisch, die Lampe, das Buch",
+ b:art("der","Tisch","var(--a-der)")+art("die","Lampe","var(--a-die)")+art("das","Buch","var(--a-das)")},
+"die Präposition":{s:"Ein kleines Wort, das sagt, wie zwei Dinge zueinander stehen.",l:"auf, unter, neben, über",
+ b:ort("auf",22,15.5)+ort("unter",22,29)+ort("neben",43,32.5)+ort("über",22,6)},
+"der Konjunktiv":{s:"Die Form für das, was nicht wirklich ist: ein Wunsch, ein Traum, eine Möglichkeit.",l:"Wirklich: Ich habe Zeit. Nur gedacht: Ich hätte Zeit.",col:1,
+ b:sf("Wirklich","Ich "+V("habe")+" Zeit.")+sf("Nur gedacht","Ich "+V("hätte")+" Zeit.")},
+"der Ablaut":{s:"Der Vokal im Wort wechselt, wenn sich die Zeit ändert: i – a – u.",l:"singen, sang, gesungen",col:1,
+ b:sf("Jetzt","s"+V("i")+"ngen")+sf("Damals","s"+V("a")+"ng")+sf("Schon passiert","ges"+V("u")+"ngen")}
+};
+function KERN(w){var k=K[w];return k?'<div class="kern"><p class="kk">Im Kern</p><p class="ks">'+k.s+'</p><div class="kb'+(k.col?' col':'')+'" role="img" aria-label="'+k.l+'">'+k.b+'</div></div>':'';}
 var h="";G.forEach(function(g){h+='<h3 class="fwh">'+E(g[0])+'</h3>';g[1].forEach(function(it){
  h+='<article class="fwc"'+(it.c?' style="--cc:'+it.c+'"':'')+'><div class="fwt"><b>'+E(it.w)+'</b><span class="lv">'+E(it.lv)+'</span></div><div class="fwk">'+E(it.hook)+'</div><p class="fwq">'+E(it.q)+'</p><div class="fwp">';
  it.steps.forEach(function(s,k){h+='<div class="fws'+(k===it.steps.length-1?' end':'')+'"><i>'+E(s[0])+'</i><b>'+E(s[1])+'</b><small>'+E(s[2])+'</small></div>';});

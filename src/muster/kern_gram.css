@@ -35,11 +35,12 @@ html[data-dmode="s"] #hscroll>.hb[data-i="3"]::after{content:none}
 #p-gram details p{margin:6px 0;font-size:14px;line-height:1.45}
 #p-gram details .ex{font-style:italic;color:#333}
 #p-gram details a{color:var(--link,#3a4fb8)}
-/* Testkopie: IM KERN (ein Satz + kleines Bild) in den Grammatikwörter-Karten */
+/* IM KERN: ein Satz + kleines Bild (Schablone wie Sehen: graues Band, weiße Felder, 3-px-Linie) */
 #p-gram .fwc .kern{margin:0 12px 8px 17px}
 #p-gram .fwc .kern .kk{margin:0;color:var(--red);font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase}
 #p-gram .fwc .kern .ks{margin:4px 0 8px;font-size:16px;line-height:1.35;color:#222}
 #p-gram .fwc .kern .kb{display:flex;gap:4px;padding:8px;background:#e9e9e6}
+#p-gram .fwc .kern .kb.col{flex-direction:column}
 #p-gram .fwc .kern .kf{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;padding:4px 4px 0;background:#fff;text-align:center}
 #p-gram .fwc .kern .kf svg{display:block;width:100%;max-width:64px;height:auto}
 #p-gram .fwc .kern .kf b{display:block;margin-top:4px;font-size:14px;line-height:1.2;color:#1a1a1a}
@@ -47,3 +48,10 @@ html[data-dmode="s"] #hscroll>.hb[data-i="3"]::after{content:none}
 #p-gram .fwc .kern .kf i{display:block;align-self:stretch;height:3px;margin-top:4px;background:var(--lc,#b8b8b8)}
 #p-gram .fwc .kern .kf.art{padding-top:8px}
 #p-gram .fwc .kern .kf.art b{font-size:16px;margin-top:0;text-transform:uppercase;letter-spacing:.06em}
+#p-gram .fwc .kern .kf.sf{flex:none;align-items:stretch;padding:8px 8px 0;text-align:left}
+#p-gram .fwc .kern .kf.sf em{display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6e6e6a}
+#p-gram .fwc .kern .kf.sf p{margin:2px 0 0;font-size:16px;font-weight:400;line-height:1.5;color:#1a1a1a}
+#p-gram .fwc .kern .kc{padding:0 3px;background:var(--c);box-shadow:inset 0 -3px 0 var(--l,var(--c))}
+#p-gram .fwc .kern .kv{color:var(--red);font-weight:700}
+#p-gram .fwc .kern .kf.sf i{margin-top:8px}
+
