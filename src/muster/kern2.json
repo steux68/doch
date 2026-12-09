@@ -1,8 +1,0 @@
-{
- "ziel": "muster-kern2.html",
- "ersetze": {
-  "1890_gram.css": "kern2_gram.css",
-  "1930_gram.js": "kern2_gram.js",
-  "2050_tabs.css": "kern2_tabs.css"
- }
-}
