@@ -1,0 +1,17 @@
+/* 10.12.2026 (Steuart, Muster E): Spiel & Test oben als ein Block: Farben, Fragen, Modus, Stand */
+html body .app[data-mode="game"] #pre,html body .app[data-mode="game"] #lg#lg#lg,
+html body .app[data-mode="game"] #btns2 #bT,html body .app[data-mode="game"] #btns2 #bHo{display:none!important}
+html body .app[data-mode="game"] #srow#srow.kopf{display:grid!important;grid-template-columns:60px minmax(0,1fr)!important;gap:4px!important;align-items:center;margin:8px 0 12px!important;padding:0!important;height:auto!important}
+html body .app[data-mode="game"] #srow.kopf .gl{grid-column:1!important;grid-row:auto!important}
+html body .app[data-mode="game"] #srow.kopf .gw{grid-column:2;display:flex;gap:4px;min-width:0}
+html body .app[data-mode="game"] #srow.kopf button{position:relative;flex:none;height:32px;margin:0;padding:0;border:0;border-radius:0;background:#ebebeb;color:#1a1a1a;font:inherit;font-size:14px;cursor:pointer}
+html body .app[data-mode="game"] #srow.kopf .gc{width:46px}
+html body .app[data-mode="game"] #srow.kopf .gm{width:94px}
+html body .app[data-mode="game"] #srow.kopf button[aria-pressed="true"]{background:#cdff3e;font-weight:700;box-shadow:inset 0 -2px 0 #1a1a1a}
+html body .app[data-mode="game"] #srow.kopf .gn{width:48px!important;height:32px!important;margin-left:auto!important;border:0!important;border-radius:0!important;background:#ebebeb;font-weight:700}
+html body .app[data-mode="game"] #srow.kopf .gs{flex:1;min-width:0;min-height:32px;display:block;background:#ebebeb;padding:8px 12px;box-sizing:border-box;font-size:14px!important;line-height:16px;white-space:normal!important;color:#1a1a1a}
+html body .app[data-mode="game"] #srow.kopf .gf{grid-column:2;width:auto!important;max-width:none!important;justify-self:stretch;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center;justify-content:flex-start!important;gap:4px 12px;min-height:32px;margin:0!important;padding:4px 12px!important;box-sizing:border-box;background:#ebebeb;border:0!important;font-size:14px;color:#1a1a1a}
+html body .app[data-mode="game"] #srow.kopf .gf.art3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0!important;text-align:center}
+html body .app[data-mode="game"] #srow.kopf .art3 b{height:32px;line-height:32px;background:var(--a-der)}
+html body .app[data-mode="game"] #srow.kopf .art3 b:nth-child(2){background:var(--a-die)}
+html body .app[data-mode="game"] #srow.kopf .art3 b:nth-child(3){background:var(--a-das)}

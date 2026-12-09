@@ -946,6 +946,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<style id=\"spielkopf\">",
+  "datei": "2330_spielkopf.css",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"artikel-sehen-js\">",
   "datei": "2250_artikel-sehen.js",
   "danach": "\n"
