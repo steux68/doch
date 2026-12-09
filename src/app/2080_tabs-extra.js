@@ -16,11 +16,13 @@
  kap();setTimeout(kap,800);setTimeout(kap,2000);
  var ind=document.createElement('i');ind.className='scrR';ind.setAttribute('aria-hidden','true');document.body.appendChild(ind);
  var RR=document.querySelector('.rule.r'),raf=0;
- function upd(){raf=0;var nav=document.querySelector('nav.tabA'),r=SC.getBoundingClientRect(),top=Math.max(r.top,0)+8,
-  nh=(nav&&!nav.hidden)?nav.offsetHeight:0,bot=Math.min(r.bottom,innerHeight)-nh-8,H=bot-top,t=SC.scrollHeight,h=SC.clientHeight;
-  if(H<40||t<=h+4||(nav&&nav.hidden)||document.documentElement.classList.contains('zit')&&false){ind.classList.remove('on');return;}
+ function pick(){var th=document.getElementById('theo'),tp=document.getElementById('topic');return(tp&&!tp.hidden&&th&&!th.hidden&&th.offsetParent!==null)?th:SC;}
+ /* roter Balken nur, wenn die Seite deutlich laenger ist als der Bildschirm (ab 1,5-fach); knapp darueber braucht es ihn nicht */
+ function upd(){raf=0;var S=pick(),isT=S!==SC,nav=document.querySelector('nav.tabA'),r=S.getBoundingClientRect(),top=Math.max(r.top,0)+8,
+  nh=(!isT&&nav&&!nav.hidden)?nav.offsetHeight:0,bot=Math.min(r.bottom,innerHeight)-nh-8,H=bot-top,t=S.scrollHeight,h=S.clientHeight;
+  if(H<40||t<=h*1.5||(!isT&&nav&&nav.hidden)){ind.classList.remove('on');return;}
   var th=Math.max(14,Math.min(40,H*h/t)),x=RR?RR.getBoundingClientRect().left-1:innerWidth-9;
-  ind.style.height=th+'px';ind.style.left=x+'px';ind.style.top=(top+(SC.scrollTop/(t-h))*(H-th))+'px';ind.classList.add('on');}
+  ind.style.height=th+'px';ind.style.left=x+'px';ind.style.top=(top+(S.scrollTop/(t-h))*(H-th))+'px';ind.classList.add('on');}
  var req=function(){if(!raf)raf=requestAnimationFrame(upd);};
  document.addEventListener('scroll',req,{capture:true,passive:true});addEventListener('resize',req);setInterval(req,1000);req();
 })();
