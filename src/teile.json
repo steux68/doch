@@ -226,7 +226,6 @@
    "0725_bildnachweis.js",
    "0730_app2-dedupline.js",
    "0740_app2-verbmsg.js",
-   "0745_hoeren.js",
    "0746_fehlerstatistik.js"
   ],
   "danach": "\n"
@@ -948,6 +947,11 @@
  {
   "tag": "<style id=\"spielkopf\">",
   "datei": "2330_spielkopf.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"tests-eins\">",
+  "datei": "2340_tests-eins.css",
   "danach": "\n"
  },
  {

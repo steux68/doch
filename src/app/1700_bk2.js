@@ -18,6 +18,9 @@ function decorate(){var pt=document.getElementById("p-test"),tpg=pt&&pt.querySel
  var bb=document.createElement("button");bb.type="button";bb.className="bkb";bb.innerHTML="<span></span><span>▾</span>";bb.firstChild.textContent=ar?nameOf(ar):"Alle Bereiche";bb.onclick=openArea;bk.appendChild(bb);
  var st=document.createElement("button");st.type="button";st.className="bks";st.textContent="Start";st.setAttribute("aria-label","Test starten");st.onclick=function(){gt.click();};bk.appendChild(st);
  tpg.insertBefore(bk,tpg.firstChild);
+ /* 10.12.2026: Test ist 01, wie Lückentext & Text prüfen */
+ var hd=mk("tests rows2 eins",'<button type="button" class="tst wide" id="goTestRow"><span class="tl"><span class="no">01</span><b>Test</b></span><small>Fragen · A1–C1</small></button>');
+ hd.firstChild.onclick=function(){gt.click();};tpg.insertBefore(hd,bk);
  gt.onclick=function(){TESTLV=(store.level&&store.level!=="all")?store.level:"all";store.artn=TLEN();if(ar){openTopic(ar);setMode("game");}else openTopic("test");};}
 var r=window.renderTest;if(typeof r==="function")window.renderTest=function(){var x=r.apply(this,arguments);try{decorate()}catch(e){}return x;};
 try{if(document.getElementById("p-test").firstChild)renderTest();}catch(e){}

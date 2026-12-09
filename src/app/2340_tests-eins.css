@@ -1,0 +1,11 @@
+/* 10.12.2026 (Steuart): Tests: 01 Test (mit Auswahl), 02 Lückentext, 03 Text prüfen · kein Hören */
+html body #p-test .tests.rows2.eins{margin:0!important}
+html body #p-test .tests.rows2 #goTestRow{height:62px!important;margin:0!important;background:#f4f4f2!important;border:0!important}
+html body #p-test .tests.rows2 #goTestRow .no{background:#6e6e6a;color:#fff;border-radius:50%}
+html body #p-test .bk{background:#f4f4f2;padding:0 0 12px!important}
+html body #p-test .tests.rows2 #goLueck{background:#fff!important}
+html body #p-test .tests.rows2 #goWrite{background:#f4f4f2!important}
+html body #p-test .tests.rows2 #goSet{background:#fff!important}
+html body .app[data-mode="game"] #srow.kopf .gm{width:112px}
+html body .app[data-mode="game"] #srow.kopf .gz{width:46px;height:32px;line-height:32px;text-align:center;font-size:14px;font-weight:700;background:#ebebeb;color:#1a1a1a}
+html body .app[data-mode="game"] #srow.kopf .gp{width:94px}
