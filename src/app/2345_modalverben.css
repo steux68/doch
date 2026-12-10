@@ -43,3 +43,5 @@ html #p-home #cockpit #sehb #mvTile.sehk{display:block!important;grid-column:1/-
 #mvPop .mva.ja{background:#ebebeb}#mvPop .mva.offen{border:1px dashed #b8b8b8}#mvPop .mva.nein{background:#1a1a1a;color:#fff}
 #mvPop .mvq{flex:none;display:flex;gap:4px}#mvPop .mvq i{width:8px;height:8px;border:1px solid #1a1a1a}#mvPop .mvq i.v{background:#1a1a1a}
 #mvPop .mvgap{height:12px}
+html body #p-home #cockpit #sehb #mvTile.sehk i s{flex:1 1 auto}
+@media (max-width:340px){html body #p-home #cockpit #sehb #mvTile.sehk i{flex-wrap:wrap;height:auto}html body #p-home #cockpit #sehb #mvTile.sehk i s{height:24px;flex-basis:64px}}
