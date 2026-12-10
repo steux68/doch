@@ -4,5 +4,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{--red:#e30613}
 a.wk::before{content:"";position:absolute;left:-4px;right:-4px;top:-8px;bottom:-8px}
 button.markb::before,.tls button::before{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}
+/* 10.12.: ohne das legte die Tippfläche der letzten Jahreszahl sich über die ganze Zeitleiste, Karten waren nicht mehr antippbar */
+.tls button,button.markb{position:relative}
+:where(.fvh){position:relative}
 #hscroll>.hb.stt[data-i="1"]::before{content:"";position:absolute;left:0;right:0;top:1px;height:1px;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px);pointer-events:none}
 .gl{background:#fff!important}

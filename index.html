@@ -126,6 +126,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{--red:#e30613}
 a.wk::before{content:"";position:absolute;left:-4px;right:-4px;top:-8px;bottom:-8px}
 button.markb::before,.tls button::before{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}
+/* 10.12.: ohne das legte die Tippfläche der letzten Jahreszahl sich über die ganze Zeitleiste, Karten waren nicht mehr antippbar */
+.tls button,button.markb{position:relative}
+:where(.fvh){position:relative}
 #hscroll>.hb.stt[data-i="1"]::before{content:"";position:absolute;left:0;right:0;top:1px;height:1px;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px);pointer-events:none}
 .gl{background:#fff!important}
 </style>
@@ -5192,7 +5195,7 @@ function tlHTML(){const G=TLG=tlGeo(),lanes={a:[],b:[]};let sp="";
 /* the year strip under the timeline moves with it (Steuart, 30 Oct): drag either one, the other follows; the entry in the middle is lime */
 function tlBind(){const P=$("p-hist");P.querySelectorAll(".tlcd").forEach(b=>b.onclick=()=>tlOpen(+b.dataset.i));loadPics(P);
   const T=$("tl"),M=$("tlsm");if(!T||!M)return;let who=null,t0=0;const now=()=>performance.now(),frac=e=>e.scrollLeft/Math.max(1,e.scrollWidth-e.clientWidth);
-  const cur=()=>Math.max(0,Math.min(TL.length-1,Math.round((T.scrollLeft+T.clientWidth/2-TLG.X0)/TLG.S)));let last=-1;
+  const cur=()=>{const mx=T.scrollWidth-T.clientWidth;if(mx>0&&T.scrollLeft>=mx-4)return TL.length-1;if(T.scrollLeft<4)return 0;return Math.max(0,Math.min(TL.length-1,Math.round((T.scrollLeft+T.clientWidth/2-TLG.X0)/TLG.S)))};let last=-1;
   const mark=()=>{const i=cur();if(i===last)return;last=i;M.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===i));T.querySelectorAll(".tltk").forEach((b,k)=>b.classList.toggle("on",k===i));};
   const pw=P.querySelector(".tlw>.pw"),pe=P.querySelector(".tlw>.pe"),ends=()=>{pw.toggleAttribute("data-off",T.scrollLeft<4);pe.toggleAttribute("data-off",T.scrollLeft>T.scrollWidth-T.clientWidth-4);};
   pw.onclick=()=>T.scrollBy({left:-T.clientWidth*.6,behavior:reduceM?"auto":"smooth"});pe.onclick=()=>T.scrollBy({left:T.clientWidth*.6,behavior:reduceM?"auto":"smooth"});T.addEventListener("scroll",ends,{passive:true});ends();
