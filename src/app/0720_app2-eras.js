@@ -5,7 +5,7 @@ const tlCol=e=>e.h?"#3a3c37":eraOf(e.y)[4];
 /* geometry (Steuart, 30 Oct): as tall as the phone allows, two rows above and two below; the pictures as big as fit; entries spaced so no line crosses a card */
 const TXW=62;let TLG=null;
 /* four clean rows, two above and two below the axis (Steuart, 31 Oct): small square picture, date and title beside it */
-function tlGeo(){const sc=document.getElementById("hscroll"),vh=sc&&sc.clientHeight>200?sc.clientHeight:(window.innerHeight||700)-82,Hf=Math.round(Math.min(760,Math.max(300,vh-66-23-46-44))),th=Math.min(76,Math.max(52,Math.floor((Hf/2-24-6-7)/2))),cw=th+6+TXW,x=th+6,H=2*(24+2*th+6+7),d=0,g=0,S=Math.max(46,Math.ceil((th/2+6+TXW+4)/2)),X0=Math.ceil(th/2)+10;
+function tlGeo(){const sc=document.getElementById("hscroll"),vh=sc&&sc.clientHeight>200?sc.clientHeight:(window.innerHeight||700)-82,Hf=Math.round(Math.min(760,Math.max(300,vh-66-23-46-44))),th=Math.min(64,Math.max(52,Math.floor((Hf/2-24-6-7)/2))),cw=th+6+TXW,x=th+6,H=2*(24+2*th+6+7),d=0,g=0,S=Math.max(46,Math.ceil((th/2+6+TXW+4)/2)),X0=Math.ceil(th/2)+10;
   return {H,th,cw,x,d,g,S,X0,W:Math.ceil(X0+(TL.length-1)*S+cw-th/2+14)};}
 const tlX=(y,G)=>{const P=TL.map((e,i)=>[e.y,G.X0+i*G.S]);if(y<=P[0][0])return Math.max(0,P[0][1]-(P[0][0]-y)*.2);for(let i=1;i<P.length;i++)if(y<=P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);}const L=P[P.length-1];return Math.min(G.W-2,L[1]+(y-L[0])*3);};
 const tlLab=e=>e.lab||String(Math.floor(e.y));
