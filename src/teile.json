@@ -960,6 +960,16 @@
   "danach": "\n"
  },
  {
+  "tag": "<style id=\"modalverben-css\">",
+  "datei": "2345_modalverben.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"modalverben-js\">",
+  "datei": "2345_modalverben.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<style id=\"leicht-css\">",
   "datei": "2350_leicht.css",
   "danach": "\n"

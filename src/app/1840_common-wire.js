@@ -2,6 +2,7 @@
 (function(){if(!window.AppBack||!window.AppSwipe)return;const $=id=>document.getElementById(id),open=id=>{const e=$(id);return !!e&&!e.hidden;},P=AppCommon.press;
  const SC=$("hscroll"),app=document.querySelector(".app");let toTop=false,quiet=0;
  AppBack
+  .add({open:()=>open("mvPop"),close:()=>P("mvX")})
   .add({open:()=>open("bkov"),close:()=>{$("bkov").hidden=true;}})
   .add({open:()=>open("setpop"),close:()=>{if(!P("setx"))window.closeSetPop&&closeSetPop();}})
   .add({open:()=>open("qpop"),close:()=>{if(!P("qx"))$("qpop").hidden=true;}})

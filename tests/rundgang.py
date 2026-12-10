@@ -66,6 +66,8 @@ ANSICHTEN = [
     ('13_text_pruefen', [tab('test', 't'), klick('#goWrite')]),
     ('14_einstellungen', [tab('test', 't'), klick('#goSet')]),
     ('15_impressum', ["()=>document.getElementById('cogb').click()"]),
+    ('16_modalverben', [tab('home', 'g'), klick('#mvTile')]),
+    ('17_modalverben_wie_sicher', [tab('home', 'g'), klick('#mvTile'), klick('#mvPop [data-t="3"]')]),
 ]
 
 
