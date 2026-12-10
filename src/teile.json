@@ -965,8 +965,28 @@
   "danach": "\n"
  },
  {
+  "tag": "<style id=\"modalverben-css\">",
+  "datei": "2346_wischen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"modalverben-css\">",
+  "datei": "2347_schieber.css",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"modalverben-js\">",
   "datei": "2345_modalverben.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"modalverben-js\">",
+  "datei": "2346_wischen.js",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"modalverben-js\">",
+  "datei": "2347_schieber.js",
   "danach": "\n"
  },
  {

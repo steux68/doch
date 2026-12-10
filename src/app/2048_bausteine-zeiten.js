@@ -123,7 +123,7 @@
     msg(s[1]?'Zwei Teile: „'+s[0]+'“ auf Platz 2, „'+s[1]+'“ am Ende.':'Eine Form: „'+s[0]+'“ auf Platz 2, das Ende bleibt leer.');render();};
    L.appendChild(b);});
   msg('Tippe eine Zeit an: Der Punkt wandert über den Zeitstrahl, die Verbformen wechseln.');};
- $('zzW').onclick=()=>{ri=(ri+1)%RD.length;load();};
+ $('zzW').onclick=()=>{ri=(ri+1)%RD.length;load();};Z.bzSchritt=d=>{ri=(ri+d+RD.length)%RD.length;load();};
  Z._zz={RD,V,AUX};/* für tests/ */
  load();
  if(st.bau&&st.bau.m==='z'&&window.bzModus)window.bzModus('z');

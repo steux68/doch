@@ -174,6 +174,6 @@
   if(typ()==='w'){msg(neb?'Als Nebensatz (indirekte Frage): Das Fragewort leitet ein, das Verb wandert ans Ende.':'Zurück zur W-Frage: Das Verb steht wieder auf Platz 2.');render();return;}
   msg(neb?(fr?'Mit „ob“ wird die Frage zum Nebensatz: Das gebeugte Verb wandert ganz ans Ende.':'Mit „'+kjSel+'“ wird es ein Nebensatz: Das gebeugte Verb wandert ganz ans Ende. Probier auch die anderen Konjunktionen.'):'Zurück zum Hauptsatz: Das Verb springt wieder auf Platz 2.');render();};
  [...$('bzKj').children].forEach(b=>b.onclick=()=>{kjSel=b.textContent;msg('Mit „'+kjSel+'“: Bei allen diesen Konjunktionen steht das gebeugte Verb am Ende.');render();});
- $('bzW').onclick=()=>{si=(si+1)%L.length;load();};
+ $('bzW').onclick=()=>{si=(si+1)%L.length;load();};P.bzSchritt=d=>{si=(si+d+L.length)%L.length;load();};
  load();
 })();
