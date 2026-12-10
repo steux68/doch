@@ -958,5 +958,15 @@
   "tag": "<script id=\"artikel-sehen-js\">",
   "datei": "2250_artikel-sehen.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"leicht-css\">",
+  "datei": "2350_leicht.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"leicht-js\">",
+  "datei": "2360_leicht.js",
+  "danach": "\n"
  }
 ]
