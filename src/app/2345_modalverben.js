@@ -52,7 +52,7 @@
  pop.querySelector('.mvtabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){t=+b.dataset.t;zeig();B.scrollTop=0;}};
  /* eine Reihe: 7 Verben, dann Paare, Früher, Wie sicher (Pfeile & Wischen) */
  function schritt(d){const n=D.length+TABS.length-1,p=((t?D.length+t-1:vi)+d+n)%n;if(p<D.length){t=0;vi=p;}else t=p-D.length+1;zeig();B.scrollTop=0;}
- if(window.AppSwipe)AppSwipe(pop,{next:()=>schritt(1),prev:()=>schritt(-1)});
+ if(window.AppSwipe)AppSwipe(pop,{next:()=>schritt(1),prev:()=>schritt(-1),ignore:'.schiebt'});
  B.onkeydown=e=>{const a=e.target.closest('[data-s]');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();a.click();}};
  B.onclick=e=>{const a=e.target.closest('[data-s]');if(a){const d=+a.dataset.s;schritt(d);const n=B.querySelector('[data-s="'+d+'"]');if(n)n.focus({preventScroll:true});return;}const b=e.target.closest('[data-i]');if(b){vi=+b.dataset.i;zeig();B.querySelector('[data-i="'+vi+'"]').focus({preventScroll:true});}};
  const k=document.createElement('div');k.className='sehk';k.id='mvTile';k.setAttribute('role','button');k.tabIndex=0;k.setAttribute('aria-label','Modalverben: die feinen Unterschiede');

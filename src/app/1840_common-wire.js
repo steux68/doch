@@ -16,5 +16,5 @@
  if(SC)SC.addEventListener("scroll",()=>{if(toTop&&SC.scrollTop<60)toTop=false;},{passive:true});
  /* Lernkarte (01 / 30): waagrecht wischen = Pfeil links/rechts; senkrecht scrollt weiter */
  AppSwipe($("topic"),{when:()=>app&&app.dataset.mode==="learn"&&!(typeof GP!=="undefined"&&GP.open),
-  prev:()=>P("bZ"),next:()=>P("bW"),ignore:"#seg,.snh,.svar,.svt,#sehb"});
+  prev:()=>P("bZ"),next:()=>P("bW"),ignore:".schiebt,#seg,.snh,.svar,.svt,#sehb"});
 })();

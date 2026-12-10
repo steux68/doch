@@ -9,7 +9,7 @@
   z.prepend(knopf(-1,d=>o.bzSchritt(d)));z.append(knopf(1,d=>o.bzSchritt(d)));});
  function bau(d){if(Z&&da($('zzN')))return Z.bzSchritt&&Z.bzSchritt(d);if(da($('bzN')))return P&&P.bzSchritt&&P.bzSchritt(d);
   const a=document.querySelector('#fzHero .'+(d<0?'l':'r'));if(da(a))a.click();}
- if(pop)AppSwipe(pop,{next:()=>bau(1),prev:()=>bau(-1),ignore:'button,select,input,.svar'});
+ if(pop)AppSwipe(pop,{next:()=>bau(1),prev:()=>bau(-1),ignore:'button,select,input,.svar,.schiebt'});
  const T=$('topic'),pf=k=>[].find.call(T.querySelectorAll('.sv .svar.'+k),da);
- if(T)AppSwipe(T,{when:()=>!!pf('r'),next:()=>pf('r').click(),prev:()=>{const a=pf('l');if(a)a.click();},ignore:'.snh,.svar,select,#seg,#tabar'});
+ if(T)AppSwipe(T,{when:()=>!!pf('r'),next:()=>pf('r').click(),prev:()=>{const a=pf('l');if(a)a.click();},ignore:'.schiebt,.snh,.svar,select,#seg,#tabar'});
 })();
