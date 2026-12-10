@@ -1,6 +1,6 @@
 /* 10.12.2026 (Steuart): Schalter für die leichtere Schrift. LEICHT=false: alles wie vorher (Carlito). */
 (function(){var LEICHT=true;if(!LEICHT)return;var h=document.documentElement;h.classList.add('leicht');
-var q=[],on=false,RX=/^"?(Carlito|DochLeicht)/;
+var q=[],on=false,RX=/^"?(Carlito|CarlitoLeicht)/;
 function one(e){var c=e.classList;if(!c)return;var s=getComputedStyle(e);if(!RX.test(s.fontFamily))return;
 var k=parseFloat(s.fontSize)<15?'kl15':'lt15',o=k==='kl15'?'lt15':'kl15';if(c.contains(o))c.remove(o);if(!c.contains(k))c.add(k);}
 function mark(root){if(!root||root.nodeType!==1)return;one(root);var a=root.getElementsByTagName('*');for(var i=0;i<a.length;i++)one(a[i]);}
