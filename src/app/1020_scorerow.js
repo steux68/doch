@@ -11,13 +11,14 @@ function upd(){if(app.dataset.mode!=="game"||typeof MC==="undefined"||!MC||!MC.l
  const lg=$("lg"),modes=[["bT","Selbst tippen",!!store.typ]].filter(m=>$(m[0]));
  const L=x=>'<span class="gl">'+x+'</span>',neu='<button type="button" class="gn">Neu</button>';
  let h="";
- if(lg&&lg.textContent.trim()){const art=lg.textContent.replace(/\s/g,"")==="der·die·das";
-  h+=L("Farben")+(art?'<div class="gf art3"><b>der</b><b>die</b><b>das</b></div>':'<div class="gf lg">'+lg.innerHTML+'</div>');}
+ if(lg&&lg.textContent.trim()&&lg.textContent.replace(/\s/g,"")!=="der·die·das")h+='<div class="gf lg">'+lg.innerHTML+'</div>';
  const vt=typeof TESTLV!=="undefined"&&TESTLV!==null&&!ERRMODE; /* aus Tests gestartet: Zahl ist schon gewählt */
- if(vt)h+=L("Fragen")+'<div class="gw"><span class="gz">'+MC.list.length+'</span><button type="button" class="gp">+ 10 mehr</button>'+neu+'</div>';
- else if(has)h+=L("Fragen")+'<div class="gw">'+[10,20,50].map(k=>'<button type="button" class="gc" data-n="'+k+'" aria-pressed="'+(cur===k)+'">'+k+'</button>').join("")+neu+'</div>';
- if(modes.length)h+=L("Modus")+'<div class="gw">'+modes.map(m=>'<button type="button" class="gm" data-b="'+m[0]+'" aria-pressed="'+m[2]+'">'+m[1]+'</button>').join("")+(has||vt?"":neu)+'</div>';
- h+=L("Stand")+'<div class="gw"><span class="gs">Punkte <b>'+MC.score+'</b> / '+n+' \u00b7 Serie <b>'+streak+'</b> \u00b7 Beste <b>'+best+'</b></span>'+(has||vt||modes.length?"":neu)+'</div>';
+ let e="";
+ if(vt)e+='<span class="gz">'+MC.list.length+'</span><button type="button" class="gp">+ 10 mehr</button>';
+ else if(has)e+=[10,20,50].map(k=>'<button type="button" class="gc" data-n="'+k+'" aria-pressed="'+(cur===k)+'">'+k+'</button>').join("");
+ e+=modes.map(m=>'<button type="button" class="gm" data-b="'+m[0]+'" aria-pressed="'+m[2]+'">'+m[1]+'</button>').join("");
+ if(e)h+='<div class="gw g1">'+e+'</div>';
+ h+=L("Stand")+'<div class="gw"><span class="gs">Punkte <b>'+MC.score+'</b> / '+n+' \u00b7 Serie <b>'+streak+'</b> \u00b7 Beste <b>'+best+'</b></span>'+neu+'</div>';
  row.className="kopf";if(row.dataset.h===h&&row.firstChild)return;row.dataset.h=h;row.innerHTML=h;
  row.querySelector(".gn").onclick=()=>{const r=$("bR");if(r)r.click();};
  const gp=row.querySelector(".gp");if(gp)gp.onclick=mehr;

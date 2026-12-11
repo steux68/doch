@@ -1,32 +1,53 @@
-/* 11.12.2026 (Steuart): alle Quizze gleich. Kurze Antworten in einer Reihe, lange untereinander; ein Pfeil "Weiter" unten rechts statt grossem Knopf. */
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts{padding:0!important;background:none!important}
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.reihe{margin-bottom:8px!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.reihe.n2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts .opt{height:auto!important;min-height:48px!important;margin:0!important;text-align:center!important;justify-content:center!important;padding:4px 12px!important}
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.reihe .opt{height:48px!important;padding:0 4px!important;font-size:20px!important;white-space:nowrap}
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt:nth-child(1):not(#____){background:var(--a-der)!important;border:0!important}
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt:nth-child(2):not(#____){background:var(--a-die)!important;border:0!important}
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt:nth-child(3):not(#____){background:var(--a-das)!important;border:0!important}
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt.ok:not(#____){box-shadow:inset 0 0 0 2px #1e7d34!important}
-html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt.bad:not(#____){box-shadow:inset 0 0 0 2px #e30613!important}
-/* Artikel: Farbschluessel entfaellt (die Antworten tragen die Farbe), Nomen so gross wie die anderen Fragen */
-html .app[data-mode="game"] #srow#srow#srow>.gl:has(+.gf.art3),html .app[data-mode="game"] #srow#srow#srow>.gf.art3{display:none!important}
-html .app[data-mode="game"] .stage .noun:not(#_) .nw{font-size:22px!important;font-weight:700!important}
-/* Zurueck links, Weiter rechts, unter der Erklaerung */
-html .app[data-mode="game"] #gnav#gnav#gnav{position:static!important;grid-column:1/-1!important;display:flex!important;justify-content:space-between!important;align-items:center;width:100%!important;height:auto!important;margin:8px 0 0!important;padding:0!important;border:0!important;pointer-events:none}
-html .app[data-mode="game"] #gnav#gnav#gnav:not(:has(button:not([hidden]):not([disabled]))){display:none!important}
-html .app[data-mode="game"] #gnav#gnav#gnav button{display:flex!important;align-items:center;gap:8px;width:auto!important;height:44px!important;margin:0!important;padding:0!important;opacity:1!important;pointer-events:auto}
+/* 11.12.2026 (Steuart): ein Quiz-Bild fuer alle: Zaehler, Zurueck & Weiter ueber der Frage; erhabene Antworten; kurze Antworten in einer Reihe, lange untereinander; nur Haken & Kreuz; Begruendung leise darunter */
+/* Kopf: Farbschluessel, Anzahl & Modus, Stand */
+html body .app[data-mode="game"] #srow#srow.kopf>.g1,html body .app[data-mode="game"] #srow#srow.kopf>.gf{grid-column:1/-1!important}
+html body .app[data-mode="game"] #srow#srow.kopf>.g1 .gm{margin-left:auto}
+html body .app[data-mode="game"] #srow#srow#srow.kopf{margin-bottom:4px!important}
+/* Zeile ueber der Frage */
+html .app[data-mode="game"] #gnav#gnav#gnav{position:static!important;grid-column:1/-1!important;order:0;display:flex!important;justify-content:flex-start!important;align-items:center;gap:8px;width:100%!important;height:44px!important;margin:0!important;padding:0!important;border:0!important;flex:0 0 auto;box-sizing:border-box;background:none!important}
+html .app[data-mode="game"] #gnav#gnav#gnav #gchip{display:inline-block;background:#ebebeb;color:#1a1a1a;font:700 14px/32px Carlito,Lato,sans-serif;padding:0 12px;white-space:nowrap}
+html .app[data-mode="game"]:has(.stage.res) #gnav#gnav#gnav #gchip{display:none}
+html .app[data-mode="game"] #gnav#gnav#gnav button{position:relative;display:flex!important;align-items:center;justify-content:center;height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;border:0!important;opacity:1!important}
+html .app[data-mode="game"] #gnav#gnav#gnav button::after{content:"";position:absolute;inset:-8px 0}
 html .app[data-mode="game"] #gnav#gnav#gnav button[hidden],html .app[data-mode="game"] #gnav#gnav#gnav button[disabled]{visibility:hidden!important}
-html .app[data-mode="game"] #gnav#gnav#gnav #gnE{margin-left:auto!important}
-html .app[data-mode="game"] #gnav#gnav#gnav button span{display:inline!important;font:700 14px/1 Carlito,Lato,sans-serif!important;color:#1a1a1a!important;letter-spacing:0!important}
-/* Nomen nicht verkleinern (Einpass-Zoom) */
-html .app[data-mode="game"] .stage:has(.noun):not(#_)>*,html .app[data-mode="game"] .stage .noun:not(#_),html .app[data-mode="game"] .stage .noun *:not(#_){zoom:1!important;transform:none!important}
-/* "Weiter" erst nach der Antwort (auch beim Artikel) */
+html .app[data-mode="game"] #gnav#gnav#gnav button svg{display:none!important}
+html .app[data-mode="game"] #gnav#gnav#gnav button span{display:none!important}
+html .app[data-mode="game"] #gnav#gnav#gnav #gnA{width:44px!important;background:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)!important}
+html .app[data-mode="game"] #gnav#gnav#gnav #gnA::before{content:"\2039";font:400 22px/1 Carlito,Lato,sans-serif;color:#1a1a1a}
+html .app[data-mode="game"] #gnav#gnav#gnav #gnE{width:auto!important;min-width:112px;margin-left:auto!important;padding:0 12px!important;background:#cdff3e!important;box-shadow:0 2px 6px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)!important}
+html .app[data-mode="game"] #gnav#gnav#gnav #gnE span{display:inline!important;font:700 16px/1 Carlito,Lato,sans-serif!important;color:#1a1a1a!important;letter-spacing:0!important}
 html .app[data-mode="game"]:not(:has(#panel :is(.opt,#ans):is(.ok,.bad,.near))) #gnav#gnav#gnav #gnE{visibility:hidden!important}
-/* Pfeile immer am selben Platz: unten im Quizfeld, egal wie lang Frage & Erklaerung sind */
-html .app[data-mode="game"] #gqpop#gqpop{display:flex!important;flex-direction:column!important}
-html .app[data-mode="game"]:not(.kbo) #gqpop#gqpop{flex:1 1 0px!important;height:0!important;min-height:200px!important}
-html .app[data-mode="game"] #gqpop#gqpop>#stagew{flex:0 0 auto}
-html .app[data-mode="game"] #gqpop#gqpop>#panel{flex:1 0 auto!important;display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;overflow:visible!important}
-html .app[data-mode="game"] #gqpop#gqpop>#panel>*{flex:0 0 auto}
-html .app[data-mode="game"] #gnav#gnav#gnav{position:sticky!important;bottom:0;margin-top:auto!important;background:#fff!important;z-index:3}
+html body .app[data-mode="game"] #panel#panel .card .top{display:none!important}
+html body .app[data-mode="game"] #panel#panel .card #tx#tx{text-align:left!important}
+/* Antworten */
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts{padding:0!important;background:none!important;gap:8px!important;margin:0!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.reihe{min-height:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.reihe.n2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts .opt{height:auto!important;min-height:48px!important;margin:0!important;text-align:center!important;justify-content:center!important;padding:4px 12px!important;background:#fff!important;border:1.5px solid transparent!important;box-shadow:0 2px 6px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)!important;text-decoration:none!important;color:#1a1a1a!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.reihe .opt{height:48px!important;padding:0 4px!important;font-size:20px!important;white-space:nowrap}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt:nth-child(1):not(#____){background:var(--a-der)!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt:nth-child(2):not(#____){background:var(--a-die)!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt:nth-child(3):not(#____){background:var(--a-das)!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts .opt.ok:not(#____):not(#_____){border:1.5px dotted #1e7d34!important;background:#e8f3ea!important;box-shadow:none!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt.ok:not(#____):not(#_____):not(#______){border-width:2px!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts .opt.bad:not(#____):not(#_____){border:1.5px dotted #e30613!important;box-shadow:none!important;color:#e30613!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts.gen .opt.bad:not(#____):not(#_____):not(#______){border-width:2px!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel .opts .opt.bad::after{content:" \2715"}
+/* Artikel: Nomen so gross wie die anderen Fragen */
+html .app[data-mode="game"] .stage .noun:not(#_) .nw{font-size:22px!important;font-weight:700!important}
+html .app[data-mode="game"] .stage:has(.noun):not(#_)>*,html .app[data-mode="game"] .stage .noun:not(#_),html .app[data-mode="game"] .stage .noun *:not(#_){zoom:1!important;transform:none!important}
+/* Begruendung: leise, auf blassem Grund, ohne Ueberschrift */
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel #gt{margin:8px 0 0!important;padding:8px 12px!important;background:#f4f4f2!important;font:300 16px/1.4 CarlitoLeicht,Carlito,Lato,sans-serif!important;color:#3a3c37!important;text-align:left!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel #gt:empty{display:none!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel #nf{margin:0!important;padding:0 12px 8px!important;background:#f4f4f2!important;font:400 14px/1.4 Carlito,Lato,sans-serif!important;color:#6e6e6a!important;text-align:left!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel #nf:empty{display:none!important}
+html .app[data-mode="game"][data-mode]:not(#_):not(#__):not(#___) #panel #nf b{color:#3a3c37}
+/* kompakt */
+html body .app[data-mode="game"] #gqpop#gqpop#gqpop{padding-top:4px!important;margin-top:0!important}
+html body .app[data-mode="game"] #panel#panel .card{padding-top:8px!important;margin-top:0!important}
+html body .app[data-mode="game"] #srow#srow.kopf .gs{letter-spacing:0!important;padding:8px!important;white-space:nowrap!important}
+html body .app[data-mode="game"] #panel#panel#panel .card #tx#tx#tx{text-align:left!important;justify-content:flex-start!important}
+html body .app[data-mode="game"]:not(:has(.stage .noun)) #panel#panel#panel .card #tx#tx#tx{display:block!important}
+/* gleiche Kante wie der Kopf */
+html body .app[data-mode="game"] #gqpop#gqpop#gqpop{padding-left:4px!important;padding-right:4px!important}
+html body .app[data-mode="game"] #gqpop#gqpop#gqpop>#panel{margin-left:0!important;margin-right:0!important}

@@ -1,8 +1,8 @@
 (function(){const $=id=>document.getElementById(id),w=$("stagew"),bar=document.createElement("div");bar.id="gbar";bar.innerHTML='<span id="gk"></span>';
 w.insertBefore(bar,w.firstChild);bar.insertBefore($("popA"),$("gk"));bar.appendChild($("popE"));
 /* Weiter / Zurück als Pfeil mit Wort unten (Steuart, 2 Nov): im Spiel und im Test liegen sie über der Fusszeile, in Daumenreichweite; die Pfeile oben bleiben nur als Zünder */
-{const nv=document.createElement("div");nv.id="gnav";nv.innerHTML='<button type="button" id="gnA" hidden>'+$("popA").innerHTML+'<span>Zurück</span></button><button type="button" id="gnE" hidden><span>Weiter</span>'+$("popE").innerHTML+'</button>';
- const pn=$("panel");pn.insertBefore(nv,pn.querySelector(".btns"));
+{const nv=document.createElement("div");nv.id="gnav";nv.innerHTML='<span id="gchip"></span><button type="button" id="gnA" aria-label="Zurück" hidden>'+$("popA").innerHTML+'<span>Zurück</span></button><button type="button" id="gnE" hidden><span>Weiter</span>'+$("popE").innerHTML+'</button>';
+ const pn=$("panel");pn.insertBefore(nv,pn.firstChild);
  const mir=()=>{[["popA","gnA"],["popE","gnE"]].forEach(([s,d])=>{$(d).hidden=$(s).hidden;$(d).disabled=$(s).disabled;});if(typeof MC!=="undefined"&&MC&&MC.i>0&&$("popA").hidden)$("gnA").hidden=false;};
  $("gnA").onclick=()=>{if(!$("popA").hidden)$("popA").click();else if(MC&&MC.i>0){MC.i--;mcRender();}};$("gnE").onclick=()=>$("popE").click();
  [$("popA"),$("popE")].forEach(b=>new MutationObserver(mir).observe(b,{attributes:true,attributeFilter:["hidden","disabled"]}));mir();window.gnMir=mir;}
