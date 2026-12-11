@@ -5,7 +5,7 @@
  const $=id=>document.getElementById(id);
  const pop=document.createElement('div');pop.id='bzPop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Bausteine');
  pop.innerHTML='<div class="bzpw"><div class="bzph"><button type="button" id="bzX" aria-label="Zurück">←</button><span>Bausteine</span></div>'+
-  '<div class="bzpb" id="bzPb"></div><div class="bzpbar"><button type="button" id="bzGo"><span id="bzGoT"></span><span aria-hidden="true">→</span></button></div></div>';
+  '<div class="bzpb" id="bzPb"></div><div class="bzpbar"><span id="bzNum"></span><button type="button" id="bzGo"><span id="bzGoT"></span></button></div></div>';
  document.body.appendChild(pop);$('bzPb').appendChild(P);
  /* Steine direkt unter die Felder, Rückmeldung danach */
  const vor=(tray,ziel)=>{const t=$(tray),z=$(ziel);if(!t||!z)return;const lb=t.previousElementSibling;if(lb&&lb.classList.contains('bzl'))z.before(lb);z.before(t);};
@@ -21,10 +21,11 @@
  let tick=0,hist=false;
  function modus(){const d=P.querySelector('[data-mod]:not([hidden])');return d?d.dataset.mod:'s';}
  function sync(){const m=modus(),go=$('bzGo'),T=$('bzGoT');let lab='',ok=false;
-  if(m==='s'){ok=!$('bzA').hidden;lab=ok?'Nächster Satz':'Leg alle Steine – dann wird geprüft';}
-  else if(m==='f'){ok=!$('fzA').hidden;lab=ok?'Nächstes Verb':'Leg die Nomen, wähle die Artikel';}
-  else{const fertig=!$('zzA').hidden;ok=true;lab=fertig?'Nächster Satz':'Prüfen';}
-  if(T.textContent!==lab)T.textContent=lab;go.classList.toggle('aus',!ok);go.setAttribute('aria-disabled',String(!ok));}
+  if(m==='s'){ok=!$('bzA').hidden;lab=ok?'Weiter':'Leg alle Steine – dann wird geprüft';}
+  else if(m==='f'){ok=!$('fzA').hidden;lab=ok?'Weiter':'Leg die Nomen, wähle die Artikel';}
+  else{const fertig=!$('zzA').hidden;ok=true;lab=fertig?'Weiter':'Prüfen';}
+  if(T.textContent!==lab)T.textContent=lab;go.classList.toggle('aus',!ok);
+  {const n=P.querySelector('[data-mod]:not([hidden]) :is(#bzN,#fzN,#zzN)'),z=n?n.textContent.replace(/^[^0-9]*/,''):'';if($('bzNum').textContent!==z)$('bzNum').textContent=z;}go.setAttribute('aria-disabled',String(!ok));}
  $('bzGo').onclick=()=>{const m=modus();
   if(m==='s'){if(!$('bzA').hidden)$('bzW').click();}
   else if(m==='f'){if(!$('fzA').hidden)$('fzW').click();}
