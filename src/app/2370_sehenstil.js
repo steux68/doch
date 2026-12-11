@@ -59,28 +59,83 @@
   const gap=$('gap'),ok=document.querySelector('#panel .opts:not(.gen) .opt.ok');if(!ok||!gap)return;
   const c=getComputedStyle(gap).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&ok.dataset.sx!==c){ok.dataset.sx=c;ok.style.setProperty('background',c,'important');}
  }
+ /* Feste Plätze (11.12., Steuart: Pfeile bleiben immer an derselben Stelle) – Maße wie auf „Sehen“ */
+ const ZEILE={kasten:100,frage:162,aktion:280,antwort:324};
+ function pin(e,y){
+  if(!e||!da(e))return;let sc=window.scrollY;for(let p=e.parentElement;p;p=p.parentElement)sc+=p.scrollTop||0;
+  const m=parseFloat(getComputedStyle(e).marginTop)||0,top=e.getBoundingClientRect().top+sc-app.getBoundingClientRect().top-window.scrollY;
+  const neu=Math.max(0,Math.round((y-(top-m))*2)/2);
+  if(Math.abs(neu-m)>.6)e.style.setProperty('margin-top',neu+'px','important');
+ }
+ function thema(m){
+  let box=$('sxThema'),text='';
+  if(m==='learn'){const bd=$('bd');text=bd?bd.textContent.trim():'';const sk=document.querySelector('#stage .story .sk');if(!text&&sk)text=sk.textContent.trim();}
+  else{const t=document.querySelector('#stage .sbtag');if(t)text=[...t.children].map(x=>x.textContent.trim()).join(' · ');}
+  if(!text&&$('ttl'))text=$('ttl').textContent.trim();
+  if(!box){box=document.createElement('div');box.id='sxThema';box.innerHTML='<div><span></span><b></b></div>';$('seg').after(box);}
+  set(box.querySelector('span'),'textContent',m==='learn'?'Thema':'Aufgabe');set(box.querySelector('b'),'textContent',text);
+  return box;
+ }
+ function lege(el,m){
+  const fest=!!el&&!(el.id==='sxRow'&&el.dataset.eigen==='1');app.classList.toggle('sx-fest',fest);
+  let box=$('sxThema');
+  const braucht=fest&&(m==='learn'||!!document.querySelector('#stage .sbq'));
+  if(braucht)box=thema(m);else if(box){box.remove();box=null;}
+  if(!fest)return;
+  pin(box||($('sxTop')&&da($('sxTop'))?$('sxTop'):null),ZEILE.kasten);
+  /* lange Sätze: kleinere Schrift statt verschobener Pfeile */
+  const key=el.textContent+'|'+innerWidth;
+  if(el.dataset.sxk!==key){el.dataset.sxk=key;el.classList.remove('sx-klein');
+   el.style.setProperty('display','flow-root','important');el.style.setProperty('height','auto','important');el.style.setProperty('max-height','none','important');el.style.setProperty('min-height','0','important');
+   const zuHoch=el.offsetHeight-16>96;['display','height','max-height','min-height'].forEach(p=>el.style.removeProperty(p));if(zuHoch)el.classList.add('sx-klein');}
+  pin(el,ZEILE.frage);
+  if(m==='game'){const o=document.querySelector('#panel .opts');if(o){const band=$('sxBand');pin(o.classList.contains('gen')?null:o,ZEILE.aktion);if(band)pin(band,ZEILE.antwort);}}
+ }
+ /* Bausteine: Stufe im Kasten (‹ ›), runde Pfeile & Nummer neben der Aufgabe, an derselben Stelle wie überall */
+ function bausteine(){
+  const pop=$('bzPop');if(!pop||pop.hidden)return;
+  const mod=pop.querySelector('#p-bau [data-mod]:not([hidden])'),reihe=mod&&mod.querySelector(':scope>.bzk.wpz');
+  pop.classList.toggle('sx-bz',!!reihe);if(!reihe)return;
+  let b=mod.querySelector(':scope>.sx-bzn');
+  if(!b){b=document.createElement('div');b.className='sx-bzn';b.innerHTML='<button type="button" class="sx-a sx-l" aria-label="Zurück" disabled>'+Z+'</button><button type="button" class="sx-a sx-r" aria-label="Weiter">'+P+'</button><span class="sx-n"></span>';reihe.after(b);
+   b.querySelector('.sx-r').onclick=()=>{const g=$('bzGo');if(g.classList.contains('pf'))g.click();setTimeout(bausteine,60);};}
+  set(b.querySelector('.sx-r'),'disabled',!$('bzGo').classList.contains('pf'));
+  const n=$('bzNum').textContent,s=b.querySelector('.sx-n');if(s.dataset.n!==n)s.dataset.n=n;
+ }
  function run(){
   try{
   const m=app.dataset.mode,topic=$('topic');
   {const g=$('goGame');if(g){const b=g.querySelector('b');if(b&&b.textContent!=='Spiel'){b.textContent='Spiel';g.setAttribute('aria-label','Jetzt du: Spiel starten');}}}
-  kasten();artikel();fallFarbe();
+  kasten();artikel();fallFarbe();bausteine();
   if(!topic||!da($('ttl'))){return;}
   let el=null,prev=null,next=null,num='';
   const sb=$('sbnav'),stage=$('stage');
   if(m==='game'&&sb&&stage&&stage.querySelector('.sbq')){el=stage.querySelector('.sben');next=sb.querySelector('button');num=(sb.querySelector('span')||{}).textContent||'';}
   else if(m==='game'&&da($('gqpop'))&&$('gnE')){
    prev=$('gnA');next=$('gnE');num=($('gchip')||{}).textContent||'';
-   const tx=$('tx');el=$('stagew')&&$('stagew').getBoundingClientRect().height>20?stage:(tx&&tx.textContent.trim()?tx:null);
+   const tx=$('tx'),hat=!!(tx&&tx.textContent.trim()),sw=$('stagew');
+   const hinweis=hat&&stage&&!stage.querySelector('button,input,svg,img,.noun')&&stage.textContent.trim().length<50?[...(stage.firstElementChild&&stage.firstElementChild.children.length>1?stage.firstElementChild.children:[stage])].map(x=>x.textContent.trim()).filter(Boolean).join(' · '):'';
+   const bild=hat&&stage&&!!stage.querySelector('svg,img')&&!stage.querySelector('input,.noun');app.classList.toggle('sx-bild',bild);
+   app.classList.toggle('sx-hinw',!!hinweis);
+   if(hinweis){const t=($('ttl')||{}).textContent||'',h=t&&hinweis.toLowerCase().includes(t.trim().toLowerCase())?'':hinweis;if(tx.dataset.hinweis!==h)tx.dataset.hinweis=h;el=tx;}
+   else{if(tx&&tx.dataset.hinweis!==undefined)delete tx.dataset.hinweis;el=bild?tx:(sw&&sw.getBoundingClientRect().height>20?stage:(hat?tx:null));}
    if(!el){const o=document.querySelector('#panel .opts');if(!o)el=null;}
    if(!num.trim()||/Noch eine Runde/.test(($('gqpop')||{}).textContent||''))el=null;}
   else if(m==='learn'&&$('bW')){
    const c=$('ct'),x=/(\d+)\s*\/\s*(\d+)/.exec(c?c.textContent:'');
    if(x&&+x[2]>1){prev=$('bZ');next=$('bW');num=+x[1]+' / '+x[2];
     el=[...document.querySelectorAll('#stage .story .sq,#stage .rcard .rh,#stage>p.en')].find(da)||fallbackRow();
-    if(el.id==='sxRow')num='Karte '+num;}
+    if(el.id==='sxRow'){
+     /* Seiten mit eigenen Satz-Pfeilen (Fälle, Zeitformen) bleiben wie sie sind */
+     const eigen=[...document.querySelectorAll('#stage .svar')].some(da);el.dataset.eigen=eigen?'1':'';
+     let s=el.querySelector(':scope>.sx-t');const tx=$('tx');
+     if(eigen){num='Karte '+num;if(s)s.remove();}
+     else{if(!s){s=document.createElement('div');s.className='sx-t';el.prepend(s);}const h=tx?tx.innerHTML.replace(/ id="[^"]*"/g,''):'';if(s.dataset.h!==h){s.dataset.h=h;s.innerHTML=h;delete el.dataset.sxk;}}
+    }}
   }
   const row=$('sxRow');if(row&&row!==el)row.remove();
   weg(el);if(el)nav(el,prev,next,num);
+  lege(el,m);
   }catch(e){console.warn('sehenstil',e);}
  }
  let t=0;new MutationObserver(()=>{if(!t)t=requestAnimationFrame(()=>{t=0;run();});}).observe(app,{subtree:true,childList:true,attributes:true,attributeFilter:['data-mode','hidden','disabled','class']});
