@@ -24,7 +24,7 @@
   if(m==='s'){ok=!$('bzA').hidden;lab=ok?'Weiter':'Leg alle Steine – dann wird geprüft';}
   else if(m==='f'){ok=!$('fzA').hidden;lab=ok?'Weiter':'Leg die Nomen, wähle die Artikel';}
   else{const fertig=!$('zzA').hidden;ok=true;lab=fertig?'Weiter':'Prüfen';}
-  if(T.textContent!==lab)T.textContent=lab;go.classList.toggle('aus',!ok);
+  if(T.textContent!==lab)T.textContent=lab;go.classList.toggle('aus',!ok);go.classList.toggle('pf',ok&&lab==='Weiter');
   {const n=P.querySelector('[data-mod]:not([hidden]) :is(#bzN,#fzN,#zzN)'),z=n?n.textContent.replace(/^[^0-9]*/,''):'';if($('bzNum').textContent!==z)$('bzNum').textContent=z;}go.setAttribute('aria-disabled',String(!ok));}
  $('bzGo').onclick=()=>{const m=modus();
   if(m==='s'){if(!$('bzA').hidden)$('bzW').click();}
