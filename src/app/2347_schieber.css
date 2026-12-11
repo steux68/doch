@@ -14,3 +14,20 @@ html body #theo #sv:has(>.svtg):not(#_){margin-top:0!important;padding-top:0!imp
 html body #sv>.svtg:not(#_){top:0!important;margin-bottom:8px!important}
 html body #mvPop .mvtabs.schiebt:not(#_){margin-bottom:8px!important}
 html body #sv>.svtg:not(#_){z-index:3!important}
+/* Gleiche Abstaende (10.12.2026, Steuart: nichts darf springen): Schieber ueberall gleich hoch, darunter 12 px sichtbare Luft */
+html body #topic>#pre:not([hidden]):not(#_):not(#__){top:-2px}
+html body .app #srow#srow#srow{margin-top:4px!important}
+html body #topic:not(:has(>#pre:not([hidden]))) #theo>.tlist:first-child{position:relative;top:-4px}
+html body #topic:not(:has(>#pre:not([hidden]))) #theo>.tlist:first-child>.tli:first-child{padding-top:0!important}
+html body #p-bau .bzmod.schiebt:not(#_):not(#__){margin-top:8px!important}
+html body #p-bau #bzSatz .bzk.wpz:first-child,html body #p-bau #bzZeit .bzk.wpz:first-child{padding-top:4px!important}
+html body #p-bau #bzFall:not(#_){margin-top:4px!important}
+html body #mvPop .mvtabs.schiebt:not(#_):not(#__){margin:12px 18px 12px!important}
+html body #mvPop .mvnav:not(#_){align-items:center!important;height:28px!important;min-height:28px!important}
+html body #sv>.svbd:not(#_):not(#__){margin-top:4px!important}
+html body #sv>.snans:not(#_):not(#__){position:relative;top:-4px}
+html body #mvPop .mvtabs.schiebt:not(#_):not(#__){top:4px!important}
+html body #mvPop .mvb:not(#_){position:relative;top:4px}
+html body #mvPop .mvnav:not(#_):not(#__){position:relative;top:-4px}
+html body #topic #theo #sv>.svg.svbd:not(#_):not(#__):not(#___){margin-top:4px!important}
+html body #sv>.svtg.schiebt:has(+.svbd):not(#_):not(#__){margin-bottom:12px!important}
