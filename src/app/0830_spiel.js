@@ -10,7 +10,7 @@ function lock(){const st=$("stage"),cb=$("cardbody"),tx=$("tx"),gt=$("gt"),nf=$(
   const t0=esc(q.s).replace(/\[(.+?)\]/,'<mark class="fm">$1</mark>');
   tx.innerHTML=t0.replace("___",'<span class="gap">&nbsp;</span>');hx=Math.max(hx,H(tx));
   tx.innerHTML=t0.replace("___",'<span class="gap">'+esc(q.o[q.c])+'</span>');hx=Math.max(hx,H(tx));
-  if(!canType(q)){const t=document.createElement("div");t.className="opts"+(q.o.some(w=>w.length>12)?" long":q.o.length===3?" three":"");t.style.visibility="hidden";
+  if(!canType(q)){const t=document.createElement("div");t.className="opts"+(q.o.every(w=>w.length<=8)?" reihe n"+q.o.length:" long")+(q.t==="art"?" gen":"");t.style.visibility="hidden";
    t.innerHTML=q.o.map(w=>'<button class="opt ok">'+esc(w)+'</button>').join("");cb.appendChild(t);ho=Math.max(ho,H(t));cb.removeChild(t);}
   gt.textContent="Nicht ganz. "+q.why;hg=Math.max(hg,H(gt));
   if(baseOf(q)&&q.t!=="art"){nf.innerHTML="Grundform: <b>x</b>";hn=Math.max(hn,H(nf));}

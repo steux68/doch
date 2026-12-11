@@ -995,6 +995,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<style id=\"quiz-css\">",
+  "datei": "2348_quiz.css",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"leicht-js\">",
   "datei": "2360_leicht.js",
   "danach": "\n"

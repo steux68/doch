@@ -3,5 +3,6 @@ const g=i=>document.getElementById(i);
 let wired=false;
 function sync(){const bW=g("bW"),gE=g("gnE"),pE=g("popE");if(!bW||!gE||!pE)return;
 if(!wired){wired=true;const oc=gE.onclick;gE.onclick=function(e){return g("popE").hidden?g("bW").click():oc&&oc.call(gE,e);};}
+{const s=gE.querySelector("span");if(s&&typeof MC!=="undefined"&&MC){const t=MC.i===MC.list.length-1?"Ergebnis":"Weiter";if(s.textContent!==t)s.textContent=t;}}
 if(!pE.hidden)return;const ready=bW.classList.contains("primary");if(gE.hidden)gE.hidden=false;if(gE.disabled===ready)gE.disabled=!ready;}
 setInterval(sync,120);})();
