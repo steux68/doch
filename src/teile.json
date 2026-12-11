@@ -1003,5 +1003,15 @@
   "tag": "<script id=\"leicht-js\">",
   "datei": "2360_leicht.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"sehenstil-css\">",
+  "datei": "2370_sehenstil.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"sehenstil-js\">",
+  "datei": "2370_sehenstil.js",
+  "danach": "\n"
  }
 ]
