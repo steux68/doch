@@ -76,3 +76,5 @@ html body #bzPop#bzPop #bzNum:empty,html body #bzPop#bzPop :is(#bzN,#fzN,#zzN){d
 html body #bzPop#bzPop #bzGo#bzGo{flex:0 0 auto;width:auto!important;min-width:112px;height:32px!important;min-height:32px!important;margin:0 0 0 auto!important;padding:0 12px!important;display:flex;align-items:center;justify-content:center;position:relative;border:0!important;background:#cdff3e!important;color:#1a1a1a!important;box-shadow:0 2px 6px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)!important;font:700 16px Carlito,Lato,sans-serif!important}
 html body #bzPop#bzPop #bzGo#bzGo::after{content:"";position:absolute;inset:-8px 0}
 html body #bzPop#bzPop #bzGo#bzGo.aus{flex:1 1 0;min-width:0;height:auto!important;background:none!important;box-shadow:none!important;color:#6e6e6a!important;font:400 14px/1.3 Carlito,Lato,sans-serif!important;text-align:right;justify-content:flex-end;padding:0!important}
+/* Zeile nur im Quiz, nie auf Theorie- & Sehen-Seiten */
+html body .app:not([data-mode="game"]) #gnav#gnav{display:none!important}
