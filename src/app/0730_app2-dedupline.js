@@ -171,7 +171,10 @@ function sbGame(){$("lg").innerHTML="";const L=sbList();const it=sbCur();const n
   $("ans").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sbCheck();}});
   $("mic").onclick=micGo;
   setBtns("btns1",[btn("bP","Prüfen","primary",sbCheck),btn("bW","Weiter →","",()=>{gi=(gi+1)%sbList().length;render()})]);
-  setBtns("btns2",[btn("bTp","Tipp","",sbHint),btn("bL","Lösung","",sbReveal),btn("bH","Anhören","",()=>speak(sbGerman(it)))]);}
+  setBtns("btns2",[btn("bTp","Tipp","",sbHint),btn("bL","Lösung","",sbReveal),btn("bH","Anhören","",()=>speak(sbGerman(it)))]);
+  /* 11.12.: Zaehler & Weiter ganz unten wie in allen Quizzen */
+  const q=$("gqpop");if(q){let n=$("sbnav");if(!n){n=document.createElement("div");n.id="sbnav";n.innerHTML='<span></span><button type="button">Weiter</button>';q.appendChild(n);}
+    n.firstChild.textContent=(gi%L.length+1)+" / "+L.length;n.lastChild.onclick=()=>{gi=(gi+1)%sbList().length;render()};}}
 function micGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const fail=()=>{$("tip").textContent="Spracheingabe ist hier gesperrt. Nutze das Mikrofon der Tastatur.";};
   if(!SR){fail();$("ans").focus();return;} if(rec){rec.stop();return;}

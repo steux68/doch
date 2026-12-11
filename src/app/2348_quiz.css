@@ -1,4 +1,4 @@
-/* 11.12.2026 (Steuart): ein Quiz-Bild fuer alle: Zaehler, Zurueck & Weiter ueber der Frage; erhabene Antworten; kurze Antworten in einer Reihe, lange untereinander; nur Haken & Kreuz; Begruendung leise darunter */
+/* 11.12.2026 (Steuart): ein Quiz-Bild fuer alle: Zaehler, Zurueck & Weiter ganz unten; erhabene Antworten; kurze Antworten in einer Reihe, lange untereinander; nur Haken & Kreuz; Begruendung leise darunter */
 /* Kopf: Farbschluessel, Anzahl & Modus, Stand */
 html body .app[data-mode="game"] #srow#srow.kopf>.g1,html body .app[data-mode="game"] #srow#srow.kopf>.gf{grid-column:1/-1!important}
 html body .app[data-mode="game"] #srow#srow.kopf>.g1 .gm{margin-left:auto}
@@ -51,3 +51,21 @@ html body .app[data-mode="game"]:not(:has(.stage .noun)) #panel#panel#panel .car
 /* gleiche Kante wie der Kopf */
 html body .app[data-mode="game"] #gqpop#gqpop#gqpop{padding-left:4px!important;padding-right:4px!important}
 html body .app[data-mode="game"] #gqpop#gqpop#gqpop>#panel{margin-left:0!important;margin-right:0!important}
+/* 11.12. mittags: Zaehler & Weiter ganz unten, immer am selben Platz */
+html .app[data-mode="game"] #gqpop#gqpop{display:flex!important;flex-direction:column!important}
+html .app[data-mode="game"]:not(.kbo) #gqpop#gqpop{flex:1 1 0px!important;height:0!important;min-height:200px!important}
+html .app[data-mode="game"] #gqpop#gqpop>#stagew{flex:0 0 auto}
+html .app[data-mode="game"]:not(:has(.sbq)) #gqpop#gqpop>#panel{flex:1 0 auto!important;display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;overflow:visible!important}
+html .app[data-mode="game"]:not(:has(.sbq)) #gqpop#gqpop>#panel>*{flex:0 0 auto}
+html .app[data-mode="game"] #gnav#gnav#gnav#gnav{position:sticky!important;bottom:0;order:9;margin-top:auto!important;background:#fff!important;z-index:3}
+/* Satzbau: gleiche Zeile unten */
+html body .app[data-mode="game"]:has(.sbq) #gnav#gnav#gnav#gnav{display:none!important}
+#sbnav{display:none}
+html body .app[data-mode="game"]:has(.sbq) #sbnav{display:flex;align-items:center;justify-content:space-between;margin-top:auto;height:44px;flex:0 0 auto}
+#sbnav span{background:#ebebeb;color:#1a1a1a;font:700 14px/32px Carlito,Lato,sans-serif;padding:0 12px}
+#sbnav button{position:relative;min-width:112px;height:32px;margin:0;padding:0 12px;border:0;border-radius:0;background:#cdff3e;color:#1a1a1a;box-shadow:0 2px 6px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);font:700 16px Carlito,Lato,sans-serif}
+#sbnav button::after{content:"";position:absolute;inset:-8px 0}
+html body .app[data-mode="game"] #gqpop#gqpop#gqpop .stage:has(.sbq){margin-left:0!important;margin-right:0!important;width:100%!important;box-sizing:border-box}
+html body .app[data-mode="game"]:has(.sbq) #panel#panel#panel>:is(#btns1,#btns2){position:static!important}
+html body .app[data-mode="game"] #gqpop#gqpop#gqpop>#stagew:has(.sbq){margin-left:0!important;margin-right:0!important}
+html body .app[data-mode="game"] .stage .sbq :is(.sben,.answer){width:100%!important;max-width:none!important;box-sizing:border-box}
