@@ -24,9 +24,24 @@
  /* Farbe nach der Antwort (12.12.): nur wo das Lückenwort ganz einer Legendenfarbe entspricht */
  const GAPK={konn:'k',dopp:'k',konn2:'k',vprep:'k',mpart:'k'};
  function aktFrage(){try{return MC.list[MC.i];}catch(e){return null;}}
+ function farbF(q){const f=q&&window.FARB&&window.FARB[q.s];return f?f.split(' ').map(x=>x.split('>')):null;}
+ const FK=['k','v','ng','x','r','a','s'];
+ function satzFarbe(F,an){
+  const tx=$('tx');if(!tx||tx.dataset.fd===(an?'1':'0')&&tx.dataset.fq===aktFrage().s)return;
+  if(!an)return;
+  tx.dataset.fq=aktFrage().s;tx.dataset.fd='1';
+  F.forEach(([w,c])=>{const gap=$('gap');if(gap&&gap.textContent.trim()===w&&!gap.dataset.fc){gap.dataset.fc='1';return;}
+   const re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-zÄÖÜäöüß])');
+   const wk=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT);let n;
+   while((n=wk.nextNode())){if(n.parentNode.closest&&n.parentNode.closest('#gap,.wt'))continue;const m=re.exec(n.textContent);if(!m)continue;
+    const i=m.index+m[1].length,mid=n.splitText(i);mid.splitText(w.length);const sp=document.createElement('span');sp.className='wt '+c;mid.parentNode.replaceChild(sp,mid);sp.appendChild(mid);break;}});
+ }
  function gapFarbe(){
-  const gap=$('gap');if(!gap)return;const q=aktFrage(),kl=q&&app.dataset.mode==='game'&&GAPK[q.t],an=!!(kl&&MC.done&&gap.textContent.trim());
+  const gap=$('gap');if(!gap)return;const q=aktFrage(),game=q&&app.dataset.mode==='game',F=game&&farbF(q),
+   gt=gap.textContent.trim(),fe=F&&F.find(x=>x[0]===gt),kl=fe?fe[1]:(game&&GAPK[q.t]),an=!!(kl&&MC.done&&gt);
+  FK.forEach(c=>{if(c!==kl&&gap.classList.contains(c))gap.classList.remove(c);});
   [['wt',an],[kl||'k',an],['sx-gf',an]].forEach(([c,on])=>{if(gap.classList.contains(c)!==on)gap.classList.toggle(c,on);});
+  if(F&&MC.done&&gt)satzFarbe(F,true);
  }
  function farbig(){if(!da($('ttl')))return true;return [...document.querySelectorAll('#stage .wt,#stage mark,#panel .wt,#panel mark')].some(e=>da(e)&&!e.closest('#lg')&&!e.closest('#sxRows'));}
  /* Kopfkasten & Zeilen im Spiel */
@@ -55,8 +70,8 @@
   set(rows.querySelector('.sx-reg'),'hidden',!da($('mTheo'))||!!$('panel').querySelector('.wxl'));
   const s='Serie '+gs[1].textContent+' · Beste '+gs[2].textContent;set($('sxS'),'textContent',s);
   const lg=sr.querySelector('.lg'),f=rows.querySelector('.sx-f');
-  if(lg){let h=lg.innerHTML;const q=aktFrage(),kl=q&&app.dataset.mode==='game'&&GAPK[q.t];
-   if(kl){const d=document.createElement('div');d.innerHTML=h;[...d.children].forEach(x=>{[...x.querySelectorAll('.wt')].forEach(b=>{if(!b.classList.contains(kl))b.remove();});[...x.childNodes].forEach(n=>{if(n.nodeType===3&&/^[\s+]*$/.test(n.textContent))n.remove();});if(!x.querySelector('.wt'))x.remove();});h=d.innerHTML;}
+  if(lg){let h=lg.innerHTML;const q=aktFrage(),gm=q&&app.dataset.mode==='game',F=gm&&farbF(q),kl=F?F.map(x=>x[1]):(gm&&GAPK[q.t]?[GAPK[q.t]]:null);
+   if(kl){const d=document.createElement('div');d.innerHTML=h;[...d.children].forEach(x=>{[...x.querySelectorAll('.wt')].forEach(b=>{if(!kl.some(c=>b.classList.contains(c)))b.remove();});[...x.childNodes].forEach(n=>{if(n.nodeType===3&&/^[\s+]*$/.test(n.textContent))n.remove();});if(!x.querySelector('.wt'))x.remove();});h=d.innerHTML;}
    if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;}}
   set(rows.querySelector('.sx-far'),'hidden',!lg||!lg.textContent.trim()||!farbig());
  }

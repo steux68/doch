@@ -1035,6 +1035,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<script id=\"farbdaten-js\">",
+  "datei": "2371_farbdaten.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"sehenstil-js\">",
   "datei": "2370_sehenstil.js",
   "danach": "\n"
