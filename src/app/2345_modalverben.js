@@ -40,7 +40,7 @@
  const pop=document.createElement('div');pop.id='mvPop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Modalverben');pop.tabIndex=-1;
  pop.innerHTML='<div class="mvw"><div class="mvkopf"><button type="button" id="mvX" aria-label="Zurück">←</button><span>Modalverben</span></div>'+
   '<div class="mvtabs">'+TABS.map((n,i)=>'<button type="button" data-t="'+i+'">'+n+'</button>').join('')+'</div>'+
-  '<div class="mvb" id="mvB"></div><div class="mvbar"><button type="button" id="mvUp"><span class="mvrund">'+PFEIL(270)+'</span><span>Grammatik</span><span class="mvl-pf" aria-hidden="true"></span></button><button type="button" id="mvGo"><span>Lernen · Spiel · Theorie</span><span aria-hidden="true">→</span></button></div></div>';
+  '<div class="mvb" id="mvB"></div><div class="mvbar"><button type="button" id="mvUp"><span class="mvrund">'+PFEIL(270)+'</span><span>Grammatik</span></button><button type="button" id="mvGo"><span>Lernen · Spiel · Theorie</span><span aria-hidden="true">→</span></button></div></div>';
  document.body.appendChild(pop);
  const B=pop.querySelector('#mvB');
  /* gepunkteter Zeiger vom gewählten Verb zum Verb im Satz, wie bei Sehen */
