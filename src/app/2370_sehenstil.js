@@ -24,7 +24,7 @@
  /* Farbe nach der Antwort (12.12.): nur wo das Lückenwort ganz einer Legendenfarbe entspricht */
  const GAPK={konn:'k',dopp:'k',konn2:'k',vprep:'k',mpart:'k'};
  function aktFrage(){try{return MC.list[MC.i];}catch(e){return null;}}
- function farbF(q){const f=q&&window.FARB&&window.FARB[q.s];return f?f.split(' ').map(x=>{const [w,c]=x.split('>');return [w.replace(/~/g,' '),c];}):null;}
+ function farbF(q){const f=q&&window.FARB&&window.FARB[q.s];return f==='-'?[]:f?f.split(' ').map(x=>{const [w,c]=x.split('>');return [w.replace(/~/g,' '),c];}):null;}
  const FK=['k','v','ng','x','r','a','s','nom','akk','dat','gen'];
  function satzFarbe(F,an){
   const tx=$('tx');if(!tx||tx.dataset.fd===(an?'1':'0')&&tx.dataset.fq===aktFrage().s)return;
@@ -43,7 +43,7 @@
  }
  function gapFarbe(){
   const gap=$('gap');if(!gap)return;const q=aktFrage(),game=q&&app.dataset.mode==='game',F=game&&farbF(q),
-   gt=gap.textContent.trim(),fe=F&&F.find(x=>x[0]===gt),kl=fe?fe[1]:(game&&GAPK[q.t]),an=!!(kl&&MC.done&&gt);
+   gt=gap.textContent.trim(),fe=F&&F.find(x=>x[0]===gt),kl=F?(fe?fe[1]:null):(game&&GAPK[q.t]),an=!!(kl&&MC.done&&gt);
   FK.forEach(c=>{if(c!==kl&&gap.classList.contains(c))gap.classList.remove(c);});
   [['wt',an],[kl||'k',an],['sx-gf',an]].forEach(([c,on])=>{if(gap.classList.contains(c)!==on)gap.classList.toggle(c,on);});
   if(F&&MC.done&&gt)satzFarbe(F,true);

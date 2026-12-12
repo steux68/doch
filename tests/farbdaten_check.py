@@ -13,8 +13,10 @@ for s,f in d['F'].items():
   m=d['m'].get(s)
   if not m: bad.append(('Satz fehlt',s));continue
   full=s.replace('___',m['a'])
+  if f=='-': continue
   for w,c in ((a.replace('~',' '),b) for a,b in (x.split('>') for x in f.split())):
     if c not in d['L'][m['t']]: bad.append(('Klasse nicht in der Legende',m['t'],s,c))
+    if w==m['a']: continue  # Lückenwort (auch angehängt wie Lehrer___)
     h=re.match(r'^(.*)#(\d+)$',w)
     if h:
       ohne=s.replace('___',' \x00 ')
