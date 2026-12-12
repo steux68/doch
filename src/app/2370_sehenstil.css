@@ -121,3 +121,12 @@ html body #bzPop:not(#x0):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):
 html body #bzPop:not(#x0):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9):not(#x10):not(#x11).sx-bz .sx-bzn+.bzl{background:none!important;border:0!important}
 html body #bzPop:not(#x0):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9):not(#x10):not(#x11).sx-bz .sx-bzn+.bzl::before,html body #bzPop:not(#x0):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9):not(#x10):not(#x11).sx-bz .sx-bzn+.bzl::after{content:none!important}
 html body .app:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21) #stage #wNew{background:#ebebeb!important;border:0!important;box-shadow:none!important;min-height:44px!important}
+
+/* 12.12. Farbdaten: Verneinung im Satz weiß auf dunkel wie in der Legende (sonst erbt sie #222) */
+.app[data-mode="game"] #panel #tx .wt.ng{color:#fff!important}
+
+/* 12.12. Farbdaten: Fall-Farben im Satz wie die Legenden-Kästchen (Nom · Akk · Dat · Gen) */
+.app[data-mode="game"] #panel #tx .wt.nom{background:var(--mnom)!important}
+.app[data-mode="game"] #panel #tx .wt.akk{background:var(--makk)!important;color:var(--akkt)!important}
+.app[data-mode="game"] #panel #tx .wt.dat{background:var(--mdat)!important;color:var(--datt)!important}
+.app[data-mode="game"] #panel #tx .wt.gen{background:var(--mgen)!important}

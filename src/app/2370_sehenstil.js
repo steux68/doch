@@ -24,17 +24,22 @@
  /* Farbe nach der Antwort (12.12.): nur wo das Lückenwort ganz einer Legendenfarbe entspricht */
  const GAPK={konn:'k',dopp:'k',konn2:'k',vprep:'k',mpart:'k'};
  function aktFrage(){try{return MC.list[MC.i];}catch(e){return null;}}
- function farbF(q){const f=q&&window.FARB&&window.FARB[q.s];return f?f.split(' ').map(x=>x.split('>')):null;}
- const FK=['k','v','ng','x','r','a','s'];
+ function farbF(q){const f=q&&window.FARB&&window.FARB[q.s];return f?f.split(' ').map(x=>{const [w,c]=x.split('>');return [w.replace(/~/g,' '),c];}):null;}
+ const FK=['k','v','ng','x','r','a','s','nom','akk','dat','gen'];
  function satzFarbe(F,an){
   const tx=$('tx');if(!tx||tx.dataset.fd===(an?'1':'0')&&tx.dataset.fq===aktFrage().s)return;
   if(!an)return;
   tx.dataset.fq=aktFrage().s;tx.dataset.fd='1';
-  F.forEach(([w,c])=>{const gap=$('gap');if(gap&&gap.textContent.trim()===w&&!gap.dataset.fc){gap.dataset.fc='1';return;}
-   const re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-zÄÖÜäöüß])');
-   const wk=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT);let n;
-   while((n=wk.nextNode())){if(n.parentNode.closest&&n.parentNode.closest('#gap,.wt'))continue;const m=re.exec(n.textContent);if(!m)continue;
-    const i=m.index+m[1].length,mid=n.splitText(i);mid.splitText(w.length);const sp=document.createElement('span');sp.className='wt '+c;mid.parentNode.replaceChild(sp,mid);sp.appendChild(mid);break;}});
+  F.forEach(([w0,c])=>{const gap=$('gap'),h=w0.match(/^(.*)#(\d+)$/),w=h?h[1]:w0,nr=h?+h[2]:0;
+   if(!nr&&gap&&gap.textContent.trim()===w&&!gap.dataset.fc){gap.dataset.fc='1';return;}
+   const re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-zÄÖÜäöüß])','g');
+   const wk=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT);let n,k=0;
+   /* #n = n-tes Vorkommen im Satz ohne Lücke (z. B. rechts vom Pfeil); ohne #n das erste noch nicht gefärbte */
+   while((n=wk.nextNode())){const p=n.parentNode;if(p.closest&&p.closest('#gap'))continue;const inWt=!!(p.closest&&p.closest('.wt'));
+    if(!nr&&inWt)continue;re.lastIndex=0;let m,hit=null;
+    while((m=re.exec(n.textContent))){if(!nr){hit=m;break;}if(++k===nr){hit=inWt?null:m;break;}}
+    if(nr&&k>=nr&&!hit)break;if(!hit)continue;
+    const i=hit.index+hit[1].length,mid=n.splitText(i);mid.splitText(w.length);const sp=document.createElement('span');sp.className='wt '+c;mid.parentNode.replaceChild(sp,mid);sp.appendChild(mid);break;}});
  }
  function gapFarbe(){
   const gap=$('gap');if(!gap)return;const q=aktFrage(),game=q&&app.dataset.mode==='game',F=game&&farbF(q),
@@ -71,7 +76,7 @@
   const s='Serie '+gs[1].textContent+' · Beste '+gs[2].textContent;set($('sxS'),'textContent',s);
   const lg=sr.querySelector('.lg'),f=rows.querySelector('.sx-f');
   if(lg){let h=lg.innerHTML;const q=aktFrage(),gm=q&&app.dataset.mode==='game',F=gm&&farbF(q),kl=F?F.map(x=>x[1]):(gm&&GAPK[q.t]?[GAPK[q.t]]:null);
-   if(kl){const d=document.createElement('div');d.innerHTML=h;[...d.children].forEach(x=>{[...x.querySelectorAll('.wt')].forEach(b=>{if(!kl.some(c=>b.classList.contains(c)))b.remove();});[...x.childNodes].forEach(n=>{if(n.nodeType===3&&/^[\s+]*$/.test(n.textContent))n.remove();});if(!x.querySelector('.wt'))x.remove();});h=d.innerHTML;}
+   if(kl){const d=document.createElement('div');d.innerHTML=h;[...d.children].forEach(x=>{if(x.classList.contains('lgc')){if(!kl.some(c=>x.classList.contains(c)))x.remove();return;}[...x.querySelectorAll('.wt')].forEach(b=>{if(!kl.some(c=>b.classList.contains(c)))b.remove();});[...x.childNodes].forEach(n=>{if(n.nodeType===3&&/^[\s+]*$/.test(n.textContent))n.remove();});if(!x.querySelector('.wt'))x.remove();});h=d.innerHTML;}
    if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;}}
   set(rows.querySelector('.sx-far'),'hidden',!lg||!lg.textContent.trim()||!farbig());
  }
