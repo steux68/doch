@@ -105,7 +105,7 @@
 html.bzauf,html.bzauf body{overflow:hidden}
 #bzPop #p-bau{padding:8px 0 12px;margin:0}
 #bzPop #p-bau .bzi,#bzPop #p-bau .fzhow{display:none}
-#bzPop #bzW,#bzPop #fzA,#bzPop #zzW,#bzPop #zzP{display:none!important}
+#bzPop #bzW,#bzPop #fzA,#bzPop #zzW,#bzPop #zzP,#bzPop #tkW,#bzPop #tkP{display:none!important}
 #bzPop #p-bau .bzmod{margin:0 0 8px}#bzPop #bzPop #p-bau .bzl{margin:8px 0 3px}
 #bzPop #p-bau .bzf{min-height:84px}
 #bzPop #p-bau .bzm{min-height:0;margin:6px 0}

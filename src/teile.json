@@ -852,6 +852,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<script id=\"bausteine-tkml-js\">",
+  "datei": "2048_bausteine-tkml.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"bausteine-pop-js\">",
   "datei": "2049_bausteine-pop.js",
   "danach": "\n"

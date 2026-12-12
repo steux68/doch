@@ -7429,7 +7429,7 @@ html .sehg{gap:4px!important;column-gap:4px!important}
 html.bzauf,html.bzauf body{overflow:hidden}
 #bzPop #p-bau{padding:8px 0 12px;margin:0}
 #bzPop #p-bau .bzi,#bzPop #p-bau .fzhow{display:none}
-#bzPop #bzW,#bzPop #fzA,#bzPop #zzW,#bzPop #zzP{display:none!important}
+#bzPop #bzW,#bzPop #fzA,#bzPop #zzW,#bzPop #zzP,#bzPop #tkW,#bzPop #tkP{display:none!important}
 #bzPop #p-bau .bzmod{margin:0 0 8px}#bzPop #bzPop #p-bau .bzl{margin:8px 0 3px}
 #bzPop #p-bau .bzf{min-height:84px}
 #bzPop #p-bau .bzm{min-height:0;margin:6px 0}
@@ -8040,6 +8040,75 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
  if(st.bau&&st.bau.m==='z'&&window.bzModus)window.bzModus('z');
 })();
 </script>
+<script id="bausteine-tkml-js">/* 13.12. Bausteine, Modul TeKaMoLo: Angaben in die vier Felder des Mittelfelds legen (Te wann · Ka warum · Mo wie · Lo wo).
+   Steine mit gestrichelter Linie (Angaben), keine neuen Farben. Tippe einen Stein an, dann ein Feld. Prüfen per Knopf. */
+(function(){
+ const P=document.getElementById('p-bau'),sw=P&&P.querySelector('.bzmod');if(!P||!sw||document.getElementById('bzTkml'))return;
+ const $=id=>document.getElementById(id);
+ const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const TB=document.createElement('button');TB.type='button';TB.className='svb svo fr';TB.setAttribute('role','tab');sw.style.setProperty('--n',4);TB.dataset.m='t';TB.textContent='TeKaMoLo';sw.appendChild(TB);
+ const T=document.createElement('div');T.id='bzTkml';T.dataset.mod='t';T.hidden=true;(P.querySelector('[data-mod="z"]')||P.querySelector('[data-mod="f"]')).after(T);
+ let st=(typeof store!=='undefined'&&store)||{};
+ const FN=[['te','Te · wann'],['ka','Ka · warum'],['mo','Mo · wie'],['lo','Lo · wo']];
+ const FR={te:'wann?',ka:'warum?',mo:'wie?',lo:'wo? / wohin?'};
+ /* c = Satzanfang (Vorfeld + Platz 2), a = Angaben in der richtigen Reihenfolge [Feld, Text] */
+ const S=[
+  {c:'Der Reiter reitet',a:[['te','heute'],['ka','wegen des Regens'],['mo','langsam'],['lo','in der Halle']]},
+  {c:'Wir fahren',a:[['te','morgen'],['ka','wegen der Arbeit'],['mo','mit dem Zug'],['lo','nach Wien']]},
+  {c:'Sie wartet',a:[['te','seit einer Stunde'],['mo','ungeduldig'],['lo','am Bahnhof']]},
+  {c:'Er arbeitet',a:[['te','heute'],['ka','wegen der Prüfung'],['mo','konzentriert'],['lo','in der Bibliothek']]},
+  {c:'Ich lese',a:[['te','jeden Abend'],['mo','gern'],['lo','im Bett']]},
+  {c:'Die Kinder spielen',a:[['te','am Nachmittag'],['ka','wegen des Wetters'],['lo','drinnen']]},
+  {c:'Das Pferd steht',a:[['te','seit gestern'],['mo','ruhig'],['lo','auf der Weide']]},
+  {c:'Wir treffen uns',a:[['te','morgen'],['mo','mit großer Freude'],['lo','vor dem Kino']]}];
+ let si=Math.min(S.length-1,Math.max(0,+(st.bau&&st.bau.t)||0)),F,sel,done,ERR,ST;
+ T.innerHTML='<div class="bzk"><span class="bzst" id="tkSt">Reihenfolge der Angaben</span><span class="bzn" id="tkN"></span></div>'+
+  '<div class="bzl">Der Satz</div><p class="zzt" id="tkC"></p><div class="bzr" id="tkR"></div>'+
+  '<div class="bzl">Steine</div><div class="bzt" id="tkTr"></div>'+
+  '<p class="bzm" id="tkMsg" aria-live="polite"></p>'+
+  '<div class="bza"><button type="button" class="bzb" id="tkP">Prüfen</button></div>'+
+  '<p class="bzd" id="tkD" hidden></p>'+
+  '<div class="bza" id="tkA" hidden><button type="button" class="bzb" id="tkW">Nächster Satz →</button></div>';
+ const mix=a=>{/* feste Mischung ohne Zufall: Reihenfolge 2,0,3,1 …; nie schon richtig */ const o=a.map((x,i)=>i),r=[];let k=1;while(o.length){k=(k+2)%o.length;r.push(o.splice(k,1)[0]);}
+  if(r.every((v,i)=>v===i)&&r.length>1)r.reverse();return r;};
+ function msg(t){$('tkMsg').textContent=t;}
+ function load(){const s=S[si];ST=mix(s.a).map(i=>({id:'t'+i,f:s.a[i][0],t:s.a[i][1]}));F={te:null,ka:null,mo:null,lo:null};sel=null;done=false;ERR={};
+  $('tkN').textContent='Satz '+(si+1)+' / '+S.length;$('tkC').textContent=s.c+' …';
+  msg('Tippe einen Stein an, dann ein Feld. Reihenfolge: Te wann → Ka warum → Mo wie → Lo wo.');
+  try{st.bau=st.bau||{};st.bau.t=si;if(typeof save==='function')save();}catch(e){}render();}
+ const stn=id=>ST.find(x=>x.id===id);
+ function put(f){if(!sel)return;for(const k in F)if(F[k]===sel)F[k]=null;
+  if(F[f])F[f]=null;F[f]=sel;sel=null;ERR={};done=false;msg('Gelegt. Wenn alle Steine liegen: Prüfen.');render();}
+ function stone(o,inField){const b=document.createElement('button');b.type='button';b.dataset.id=o.id;
+  b.className='bzs ang'+(sel===o.id?' sel':'')+(ERR[o.id]?' err':'');b.textContent=o.t;b.setAttribute('aria-label',o.t+', Angabe');
+  b.onclick=e=>{e.stopPropagation();
+   if(inField){if(sel&&sel!==o.id){const f=Object.keys(F).find(k=>F[k]===o.id);put(f);return;}
+    for(const k in F)if(F[k]===o.id)F[k]=null;sel=null;ERR={};done=false;msg('Zurück zu den Steinen.');render();return;}
+   sel=sel===o.id?null:o.id;if(sel)msg('„'+o.t+'“ – in welches Feld?');else msg('Tippe einen Stein an, dann ein Feld.');render();};return b;}
+ function render(){const R=$('tkR');R.innerHTML='';
+  FN.forEach(([f,lb])=>{const d=document.createElement('div');d.className='bzf mf'+(sel?' hot':'');d.dataset.f=f;d.innerHTML='<span class="lb">'+lb+'</span>';
+   if(F[f])d.appendChild(stone(stn(F[f]),true));
+   d.onclick=()=>{if(sel)put(f);};
+   if(sel){d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Hierhin: '+lb);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();put(f);}};}
+   R.appendChild(d);});
+  const Tr=$('tkTr');Tr.innerHTML='';ST.forEach(o=>{if(!Object.values(F).includes(o.id))Tr.appendChild(stone(o,false));});
+  $('tkD').hidden=!done;$('tkA').hidden=!done;$('tkP').hidden=done;
+  if(done)$('tkD').textContent=S[si].c+' '+S[si].a.map(x=>x[1]).join(' ')+'.';}
+ function pruef(){ERR={};const out=[];
+  const lose=ST.filter(o=>!Object.values(F).includes(o.id));
+  if(lose.length)return ['Es liegen noch Steine unten. Lege jeden Stein in ein Feld.'];
+  ST.forEach(o=>{const f=Object.keys(F).find(k=>F[k]===o.id);if(f!==o.f){ERR[o.id]=1;
+   const nm=FN.find(x=>x[0]===o.f)[1].split(' · ')[0];
+   out.push('„'+o.t+'“ antwortet auf „'+FR[o.f]+'“ – das ist '+nm+'.');}});
+  return out;}
+ $('tkP').onclick=()=>{const e=pruef();done=!e.length;
+  msg(done?'Richtig! Te wann → Ka warum → Mo wie → Lo wo.':(e.length>1?e.length+' Fehler. ':'')+e[0]);render();};
+ $('tkW').onclick=()=>{si=(si+1)%S.length;load();};T.bzSchritt=d=>{si=(si+d+S.length)%S.length;load();};
+ T._tk={S,FN};/* für tests/ */
+ load();
+ if(st.bau&&st.bau.m==='t'&&window.bzModus)window.bzModus('t');
+})();
+</script>
 <script id="bausteine-pop-js">/* 08.12. Bausteine als eigene Vollbildseite (wie die Themen): Kachel auf der Grammatik-Seite öffnet sie.
    Kopf „← BAUSTEINE“, Reiter Satzbau | Fälle | Zeiten, Steine direkt unter den Feldern, feste Leiste unten (Prüfen / Weiter). */
 (function(){
@@ -8065,12 +8134,14 @@ html body #p-home #cockpit #sehb{padding-right:0!important;margin-right:0!import
  function sync(){const m=modus(),go=$('bzGo'),T=$('bzGoT');let lab='',ok=false;
   if(m==='s'){ok=!$('bzA').hidden;lab=ok?'Weiter':'Leg alle Steine – dann wird geprüft';}
   else if(m==='f'){ok=!$('fzA').hidden;lab=ok?'Weiter':'Leg die Nomen, wähle die Artikel';}
+  else if(m==='t'){const fertig=!$('tkA').hidden;ok=true;lab=fertig?'Weiter':'Prüfen';}
   else{const fertig=!$('zzA').hidden;ok=true;lab=fertig?'Weiter':'Prüfen';}
   if(T.textContent!==lab)T.textContent=lab;go.classList.toggle('aus',!ok);go.classList.toggle('pf',ok&&lab==='Weiter');
-  {const n=P.querySelector('[data-mod]:not([hidden]) :is(#bzN,#fzN,#zzN)'),z=n?n.textContent.replace(/^[^0-9]*/,''):'';if($('bzNum').textContent!==z)$('bzNum').textContent=z;}go.setAttribute('aria-disabled',String(!ok));}
+  {const n=P.querySelector('[data-mod]:not([hidden]) :is(#bzN,#fzN,#zzN,#tkN)'),z=n?n.textContent.replace(/^[^0-9]*/,''):'';if($('bzNum').textContent!==z)$('bzNum').textContent=z;}go.setAttribute('aria-disabled',String(!ok));}
  $('bzGo').onclick=()=>{const m=modus();
   if(m==='s'){if(!$('bzA').hidden)$('bzW').click();}
   else if(m==='f'){if(!$('fzA').hidden)$('fzW').click();}
+  else if(m==='t'){if($('tkA').hidden)$('tkP').click();else $('tkW').click();}
   else{if($('zzA').hidden)$('zzP').click();else $('zzW').click();}
   sync();$('bzPb').scrollTop=0;};
  function auf(){pop.hidden=false;document.documentElement.classList.add('bzauf');sync();clearInterval(tick);tick=setInterval(sync,250);
@@ -8706,14 +8777,14 @@ html body #sv>.svtg.schiebt:has(+.svbd):not(#_):not(#__){margin-bottom:12px!impo
 </script>
 <script id="modalverben-js">/* Pfeile & Wischen in allen Abschnitten (10.12.2026): Bausteine bekommt Pfeile & Wischen, Sehen das Wischen auf der ganzen Seite */
 (function(){if(!window.AppSwipe)return;const $=id=>document.getElementById(id),da=e=>!!e&&e.getClientRects().length>0;
- const P=$('p-bau'),Z=$('bzZeit'),pop=$('bzPop');
+ const P=$('p-bau'),Z=$('bzZeit'),TK=$('bzTkml'),pop=$('bzPop');
  const knopf=(d,tun)=>{const a=document.createElement('span');a.setAttribute('role','button');a.tabIndex=0;a.className='svar '+(d<0?'l':'r');
   a.setAttribute('aria-label',d<0?'Voriger Satz':'Nächster Satz');
   a.innerHTML='<svg class="ar" viewBox="-12 -12 24 24" aria-hidden="true"><path class="dt"'+(d<0?' transform="rotate(180)"':'')+' d="M5.4 0L-4.6 -4.9L-2.2 0L-4.6 4.9Z"/></svg>';
   a.onclick=()=>tun(d);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tun(d);}};return a;};
- [['bzN',P],['zzN',Z]].forEach(([id,o])=>{const n=$(id);if(!n||!o||!o.bzSchritt)return;const z=n.parentElement;z.classList.add('wpz');
+ [['bzN',P],['zzN',Z],['tkN',TK]].forEach(([id,o])=>{const n=$(id);if(!n||!o||!o.bzSchritt)return;const z=n.parentElement;z.classList.add('wpz');
   z.prepend(knopf(-1,d=>o.bzSchritt(d)));z.append(knopf(1,d=>o.bzSchritt(d)));});
- function bau(d){if(Z&&da($('zzN')))return Z.bzSchritt&&Z.bzSchritt(d);if(da($('bzN')))return P&&P.bzSchritt&&P.bzSchritt(d);
+ function bau(d){if(TK&&da($('tkN')))return TK.bzSchritt&&TK.bzSchritt(d);if(Z&&da($('zzN')))return Z.bzSchritt&&Z.bzSchritt(d);if(da($('bzN')))return P&&P.bzSchritt&&P.bzSchritt(d);
   const a=document.querySelector('#fzHero .'+(d<0?'l':'r'));if(da(a))a.click();}
  if(pop)AppSwipe(pop,{next:()=>bau(1),prev:()=>bau(-1),ignore:'button,select,input,.svar,.schiebt'});
  const T=$('topic'),pf=k=>[].find.call(T.querySelectorAll('.sv .svar.'+k),da);
@@ -8832,7 +8903,7 @@ html body .app[data-mode="game"] .stage .sbq :is(.sben,.answer){width:100%!impor
 /* Bausteine: gleiche Zeile unten */
 html body #bzPop#bzPop .bzpbar{display:flex!important;align-items:center;gap:8px;background:#fff!important}
 html body #bzPop#bzPop #bzNum{background:#ebebeb;color:#1a1a1a;font:700 14px/32px Carlito,Lato,sans-serif;padding:0 12px;white-space:nowrap}
-html body #bzPop#bzPop #bzNum:empty,html body #bzPop#bzPop :is(#bzN,#fzN,#zzN){display:none!important}
+html body #bzPop#bzPop #bzNum:empty,html body #bzPop#bzPop :is(#bzN,#fzN,#zzN,#tkN){display:none!important}
 html body #bzPop#bzPop #bzGo#bzGo{flex:0 0 auto;width:auto!important;min-width:112px;height:32px!important;min-height:32px!important;margin:0 0 0 auto!important;padding:0 12px!important;display:flex;align-items:center;justify-content:center;position:relative;border:0!important;background:#cdff3e!important;color:#1a1a1a!important;box-shadow:0 2px 6px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)!important;font:700 16px Carlito,Lato,sans-serif!important}
 html body #bzPop#bzPop #bzGo#bzGo::after{content:"";position:absolute;inset:-8px 0}
 html body #bzPop#bzPop #bzGo#bzGo.aus{flex:1 1 0;min-width:0;height:auto!important;background:none!important;box-shadow:none!important;color:#6e6e6a!important;font:400 14px/1.3 Carlito,Lato,sans-serif!important;text-align:right;justify-content:flex-end;padding:0!important}
