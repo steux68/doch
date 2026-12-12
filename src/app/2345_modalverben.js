@@ -45,10 +45,11 @@
  const B=pop.querySelector('#mvB');
  /* gepunkteter Zeiger vom gewählten Verb zum Verb im Satz, wie bei Sehen */
  function zeiger(){const z=B.querySelector('.mvzeig');if(!z)return;const r=z.getBoundingClientRect(),m=e=>{const q=e.getBoundingClientRect();return Math.round(q.left+q.width/2-r.left)};
-  const a=B.querySelector('.mvs [aria-pressed="true"]'),b=B.querySelector('.mvsatz b');if(a&&b)z.firstChild.setAttribute('d','M'+m(a)+' 0V12H'+m(b)+'V24');}
+  const a=B.querySelector('.mvs [aria-pressed="true"]'),b=B.querySelector('.mvsatz b');if(a&&b)z.firstChild.setAttribute('d','M'+m(a)+' 0V18H'+m(b)+'V40');}
  if(document.fonts)document.fonts.ready.then(()=>{if(!pop.hidden)zeiger();});
  addEventListener('resize',()=>{if(!pop.hidden)zeiger();});
- function zeig(){B.innerHTML=[()=>wer(vi),paare,frueher,sicher][t]();pop.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===t)));zeiger();setTimeout(zeiger,60);}
+ const KASTEN=['','Zwei Verben · leicht zu verwechseln','Modalverben in der Vergangenheit','Vermutung · wie sicher bin ich?'];
+ function zeig(){B.innerHTML=(t?'<div class="mvbox">'+KASTEN[t]+'</div>':'')+[()=>wer(vi),paare,frueher,sicher][t]();pop.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===t)));zeiger();setTimeout(zeiger,60);}
  pop.querySelector('.mvtabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){t=+b.dataset.t;zeig();B.scrollTop=0;}};
  /* eine Reihe: 7 Verben, dann Paare, Früher, Wie sicher (Pfeile & Wischen) */
  function schritt(d){const n=D.length+TABS.length-1,p=((t?D.length+t-1:vi)+d+n)%n;if(p<D.length){t=0;vi=p;}else t=p-D.length+1;zeig();B.scrollTop=0;}

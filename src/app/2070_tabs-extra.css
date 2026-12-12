@@ -9,14 +9,6 @@ html.tabs footer.copy .ilink{pointer-events:auto;position:relative}
 html.tabs footer.copy .ilink::after{content:"";position:absolute;left:-8px;right:-8px;top:-14px;bottom:-14px}
 .scrR{position:fixed;width:3px;background:#e30613;z-index:61;pointer-events:none;transition:opacity .3s;opacity:0}
 .scrR.on{opacity:.9}
-.impM{font-size:14px;line-height:1.45;color:#3a3c37}
-.impM p{font-size:14px;margin:0 0 8px}
-.impM a{color:#1a5fd0;word-break:break-word}
 html.tabs.zit #hscroll>#p-quotes{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
 html.tabs:not(.zit) #hscroll>#p-quotes,html.tabs:not(.zit) #hscroll>.secH.zq{display:none!important}
 
-/* 30.11. Block über dem Impressum = wie oben im Info-Fenster */
-.impTop{padding:18px 0 4px}
-.impTop .ucr{margin:6px auto 0}
-.impTop .utl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
-.impTop .tline{font-size:14px;color:#555;margin:0}

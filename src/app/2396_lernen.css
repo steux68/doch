@@ -1,0 +1,19 @@
+/* 12.12.2026 Lernen & Beschriftungen (DOCH!) */
+/* D4: der Lernsatz wie in Spiel & Sehen: hell, 22 px (die Serif bleibt fuer einzelne Woerter & Ueberschriften) */
+html body .app:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15) #topic .story .sq.sx-q:not(.sx-klein){font:300 22px/30px CarlitoLeicht,Carlito,Lato,sans-serif!important}
+/* D3: "gesprochenes Deutsch" = rotes Etikett links in der Aktionszeile (gegenueber von SPIEL) */
+html body .app:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15)[data-mode="learn"] #stage .story{position:relative}
+html body .app:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15)[data-mode="learn"] #stage .story>p.sx{position:absolute;top:134px;left:8px;margin:0!important;padding:0!important;font:700 12px/16px Carlito,Lato,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#e30613!important;text-align:left}
+/* D3: "Zuerst Satzbau" = Etikettenzeile direkt unter dem Inhalt (wie Warum & Regel), nicht allein unten */
+html body .app:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15)[data-mode="learn"] #pre{margin:12px 0 0!important;padding:8px 4px 4px;border-top:1.5px dotted #b8b8b8}
+html body .app:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15)[data-mode="learn"] #pre .pl{display:inline-block;width:var(--lab)}
+/* D2: Farblegende nur, wenn ein Wort gefaerbt ist */
+html body .app:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15).sx-ohnefarbe[data-mode="learn"] #lg{display:none!important}
+/* D12: ÜBERSETZUNG grau wie die anderen Etiketten */
+html body #topic:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15) .noun .trb{color:#6e6e6a!important}
+/* D13: Fortschrittspunkt grau, solange nichts geübt ist */
+html body .grp:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15) .grh .prog i[style="width:0%"]::after{background:#9a9a96!important}
+/* Lernen: das Feld unter dem Text ist so hoch wie sein Inhalt, dann steht "Zuerst" direkt darunter */
+html body .app:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15)[data-mode="learn"] #panel{height:auto!important;min-height:0!important;margin-bottom:0!important}
+/* FARBEN-Zeile im Spiel: versteckt = weg (die Zeile ist sonst display:flex) */
+html body #sxRows:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15)>.sx-far[hidden]{display:none!important}

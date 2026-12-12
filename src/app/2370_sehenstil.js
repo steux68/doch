@@ -20,13 +20,22 @@
  }
  function weg(keep){document.querySelectorAll('#topic .sx-q').forEach(el=>{if(el===keep)return;el.querySelectorAll(':scope>.sx-a,:scope>.sx-n').forEach(x=>x.remove());el.classList.remove('sx-q');});}
  function fallbackRow(){let row=$('sxRow');if(!row){row=document.createElement('div');row.id='sxRow';$('seg').after(row);}return row;}
+ /* FARBEN nur zeigen, wenn auf der Seite wirklich ein Wort gefaerbt ist (Legende verspricht sonst Farben, die es nicht gibt) */
+ /* Farbe nach der Antwort (12.12.): nur wo das Lückenwort ganz einer Legendenfarbe entspricht */
+ const GAPK={konn:'k',dopp:'k',konn2:'k',vprep:'k',mpart:'k'};
+ function aktFrage(){try{return MC.list[MC.i];}catch(e){return null;}}
+ function gapFarbe(){
+  const gap=$('gap');if(!gap)return;const q=aktFrage(),kl=q&&app.dataset.mode==='game'&&GAPK[q.t],an=!!(kl&&MC.done&&gap.textContent.trim());
+  [['wt',an],[kl||'k',an],['sx-gf',an]].forEach(([c,on])=>{if(gap.classList.contains(c)!==on)gap.classList.toggle(c,on);});
+ }
+ function farbig(){if(!da($('ttl')))return true;return [...document.querySelectorAll('#stage .wt,#stage mark,#panel .wt,#panel mark')].some(e=>da(e)&&!e.closest('#lg')&&!e.closest('#sxRows'));}
  /* Kopfkasten & Zeilen im Spiel */
  function kasten(){
   const sr=$('srow'),gc=sr?[...sr.querySelectorAll('.gc')]:[],gm=sr?sr.querySelector('.gm'):null,gs=sr?sr.querySelectorAll('.gs b'):[];
   const on=app.dataset.mode==='game'&&(gc.length>0||!!gm)&&gs.length>=3&&da($('gqpop'));app.classList.toggle('sx-on',on);
   let t=$('sxTop'),rows=$('sxRows');
   if(!on){if(rows)rows.remove();if(t)t.remove();return;}
-  if(!t){t=document.createElement('div');t.id='sxTop';t.innerHTML='<div><span>Fragen</span><select id="sxN" aria-label="Anzahl Fragen"></select></div><div><span>Antwort</span><select id="sxM" aria-label="Antwortart"><option value="0">Wählen</option><option value="1">Tippen</option></select></div><div><span>Punkte</span><b id="sxP"></b></div>';
+  if(!t){t=document.createElement('div');t.id='sxTop';t.innerHTML='<div><span>Fragen</span><select id="sxN" aria-label="Anzahl Fragen"></select></div><div><span>Modus</span><select id="sxM" aria-label="Modus: wählen oder tippen"><option value="0">Wählen</option><option value="1">Tippen</option></select></div><div><span>Punkte</span><b id="sxP"></b></div>';
    sr.after(t);
    $('sxN').onchange=e=>{const b=[...$('srow').querySelectorAll('.gc')].find(x=>x.textContent.trim()===e.target.value);b&&b.click();};
    $('sxM').onchange=e=>{const b=$('srow').querySelector('.gm');if(b&&String(+(b.getAttribute('aria-pressed')==='true'))!==e.target.value)b.click();};}
@@ -38,7 +47,7 @@
   set($('sxM'),'disabled',!gm);if(gm&&document.activeElement!==$('sxM'))set($('sxM'),'value',String(+(gm.getAttribute('aria-pressed')==='true')));
   const p=gs[0].textContent;set($('sxP'),'textContent',p.includes('/')?p:p+' / '+(gs[0].nextSibling?(gs[0].nextSibling.textContent.match(/\d+/)||['0'])[0]:'0'));
   const panel=$('panel');
-  if(!rows){rows=document.createElement('div');rows.id='sxRows';rows.innerHTML='<div class="sx-reg"><span class="sx-k">Regel</span><button type="button">Theorie zu diesem Thema →</button></div><div><span class="sx-k">Stand</span><span id="sxS"></span><button type="button" class="sx-neu">Neu</button></div><div class="sx-far"><span class="sx-k">Farben</span><span class="sx-f"></span></div>';
+  if(!rows){rows=document.createElement('div');rows.id='sxRows';rows.innerHTML='<div class="sx-reg"><span class="sx-k">Regel</span><button type="button">Regel →</button></div><div><span class="sx-k">Stand</span><span id="sxS"></span><button type="button" class="sx-neu">Neu</button></div><div class="sx-far"><span class="sx-k">Farben</span><span class="sx-f"></span></div>';
    panel.appendChild(rows);
    rows.querySelector('.sx-reg button').onclick=()=>$('mTheo').click();
    rows.querySelector('.sx-neu').onclick=()=>{const b=$('srow').querySelector('.gn');b&&b.click();};}
@@ -46,8 +55,10 @@
   set(rows.querySelector('.sx-reg'),'hidden',!da($('mTheo'))||!!$('panel').querySelector('.wxl'));
   const s='Serie '+gs[1].textContent+' · Beste '+gs[2].textContent;set($('sxS'),'textContent',s);
   const lg=sr.querySelector('.lg'),f=rows.querySelector('.sx-f');
-  if(lg&&f.dataset.h!==lg.innerHTML){f.dataset.h=lg.innerHTML;f.innerHTML=lg.innerHTML;}
-  set(rows.querySelector('.sx-far'),'hidden',!lg||!lg.textContent.trim());
+  if(lg){let h=lg.innerHTML;const q=aktFrage(),kl=q&&app.dataset.mode==='game'&&GAPK[q.t];
+   if(kl){const d=document.createElement('div');d.innerHTML=h;[...d.children].forEach(x=>{[...x.querySelectorAll('.wt')].forEach(b=>{if(!b.classList.contains(kl))b.remove();});[...x.childNodes].forEach(n=>{if(n.nodeType===3&&/^[\s+]*$/.test(n.textContent))n.remove();});if(!x.querySelector('.wt'))x.remove();});h=d.innerHTML;}
+   if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;}}
+  set(rows.querySelector('.sx-far'),'hidden',!lg||!lg.textContent.trim()||!farbig());
  }
  function artikel(){
   const o=document.querySelector('#panel .opts.gen'),w=o&&[...o.children].map(b=>b.textContent.replace(/[^a-zäöü]/gi,'')).join(' ')==='der die das';
@@ -56,7 +67,7 @@
   else if(band)band.remove();
  }
  function fallFarbe(){ /* richtige Antwort in der Farbe der Lücke */
-  const gap=$('gap'),ok=document.querySelector('#panel .opts:not(.gen) .opt.ok');if(!ok||!gap)return;
+  const gap=$('gap'),ok=document.querySelector('#panel .opts:not(.gen) .opt.ok');if(!ok||!gap||gap.classList.contains('sx-gf'))return;
   const c=getComputedStyle(gap).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&ok.dataset.sx!==c){ok.dataset.sx=c;ok.style.setProperty('background',c,'important');}
  }
  /* Feste Plätze (11.12., Steuart: Pfeile bleiben immer an derselben Stelle) – Maße wie auf „Sehen“ */
@@ -97,16 +108,17 @@
   const mod=pop.querySelector('#p-bau [data-mod]:not([hidden])'),reihe=mod&&mod.querySelector(':scope>.bzk.wpz');
   pop.classList.toggle('sx-bz',!!reihe);if(!reihe)return;
   let b=mod.querySelector(':scope>.sx-bzn');
-  if(!b){b=document.createElement('div');b.className='sx-bzn';b.innerHTML='<button type="button" class="sx-a sx-l" aria-label="Zurück" disabled>'+Z+'</button><button type="button" class="sx-a sx-r" aria-label="Weiter">'+P+'</button><span class="sx-n"></span>';reihe.after(b);
-   b.querySelector('.sx-r').onclick=()=>{const g=$('bzGo');if(g.classList.contains('pf'))g.click();setTimeout(bausteine,60);};}
-  set(b.querySelector('.sx-r'),'disabled',!$('bzGo').classList.contains('pf'));
+  if(!b){b=document.createElement('div');b.className='sx-bzn';b.innerHTML='<button type="button" class="sx-a sx-l" aria-label="Voriger Satz">'+Z+'</button><button type="button" class="sx-a sx-r" aria-label="Nächster Satz">'+P+'</button><span class="sx-n"></span>';reihe.after(b);
+   /* ein Pfeilpaar für Satzbau & Zeiten (die schwarzen im Kasten entfallen): vor & zurück, wie das Wischen */
+   const schritt=d=>{const o=mod.bzSchritt?mod:$('p-bau');if(o&&o.bzSchritt)o.bzSchritt(d);setTimeout(bausteine,60);};
+   b.querySelector('.sx-l').onclick=()=>schritt(-1);b.querySelector('.sx-r').onclick=()=>schritt(1);}
   const n=$('bzNum').textContent,s=b.querySelector('.sx-n');if(s.dataset.n!==n)s.dataset.n=n;
  }
  function run(){
   try{
   const m=app.dataset.mode,topic=$('topic');
   {const g=$('goGame');if(g){const b=g.querySelector('b');if(b&&b.textContent!=='Spiel'){b.textContent='Spiel';g.setAttribute('aria-label','Jetzt du: Spiel starten');}}}
-  kasten();artikel();fallFarbe();bausteine();
+  gapFarbe();kasten();artikel();fallFarbe();bausteine();app.classList.toggle('sx-ohnefarbe',!farbig());
   if(!topic||!da($('ttl'))){return;}
   let el=null,prev=null,next=null,num='';
   const sb=$('sbnav'),stage=$('stage');

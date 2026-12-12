@@ -1010,6 +1010,31 @@
   "danach": "\n"
  },
  {
+  "tag": "<style id=\"ruhe-css\">",
+  "datei": "2380_ruhe.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"kompakt-css\">",
+  "datei": "2390_kompakt.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"pfeile-fest-css\">",
+  "datei": "2395_pfeile-fest.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"lernen-css\">",
+  "datei": "2396_lernen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"impressum-css\">",
+  "datei": "2397_impressum.css",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"sehenstil-js\">",
   "datei": "2370_sehenstil.js",
   "danach": "\n"
