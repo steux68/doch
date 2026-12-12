@@ -130,3 +130,9 @@ html body .app:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):no
 .app[data-mode="game"] #panel #tx .wt.akk{background:var(--makk)!important;color:var(--akkt)!important}
 .app[data-mode="game"] #panel #tx .wt.dat{background:var(--mdat)!important;color:var(--datt)!important}
 .app[data-mode="game"] #panel #tx .wt.gen{background:var(--mgen)!important}
+
+/* Farbschlüssel (12.12.): 11 px grau, rechts in der Zeile ANTWORTEN direkt unter dem Satzblock; nur nach der Antwort */
+html body .app #panel #tx #sxKey{position:absolute;left:auto;right:0;top:130px;display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:0 8px;margin:0;font:400 11px/14px Carlito,Lato,sans-serif!important;letter-spacing:0;color:#6e6e6a;pointer-events:none;white-space:nowrap}
+html body .app #panel #tx #sxKey span{display:inline-flex;align-items:center;gap:4px;font:400 11px/14px Carlito,Lato,sans-serif!important;color:#6e6e6a}
+html body .app #panel #tx #sxKey .wt,html body .app #panel #tx #sxKey .lgc{font:400 11px/14px Carlito,Lato,sans-serif!important;padding:0 4px!important;margin:0!important;display:inline-block}
+html body .app #panel #tx #sxKey .lgc.akk{color:var(--akkt)!important}html body .app #panel #tx #sxKey .lgc.dat{color:var(--datt)!important}

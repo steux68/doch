@@ -35,7 +35,7 @@
    const re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-zÄÖÜäöüß])','g');
    const wk=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT);let n,k=0;
    /* #n = n-tes Vorkommen im Satz ohne Lücke (z. B. rechts vom Pfeil); ohne #n das erste noch nicht gefärbte */
-   while((n=wk.nextNode())){const p=n.parentNode;if(p.closest&&p.closest('#gap'))continue;const inWt=!!(p.closest&&p.closest('.wt'));
+   while((n=wk.nextNode())){const p=n.parentNode;if(p.closest&&(p.closest('#gap')||p.closest('#sxKey')))continue;const inWt=!!(p.closest&&p.closest('.wt'));
     if(!nr&&inWt)continue;re.lastIndex=0;let m,hit=null;
     while((m=re.exec(n.textContent))){if(!nr){hit=m;break;}if(++k===nr){hit=inWt?null:m;break;}}
     if(nr&&k>=nr&&!hit)break;if(!hit)continue;
@@ -48,7 +48,7 @@
   [['wt',an],[kl||'k',an],['sx-gf',an]].forEach(([c,on])=>{if(gap.classList.contains(c)!==on)gap.classList.toggle(c,on);});
   if(F&&MC.done&&gt)satzFarbe(F,true);
  }
- function farbig(){if(!da($('ttl')))return true;return [...document.querySelectorAll('#stage .wt,#stage mark,#panel .wt,#panel mark')].some(e=>da(e)&&!e.closest('#lg')&&!e.closest('#sxRows'));}
+ function farbig(){if(!da($('ttl')))return true;return [...document.querySelectorAll('#stage .wt,#stage mark,#panel .wt,#panel mark')].some(e=>da(e)&&!e.closest('#lg')&&!e.closest('#sxRows')&&!e.closest('#sxKey'));}
  /* Kopfkasten & Zeilen im Spiel */
  function kasten(){
   const sr=$('srow'),gc=sr?[...sr.querySelectorAll('.gc')]:[],gm=sr?sr.querySelector('.gm'):null,gs=sr?sr.querySelectorAll('.gs b'):[];
@@ -79,6 +79,14 @@
    if(kl){const d=document.createElement('div');d.innerHTML=h;[...d.children].forEach(x=>{if(x.classList.contains('lgc')){if(!kl.some(c=>x.classList.contains(c)))x.remove();return;}[...x.querySelectorAll('.wt')].forEach(b=>{if(!kl.some(c=>b.classList.contains(c)))b.remove();});[...x.childNodes].forEach(n=>{if(n.nodeType===3&&/^[\s+]*$/.test(n.textContent))n.remove();});if(!x.querySelector('.wt'))x.remove();});h=d.innerHTML;}
    if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;}}
   set(rows.querySelector('.sx-far'),'hidden',!lg||!lg.textContent.trim()||!farbig());
+  schluessel(f);
+ }
+ /* Kleiner Farbschlüssel direkt unter dem Satz (12.12., Steuart: immer in der Nähe, auch bei Farbschwäche); erst nach der Antwort, nur die Farben dieses Satzes */
+ function schluessel(f){
+  const tx=$('tx'),zeigen=!!(tx&&f&&MC.done&&app.dataset.mode==='game'&&f.textContent.trim()&&farbig());let k=$('sxKey');
+  if(!zeigen){if(k)k.remove();return;}
+  if(!k||k.parentNode!==tx){if(k)k.remove();k=document.createElement('div');k.id='sxKey';k.setAttribute('aria-label','Farbschlüssel');tx.appendChild(k);}
+  if(k.dataset.h!==f.innerHTML){k.dataset.h=f.innerHTML;k.innerHTML=f.innerHTML;}
  }
  function artikel(){
   const o=document.querySelector('#panel .opts.gen'),w=o&&[...o.children].map(b=>b.textContent.replace(/[^a-zäöü]/gi,'')).join(' ')==='der die das';
