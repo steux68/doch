@@ -5,3 +5,5 @@
 #setpop .pbar #setx:not(#y1):not(#y2)::before{content:"";position:absolute;inset:-6px 0}
 #setpop .pbar #setx:not(#y1):not(#y2)::after{content:"";position:absolute;right:2px;top:7px;bottom:7px;border-right:1px solid rgba(0,0,0,.25)}
 #setb>[hidden]{display:none!important}
+/* 12.12.2026 Zitate- & Geschichte-Karten: eckiges × links, Zähler in der Mitte (wie Standardkopf) */
+.tlpop .tltop .tlx{grid-column:1;grid-row:1;justify-self:start}

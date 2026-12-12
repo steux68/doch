@@ -6503,13 +6503,14 @@ html[data-dmode="s"] #hscroll[data-sec="hist"]>.capm{display:none!important}
 </style>
 <script id="stack7-js">(function(){if(DMODE!=="s")return;const c=document.querySelector("#hscroll>.capm.p-hist"),b=document.querySelectorAll("#hscroll>.hb")[3];
 if(c&&b)c.addEventListener("click",e=>{e.stopImmediatePropagation();e.preventDefault();b.click();},true);})();</script>
-<script id="info-link-js">(function(){var l=document.getElementById('infoLink'),c=document.getElementById('cogb');if(l)l.onclick=function(e){e.stopPropagation();if(c)c.click();};})();</script><script id="infolink2">/* [Impressum] auf der Titelseite öffnet das Fenster nur mit Impressum, Datenschutz & Version; das Zahnrad öffnet Info & Einstellungen (12.12.2026) */
+<script id="info-link-js">(function(){var l=document.getElementById('infoLink'),c=document.getElementById('cogb');if(l)l.onclick=function(e){e.stopPropagation();if(c)c.click();};})();</script><script id="infolink2">/* [Impressum] auf der Titelseite öffnet das Fenster ohne den Block Einstellungen (Titel IMPRESSUM); das Zahnrad öffnet Info & Einstellungen (12.12.2026) */
 (function(){var l=document.getElementById('infoLink'),cg=document.getElementById('cogb'),want=false;
-function modus(imp){var t=document.getElementById('setpt'),b=document.getElementById('setb'),h=document.getElementById('impH');if(!t||!b||!h)return;
+function modus(imp){var t=document.getElementById('setpt'),b=document.getElementById('setb'),st=document.getElementById('sets');if(!t||!b)return;
  t.textContent=imp?'Impressum':'Info & Einstellungen';
- var kids=[].slice.call(b.children),ver=kids.filter(function(k){return /^Version\s/.test(k.textContent.trim());})[0];
- kids.forEach(function(k){var vor=!!(k.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING),nach=!!(ver&&ver!==k&&(ver.compareDocumentPosition(k)&Node.DOCUMENT_POSITION_FOLLOWING));k.hidden=imp&&(vor||nach);});
- if(imp)h.hidden=true;else h.hidden=false;}
+ /* gleiche Reihenfolge wie in den anderen Apps: Logo, Neu laden/Start, Info & Anleitung, Hinweise, Impressum, Datenschutz, Bildnachweise, Version; nur der Block Einstellungen fehlt im Impressum-Fenster */
+ [].slice.call(b.children).forEach(function(k){k.hidden=false;});
+ if(st)st.hidden=!!imp;
+ [].slice.call(b.querySelectorAll('p.ih')).forEach(function(h){if(/^Einstellungen$/i.test(h.textContent.trim()))h.hidden=!!imp;});}
 function open(e){if(e){e.stopPropagation();e.preventDefault();}want=true;if(cg)cg.click();}
 if(cg)cg.addEventListener('click',function(){var imp=want;want=false;modus(imp);[0,60,250,700].forEach(function(ms){setTimeout(function(){var b=document.getElementById('setb');if(b)b.scrollTop=0;},ms);});});
 if(l){l.textContent='[Impressum]';l.onclick=open;}
@@ -9116,6 +9117,8 @@ html body #sxRows:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6)
 #setpop .pbar #setx:not(#y1):not(#y2)::before{content:"";position:absolute;inset:-6px 0}
 #setpop .pbar #setx:not(#y1):not(#y2)::after{content:"";position:absolute;right:2px;top:7px;bottom:7px;border-right:1px solid rgba(0,0,0,.25)}
 #setb>[hidden]{display:none!important}
+/* 12.12.2026 Zitate- & Geschichte-Karten: eckiges × links, Zähler in der Mitte (wie Standardkopf) */
+.tlpop .tltop .tlx{grid-column:1;grid-row:1;justify-self:start}
 </style>
 <script id="sehenstil-js">/* 11.12. Pfeile & Kästen wie „Sehen“. Eigene Pfeile ohne Text, die die vorhandenen Knöpfe auslösen. */
 (function(){
