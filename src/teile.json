@@ -1073,5 +1073,10 @@
   "tag": "<script id=\"impressum-gleiten\">",
   "datei": "2401_impressum-gleiten.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"a11y-namen\">",
+  "datei": "2402_a11y-namen.js",
+  "danach": "\n"
  }
 ]
