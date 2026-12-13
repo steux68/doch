@@ -54,3 +54,6 @@ html body:not(#z0):not(#z1):not(#z2) :is(.svo.on,.svb.on,#p-bau .bzmod .svb.on){
 /* ohne Favoriten: erster Block grau, dann weiß, grau … */
 html body #p-links>.tc.df:nth-of-type(even):not(#z0):not(#z1){background:#f4f4f2!important}
 html body #p-links>.tc.df:nth-of-type(odd):not(#z0):not(#z1){background:#fff!important}
+/* 13.12. 23h: Impressum- & ©-Leiste nur auf dem Startbildschirm, dort voll (wie dasein-design); danach ganz weg */
+html body footer.copy.cv:not(#z0):not(#z1):not(#z2){opacity:1!important}
+html body footer.copy:not(.cv):not(#z0):not(#z1):not(#z2){display:none!important}
