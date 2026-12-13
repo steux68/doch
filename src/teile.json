@@ -1063,5 +1063,10 @@
   "tag": "<script id=\"grundgeruest-js\">",
   "datei": "2398_grundgeruest.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"zeitleiste-css\">",
+  "datei": "2400_zeitleiste.css",
+  "danach": "\n"
  }
 ]

@@ -1,0 +1,11 @@
+/* 13.12. Zeitleiste: keine doppelte Linie unter dem Rahmen, kein grauer Streifen rundherum, Epochenband & Jahre ohne Überlappung */
+html body .tc.tlsec,html body .tc.tlsec #tlbox{background:#fff!important}
+html body .tlsec .tlw{margin-top:0!important}
+html body .tlsec .tlsm{background:#fff!important;border:0!important;padding:4px 0 0!important}
+html body .tlsec .tlc .tltk{top:calc(50% - 4px)}
+html body .tlsec .tlw>.tlar{top:calc(50% + 7.5px)!important}
+html body .tlsec .tlsp.a{top:calc(50% - 23px - var(--k)*6px)}
+/* kein grauer Grund hinter den Kapiteln: Grau nur, wo es etwas bedeutet (Zeilen im Wechsel, Band) */
+html body :is(#p-home,#p-test,#p-links,#p-quotes,#p-rede,#p-hist,#p-gram):not(#z0){background:#fff!important}
+/* leere Favoriten: kein farbiger Balken */
+html body #favL p.memo:not(#z0){background:none!important}
