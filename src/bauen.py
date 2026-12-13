@@ -108,6 +108,8 @@ def bauen(muster=None):
     if fehler:
         sys.exit('Bau abgebrochen:\n  ' + '\n  '.join(fehler))
     s = ''.join(out)
+    from filigran import filigran
+    s = filigran(s)
     v = re.search(r'name="app-version" content="([^"]+)"', s).group(1)
     s = re.sub(r'src="common\.js\?v=[^"]*"', 'src="common.js?v=%s"' % v, s)
     return s, v
