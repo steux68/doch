@@ -1048,5 +1048,20 @@
   "tag": "<script id=\"sehenstil-js\">",
   "datei": "2370_sehenstil.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"grundgeruest-css\">",
+  "datei": "2398_grundgeruest.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"zeilen-css\">",
+  "datei": "2399_zeilen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"grundgeruest-js\">",
+  "datei": "2398_grundgeruest.js",
+  "danach": "\n"
  }
 ]

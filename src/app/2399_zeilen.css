@@ -1,0 +1,12 @@
+/* 13.12. Zeilen einheitlich (Steuart, Variante B): Listen aus Zeilen abwechselnd grau #f4f4f2 / weiß, ohne Linie unter der Zeile, 8 px seitlich.
+   Gilt für: Links (Hilfsmittel), Wusstest du (Geschichte), Redewendungen (Wörter), Theorie-Zeilen & -Tabellen, Sehen-Zeilen (auch „Alle Zeiten“, die aktive Zeile bleibt neon), Modalverben-Karten.
+   Kacheln (Tests, Grammatikwörter) und die Themengruppen haben ihre eigene Form und bleiben. */
+html body :is(.rows,.hlist,.rwlist,.nt):not(#z0){background:none!important}
+html body :is(.rows>div,.nt>div:not(.hd),.hlist>.hi,.rwlist>.rwi,.sn>.svr,.zall>.zr:not(.on),.mvk .mvr,.mvk .mvz,.mvk .mvpaar):not(#z0):not(#z1){background:#fff!important;padding-left:8px!important;padding-right:8px!important;margin-left:0!important;margin-right:0!important;border:0!important}
+html body :is(.rows>div:nth-child(odd of div),.nt>div:nth-child(odd of :not(.hd)),.hlist>.hi:nth-child(odd of .hi),.rwlist>.rwi:nth-child(odd of .rwi),.sn>.svr:nth-child(odd of .svr),.zall>.zr:not(.on):nth-child(odd of .zr),.mvk .mvr:nth-child(odd of .mvr),.mvk .mvz:nth-child(odd of .mvz),.mvk .mvpaar:nth-child(odd of .mvpaar)):not(#z0):not(#z1){background:#f4f4f2!important}
+html body :is(.hlist>.hi,.rwlist>.rwi,.rows>div,.mvk .mvr,.mvk .mvz)::after{display:none!important}
+html body .mvk .mvpaar:not(#z0){margin:0!important;padding:0!important}
+/* Tabellen: Zeile ohne Seitenabstand (die erste Spalte hat ihren eigenen), keine Spaltenlinien mehr */
+html body .nt>div:not(#z0):not(#z1):not(#z2){padding-left:0!important;padding-right:0!important}
+html body .nt>div>*:first-child:not(#z0){padding-left:8px!important}
+html body .nt>div>*+*:not(#z0){background-image:none!important}

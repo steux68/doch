@@ -112,6 +112,7 @@
   else{const t=document.querySelector('#stage .sbtag');if(t)text=[...t.children].map(x=>x.textContent.trim()).join(' · ');}
   if(!text&&$('ttl'))text=$('ttl').textContent.trim();
   if(!box){box=document.createElement('div');box.id='sxThema';box.innerHTML='<div><span></span><b></b></div>';$('seg').after(box);}
+  if($('seg').nextElementSibling!==box)$('seg').after(box); /* der Kasten steht immer direkt unter dem Schieber */
   set(box.querySelector('span'),'textContent',m==='learn'?'Thema':'Aufgabe');set(box.querySelector('b'),'textContent',text);
   return box;
  }

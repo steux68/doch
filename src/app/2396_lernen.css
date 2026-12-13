@@ -17,3 +17,5 @@ html body .grp:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):no
 html body .app:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15)[data-mode="learn"] #panel{height:auto!important;min-height:0!important;margin-bottom:0!important}
 /* FARBEN-Zeile im Spiel: versteckt = weg (die Zeile ist sonst display:flex) */
 html body #sxRows:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15)>.sx-far[hidden]{display:none!important}
+/* Lernen: kein zweiter "Spiel"-Knopf, der Reiter oben genügt (13.12.) */
+html body .app:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15)[data-mode="learn"] #goGame{display:none!important}
