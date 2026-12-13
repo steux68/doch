@@ -9,3 +9,9 @@ html body .tlsec .tlsp.a{top:calc(50% - 23px - var(--k)*6px)}
 html body :is(#p-home,#p-test,#p-links,#p-quotes,#p-rede,#p-hist,#p-gram):not(#z0){background:#fff!important}
 /* leere Favoriten: kein farbiger Balken */
 html body #favL p.memo:not(#z0){background:none!important}
+
+/* 13.12. ruhiger: alles bleibt, nur leiser. Rahmen & Schmucklinien schwächer, Epochenfarben halb so stark */
+html body i.rule:not(#z0):not(#z1),html body i.tk:not(#z0):not(#z1),html body footer.copy:not(#z0):not(#z1){opacity:.35!important}
+html body .titlebar:not(#z0):not(#z1)::after{opacity:.35!important}
+html body span.tlth:not(#z0):not(#z1)::after,html body .tlw:not(#z0):not(#z1)::after{opacity:.4!important}
+html body .tlw i.tlwash:not(#z0):not(#z1){opacity:.22!important}
