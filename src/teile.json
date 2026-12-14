@@ -1083,5 +1083,10 @@
   "tag": "<style id=\"menue-schatten\">",
   "datei": "2403_menue-schatten.css",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"aktionsknoepfe\">",
+  "datei": "2404_aktionsknoepfe.css",
+  "danach": "\n"
  }
 ]
