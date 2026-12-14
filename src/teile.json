@@ -670,11 +670,6 @@
   "danach": "\n"
  },
  {
-  "tag": "<script id=\"entd2-js\">",
-  "datei": "1690_entd2.js",
-  "danach": "\n"
- },
- {
   "tag": "<script id=\"bk2-js\">",
   "datei": "1700_bk2.js",
   "danach": "\n"
@@ -1088,5 +1083,6 @@
   "tag": "<style id=\"aktionsknoepfe\">",
   "datei": "2404_aktionsknoepfe.css",
   "danach": "\n"
- }
+ },
+ {"tag": "<style id=\"grammatik-ruhig\">", "datei": "2405_grammatik-ruhig.css", "danach": "\n"}
 ]
