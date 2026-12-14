@@ -69,7 +69,7 @@
 .tp.enter .ccs,.tp.enter .caps{opacity:0}.tmap .ccs,.tmap .caps{transition:opacity .5s}
 .tmap .caps text{font:400 21px Carlito,Calibri,sans-serif;fill:#3a3c37;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.tmap .caps text.w{text-anchor:end}
 .tmap .caps circle{fill:#ffd400;stroke:#000;stroke-width:2.5}
-.tkey{position:absolute;left:0;right:0;bottom:2px;margin:0;text-align:center;font-size:12px;letter-spacing:.06em;color:#555}
+.tkey{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:12px;letter-spacing:.06em;color:#555}
 .tkey i{display:inline-block;width:10px;height:10px;margin:0 4px -1px 8px}.tkey i.co{background:#e30613}.tkey i.lt{background:#f4b4b0}
 .tp .pin{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;width:25vw;max-width:110px;padding:0;border:0;background:none;font:inherit;color:#222;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateY(-11.5px)}
 .tp .pin:active{background:none}
