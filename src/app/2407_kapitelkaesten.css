@@ -1,0 +1,9 @@
+/* 14.12. (Steuart, «Ohne Seiten», wie PASSAGE): jedes Kapitel wirkt als weißer Kasten bis an die Rahmenlinien.
+   Die Kapitel liegen ohne eigene Hülle im Scrollbereich: die Kante zwischen zwei Kästen ist ein Streifen über der Überschrift,
+   mit dem weichen Schatten von oben (Kasten davor) & unten (Kasten danach). Keine Schatten an den Seiten. */
+html body #hbody{overflow:visible!important}
+html body #hscroll{margin-left:-18px!important;margin-right:-18px!important;padding-left:18px!important;padding-right:18px!important;width:auto!important;max-width:none!important}
+html body #hscroll>h2.secH:not(.zq){position:relative}
+html body #hscroll>h2.secH:not(.zq)::before{content:"";position:absolute;left:-9px;right:-9px;top:-28px;height:18px;background:#fff;pointer-events:none;
+box-shadow:inset 0 4px 4px -2px rgba(0,0,0,.24),inset 0 1px 0 rgba(0,0,0,.06),inset 0 -2px 3px -1px rgba(0,0,0,.14),inset 0 -1px 0 rgba(0,0,0,.06)}
+html body #hscroll>button.mrow.p-hist+h2.secH:not(#z0):not(#z1){margin-top:48px!important}
