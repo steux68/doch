@@ -1084,5 +1084,6 @@
   "datei": "2404_aktionsknoepfe.css",
   "danach": "\n"
  },
- {"tag": "<style id=\"grammatik-ruhig\">", "datei": "2405_grammatik-ruhig.css", "danach": "\n"}
+ {"tag": "<style id=\"grammatik-ruhig\">", "datei": "2405_grammatik-ruhig.css", "danach": "\n"},
+ {"tag": "<style id=\"schattenkaesten\">", "datei": "2406_schattenkaesten.css", "danach": "\n"}
 ]
