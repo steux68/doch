@@ -1,0 +1,7 @@
+{
+ "ziel": "rundgang.html",
+ "hinten": [
+  {"tag": "<style id=\"rundgang-css\">", "datei": "9000_rundgang.css", "danach": "\n"},
+  {"tag": "<script id=\"rundgang-js\">", "datei": "9010_rundgang.js", "danach": "\n"}
+ ]
+}

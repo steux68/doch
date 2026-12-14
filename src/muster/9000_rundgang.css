@@ -1,0 +1,77 @@
+/* Testkopie «Rundgang & Heute» (15.12.2026): eigene Seite rundgang.html, index.html bleibt unberührt.
+   Nur Werte aus RAHMEN_DESIGN_GEMEINSAM.md: Schrift 35/22/16/14/12/11, Abstände 0/4/8/12/18/24,
+   Pins & Punkte wie auf der Startkarte (23 px grau, Ring 1 px, Punkt #ffd400, Linie 1-2 gepunktet). */
+.zg-l{position:fixed;left:0;right:0;top:62px;bottom:80px;z-index:55;background:#fff;overflow-y:auto;overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;font-family:Carlito,Lato,sans-serif;color:#1a1a1a}
+.zg-l[hidden]{display:none}
+.zg-in{position:relative;min-height:100%;box-sizing:border-box;padding:0 18px 24px;display:flex;flex-direction:column}
+
+/* Kapitelband wie bei den Kapiteln, neutral grau */
+.zg-l h2.zg-t:not(#z0){text-align:left;padding:0;border:0;box-shadow:none}
+.zg-t{font-family:DdBand,Carlito,sans-serif;font-weight:600;font-size:35px;line-height:35px;letter-spacing:.02em;text-transform:uppercase;
+ color:#3a3c37;margin:18px 0 8px;background:linear-gradient(#e9e9e6,#e9e9e6) no-repeat 0 6px/100% 25px}
+.zg-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;margin:0 0 4px}
+.zg-l p.zg-x{font-size:14px;line-height:1.4;color:#3a3c37;margin:0 0 12px}
+
+/* ---------- Rundgang: der Satz ---------- */
+.zg-box{position:relative;height:430px;margin:0 0 12px}
+.zg-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.zg-satz{position:absolute;left:0;right:0;top:132px;text-align:center;font-size:35px;line-height:52px;font-weight:400}
+.zg-w{padding:0 4px;border-radius:0}
+.zg-w.nom{background:var(--f-nom)}.zg-w.akk{background:var(--f-akk)}.zg-w.dat{background:var(--f-dat)}.zg-w.verg{background:var(--z-verg)}
+.zg-w.v2{box-shadow:inset 0 0 0 2px #e30613}
+.zg-w.tmp{text-decoration:underline dotted #9a9a96;text-underline-offset:8px;padding:0}
+.zg-w.lit{outline:2px solid #1a1a1a;outline-offset:0}
+
+.zg-p{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;padding:0;border:0;background:none;
+ font:inherit;color:#222;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zg-p::after{content:"";position:absolute;left:calc(50% - 22px);top:-11px;width:44px;height:44px}
+.zg-p b{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:#b8b8b8;
+ font-weight:400;font-size:12px;box-shadow:inset 0 0 0 1px #000;transition:background .15s}
+.zg-p span{font-size:12px;line-height:1.15}
+.zg-p.on b{background:var(--neon);box-shadow:inset 0 0 0 1px #000,0 0 0 4px rgba(205,255,62,.45)}
+.zg-p.ok b{background:#1a1a1a;color:#fff}
+.zg-p:focus-visible b{outline:2px solid #1a1a1a;outline-offset:4px}
+@keyframes zg-ring{0%{box-shadow:inset 0 0 0 1px #000,0 0 0 0 rgba(227,6,19,.35)}70%{box-shadow:inset 0 0 0 1px #000,0 0 0 8px rgba(227,6,19,0)}100%{box-shadow:inset 0 0 0 1px #000,0 0 0 0 rgba(227,6,19,0)}}
+.zg-p.neu b{animation:zg-ring 2.4s ease-out infinite;animation-delay:calc(var(--k) * .4s)}
+
+.zg-foot{margin-top:auto;border-top:1.5px dotted #b8b8b8;padding-top:12px;display:flex;justify-content:space-between;align-items:center;
+ font-size:14px;color:#6e6e6a;min-height:44px}
+.zg-zahl{display:flex;align-items:center;gap:8px}
+.zg-l .zg-dots:not(#z0){display:flex;gap:4px;border:0;box-shadow:none;text-decoration:none;background:none;padding:0}.zg-dots i{width:8px;height:8px;border-radius:50%;background:#e9e9e6;box-shadow:inset 0 0 0 1px #b8b8b8}
+.zg-dots i.ja{background:#1a1a1a;box-shadow:none}
+.zg-weiter{height:44px;padding:0 12px;border:0;background:#ebebeb;font:inherit;font-size:14px;font-weight:700;color:#1a1a1a;cursor:pointer;
+ box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+.zg-weiter.leise{background:none;box-shadow:none;font-weight:400;color:#6e6e6a;padding:0}
+
+/* ---------- Karte zum Punkt (Pop-up nach Standard) ---------- */
+.zg-pop{position:absolute;left:18px;right:18px;bottom:68px;z-index:3;background:#fff;border:1px solid #b8b8b8}
+.zg-pop[hidden]{display:none}
+.zg-ph{display:flex;align-items:center;height:32px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.zg-ph button{width:32px;height:32px;flex:none;margin-right:12px;border:0;border-right:1px solid #fff;background:none;font:inherit;font-size:16px;font-weight:400;cursor:pointer;position:relative}
+.zg-ph button::after{content:"";position:absolute;inset:-6px}
+.zg-pb{padding:12px 18px 18px}
+.zg-pb .q{font-size:22px;line-height:1.25;margin:0 0 8px}
+.zg-pb .q b{font-weight:700}
+.zg-pb table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 12px}
+.zg-pb td{padding:4px 8px 4px 0;border-bottom:1.5px dotted #b8b8b8;vertical-align:top}
+.zg-pb td:first-child{color:#6e6e6a;width:42%}
+.zg-pb .t{font-size:14px;line-height:1.4;color:#3a3c37;margin:0 0 12px}
+.zg-act{display:flex;gap:8px}
+.zg-act button{flex:1;height:48px;border:0;background:#ebebeb;font:inherit;font-size:16px;font-weight:700;color:#1a1a1a;cursor:pointer;
+ box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+.zg-wo{font-size:12px;color:#6e6e6a;margin:12px 0 0}
+
+/* ---------- Heute ---------- */
+.zg-l button.zg-c:not(#z0){border:0;border-radius:0;box-shadow:none;outline:0}
+.zg-l button.zg-c.rahmen:not(#z0){outline:1px dashed #b8b8b8;outline-offset:-1px}
+.zg-l .zg-c p:not(#z0){margin:0}.zg-l .zg-c .zg-k:not(#z0){margin:0 0 4px}.zg-l .zg-c .e:not(#z0),.zg-l .zg-c .b:not(#z0){margin-top:4px}.zg-l .zg-c .w:not(#z0){margin-top:8px;font-weight:400;color:#6e6e6a}
+.zg-c{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;background:var(--flaeche);padding:12px;margin:0 0 8px;font:inherit;color:#1a1a1a;cursor:pointer;min-height:44px}
+.zg-c.rahmen{background:#fff;outline:1px dashed #b8b8b8;outline-offset:-1px}
+.zg-c .z{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px}
+.zg-c .z small{flex:none;font-size:11px;background:#ebebeb;padding:4px 8px;color:#3a3c37}
+.zg-c .s{font-size:22px;line-height:1.25}
+.zg-c .e{font-size:14px;line-height:1.4;color:#3a3c37;margin-top:4px}
+.zg-c .b{font-size:14px;line-height:1.4;color:#6e6e6a;font-style:italic;margin-top:4px}
+.zg-c .w{font-size:12px;color:#6e6e6a;margin-top:8px}
+.zg-c .pf{color:#1a1a1a}
