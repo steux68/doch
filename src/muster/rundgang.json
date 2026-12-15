@@ -1,5 +1,6 @@
 {
  "ziel": "rundgang.html",
+ "ersetze": {"2060_tabs.js": "2060_tabs_kurz.js"},
  "hinten": [
   {"tag": "<style id=\"rundgang-css\">", "datei": "9000_rundgang.css", "danach": "\n"},
   {"tag": "<script id=\"rundgang-js\">", "datei": "9010_rundgang.js", "danach": "\n"}

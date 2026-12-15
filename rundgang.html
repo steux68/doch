@@ -8281,9 +8281,10 @@ html.tabs .secH+*>:first-child{padding-top:0!important}
  setInterval(()=>{const h=offen();if(nav.hidden!==h)nav.hidden=h;},400);
  addEventListener('resize',()=>{tph();sp();});setTimeout(()=>{tph();sp();},300);setTimeout(sp,1500);tph();mark();
 })();
-/* Redewendungen: nur die ersten 10 zeigen, dann „mehr“ (Steuart 29.11.: sonst zu lang beim Durchscrollen) */
+/* Testkopie 15.12.: 5 statt 10 (Steuart: je 5, dann „Mehr …“) – sonst wie src/app/2060_tabs.js.
+   Redewendungen: nur die ersten 10 zeigen, dann „mehr“ (Steuart 29.11.: sonst zu lang beim Durchscrollen) */
 (function(){
- const N=10,P=document.getElementById('p-rede');if(!P)return;let auf=false,btn=null,busy=false;
+ const N=5,P=document.getElementById('p-rede');if(!P)return;let auf=false,btn=null,busy=false;
  function cap(){const qs=P.querySelector('.qbs');if(!qs||busy)return;busy=true;
   const alle=[...qs.querySelectorAll('.rwi')];alle.forEach(r=>r.classList.remove('rwcut'));
   const sicht=alle.filter(r=>r.offsetParent!==null||getComputedStyle(r).display!=='none');
@@ -9532,230 +9533,126 @@ html body #p-rede .mrow.rwmehr.rwmehr:not(#z0):not(#z1){background:#fff!importan
 html body #p-rede>.tc.df:has(.rwmehr:not([hidden]))::after{display:none!important}
 html body #hscroll>:is(#p-rede+h2.secH,#p-rede+button+h2.secH):not(#z0):not(#z1):not(#z2):not(#z3){margin-top:36px!important}
 </style>
-<style id="rundgang-css">/* Testkopie «Rundgang & Heute» (15.12.2026): eigene Seite rundgang.html, index.html bleibt unberührt.
-   Nur Werte aus RAHMEN_DESIGN_GEMEINSAM.md: Schrift 35/22/16/14/12/11, Abstände 0/4/8/12/18/24,
-   Pins & Punkte wie auf der Startkarte (23 px grau, Ring 1 px, Punkt #ffd400, Linie 1-2 gepunktet). */
-.zg-l{position:fixed;left:0;right:0;top:62px;bottom:80px;z-index:55;background:#fff;overflow-y:auto;overscroll-behavior:contain;
- -webkit-overflow-scrolling:touch;font-family:Carlito,Lato,sans-serif;color:#1a1a1a}
-.zg-l[hidden]{display:none}
-.zg-in{position:relative;min-height:100%;box-sizing:border-box;padding:0 18px 24px;display:flex;flex-direction:column}
+<style id="rundgang-css">/* Testkopie «Neue Ordnung» (15.12.2026) – nur rundgang.html, index.html bleibt unberührt.
+   Nichts Neues: Eingang = Zeile wie „01 Test“ (Tests), Satzseite = Bausteine-Seite (Stile zur Laufzeit von #p-bau übernommen),
+   „Mehr …“ = Zeile wie bei den Redewendungen. Hier nur, was außerhalb von #p-test fehlt. */
 
-/* Kapitelband wie bei den Kapiteln, neutral grau */
-.zg-l h2.zg-t:not(#z0){text-align:left;padding:0;border:0;box-shadow:none}
-.zg-t{font-family:DdBand,Carlito,sans-serif;font-weight:600;font-size:35px;line-height:35px;letter-spacing:.02em;text-transform:uppercase;
- color:#3a3c37;margin:18px 0 8px;background:linear-gradient(#e9e9e6,#e9e9e6) no-repeat 0 6px/100% 25px}
-.zg-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e30613;margin:0 0 4px}
-.zg-l p.zg-x{font-size:14px;line-height:1.4;color:#3a3c37;margin:0 0 12px}
+/* Eingang C auf der Karte: Zeile wie „01 Test“, mit dem weichen Schatten der Aktionsknöpfe (antippbar) */
+#szC{position:absolute;left:0;right:24px;z-index:4;margin:0}
+#szC.eng .tst:not(#z0){min-height:44px;height:44px;padding-top:0;padding-bottom:0;box-sizing:border-box}
+#szC .tst{box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+#szC .tl,#szPop .tl{display:flex;align-items:center;gap:12px}
+#szC .no,#szPop .tst .no{width:30px;height:30px;display:grid;place-items:center;flex:none;font-size:12px;font-weight:700;background:#6e6e6a;color:#fff;border-radius:50%}
 
-/* ---------- Rundgang: der Satz ---------- */
-.zg-box{position:relative;height:430px;margin:0 0 12px}
-.zg-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.zg-satz{position:absolute;left:0;right:0;top:132px;text-align:center;font-size:35px;line-height:52px;font-weight:400}
-.zg-w{padding:0 4px;border-radius:0}
-.zg-w.nom{background:var(--f-nom)}.zg-w.akk{background:var(--f-akk)}.zg-w.dat{background:var(--f-dat)}.zg-w.verg{background:var(--z-verg)}
-.zg-w.v2{box-shadow:inset 0 0 0 2px #e30613}
-.zg-w.tmp{text-decoration:underline dotted #9a9a96;text-underline-offset:8px;padding:0}
-.zg-w.lit{outline:2px solid #1a1a1a;outline-offset:0}
-
-.zg-p{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;padding:0;border:0;background:none;
- font:inherit;color:#222;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.zg-p::after{content:"";position:absolute;left:calc(50% - 22px);top:-11px;width:44px;height:44px}
-.zg-p b{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:#b8b8b8;
- font-weight:400;font-size:12px;box-shadow:inset 0 0 0 1px #000;transition:background .15s}
-.zg-p span{font-size:12px;line-height:1.15}
-.zg-p.on b{background:var(--neon);box-shadow:inset 0 0 0 1px #000,0 0 0 4px rgba(205,255,62,.45)}
-.zg-p.ok b{background:#1a1a1a;color:#fff}
-.zg-p:focus-visible b{outline:2px solid #1a1a1a;outline-offset:4px}
-@keyframes zg-ring{0%{box-shadow:inset 0 0 0 1px #000,0 0 0 0 rgba(227,6,19,.35)}70%{box-shadow:inset 0 0 0 1px #000,0 0 0 8px rgba(227,6,19,0)}100%{box-shadow:inset 0 0 0 1px #000,0 0 0 0 rgba(227,6,19,0)}}
-.zg-p.neu b{animation:zg-ring 2.4s ease-out infinite;animation-delay:calc(var(--k) * .4s)}
-
-.zg-foot{margin-top:auto;border-top:1px dotted #8a8a86;padding-top:12px;display:flex;justify-content:space-between;align-items:center;
- font-size:14px;color:#6e6e6a;min-height:44px}
-.zg-zahl{display:flex;align-items:center;gap:8px}
-.zg-l .zg-dots:not(#z0){display:flex;gap:4px;border:0;box-shadow:none;text-decoration:none;background:none;padding:0}.zg-dots i{width:8px;height:8px;border-radius:50%;background:#e9e9e6;box-shadow:inset 0 0 0 1px #b8b8b8}
-.zg-dots i.ja{background:#1a1a1a;box-shadow:none}
-.zg-weiter{height:44px;padding:0 12px;border:0;background:#ebebeb;font:inherit;font-size:14px;font-weight:700;color:#1a1a1a;cursor:pointer;
- box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
-.zg-weiter.leise{background:none;box-shadow:none;font-weight:400;color:#6e6e6a;padding:0}
-
-/* ---------- Karte zum Punkt (Pop-up nach Standard) ---------- */
-.zg-pop{position:absolute;left:18px;right:18px;bottom:68px;z-index:3;background:#fff;border:1px solid #b8b8b8}
-.zg-pop[hidden]{display:none}
-.zg-ph{display:flex;align-items:center;height:32px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.zg-ph button{width:32px;height:32px;flex:none;margin-right:12px;border:0;border-right:1px solid #fff;background:none;font:inherit;font-size:16px;font-weight:400;cursor:pointer;position:relative}
-.zg-ph button::after{content:"";position:absolute;inset:-6px}
-.zg-pb{padding:12px 18px 18px}
-.zg-pb .q{font-size:22px;line-height:1.25;margin:0 0 8px}
-.zg-pb .q b{font-weight:700}
-.zg-pb table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 12px}
-.zg-pb td{padding:4px 8px 4px 0;border-bottom:1px dotted #8a8a86;vertical-align:top}
-.zg-pb td:first-child{color:#6e6e6a;width:42%}
-.zg-pb .t{font-size:14px;line-height:1.4;color:#3a3c37;margin:0 0 12px}
-.zg-act{display:flex;gap:8px}
-.zg-act button{flex:1;height:48px;border:0;background:#ebebeb;font:inherit;font-size:16px;font-weight:700;color:#1a1a1a;cursor:pointer;
- box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
-.zg-wo{font-size:12px;color:#6e6e6a;margin:12px 0 0}
-
-/* ---------- Heute ---------- */
-.zg-l button.zg-c:not(#z0){border:0;border-radius:0;box-shadow:none;outline:0}
-.zg-l button.zg-c.rahmen:not(#z0){outline:1px dashed #8a8a86;outline-offset:-1px}
-.zg-l .zg-c p:not(#z0){margin:0}.zg-l .zg-c .zg-k:not(#z0){margin:0 0 4px}.zg-l .zg-c .e:not(#z0),.zg-l .zg-c .b:not(#z0){margin-top:4px}.zg-l .zg-c .w:not(#z0){margin-top:8px;font-weight:400;color:#6e6e6a}
-.zg-c{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;background:var(--flaeche);padding:12px;margin:0 0 8px;font:inherit;color:#1a1a1a;cursor:pointer;min-height:44px}
-.zg-c.rahmen{background:#fff;outline:1px dashed #8a8a86;outline-offset:-1px}
-.zg-c .z{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px}
-.zg-c .z small{flex:none;font-size:11px;background:#ebebeb;padding:4px 8px;color:#3a3c37}
-.zg-c .s{font-size:22px;line-height:1.25}
-.zg-c .e{font-size:14px;line-height:1.4;color:#3a3c37;margin-top:4px}
-.zg-c .b{font-size:14px;line-height:1.4;color:#6e6e6a;font-style:italic;margin-top:4px}
-.zg-c .w{font-size:12px;color:#6e6e6a;margin-top:8px}
-.zg-c .pf{color:#1a1a1a}
+/* Satzseite: Steine sind Knöpfe (führen ins Thema), Zeilen darunter wie in Tests */
+#szPop .bzr .bzs{cursor:pointer}
+#szPop .tests{margin:0 0 8px}
+#szPop #p-sz .bzs.pt:not(#z0){background:#ebebeb!important}
 </style>
-<script id="rundgang-js">/* Testkopie «Rundgang & Heute» (15.12.2026) – nur in rundgang.html.
-   Rundgang: ein Satz wie eine anatomische Zeichnung, 6 Punkte führen in die App.
-   Heute: Startseite, die sich jeden Tag ändert – nur aus vorhandenen Inhalten (RW, QUOTES, Wusstest du, Fehler, store.last). */
+<script id="rundgang-js">/* Testkopie «Neue Ordnung» (15.12.2026) – nur rundgang.html.
+   1  Karte bleibt Start: Eingang „C · Ein Satz, seziert“ als Zeile wie „01 Test“, unten in der freien Fläche der Karte.
+   2  Satzseite = Bausteine-Seite: gleiche Felder, Steine, Legende (Stile von #p-bau/#bzPop zur Laufzeit übernommen).
+   3  Kurz statt endlos: Zitate 5, Hilfsmittel eine Gruppe (6), dann „Mehr …“ wie bei den Redewendungen (dort 5, siehe 2060_tabs_kurz.js). */
 (function(){
 "use strict";
-const KEY="doch.rundgang.v1";
-let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-S.ok=S.ok||[];S.tage=S.tage||[];
-const sp=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const heute=new Date(),tagNr=Math.floor((heute.getTime()-heute.getTimezoneOffset()*6e4)/864e5);
-if(S.tage[S.tage.length-1]!==tagNr){S.tage.push(tagNr);S.tage=S.tage.slice(-60);sp();}
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
 
-/* ---------- die sechs Punkte ---------- */
-const P=[
- {n:"01",k:"Platz 2",x:.50,y:30,f:"var(--k-gramm)",kopf:"Platz 2 · das Verb",
-  q:"Im Hauptsatz steht das Verb an <b>zweiter Stelle</b>.",
-  tab:[["Ich habe …","ich = Platz 1"],["Gestern habe ich …","gestern = Platz 1"],["Doch, ich habe …","„Doch“ zählt nicht mit"]],
-  t:"Vorne darf vieles stehen. Das Verb bleibt auf Platz 2.",top:"satz",wo:"Grammatik › 01 Satz › Satzbau"},
- {n:"02",k:"Perfekt",x:.86,y:340,f:"var(--z-verg)",kopf:"Perfekt · die Verbklammer",
-  q:"<b>habe … gegeben</b> = haben + Partizip II",
-  tab:[["Präsens","ich gebe"],["Präteritum","ich gab"],["Perfekt","ich habe gegeben"],["Futur I","ich werde geben"]],
-  t:"Die zwei Teile umklammern den Satz. Alles andere steht dazwischen.",top:"perf",wo:"Grammatik › 05 Verb › Zeitformen"},
- {n:"03",k:"Dativ",x:.08,y:340,f:"var(--f-dat)",kopf:"Dativ · 3. Fall",
-  q:"Wem gebe ich den Apfel? <b>dem Pferd</b>",
-  tab:[["der Hund","dem Hund"],["die Stute","der Stute"],["das Pferd","dem Pferd"],["die Pferde","den Pferden"]],
-  t:"Der Dativ zeigt, wer etwas bekommt.",top:"fall",wo:"Grammatik › 02 Nomen & Fälle › Fälle & Pronomen"},
- {n:"04",k:"Akkusativ",x:.40,y:370,f:"var(--f-akk)",kopf:"Akkusativ · 4. Fall",
-  q:"Was gebe ich dem Pferd? <b>einen Apfel</b>",
-  tab:[["der Apfel","einen Apfel"],["die Karotte","eine Karotte"],["das Brot","ein Brot"]],
-  t:"„geben“ braucht beides: jemandem (Dativ) etwas (Akkusativ).",top:"vkas",wo:"Grammatik › 02 Nomen & Fälle › Verben & Fälle"},
- {n:"05",k:"doch!",x:.08,y:30,f:"var(--band)",kopf:"doch! · Ja nach Nein",
-  q:"„Hast du ihm nichts gegeben?“ – „<b>Doch!</b>“",
-  tab:[["Frage ohne „nicht“","Ja!"],["Frage mit „nicht“","Doch!"]],
-  t:"Doch widerspricht einer verneinten Frage. Englisch hat dafür kein eigenes Wort – darum heißt diese App DOCH!",top:"mpart",wo:"Grammatik › 01 Satz › Modalpartikeln"},
- {n:"06",k:"TeKaMoLo",x:.88,y:30,f:"var(--k-gramm)",kopf:"gestern · TeKaMoLo",
-  q:"Wann? <b>gestern</b>",
-  tab:[["Te · temporal","wann?"],["Ka · kausal","warum?"],["Mo · modal","wie?"],["Lo · lokal","wo?"]],
-  t:"Angaben im Mittelfeld folgen oft dieser Reihenfolge.",top:"tekamolo",wo:"Grammatik › 01 Satz › TEKAMOLO"}];
+/* ---------- 2  Stile der Bausteine-Seite übernehmen (#bzPop → #szPop, #p-bau → #p-sz, #bzX… → #szX…) ---------- */
+function stileUebernehmen(){
+ let out=[];
+ for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}
+  for(const r of rs){const t=r.cssText;if(t.indexOf("#p-bau")>=0||t.indexOf("#bzPop")>=0)out.push(t.replace(/#p-bau\b/g,"#p-sz").replace(/#bz([A-Za-z])/g,"#sz$1"));}}
+ const st=document.createElement("style");st.id="szStile";st.textContent=out.join("\n");document.head.appendChild(st);
+}
 
-/* ---------- Ebene bauen ---------- */
-const L=document.createElement("section");L.className="zg-l";L.hidden=true;L.setAttribute("aria-label","Rundgang & Heute");
-document.body.appendChild(L);
-function lage(){const h=document.getElementById("hscroll"),n=document.querySelector("nav.tabA");
- if(h)L.style.top=Math.round(h.getBoundingClientRect().top)+"px";
- if(n)L.style.bottom=Math.round(innerHeight-n.getBoundingClientRect().top)+"px";}
+/* ---------- der Satz ---------- */
+const TEILE=[
+ {n:"01",k:"Platz 2",i:"Satzbau · A1–B1",t:"satz"},
+ {n:"02",k:"Perfekt",i:"Zeitformen · A2–B1",t:"perf"},
+ {n:"03",k:"Dativ",i:"Fälle & Pronomen · A1–B1",t:"fall"},
+ {n:"04",k:"Akkusativ",i:"Verben & Fälle · A1–B1",t:"vkas"},
+ {n:"05",k:"doch!",i:"Modalpartikeln · A2–C1",t:"mpart"},
+ {n:"06",k:"TeKaMoLo",i:"Satz · A2–B2",t:"tekamolo"}];
+const stein=(c,lab,wort,t,aria)=>'<button type="button" class="bzs '+c+'" data-t="'+t+'" aria-label="'+aria+'"><span class="bzta">'+lab+'</span>'+wort+'</button>';
+const zeile=(p)=>'<div class="tests rows2 eins"><button type="button" class="tst wide" data-t="'+p.t+'"><span class="tl"><span class="no">'+p.n+'</span><b>'+p.k+'</b></span><small>'+p.i+'</small></button></div>';
 
-function zeige(w){lage();L.hidden=false;L.scrollTop=0;(w==="rg"?baueRg:baueHeute)();}
-function zu(){L.hidden=true;}
+function satzSeite(){
+ const pop=document.createElement("div");pop.id="szPop";pop.hidden=true;pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Ein Satz, seziert");
+ pop.innerHTML='<div class="bzpw"><div class="bzph"><button type="button" id="szX" aria-label="Zurück">←</button><span>Ein Satz, seziert</span></div>'+
+ '<div class="bzpb"><div id="p-sz" class="hp bz">'+
+ '<p class="bzi">Ein Satz, in seine Teile zerlegt. <b>Tippe einen Stein</b> oder eine Zeile: sie führt ins Thema.</p>'+
+ '<div data-mod="s"><div class="bzk"><span class="bzst">Satz 1 · Dativ & Akkusativ</span></div>'+
+ '<div class="bzl">Das Verb braucht</div><div class="bzv"><span class="bzp vb">geben</span><span class="bzp nom ok">Wer? ich</span><span class="bzp dat ok">Wem? dem Pferd</span><span class="bzp akk ok">Was? einen Apfel</span></div>'+
+ '<div class="bzl">Davor</div><div class="bzv">'+stein("pt","5","Doch,","mpart","Doch, 5: doch!")+'</div>'+
+ '<div class="bzl">Der Satz</div><div class="bzr">'+
+  '<div class="bzf vf" data-f="vf"><span class="lb">Vorfeld</span>'+stein("nom","&nbsp;","ich","fall","ich, Nominativ")+'</div>'+
+  '<div class="bzf v1 k" data-f="v1"><span class="lb">Platz 2</span>'+stein("v1","1","habe","satz","habe, 1: Platz 2")+'</div>'+
+  '<div class="bzf mf" data-f="mf"><span class="lb">Mittelfeld</span>'+stein("dat","3","dem Pferd","fall","dem Pferd, 3: Dativ")+stein("ang","6 · Te","gestern","tekamolo","gestern, 6: TeKaMoLo")+stein("akk","4","einen Apfel","vkas","einen Apfel, 4: Akkusativ")+'</div>'+
+  '<div class="bzf v2 k" data-f="v2"><span class="lb">Ende</span>'+stein("v2","2","gegeben","perf","gegeben, 2: Perfekt")+'</div></div>'+
+ '<p class="bztk">Angaben im Mittelfeld: <b>Te</b> wann → <b>Ka</b> warum → <b>Mo</b> wie → <b>Lo</b> wo</p>'+
+ '<div class="bzg"><span data-k="nom"><i style="background:#ededeb"></i>Nominativ</span><span data-k="akk"><i style="background:#f0be83"></i>Akkusativ</span><span data-k="dat"><i style="background:#c3ccfc"></i>Dativ</span><span data-k="v"><i class="v"></i>Verb</span><span data-k="ang"><i class="g"></i>Angabe</span></div>'+
+ '<div class="bzl">Sechs Teile</div>'+TEILE.map(zeile).join("")+
+ '</div></div></div></div>';
+ document.body.appendChild(pop);
+ const zu=()=>{pop.hidden=true;};
+ $("szX").onclick=zu;
+ pop.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;zu();try{openTopic(b.dataset.t);setMode("learn");}catch(x){}});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)zu();});
+ return pop;
+}
 
-/* ---------- Rundgang ---------- */
-function baueRg(){
- const k=S.ok.length;
- L.innerHTML='<div class="zg-in"><h2 class="zg-t">Rundgang</h2><p class="zg-k">Ein Satz – sechs Geheimnisse</p>'+
- '<p class="zg-x">Tippe auf einen Punkt. Jeder öffnet einen Teil von DOCH.</p>'+
- '<div class="zg-box"><svg class="zg-svg" aria-hidden="true"></svg>'+
- '<p class="zg-satz"><span class="zg-w nom" data-z="05">Doch</span>, ich <span class="zg-w verg v2" data-z="01">habe</span><br>'+
- '<span class="zg-w dat" data-z="03">dem Pferd</span> <span class="zg-w tmp" data-z="06">gestern</span><br>'+
- '<span class="zg-w akk" data-z="04">einen Apfel</span> <span class="zg-w verg" data-z="02">gegeben</span>.</p>'+
- P.map((p,i)=>'<button type="button" class="zg-p'+(S.ok.includes(p.n)?' ok':' neu')+'" data-p="'+p.n+'" style="--k:'+i+';top:'+p.y+'px" aria-label="'+p.n+' '+esc(p.k)+': '+esc(p.kopf)+'"><b>'+p.n+'</b><span>'+esc(p.k)+'</span></button>').join("")+
- '</div><div class="zg-pop" hidden role="dialog" aria-modal="false"></div>'+
- '<div class="zg-foot"><div class="zg-zahl"><span class="zg-n">'+k+' / 6 entdeckt</span><div class="zg-dots" aria-hidden="true">'+P.map((p,i)=>'<i class="'+(i<k?'ja':'')+'"></i>').join("")+'</div></div>'+
- (k>=6?'<button type="button" class="zg-weiter" data-go="heute">Weiter zu Heute →</button>':'<button type="button" class="zg-weiter leise" data-go="heute">Überspringen →</button>')+
- '</div></div>';
- L.querySelectorAll(".zg-p").forEach(b=>b.onclick=()=>karte(b.dataset.p));
- L.querySelector("[data-go=heute]").onclick=()=>{S.gesehen=1;sp();zeige("heute");};
- requestAnimationFrame(linien);}
+/* ---------- 1  Eingang auf der Karte ---------- */
+function eingang(pop){
+ const st=$("tstage");if(!st)return;
+ const w=document.createElement("div");w.id="szC";w.className="tests rows2 eins";
+ w.innerHTML='<button type="button" class="tst wide"><span class="tl"><span class="no">C</span><b>Ein Satz, seziert</b></span><small>6 Teile · A1–B1</small></button>';
+ st.appendChild(w);
+ w.querySelector("button").onclick=()=>{pop.hidden=false;pop.querySelector(".bzpb").scrollTop=0;};
+ function lage(){const S=st.getBoundingClientRect();if(!S.height)return;
+  const pins=[...st.querySelectorAll(".pin")].map(p=>p.getBoundingClientRect()).filter(r=>r.height);
+  const key=document.querySelector("#p-title .tkey");
+  const unten=Math.max(...pins.map(r=>r.bottom),S.top)-S.top;
+  const grenze=(key?key.getBoundingClientRect().top:S.bottom)-S.top;
+  w.classList.remove("eng");let h=w.offsetHeight||62;
+  if(grenze-unten<h+16){w.classList.add("eng");h=w.offsetHeight||44;}
+  w.style.top=Math.round(unten+Math.max(2,(grenze-unten-h)/2))+"px";}
+ lage();setTimeout(lage,400);setTimeout(lage,1500);addEventListener("resize",()=>setTimeout(lage,60));
+}
 
-function linien(){const box=L.querySelector(".zg-box");if(!box||L.hidden)return;const B=box.getBoundingClientRect(),W=B.width,sv=box.querySelector("svg");
- box.querySelectorAll(".zg-p").forEach(b=>{const p=P.find(x=>x.n===b.dataset.p);b.style.left=Math.round(Math.max(42,Math.min(W-42,p.x*W))-42)+"px";});
- let h="";
- box.querySelectorAll(".zg-p").forEach(b=>{const w=box.querySelector('[data-z="'+b.dataset.p+'"]');if(!w)return;
-  const a=b.querySelector("b").getBoundingClientRect(),r=w.getBoundingClientRect(),unten=r.top>a.top;
-  const px=a.left+a.width/2-B.left,tx=r.left+r.width/2-B.left;
-  const y0=(unten?b.getBoundingClientRect().bottom+4:a.top-4)-B.top,ty=(unten?r.top:r.bottom)-B.top,yk=ty+(unten?-12:12);
-  h+='<path d="M'+px+' '+y0+'V'+yk+'H'+tx+'V'+ty+'" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="1 2"/>'+
-     '<circle cx="'+tx+'" cy="'+ty+'" r="4.5" fill="#ffd400" stroke="#1a1a1a" stroke-width="1"/>';});
- sv.innerHTML=h;}
+/* ---------- 3  „Mehr …“ für Zitate & Hilfsmittel, gebaut wie die Redewendungen-Zeile ---------- */
+function rwStileFuer(ids){
+ let out=[];
+ for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}
+  for(const r of rs){const t=r.cssText;if(t.indexOf("#p-rede")>=0&&t.indexOf("rwmehr")>=0)ids.forEach(id=>out.push(t.replace(/#p-rede\b/g,"#"+id)));}}
+ const s=document.createElement("style");s.id="szMehr";s.textContent=out.join("\n");document.head.appendChild(s);
+}
+function mehrZeile(wort){const b=document.createElement("button");b.type="button";b.className="mrow capm rwmehr szmehr";
+ b.innerHTML='<svg class="pl" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="r1" r="8"></circle><circle class="r2" r="8"></circle><circle class="c" r="8"></circle><path d="M-3.8 -1.6L0 2.4L3.8 -1.6"></path></svg><span class="mt"><span class="l1"><span class="cvt"></span> <b>'+wort+'</b></span></span><small></small>';
+ return b;}
+function kuerzen(P,wort,teile,N,hinter,zaehle){
+ if(!P)return;let auf=false;const b=mehrZeile(wort);
+ function cap(){const alle=teile();const rest=zaehle?zaehle():Math.max(0,alle.length-N);
+  alle.forEach((e,i)=>e.style.display=(!auf&&i>=N)?"none":"");
+  if(!b.isConnected){const h=hinter();if(h)h.after(b);else P.appendChild(b);}
+  b.hidden=rest<=0;b.classList.toggle("auf",auf);b.querySelector(".cvt").textContent=auf?"weniger":"mehr";
+  b.querySelector("small").textContent=auf?"":"noch "+rest;b.setAttribute("aria-expanded",String(auf));}
+ b.addEventListener("click",()=>{auf=!auf;cap();if(!auf){const h=[...document.querySelectorAll("#hscroll>.secH")].find(x=>x.nextElementSibling===P);if(h)h.scrollIntoView({block:"start"});}});
+ P.addEventListener("click",e=>{if(e.target.closest(".qchips button")){auf=false;setTimeout(cap,40);}},true);
+ cap();setTimeout(cap,600);return cap;
+}
 
-function karte(n){const p=P.find(x=>x.n===n),pop=L.querySelector(".zg-pop");
- L.querySelectorAll(".zg-p").forEach(b=>b.classList.toggle("on",b.dataset.p===n));
- L.querySelectorAll(".zg-w").forEach(w=>w.classList.toggle("lit",w.dataset.z===n));
- pop.innerHTML='<div class="zg-ph" style="background:'+p.f+'"><button type="button" aria-label="Schließen">×</button>'+esc(p.kopf)+'</div>'+
-  '<div class="zg-pb"><p class="q">'+p.q+'</p><table>'+p.tab.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join("")+'</table>'+
-  '<p class="t">'+esc(p.t)+'</p><div class="zg-act"><button type="button" data-m="learn">Lernen</button><button type="button" data-m="game">Spiel</button></div>'+
-  '<p class="zg-wo">Immer zu finden: '+esc(p.wo)+'</p></div>';
- pop.hidden=false;pop.setAttribute("aria-label",p.kopf);
- if(!S.ok.includes(n)){S.ok.push(n);sp();}
- const b=L.querySelector('.zg-p[data-p="'+n+'"]');b.classList.remove("neu");b.classList.add("ok");
- const k=S.ok.length;L.querySelectorAll(".zg-dots i").forEach((d,i)=>d.classList.toggle("ja",i<k));
- L.querySelector(".zg-n").textContent=k+" / 6 entdeckt";
- if(k>=6){const g=L.querySelector("[data-go=heute]");g.className="zg-weiter";g.textContent="Weiter zu Heute →";}
- pop.querySelector(".zg-ph button").onclick=()=>{pop.hidden=true;L.querySelectorAll(".zg-p.on,.zg-w.lit").forEach(e=>e.classList.remove("on","lit"));};
- pop.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>oeffne(p.top,x.dataset.m));
- pop.querySelector(".zg-ph button").focus({preventScroll:true});}
-
-function oeffne(t,m){zu();try{openTopic(t);setMode(m);}catch(e){}}
-
-/* ---------- Heute ---------- */
-function wusstest(){return [...document.querySelectorAll(".hlist .hi")].map(e=>{const b=e.querySelector("b"),s=e.querySelector("span");
- if(!b||!s)return null;const c=s.cloneNode(true);c.querySelectorAll("a").forEach(a=>a.remove());return [b.textContent.trim(),c.textContent.trim()];}).filter(Boolean);}
-function serie(){let n=1;for(let i=S.tage.length-1;i>0;i--){if(S.tage[i]-S.tage[i-1]===1)n++;else break;}return n;}
-function tab(i){zu();const b=document.querySelectorAll("nav.tabA button")[i];if(b)b.click();}
-
-function baueHeute(){
- const datum=heute.toLocaleDateString("de-AT",{weekday:"long",day:"numeric",month:"long"});
- let h='<div class="zg-in"><h2 class="zg-t">Heute</h2><p class="zg-k">'+esc(datum)+'</p>';
- /* Redewendung des Tages */
- try{const r=RW[tagNr%RW.length];
-  h+='<button type="button" class="zg-c rahmen" data-a="rede"><p class="zg-k">Redewendung des Tages</p><div class="z"><span class="s">'+esc(r[2])+'</span><small>'+esc(r[1])+'</small></div>'+
-   '<p class="e">'+esc(r[3])+'</p>'+(r[5]?'<p class="b">'+esc(r[5])+'</p>':'')+'<p class="w">Mehr Redewendungen → Wörter</p></button>';}catch(e){}
- /* Weiter, wo du warst */
- try{const l=store.last;if(l&&l.t){const ti=TOPICS.find(x=>x.t===l.t);if(ti)
-  h+='<button type="button" class="zg-c" data-a="last"><p class="zg-k">Weiter, wo du warst</p><div class="z"><span>'+esc(ti.n)+'</span><small>'+esc((MNAME&&MNAME[l.m])||"Lernen")+'</small></div></button>';}}catch(e){}
- /* Heute üben (vorhandene Mischung: Fehler + schwache Themen) */
- let f=0;try{f=mistQs("err").length}catch(e){}
- h+='<button type="button" class="zg-c" data-a="ueben"><p class="zg-k">Heute üben</p><div class="z"><span>15 Fragen, gemischt</span>'+(f?'<small>'+Math.min(f,5)+' aus Fehlern</small>':'')+'</div>'+
-  '<p class="e">'+(f?'Deine Fehler kommen zuerst, dann die Themen, die dir noch schwerfallen.':'Fragen aus den Themen, die du noch wenig geübt hast.')+'</p></button>';
- /* Wusstest du? */
- const W=wusstest();if(W.length){const w=W[(tagNr*3)%W.length];
-  h+='<button type="button" class="zg-c" data-a="wuss"><p class="zg-k">Wusstest du …?</p><div class="z"><span><b>'+esc(w[0])+'</b></span></div><p class="e pf">'+esc(w[1])+'</p></button>';}
- /* Zitat des Tages */
- try{const Q=QUOTES.filter(x=>x.q);const z=Q[(tagNr*7)%Q.length];
-  h+='<button type="button" class="zg-c" data-a="zitat"><p class="zg-k">Zitat des Tages</p><p class="e pf" style="font-size:16px">„'+esc(z.q.replace(/^[„"“]|[“"]$/g,""))+'“</p><p class="w">'+esc(z.who)+' · '+esc(z.when)+'</p></button>';}catch(e){}
- /* Rundgang */
- h+='<button type="button" class="zg-c" data-a="rg"><p class="zg-k">Rundgang</p><div class="z"><span>Ein Satz – sechs Geheimnisse</span><small>'+S.ok.length+' / 6</small></div></button>';
- const s=serie();
- h+='<div class="zg-foot"><span>'+(s>1?'Serie: '+s+' Tage':'Tag 1 – schön, dass du da bist')+'</span><button type="button" class="zg-weiter leise" data-a="karte">Karte ansehen →</button></div></div>';
- L.innerHTML=h;
- const A={rede:()=>{tab(2);setTimeout(()=>{const r=document.getElementById("p-rede");r&&r.scrollIntoView({block:"start"});},250);},
-  last:()=>{const l=store.last;oeffne(l.t,l.m||"learn");},
-  ueben:()=>{zu();window.__dArm=1;try{ERRMODE=false;}catch(e){}openTopic("test");const t=document.getElementById("ttl");if(t)t.textContent="Heute üben";setMode("game");},
-  wuss:()=>tab(3),
-  zitat:()=>{zu();const p=[...document.querySelectorAll(".pin")].find(e=>/Zitate/.test(e.textContent));p&&p.click();},
-  rg:()=>zeige("rg"),karte:zu};
- L.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>A[b.dataset.a]&&A[b.dataset.a]());}
-
-/* ---------- einhängen ---------- */
 function los(){
- if(typeof RW==="undefined"||typeof openTopic!=="function"||!document.querySelector("nav.tabA")){setTimeout(los,200);return;}
- document.querySelector("nav.tabA").addEventListener("click",e=>{if(e.isTrusted)zu();},true);
- const sw=document.getElementById("dsw4");sw&&sw.addEventListener("click",e=>{if(e.isTrusted)zu();},true);
- const bk=document.getElementById("back");if(bk){const o=bk.onclick;bk.onclick=function(){const r=o&&o.apply(this,arguments);setTimeout(()=>zeige("heute"),160);return r;};}
- addEventListener("resize",()=>{if(!L.hidden){lage();linien();}});
- document.fonts&&document.fonts.ready.then(()=>{if(!L.hidden)linien();});
- zeige(S.gesehen||S.ok.length>=6?"heute":"rg");}
+ if(typeof openTopic!=="function"||!$("p-bau")||!$("tstage")){setTimeout(los,200);return;}
+ stileUebernehmen();rwStileFuer(["p-quotes","p-links"]);
+ const pop=satzSeite();eingang(pop);
+ /* Zitate: 5 sichtbare (nach Filter) */
+ const Q=$("p-quotes");
+ kuerzen(Q,"Zitate",()=>[...Q.querySelectorAll(".qlist>*")].filter(e=>getComputedStyle(e).display!=="none"||e.style.display==="none").filter(e=>!e.hidden),5,()=>Q.querySelector(".qbw"));
+ /* Hilfsmittel: Favoriten bleiben, dann Wörterbücher mit 6 Links; alles andere unter „Mehr …“ */
+ const L=$("p-links");
+ if(L){const gr=[...L.children].filter(k=>k.id!=="favL");const erste=gr[0];
+  kuerzen(L,"Hilfsmittel",()=>{const r=erste?[...erste.querySelectorAll(".rows.links>*")]:[];return r.concat(erste?[...erste.querySelectorAll(".tline")]:[]).concat(gr.slice(1));},6,()=>erste&&erste.querySelector(".rows.links"),()=>Math.max(0,L.querySelectorAll(".rows.links>*").length-(L.querySelector("#favL")?L.querySelectorAll("#favL .rows.links>*").length:0)-6));}
+}
 if(document.readyState==="loading")addEventListener("DOMContentLoaded",()=>setTimeout(los,300));else setTimeout(los,300);
 })();
 </script>
