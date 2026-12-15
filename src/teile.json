@@ -1084,7 +1084,29 @@
   "datei": "2404_aktionsknoepfe.css",
   "danach": "\n"
  },
- {"tag": "<style id=\"grammatik-ruhig\">", "datei": "2405_grammatik-ruhig.css", "danach": "\n"},
- {"tag": "<style id=\"schattenkaesten\">", "datei": "2406_schattenkaesten.css", "danach": "\n"},
- {"tag": "<style id=\"kapitelkaesten\">", "datei": "2407_kapitelkaesten.css", "danach": "\n"}
+ {
+  "tag": "<style id=\"grammatik-ruhig\">",
+  "datei": "2405_grammatik-ruhig.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"schattenkaesten\">",
+  "datei": "2406_schattenkaesten.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"kapitelkaesten\">",
+  "datei": "2407_kapitelkaesten.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"hier-anfangen-css\">",
+  "datei": "2410_hier-anfangen.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"hier-anfangen-js\">",
+  "datei": "2411_hier-anfangen.js",
+  "danach": "\n"
+ }
 ]

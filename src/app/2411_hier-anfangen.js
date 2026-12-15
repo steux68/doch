@@ -1,8 +1,8 @@
-/* Testkopie «Neue Ordnung» (15.12.2026) – nur rundgang.html.
+/* 2411 «Hier anfangen» (15.12.2026, aus der Testkopie übernommen).
    1  „Hier anfangen“ steht oben im Grammatik-Kasten (erste Zeile), Neon-Kreis wie „Weiter geht’s“.
    2  Es öffnet die Bausteine-Seite (Stile von #p-bau/#bzPop zur Laufzeit übernommen) mit zwei Reitern:
       Übersicht = Baum aller Teile (Pins, Linien & gelbe Punkte wie die Startkarte), Ein Satz = der zerlegte Satz.
-   3  Kurz statt endlos: Zitate 5, Hilfsmittel 6, Redewendungen 5 (2060_tabs_kurz.js), dann „Mehr …“. */
+   3  Kurz statt endlos: Zitate 5, Hilfsmittel 6, Redewendungen 5 (2060_tabs.js), dann „Mehr …“. */
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
@@ -30,35 +30,35 @@ const zeile=(p)=>'<div class="tests rows2 eins"><button type="button" class="tst
 /* ---------- Übersicht: der Baum ---------- */
 const ZIEL=[];
 const AESTE=()=>[
- {ic:"g",n:"01",k:"Grammatik",p:"#cfe2f9",c:"#9fc3ee",go:{pin:"home"},m:"7 Gruppen · 49 Themen · 5 Werkzeuge",b:[
+ {ic:"g",n:"01",k:"Grammatik",p:"var(--k-gramm)",c:"var(--szb-g)",go:{pin:"home"},m:"7 Gruppen · 49 Themen · 5 Werkzeuge",b:[
   ["Zeiten","Alle Zeitformen auf einen Blick – vom Plusquamperfekt bis zum Futur II.","Werkzeug",{pin:"home",sel:".sehk",txt:"ZEITEN",klick:1}],
   ["Fälle","Nominativ, Akkusativ, Dativ & Genitiv – mit Fragewörtern und Endungen.","Werkzeug",{pin:"home",sel:".sehk",txt:"FÄLLE",klick:1}],
   ["Bausteine","Sätze aus farbigen Steinen bauen: Verb auf Platz 2, Fälle, TeKaMoLo.","Werkzeug",{pin:"home",sel:"#bzTile",klick:1}],
   ["Artikel","der, die oder das? Antworten per Tipp, nicht per Tastatur.","Trainer",{pin:"home",sel:"#goArtH",klick:1}],
   ["Heute üben","15 Fragen, gemischt: zuerst deine Fehler, dann deine schwachen Themen.","Spiel",{pin:"home",sel:"#dayb",klick:1}],
   ...(typeof GROUPS!=="undefined"?GROUPS:[]).map((g,i)=>[g.n,g.t.map(t=>{const x=TOPICS.find(y=>y.t===t);return x?x.n:t}).slice(0,4).join(", ")+(g.t.length>4?" …":"."),g.t.length+" Themen",{pin:"home",sel:"#g"+i,auf:1}])]},
- {ic:"t",n:"02",k:"Tests",p:"#f2e2b0",c:"#f0d54f",go:{pin:"test"},m:"3 Arten zu prüfen",b:[
+ {ic:"t",n:"02",k:"Tests",p:"var(--k-tests)",c:"var(--szb-t)",go:{pin:"test"},m:"3 Arten zu prüfen",b:[
   ["Test","Fragen nach Niveau und Bereich – 10, 20 oder 50 auf einmal.","A1–C1",{pin:"test",sel:"#goTestRow"}],
   ["Lückentext","Ganze Texte mit Lücken: Grammatik im Zusammenhang.","A1–C1",{pin:"test",sel:".tst",txt:"Lückentext"}],
   ["Text prüfen","Eigenen Text schreiben und mit LanguageTool prüfen lassen.","Werkzeug",{pin:"test",sel:".tst",txt:"Text prüfen"}]]},
- {ic:"w",n:"03",k:"Wörter",p:"#bfe3d4",c:"#8fcfb4",go:{pin:"gram"},m:"Grammatikwörter in 4 Teilen",b:[
+ {ic:"w",n:"03",k:"Wörter",p:"var(--k-woerter)",c:"var(--szb-w)",go:{pin:"gram"},m:"Grammatikwörter in 4 Teilen",b:[
   ["Das Wort selbst","Die Fachwörter der Grammatik, erklärt – woher sie kommen und was sie heißen.","Grammatikwörter",{pin:"gram",sel:"#p-gram h3, #p-gram h4",txt:"Das Wort selbst"}],
   ["Die vier Fälle","Woher Nominativ, Akkusativ, Dativ und Genitiv ihre Namen haben.","Grammatikwörter",{pin:"gram",sel:"#p-gram h3, #p-gram h4",txt:"Die vier Fälle"}],
   ["Wortarten","Nomen, Verb, Adjektiv & Co. – die Namen der Wortarten.","Grammatikwörter",{pin:"gram",sel:"#p-gram h3, #p-gram h4",txt:"Wortarten"}],
   ["Formen und Laute","Umlaut, Ablaut, Endung – Wörter für Formen und Laute.","Grammatikwörter",{pin:"gram",sel:"#p-gram h3, #p-gram h4",txt:"Formen und Laute"}]]},
- {ic:"z",n:"04",k:"Geschichte",p:"#ddd3ef",c:"#bba9e0",go:{pin:"hist"},m:"Zeitleiste & Überraschungen",b:[
+ {ic:"z",n:"04",k:"Geschichte",p:"var(--k-gesch)",c:"var(--szb-z)",go:{pin:"hist"},m:"Zeitleiste & Überraschungen",b:[
   ["Zeitleiste","Die Geschichte der deutschen Sprache, Bild für Bild.","Zeitleiste",{pin:"hist"}],
   ["Wusstest du …?","Kurze Überraschungen rund um die deutsche Sprache.","Sammlung",{pin:"hist",sel:"#p-hist h3, #p-hist h4, #p-hist .qsec",txt:"Wusstest"}]]},
- {ic:"h",n:"05",k:"Hilfsmittel",p:"#e9e9e6",c:"#9a9a96",go:{pin:"links"},m:"Ausgewählte Links in 10 Gruppen",b:[
+ {ic:"h",n:"05",k:"Hilfsmittel",p:"var(--band)",c:"var(--szb-h)",go:{pin:"links"},m:"Ausgewählte Links in 10 Gruppen",b:[
   ["Wörterbücher","Duden, DWDS, LEO & Co.","Links",{pin:"links",sel:"#p-links h3, #p-links h4",txt:"Wörterbücher"}],
   ["Aussprache","Wörter hören und richtig aussprechen.","Links",{pin:"links",sel:"#p-links h3, #p-links h4",txt:"Aussprache",mehr:1}],
   ["Lesen & Hören","Einfache Nachrichten, Podcasts und Texte.","Links",{pin:"links",sel:"#p-links h3, #p-links h4",txt:"Lesen",mehr:1}],
   ["Prüfungen & Kurse","ÖSD, Goethe, telc – Prüfungen und Kurse.","Links",{pin:"links",sel:"#p-links h3, #p-links h4",txt:"Prüfungen",mehr:1}]]},
- {ic:"q",n:"A",k:"Zitate",p:"#f2e2b0",c:"#f0d54f",go:{pin:"quotes"},m:(typeof QUOTES!=="undefined"?QUOTES.filter(q=>q.q).length+" Zitate":"Zitate"),b:[
+ {ic:"q",n:"A",k:"Zitate",p:"var(--k-tests)",c:"var(--szb-q)",go:{pin:"quotes"},m:(typeof QUOTES!=="undefined"?QUOTES.filter(q=>q.q).length+" Zitate":"Zitate"),b:[
   ["Über die deutsche Sprache","Was berühmte Leute über Deutsch gesagt haben.","Zitate",{pin:"quotes",sel:"#p-quotes .qchips button",txt:"Über die deutsche",klick:1}],
   ["Deutsch zu meinem Pferd","Spott und Liebe: Deutsch im Mund der Welt.","Zitate",{pin:"quotes",sel:"#p-quotes .qchips button",txt:"Pferd",klick:1}],
   ["Sprachwitz","Wortspiele und Pointen auf Deutsch.","Zitate",{pin:"quotes",sel:"#p-quotes .qchips button",txt:"Sprachwitz",klick:1}]]},
- {ic:"w",n:"B",k:"Redewendungen",p:"#bfe3d4",c:"#8fcfb4",go:{pin:"rede"},m:(typeof RW!=="undefined"?RW.length+" Wendungen":"Wendungen"),b:[
+ {ic:"w",n:"B",k:"Redewendungen",p:"var(--k-woerter)",c:"var(--szb-w)",go:{pin:"rede"},m:(typeof RW!=="undefined"?RW.length+" Wendungen":"Wendungen"),b:[
   ["Helfen & Zusammenhalten","Jemandem unter die Arme greifen & Co.","Wendungen",{pin:"rede",sel:"#p-rede .qchips button",txt:"Helfen",klick:1}],
   ["Gefühle & Nerven","Die Nase voll haben, aus der Haut fahren …","Wendungen",{pin:"rede",sel:"#p-rede .qchips button",txt:"Gefühle",klick:1}],
   ["Lehnwörter","Wörter, die Deutsch von anderen Sprachen hat – und umgekehrt.","Wörter",{pin:"rede",sel:"#p-rede .qchips button",txt:"Lehnwörter",klick:1}],
@@ -114,6 +114,10 @@ function satzSeite(){
  '</div></div></div></div></div>'+
  '<div class="szkarte" hidden role="dialog"><div class="szkh"><button type="button" aria-label="Schließen">×</button><span></span></div><div class="szkb"><p class="szks"></p><p class="szkm"></p><div class="rgact"><button type="button" class="szauf">Öffnen →</button></div></div></div>';
  document.body.appendChild(pop);
+ /* Farben nicht neu festlegen, sondern übernehmen: Kapitel-Bandfarben (--b der Kapiteltitel) & Gelb der Kartenpunkte */
+ const farben=()=>{["g","t","w","z","h","q"].forEach(k=>{const h=document.querySelector('h2.secH[data-k="'+k+'"]');const v=h&&getComputedStyle(h).getPropertyValue("--b").trim();pop.style.setProperty("--szb-"+k,v||"var(--line)");});
+  const d=document.querySelector(".tmap .caps circle");if(d)pop.style.setProperty("--gelb",getComputedStyle(d).fill);};
+ farben();
  const zu=()=>{pop.hidden=true;};
  $("szX").onclick=zu;
  pop.querySelectorAll(".bzmod .svb").forEach(t=>t.onclick=()=>reiter(pop,t.dataset.v));
@@ -136,6 +140,7 @@ function eingang(pop){
  w.innerHTML='<button type="button" class="szgo" aria-label="Hier anfangen: Übersicht und ein Satz, seziert"><span class="szk" aria-hidden="true">→</span><span class="szt"><b>Hier anfangen</b><small>Was DOCH bietet · ein Satz, seziert</small></span></button>';
  H.prepend(w);
  w.querySelector("button").onclick=()=>{pop.querySelectorAll(".szic:empty").forEach(s=>s.innerHTML=symbol(s.dataset.ic));reiter(pop,"u");pop.hidden=false;};
+ w.querySelector("button").addEventListener("click",()=>{},{once:true});
 }
 
 /* ---------- 3  „Mehr …“ für Zitate & Hilfsmittel, gebaut wie die Redewendungen-Zeile ---------- */

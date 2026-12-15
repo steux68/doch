@@ -62,9 +62,10 @@
  setInterval(()=>{const h=offen();if(nav.hidden!==h)nav.hidden=h;},400);
  addEventListener('resize',()=>{tph();sp();});setTimeout(()=>{tph();sp();},300);setTimeout(sp,1500);tph();mark();
 })();
-/* Redewendungen: nur die ersten 10 zeigen, dann „mehr“ (Steuart 29.11.: sonst zu lang beim Durchscrollen) */
+/* 15.12.: 5 statt 10 (Steuart: je 5, dann „Mehr …“).
+   Redewendungen: nur die ersten 10 zeigen, dann „mehr“ (Steuart 29.11.: sonst zu lang beim Durchscrollen) */
 (function(){
- const N=10,P=document.getElementById('p-rede');if(!P)return;let auf=false,btn=null,busy=false;
+ const N=5,P=document.getElementById('p-rede');if(!P)return;let auf=false,btn=null,busy=false;
  function cap(){const qs=P.querySelector('.qbs');if(!qs||busy)return;busy=true;
   const alle=[...qs.querySelectorAll('.rwi')];alle.forEach(r=>r.classList.remove('rwcut'));
   const sicht=alle.filter(r=>r.offsetParent!==null||getComputedStyle(r).display!=='none');
