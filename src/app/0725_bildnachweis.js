@@ -83,7 +83,9 @@
   ["Rat für deutsche Rechtschreibung (Logo)","Rat für deutsche Rechtschreibung","Rat_für_deutsche_Rechtschreibung_-_Logo.png"],
   ["Regeln für die deutsche Rechtschreibung 1902","Merker Berlin","RWS_1902_PAF1.jpg"],
   ["Sendbrief vom Dolmetschen 1530","Martin Luther","Sendbrief_vom_Dolmetschen,_Martin_Luther,_02.jpg"]]
-  .map(x=>({label:x[0],c:{a:x[1],l:"Public domain",u:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(x[2])}}));
+  .map(x=>({label:x[0],c:{a:x[1],l:"Public domain",u:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(x[2])}}))
+  /* 15.12. Sprachbaum-Symbol (Hier anfangen): Vecteezy, kostenlose Lizenz mit Namensnennung */
+  .concat([{label:"Symbol „Sprachbaum“ (Baum mit Gehirn, nachgezeichnet & umgefärbt)",c:{a:"MD Masud Rana · Circuit Tree Vectors by Vecteezy",l:"Vecteezy Free License, Namensnennung",u:"https://www.vecteezy.com/free-vector/circuit-tree"}}]);
  function render(status){
   const el=document.getElementById("bnList");if(!el)return;
   const r=rows().concat(LOKAL).sort((a,b)=>a.label.localeCompare(b.label,"de"));

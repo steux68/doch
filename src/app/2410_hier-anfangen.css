@@ -5,30 +5,36 @@
 /* „Hier anfangen · Was DOCH bietet“: großer Aktionsknopf (grau, weicher Schatten wie „Nochmal“),
    Schrift wie „Weiter geht’s“ (Kicker 12 px gesperrt, Titel fett), rechts der Mehrfach-Ring mit Pfeil wie bei „Mehr …“ (auch Passage & dasein). */
 #szC{margin:0 0 12px}
-#szC .szgo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:76px;padding:12px 18px;border:0;background:#ebebeb;
+#szC .szgo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:76px;padding:12px 18px;border:0;background:#fff;
  box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);font:inherit;color:#1a1a1a;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#szC .szt{display:flex;flex-direction:column;gap:4px;min-width:0}
+#szC .szt{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+#szC .szbaum{flex:none;width:44px;height:50px;color:#6e6e6a;display:flex}
+#szC .szbaum svg,#szPop .szbaum svg{width:100%;height:100%}
 #szC .szt small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#3a3c37}
 #szC .szt b{font-size:22px;line-height:1.1;font-weight:700}
 #szC .szt i{font-size:16px;font-style:italic;color:#3a3c37}
-#szC .pl{flex:none;width:44px;height:44px;overflow:visible}
-#szC .pl .c{fill:var(--neon);stroke:var(--red);stroke-width:1.2}
-#szC .pl path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#szC .pl .r1,#szC .pl .r2{fill:none;stroke:var(--neon);stroke-width:1.8;transform-box:fill-box;transform-origin:center;animation:mrp 1.8s ease-out infinite}
-#szC .pl .r2{animation-delay:.9s}
+/* Pfeil-Punkt wie die Käfer-Pins von dasein-design: grauer Kreis mit dünnem Ring, leuchtet regelmäßig neon auf,
+   dabei läuft ein Ring nach außen (dort: pinon & pinturn). 36 px, Pfeil dunkel. */
+#szC .szlicht{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:#b8b8b8;box-shadow:inset 0 0 0 1px #000;
+ display:flex;align-items:center;justify-content:center;animation:szon 4.5s ease-in-out infinite}
+#szC .szlicht svg{width:22px;height:22px;fill:none;stroke:#1a1a1a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#szC .szlicht::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #000;opacity:0;pointer-events:none;animation:szturn 4.5s ease-out infinite}
+@keyframes szon{0%{background:#b8b8b8}6%{background:var(--neon)}30%{background:var(--neon)}36%{background:#b8b8b8}100%{background:#b8b8b8}}
+@keyframes szturn{0%{transform:scale(1);opacity:.9}25%{transform:scale(2.1);opacity:0}100%{transform:scale(2.1);opacity:0}}
 #szC .szgo:active{box-shadow:0 1px 2px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
-@media (prefers-reduced-motion:reduce){#szC .pl .r1,#szC .pl .r2{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){#szC .szlicht,#szC .szlicht::after{animation:none}}
 
 /* Übersicht: Baum. Stamm & Äste = gepunktete Linie wie auf der Karte (1 an, 2 aus), Pins 23 px grau, gelber Punkt am Ast,
    Blätter = graue Felder 32 px mit 3-px-Zugehörigkeitslinie in Kapitelfarbe (L3), aktiv = Neon + weicher Schatten (L4). */
 #szPop .sztr{position:relative;padding:12px 0 calc(11 * 24px)}
-#szPop .szroot{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+#szPop .szroot{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;margin:0 0 12px;padding-left:calc(2 * 18px + 8px)}
+#szPop .szbaum{position:absolute;left:-9px;bottom:0;width:41px;height:46px;color:#6e6e6a;display:flex}
 #szPop .szroot b{font-size:22px;font-weight:700;color:#e30613}
 #szPop .szroot span{display:flex;flex-direction:column;gap:4px}
 #szPop .szroot i{font-size:16px;font-style:italic;color:#3a3c37}
 #szPop .szroot small{font-size:12px;color:#6e6e6a}
 #szPop .szast{list-style:none;margin:0;padding:0;position:relative}
-#szPop .szast::before{content:"";position:absolute;left:11px;top:-8px;bottom:var(--tb,56px);width:1px;background:repeating-linear-gradient(to bottom,#1a1a1a 0 1px,transparent 1px 3px)}
+#szPop .szast::before{content:"";position:absolute;left:11px;top:-12px;bottom:var(--tb,56px);width:1px;background:repeating-linear-gradient(to bottom,#1a1a1a 0 1px,transparent 1px 3px)}
 #szPop .szast>li{position:relative;display:flex;align-items:flex-start;gap:12px;margin:0;padding:0 0 18px}
 #szPop .szpin{position:relative;z-index:1;flex:none;width:23px;height:23px;margin-top:12px;background:#b8b8b8;box-shadow:inset 0 0 0 1px #000;font-size:12px;font-weight:400;display:flex;align-items:center;justify-content:center}
 #szPop .szpin::after{content:"";position:absolute;left:23px;top:11px;width:12px;height:1px;background:repeating-linear-gradient(to right,#1a1a1a 0 1px,transparent 1px 3px)}
