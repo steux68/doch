@@ -142,7 +142,9 @@ function eingang(pop){
  const w=document.createElement("div");w.id="szC";
  w.innerHTML='<button type="button" class="szgo" aria-label="Hier anfangen: Was DOCH bietet – ein Sprachbaum"><span class="szbaum">'+BAUM+'</span><span class="szt"><small>Hier anfangen</small><b>Was DOCH bietet</b><i>ein Sprachbaum</i></span>'+
   '<span class="szlicht" aria-hidden="true"><svg viewBox="-12 -12 24 24"><path d="M-2.2 -5.2L3 0L-2.2 5.2"></path></svg></span></button>';
- H.prepend(w);
+ /* 15.12.: Banner steht über dem Kapiteltitel „Grammatik“ (der Titel gehört zum Kapitel, der Banner ist „schau hier zuerst“) */
+ const T=[...document.querySelectorAll("#hscroll>.secH")].find(x=>x.nextElementSibling===H);
+ if(T)T.before(w);else H.prepend(w);
  w.querySelector("button").onclick=()=>{pop.querySelectorAll(".szic:empty").forEach(s=>s.innerHTML=symbol(s.dataset.ic));reiter(pop,"u");pop.hidden=false;};
  w.querySelector("button").addEventListener("click",()=>{},{once:true});
 }

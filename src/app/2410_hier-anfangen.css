@@ -72,3 +72,11 @@ html body #szPop .szkh button:not(#z0):not(#z1){position:relative;width:32px;hei
 #szPop .tests{margin:0 0 8px}
 #szPop #p-sz .bzs.pt:not(#z0){background:#ebebeb!important}
 
+
+/* 15.12. Banner über dem Kapiteltitel „Grammatik“: die Kastenkante (Streifen, sonst über dem Titel, 2407) wandert über den Banner,
+   der Titel folgt mit normalem Abstand. */
+html body #hscroll>#szC{position:relative;margin:calc(2 * 24px) 0 0}
+html body #hscroll>#szC::before{content:"";position:absolute;left:-9px;right:-9px;top:-28px;height:18px;background:#fff;pointer-events:none;
+ box-shadow:inset 0 4px 4px -2px rgba(0,0,0,.24),inset 0 1px 0 rgba(0,0,0,.06),inset 0 -2px 3px -1px rgba(0,0,0,.14),inset 0 -1px 0 rgba(0,0,0,.06)}
+html body #hscroll>#szC+h2.secH:not(#z0):not(#z1):not(#z2){margin-top:18px!important}
+html body #hscroll>#szC+h2.secH:not(.zq)::before{display:none}
