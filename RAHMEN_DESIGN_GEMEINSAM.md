@@ -43,3 +43,10 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Built: PASSAGE `1405_kapitelkaesten.css`, DOCH! `2407_kapitelkaesten.css` (a shadowed strip between chapters, as they have no wrapper), dasein app `0870_kapitelkaesten.css`. The desktop website is unchanged.
 - Going back: remove the file's entry from `teile.json`, raise the version & rebuild.
 
+## „Hier anfangen“ & Übersichtsbaum · Stand 15.12.2026
+- **Eingang:** weißer Kasten mit weichem Schatten (L4), links Symbol grau #6e6e6a (DOCH!: Baum mit Gehirn, PASSAGE: geflügelter Pferdekopf), Kicker „HIER ANFANGEN“ 12 px gesperrt, Titel „Was … bietet“ 22 px fett, Zeile darunter 16 px kursiv (DOCH! *ein Sprachbaum*, PASSAGE *Wissen von A bis X*), rechts leuchtender 36-px-Pfeil-Punkt wie die Käfer-Pins von dasein-design. Steht ganz oben im ersten Kapitel; „Weiterlernen“ (Neon, 44 px, eine Zeile) darunter.
+- **Baum:** Stamm & Äste gepunktet (1 an, 2 aus), Pins 23 px grau mit Nummer, gelber Punkt am Ast. Jedes Kapitel ein weißer Kasten mit L4-Schatten, Titelband in blasser Kapitelfarbe mit Zeichen aus der unteren Leiste.
+- **Felder im Baum:** schlichte graue Felder #ebebeb, 32 px, 14 px Schrift, 4 px Abstand, **ohne Farbstrich** (keine Kapitelfarbe am Rand). Aktiv = Neon + weicher Schatten (L4), sonst nichts.
+- **Karte zum Feld:** unten, 32-px-Kopf in Kapitelfarbe, eckiges × links, Aktionsknopf „Öffnen →“ 48 px; schließt sich beim Scrollen.
+- Bausteine: DOCH! `2410/2411_hier-anfangen`, PASSAGE `1410/1411_hier-anfangen`.
+

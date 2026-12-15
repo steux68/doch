@@ -25,7 +25,7 @@
 @media (prefers-reduced-motion:reduce){#szC .szlicht,#szC .szlicht::after{animation:none}}
 
 /* Übersicht: Baum. Stamm & Äste = gepunktete Linie wie auf der Karte (1 an, 2 aus), Pins 23 px grau, gelber Punkt am Ast,
-   Blätter = graue Felder 32 px mit 3-px-Zugehörigkeitslinie in Kapitelfarbe (L3), aktiv = Neon + weicher Schatten (L4). */
+   Blätter = schlichte graue Felder 32 px ohne Farbstrich, aktiv = Neon + weicher Schatten (L4). */
 #szPop .sztr{position:relative;padding:12px 0 calc(11 * 24px)}
 #szPop .szroot{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;margin:0 0 12px;padding-left:calc(2 * 18px + 8px)}
 #szPop .szbaum{position:absolute;left:-9px;bottom:0;width:41px;height:46px;color:#6e6e6a;display:flex}
@@ -45,9 +45,9 @@ html body #szPop #p-sz .szbox:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){box-s
 #szPop .szkt b{display:block;font-size:16px;font-weight:700}
 #szPop .szkt small{display:block;font-size:12px;color:#3a3c37;margin-top:4px}
 #szPop .szbl{display:flex;flex-wrap:wrap;gap:4px;padding:12px}
-#szPop .szbt{position:relative;height:32px;padding:0 12px;border:0;background:#ebebeb;font:inherit;font-size:14px;color:#1a1a1a;cursor:pointer;box-shadow:inset 3px 0 0 var(--c)}
+#szPop .szbt{position:relative;height:32px;padding:0 12px;border:0;background:#ebebeb;font:inherit;font-size:14px;color:#1a1a1a;cursor:pointer}
 #szPop .szbt::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
-html body #szPop #p-sz .szbt.on:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:var(--neon)!important;box-shadow:inset 3px 0 0 var(--c),0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
+html body #szPop #p-sz .szbt.on:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:var(--neon)!important;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
 html body #szPop #p-sz li.on>.szpin:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:var(--neon)!important;box-shadow:inset 0 0 0 1px #000,0 2px 6px rgba(0,0,0,.28)!important}
 #szPop .szic{flex:none;width:22px;height:22px;display:flex}
 #szPop .szic svg{width:22px;height:22px;fill:none;stroke:#1a1a1a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
