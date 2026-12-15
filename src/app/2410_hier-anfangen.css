@@ -2,17 +2,21 @@
    Nichts Neues: Eingang = Zeile wie „01 Test“ (Tests), Satzseite = Bausteine-Seite (Stile zur Laufzeit von #p-bau übernommen),
    „Mehr …“ = Zeile wie bei den Redewendungen. Hier nur, was außerhalb von #p-test fehlt. */
 
-/* „Hier anfangen“: erste Zeile im Grammatik-Kasten (kein eigener Schatten – der Kasten hat ihn schon).
-   Neon wie „Weiter geht’s“, Ring wie beim Los-Knopf (Animation ring aus 0440). */
-#szC{margin:0 0 12px;border-bottom:1.5px dotted #b8b8b8}
-#szC .szgo{display:flex;align-items:center;gap:18px;width:100%;min-height:68px;padding:12px 0;border:0;background:#fff;font:inherit;color:#1a1a1a;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#szC .szk{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:var(--neon);box-shadow:inset 0 0 0 1px #1a1a1a;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;line-height:1}
-#szC .szk::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #3a3c37;animation:ring 2.2s ease-out infinite;pointer-events:none}
+/* „Hier anfangen · Was DOCH bietet“: großer Aktionsknopf (grau, weicher Schatten wie „Nochmal“),
+   Schrift wie „Weiter geht’s“ (Kicker 12 px gesperrt, Titel fett), rechts der Mehrfach-Ring mit Pfeil wie bei „Mehr …“ (auch Passage & dasein). */
+#szC{margin:0 0 12px}
+#szC .szgo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:76px;padding:12px 18px;border:0;background:#ebebeb;
+ box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);font:inherit;color:#1a1a1a;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #szC .szt{display:flex;flex-direction:column;gap:4px;min-width:0}
+#szC .szt small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#3a3c37}
 #szC .szt b{font-size:22px;line-height:1.1;font-weight:700}
-#szC .szt small{font-size:14px;line-height:1.2;color:#6e6e6a}
-#szC .szgo:active .szk{background:#1a1a1a;color:var(--neon)}
-@media (prefers-reduced-motion:reduce){#szC .szk::after{animation:none;opacity:0}}
+#szC .pl{flex:none;width:44px;height:44px;overflow:visible}
+#szC .pl .c{fill:var(--neon);stroke:var(--red);stroke-width:1.2}
+#szC .pl path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#szC .pl .r1,#szC .pl .r2{fill:none;stroke:var(--neon);stroke-width:1.8;transform-box:fill-box;transform-origin:center;animation:mrp 1.8s ease-out infinite}
+#szC .pl .r2{animation-delay:.9s}
+#szC .szgo:active{box-shadow:0 1px 2px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+@media (prefers-reduced-motion:reduce){#szC .pl .r1,#szC .pl .r2{animation:none;opacity:0}}
 
 /* Übersicht: Baum. Stamm & Äste = gepunktete Linie wie auf der Karte (1 an, 2 aus), Pins 23 px grau, gelber Punkt am Ast,
    Blätter = graue Felder 32 px mit 3-px-Zugehörigkeitslinie in Kapitelfarbe (L3), aktiv = Neon + weicher Schatten (L4). */
@@ -22,18 +26,20 @@
 #szPop .szroot small{font-size:12px;color:#6e6e6a}
 #szPop .szast{list-style:none;margin:0;padding:0;position:relative}
 #szPop .szast::before{content:"";position:absolute;left:11px;top:-8px;bottom:var(--tb,56px);width:1px;background:repeating-linear-gradient(to bottom,#1a1a1a 0 1px,transparent 1px 3px)}
-#szPop .szast>li{position:relative;margin:0;padding:0 0 12px}
-#szPop .szkn{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;font:inherit;color:#1a1a1a;text-align:left;cursor:pointer}
-#szPop .szpin{position:relative;z-index:1;flex:none;width:23px;height:23px;background:#b8b8b8;box-shadow:inset 0 0 0 1px #000;font-size:12px;font-weight:400;display:flex;align-items:center;justify-content:center}
-#szPop .szkt b{display:inline-block;font-size:16px;font-weight:700;background:var(--p);padding:0 4px}
-#szPop .szkt small{display:block;font-size:12px;color:#6e6e6a;margin-top:4px}
-#szPop .szbl{position:relative;display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 calc(2 * 18px)}
-#szPop .szbl::before{content:"";position:absolute;left:-25px;top:16px;width:11px;height:1px;background:repeating-linear-gradient(to right,#1a1a1a 0 1px,transparent 1px 3px)}
-#szPop .szbl::after{content:"";position:absolute;left:-14px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--gelb,var(--neon));box-shadow:inset 0 0 0 1px #1a1a1a}
+#szPop .szast>li{position:relative;display:flex;align-items:flex-start;gap:12px;margin:0;padding:0 0 18px}
+#szPop .szpin{position:relative;z-index:1;flex:none;width:23px;height:23px;margin-top:12px;background:#b8b8b8;box-shadow:inset 0 0 0 1px #000;font-size:12px;font-weight:400;display:flex;align-items:center;justify-content:center}
+#szPop .szpin::after{content:"";position:absolute;left:23px;top:11px;width:12px;height:1px;background:repeating-linear-gradient(to right,#1a1a1a 0 1px,transparent 1px 3px)}
+#szPop .szbox{position:relative;flex:1;min-width:0;background:#fff}
+html body #szPop #p-sz .szbox:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
+#szPop .szbox::before{content:"";position:absolute;z-index:2;left:-4px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--gelb,var(--neon));box-shadow:inset 0 0 0 1px #1a1a1a}
+#szPop .szkn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin:0;padding:8px 12px;border:0;background:var(--p);font:inherit;color:#1a1a1a;text-align:left;cursor:pointer}
+#szPop .szkt b{display:block;font-size:16px;font-weight:700}
+#szPop .szkt small{display:block;font-size:12px;color:#3a3c37;margin-top:4px}
+#szPop .szbl{display:flex;flex-wrap:wrap;gap:4px;padding:12px}
 #szPop .szbt{position:relative;height:32px;padding:0 12px;border:0;background:#ebebeb;font:inherit;font-size:14px;color:#1a1a1a;cursor:pointer;box-shadow:inset 3px 0 0 var(--c)}
 #szPop .szbt::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
 html body #szPop #p-sz .szbt.on:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:var(--neon)!important;box-shadow:inset 3px 0 0 var(--c),0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
-html body #szPop #p-sz .szkn.on .szpin:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:var(--neon)!important;box-shadow:inset 0 0 0 1px #000,0 2px 6px rgba(0,0,0,.28)!important}
+html body #szPop #p-sz li.on>.szpin:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:var(--neon)!important;box-shadow:inset 0 0 0 1px #000,0 2px 6px rgba(0,0,0,.28)!important}
 #szPop .szic{flex:none;width:22px;height:22px;display:flex}
 #szPop .szic svg{width:22px;height:22px;fill:none;stroke:#1a1a1a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 

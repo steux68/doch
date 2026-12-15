@@ -70,20 +70,20 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function baum(){ZIEL.length=0;
  let h='<p class="bzi">Alles, was DOCH bietet. <b>Tippe ein Feld</b>: du siehst kurz, was es ist.</p><div class="sztr"><div class="szroot"><b>DOCH!</b><small>5 Kapitel · 2 Sammlungen</small></div><ol class="szast">';
  AESTE().forEach(a=>{const ai=ZIEL.push(Object.assign({t:a.k,s:a.m,m:"Kapitel",p:a.p},a.go))-1;
-  h+='<li style="--c:'+a.c+';--p:'+a.p+'"><button type="button" class="szkn" data-i="'+ai+'"><b class="szpin">'+a.n+'</b><span class="szic" data-ic="'+a.ic+'"></span><span class="szkt"><b>'+esc(a.k)+'</b><small>'+esc(a.m)+'</small></span></button><div class="szbl">';
+  h+='<li style="--c:'+a.c+';--p:'+a.p+'"><b class="szpin" aria-hidden="true">'+a.n+'</b><div class="szbox"><button type="button" class="szkn" data-i="'+ai+'"><span class="szic" data-ic="'+a.ic+'"></span><span class="szkt"><b>'+esc(a.k)+'</b><small>'+esc(a.m)+'</small></span></button><div class="szbl">';
   a.b.forEach(x=>{const i=ZIEL.push(Object.assign({t:x[0],s:x[1],m:x[2],p:a.p},x[3]))-1;h+='<button type="button" class="szbt" data-i="'+i+'">'+esc(x[0])+'</button>';});
-  h+='</div></li>';});
+  h+='</div></div></li>';});
  return h+'</ol></div>';}
 function stamm(pop){const ol=pop.querySelector(".szast");if(!ol||!ol.getClientRects().length)return;const L=ol.querySelectorAll(":scope>li");const last=L[L.length-1];if(!last)return;
- const bl=last.querySelector(".szbl");const O=ol.getBoundingClientRect();const y=(bl?bl.getBoundingClientRect().top+16:last.getBoundingClientRect().top+11)-O.top;
- ol.style.setProperty("--tb",Math.max(0,Math.round(O.height-y))+"px");}
+ const pin=last.querySelector(".szpin");const O=ol.getBoundingClientRect(),P=pin.getBoundingClientRect();
+ ol.style.setProperty("--tb",Math.max(0,Math.round(O.bottom-(P.top+P.height/2)))+"px");}
 function reiter(pop,v){pop.querySelectorAll(".bzmod .svb").forEach(t=>{const on=t.dataset.v===v;t.classList.toggle("on",on);t.setAttribute("aria-selected",String(on));});
  pop.querySelectorAll("#p-sz>[data-mod]").forEach(d=>d.hidden=d.dataset.mod!==v);kartezu(pop);pop.querySelector(".bzpb").scrollTop=0;requestAnimationFrame(()=>stamm(pop));}
 function karte(pop,kn){const i=+kn.dataset.i,z=ZIEL[i],K=pop.querySelector(".szkarte");
- pop.querySelectorAll(".szbt.on,.szkn.on").forEach(x=>x.classList.remove("on"));kn.classList.add("on");
+ pop.querySelectorAll(".szbt.on,.szkn.on,li.on").forEach(x=>x.classList.remove("on"));kn.classList.add("on");if(kn.classList.contains("szkn"))kn.closest("li").classList.add("on");
  K.dataset.i=i;K.querySelector(".szkh").style.background=z.p;K.querySelector(".szkh span").textContent=z.t;K.setAttribute("aria-label",z.t);
  K.querySelector(".szks").textContent=z.s;K.querySelector(".szkm").textContent=z.m;K.hidden=false;K.dataset.y=pop.querySelector(".bzpb").scrollTop;K.querySelector(".szauf").focus({preventScroll:true});}
-function kartezu(pop){const K=pop.querySelector(".szkarte");if(K)K.hidden=true;pop.querySelectorAll(".szbt.on,.szkn.on").forEach(x=>x.classList.remove("on"));}
+function kartezu(pop){const K=pop.querySelector(".szkarte");if(K)K.hidden=true;pop.querySelectorAll(".szbt.on,.szkn.on,li.on").forEach(x=>x.classList.remove("on"));}
 function geh(z){if(!z)return;
  const pin=document.querySelector('#tstage .pin[data-k="'+z.pin+'"]');if(pin)pin.click();
  if(!z.sel)return;
@@ -137,7 +137,8 @@ function satzSeite(){
 function eingang(pop){
  const H=$("p-home");if(!H)return;
  const w=document.createElement("div");w.id="szC";
- w.innerHTML='<button type="button" class="szgo" aria-label="Hier anfangen: Übersicht und ein Satz, seziert"><span class="szk" aria-hidden="true">→</span><span class="szt"><b>Hier anfangen</b><small>Was DOCH bietet · ein Satz, seziert</small></span></button>';
+ w.innerHTML='<button type="button" class="szgo" aria-label="Hier anfangen: Was DOCH bietet"><span class="szt"><small>Hier anfangen</small><b>Was DOCH bietet</b></span>'+
+  '<svg class="pl" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="r1" r="8"></circle><circle class="r2" r="8"></circle><circle class="c" r="8"></circle><path d="M-1.6 -3.8L2.4 0L-1.6 3.8"></path></svg></button>';
  H.prepend(w);
  w.querySelector("button").onclick=()=>{pop.querySelectorAll(".szic:empty").forEach(s=>s.innerHTML=symbol(s.dataset.ic));reiter(pop,"u");pop.hidden=false;};
  w.querySelector("button").addEventListener("click",()=>{},{once:true});
@@ -167,11 +168,14 @@ function kuerzen(P,wort,teile,N,hinter,zaehle){
 
 function los(){
  if(typeof openTopic!=="function"||!$("p-bau")||!$("tstage")){setTimeout(los,200);return;}
- stileUebernehmen();rwStileFuer(["p-quotes","p-links"]);
+ stileUebernehmen();rwStileFuer(["p-quotes","p-links","p-hist"]);
  const pop=satzSeite();eingang(pop);
  /* Zitate: 5 sichtbare (nach Filter) */
  const Q=$("p-quotes");
  kuerzen(Q,"Zitate",()=>[...Q.querySelectorAll(".qlist>*")].filter(e=>getComputedStyle(e).display!=="none"||e.style.display==="none").filter(e=>!e.hidden),5,()=>Q.querySelector(".qbw"));
+ /* Wusstest du …?: 5, dann „Mehr Überraschungen“ */
+ const W=$("p-hist");
+ if(W){const hl=W.querySelector(".hlist");if(hl)kuerzen(W,"Überraschungen",()=>[...hl.querySelectorAll(".hi")],5,()=>hl);}
  /* Hilfsmittel: Favoriten bleiben, dann Wörterbücher mit 6 Links; alles andere unter „Mehr …“ */
  const L=$("p-links");
  if(L){const gr=[...L.children].filter(k=>k.id!=="favL");const erste=gr[0];
