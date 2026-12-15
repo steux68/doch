@@ -56,13 +56,13 @@ function satzSeite(){
 function eingang(pop){
  const st=$("tstage"),tp=$("p-title");if(!st||!tp)return;
  const w=document.createElement("div");w.id="szC";w.className="tests rows2 eins";
- w.innerHTML='<button type="button" class="tst wide"><span class="tl"><span class="no">C</span><b>Ein Satz, seziert</b></span><small>6 Teile · A1–B1</small></button>';
+ w.innerHTML='<button type="button" class="szgo" aria-label="Hier anfangen: Ein Satz, seziert, 6 Teile"><span class="szk" aria-hidden="true">→</span><span class="szt"><b>Hier anfangen</b><small>Ein Satz, seziert · 6 Teile · A1–B1</small></span></button>';
  tp.appendChild(w);
  w.querySelector("button").onclick=()=>{pop.hidden=false;pop.querySelector(".bzpb").scrollTop=0;};
  let busy=false;
  function lage(){if(busy)return;busy=true;
   const T=tp.getBoundingClientRect();if(!T.height){busy=false;return;}
-  w.classList.toggle("eng",T.height<640);const h=w.offsetHeight||62;
+  w.classList.toggle("eng",T.height<640);const h=w.offsetHeight||68;
   const H=Math.round(T.height-h-36);
   if(Math.abs(st.getBoundingClientRect().height-H)>1){st.style.setProperty("height",H+"px","important");st.style.setProperty("min-height",H+"px","important");st.style.flex="none";
    dispatchEvent(new Event("resize"));}
