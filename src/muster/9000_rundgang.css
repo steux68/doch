@@ -14,3 +14,8 @@
 #szPop .bzr .bzs{cursor:pointer}
 #szPop .tests{margin:0 0 8px}
 #szPop #p-sz .bzs.pt:not(#z0){background:#ebebeb!important}
+
+/* 15.12. Rahmenlinien & Ticks bleiben auch beim Grammatik-Reiter (Steuart: beim Hochscrollen ab Tests verschwand die Linie).
+   Hebt in 2405_grammatik-ruhig.css nur das Ausblenden auf; sonst bleibt «Grammatik ruhiger» wie es ist. */
+html body:has(>nav.tabA:not([hidden]) button[data-k="g"][aria-current="page"]) :is(i.rule,i.tk):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){visibility:visible!important}
+html body:has(>nav.tabA:not([hidden]) button[data-k="g"][aria-current="page"]) .titlebar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{display:block!important}

@@ -9549,6 +9549,11 @@ html body #hscroll>:is(#p-rede+h2.secH,#p-rede+button+h2.secH):not(#z0):not(#z1)
 #szPop .bzr .bzs{cursor:pointer}
 #szPop .tests{margin:0 0 8px}
 #szPop #p-sz .bzs.pt:not(#z0){background:#ebebeb!important}
+
+/* 15.12. Rahmenlinien & Ticks bleiben auch beim Grammatik-Reiter (Steuart: beim Hochscrollen ab Tests verschwand die Linie).
+   Hebt in 2405_grammatik-ruhig.css nur das Ausblenden auf; sonst bleibt «Grammatik ruhiger» wie es ist. */
+html body:has(>nav.tabA:not([hidden]) button[data-k="g"][aria-current="page"]) :is(i.rule,i.tk):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){visibility:visible!important}
+html body:has(>nav.tabA:not([hidden]) button[data-k="g"][aria-current="page"]) .titlebar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{display:block!important}
 </style>
 <script id="rundgang-js">/* Testkopie «Neue Ordnung» (15.12.2026) – nur rundgang.html.
    1  Karte bleibt Start: Eingang „C · Ein Satz, seziert“ als Zeile wie „01 Test“, unten in der freien Fläche der Karte.
