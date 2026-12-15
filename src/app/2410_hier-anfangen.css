@@ -10,6 +10,7 @@
 #szC .szt{display:flex;flex-direction:column;gap:4px;min-width:0}
 #szC .szt small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#3a3c37}
 #szC .szt b{font-size:22px;line-height:1.1;font-weight:700}
+#szC .szt i{font-size:16px;font-style:italic;color:#3a3c37}
 #szC .pl{flex:none;width:44px;height:44px;overflow:visible}
 #szC .pl .c{fill:var(--neon);stroke:var(--red);stroke-width:1.2}
 #szC .pl path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -21,8 +22,10 @@
 /* Übersicht: Baum. Stamm & Äste = gepunktete Linie wie auf der Karte (1 an, 2 aus), Pins 23 px grau, gelber Punkt am Ast,
    Blätter = graue Felder 32 px mit 3-px-Zugehörigkeitslinie in Kapitelfarbe (L3), aktiv = Neon + weicher Schatten (L4). */
 #szPop .sztr{position:relative;padding:12px 0 calc(11 * 24px)}
-#szPop .szroot{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+#szPop .szroot{display:flex;align-items:center;gap:12px;margin:0 0 12px}
 #szPop .szroot b{font-size:22px;font-weight:700;color:#e30613}
+#szPop .szroot span{display:flex;flex-direction:column;gap:4px}
+#szPop .szroot i{font-size:16px;font-style:italic;color:#3a3c37}
 #szPop .szroot small{font-size:12px;color:#6e6e6a}
 #szPop .szast{list-style:none;margin:0;padding:0;position:relative}
 #szPop .szast::before{content:"";position:absolute;left:11px;top:-8px;bottom:var(--tb,56px);width:1px;background:repeating-linear-gradient(to bottom,#1a1a1a 0 1px,transparent 1px 3px)}

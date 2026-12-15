@@ -68,7 +68,7 @@ const ZIT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7c-3 1-5 3.5
 function symbol(k){if(k==="q")return ZIT;const b=document.querySelector('nav.tabA button[data-k="'+k+'"] svg');if(!b)return "";const s=b.cloneNode(true);s.removeAttribute("class");return s.outerHTML;}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function baum(){ZIEL.length=0;
- let h='<p class="bzi">Alles, was DOCH bietet. <b>Tippe ein Feld</b>: du siehst kurz, was es ist.</p><div class="sztr"><div class="szroot"><b>DOCH!</b><small>5 Kapitel · 2 Sammlungen</small></div><ol class="szast">';
+ let h='<p class="bzi">Alles, was DOCH bietet. <b>Tippe ein Feld</b>: du siehst kurz, was es ist.</p><div class="sztr"><div class="szroot"><b>DOCH!</b><span><i>ein Sprachbaum</i><small>5 Kapitel · 2 Sammlungen</small></span></div><ol class="szast">';
  AESTE().forEach(a=>{const ai=ZIEL.push(Object.assign({t:a.k,s:a.m,m:"Kapitel",p:a.p},a.go))-1;
   h+='<li style="--c:'+a.c+';--p:'+a.p+'"><b class="szpin" aria-hidden="true">'+a.n+'</b><div class="szbox"><button type="button" class="szkn" data-i="'+ai+'"><span class="szic" data-ic="'+a.ic+'"></span><span class="szkt"><b>'+esc(a.k)+'</b><small>'+esc(a.m)+'</small></span></button><div class="szbl">';
   a.b.forEach(x=>{const i=ZIEL.push(Object.assign({t:x[0],s:x[1],m:x[2],p:a.p},x[3]))-1;h+='<button type="button" class="szbt" data-i="'+i+'">'+esc(x[0])+'</button>';});
@@ -137,7 +137,7 @@ function satzSeite(){
 function eingang(pop){
  const H=$("p-home");if(!H)return;
  const w=document.createElement("div");w.id="szC";
- w.innerHTML='<button type="button" class="szgo" aria-label="Hier anfangen: Was DOCH bietet"><span class="szt"><small>Hier anfangen</small><b>Was DOCH bietet</b></span>'+
+ w.innerHTML='<button type="button" class="szgo" aria-label="Hier anfangen: Was DOCH bietet – ein Sprachbaum"><span class="szt"><small>Hier anfangen</small><b>Was DOCH bietet</b><i>ein Sprachbaum</i></span>'+
   '<svg class="pl" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="r1" r="8"></circle><circle class="r2" r="8"></circle><circle class="c" r="8"></circle><path d="M-1.6 -3.8L2.4 0L-1.6 3.8"></path></svg></button>';
  H.prepend(w);
  w.querySelector("button").onclick=()=>{pop.querySelectorAll(".szic:empty").forEach(s=>s.innerHTML=symbol(s.dataset.ic));reiter(pop,"u");pop.hidden=false;};
