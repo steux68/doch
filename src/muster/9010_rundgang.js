@@ -74,12 +74,15 @@ function baum(){ZIEL.length=0;
   a.b.forEach(x=>{const i=ZIEL.push(Object.assign({t:x[0],s:x[1],m:x[2],p:a.p},x[3]))-1;h+='<button type="button" class="szbt" data-i="'+i+'">'+esc(x[0])+'</button>';});
   h+='</div></li>';});
  return h+'</ol></div>';}
+function stamm(pop){const ol=pop.querySelector(".szast");if(!ol||!ol.getClientRects().length)return;const L=ol.querySelectorAll(":scope>li");const last=L[L.length-1];if(!last)return;
+ const bl=last.querySelector(".szbl");const O=ol.getBoundingClientRect();const y=(bl?bl.getBoundingClientRect().top+16:last.getBoundingClientRect().top+11)-O.top;
+ ol.style.setProperty("--tb",Math.max(0,Math.round(O.height-y))+"px");}
 function reiter(pop,v){pop.querySelectorAll(".bzmod .svb").forEach(t=>{const on=t.dataset.v===v;t.classList.toggle("on",on);t.setAttribute("aria-selected",String(on));});
- pop.querySelectorAll("#p-sz>[data-mod]").forEach(d=>d.hidden=d.dataset.mod!==v);kartezu(pop);pop.querySelector(".bzpb").scrollTop=0;}
+ pop.querySelectorAll("#p-sz>[data-mod]").forEach(d=>d.hidden=d.dataset.mod!==v);kartezu(pop);pop.querySelector(".bzpb").scrollTop=0;requestAnimationFrame(()=>stamm(pop));}
 function karte(pop,kn){const i=+kn.dataset.i,z=ZIEL[i],K=pop.querySelector(".szkarte");
  pop.querySelectorAll(".szbt.on,.szkn.on").forEach(x=>x.classList.remove("on"));kn.classList.add("on");
  K.dataset.i=i;K.querySelector(".szkh").style.background=z.p;K.querySelector(".szkh span").textContent=z.t;K.setAttribute("aria-label",z.t);
- K.querySelector(".szks").textContent=z.s;K.querySelector(".szkm").textContent=z.m;K.hidden=false;K.querySelector(".szauf").focus({preventScroll:true});}
+ K.querySelector(".szks").textContent=z.s;K.querySelector(".szkm").textContent=z.m;K.hidden=false;K.dataset.y=pop.querySelector(".bzpb").scrollTop;K.querySelector(".szauf").focus({preventScroll:true});}
 function kartezu(pop){const K=pop.querySelector(".szkarte");if(K)K.hidden=true;pop.querySelectorAll(".szbt.on,.szkn.on").forEach(x=>x.classList.remove("on"));}
 function geh(z){if(!z)return;
  const pin=document.querySelector('#tstage .pin[data-k="'+z.pin+'"]');if(pin)pin.click();
@@ -118,6 +121,9 @@ function satzSeite(){
   const kn=e.target.closest(".szkn,.szbt");if(kn){karte(pop,kn);return;}
   const b=e.target.closest("[data-t]");if(!b)return;zu();try{openTopic(b.dataset.t);setMode("learn");}catch(x){}});
  const K=pop.querySelector(".szkarte");K.querySelector(".szkh button").onclick=()=>kartezu(pop);
+ /* Karte schließt sich, sobald gescrollt wird (mehr als 12 px) */
+ pop.querySelector(".bzpb").addEventListener("scroll",e=>{if(!K.hidden&&Math.abs(e.target.scrollTop-(+K.dataset.y||0))>12)kartezu(pop);},{passive:true});
+ addEventListener("resize",()=>{if(!pop.hidden)stamm(pop);});
  K.querySelector(".szauf").onclick=()=>{const i=K.dataset.i;kartezu(pop);zu();geh(ZIEL[i]);};
  addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)zu();});
  return pop;

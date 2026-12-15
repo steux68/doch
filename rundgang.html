@@ -9550,20 +9550,20 @@ html body #hscroll>:is(#p-rede+h2.secH,#p-rede+button+h2.secH):not(#z0):not(#z1)
 
 /* Übersicht: Baum. Stamm & Äste = gepunktete Linie wie auf der Karte (1 an, 2 aus), Pins 23 px grau, gelber Punkt am Ast,
    Blätter = graue Felder 32 px mit 3-px-Zugehörigkeitslinie in Kapitelfarbe (L3), aktiv = Neon + weicher Schatten (L4). */
-#szPop .sztr{position:relative;padding:12px 0 96px}
+#szPop .sztr{position:relative;padding:12px 0 260px}
 #szPop .szroot{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
 #szPop .szroot b{font-size:22px;font-weight:700;color:#e30613}
 #szPop .szroot small{font-size:12px;color:#6e6e6a}
 #szPop .szast{list-style:none;margin:0;padding:0;position:relative}
-#szPop .szast::before{content:"";position:absolute;left:11px;top:-8px;bottom:56px;width:1px;background:repeating-linear-gradient(to bottom,#1a1a1a 0 1px,transparent 1px 3px)}
+#szPop .szast::before{content:"";position:absolute;left:11px;top:-8px;bottom:var(--tb,56px);width:1px;background:repeating-linear-gradient(to bottom,#1a1a1a 0 1px,transparent 1px 3px)}
 #szPop .szast>li{position:relative;margin:0;padding:0 0 12px}
 #szPop .szkn{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;font:inherit;color:#1a1a1a;text-align:left;cursor:pointer}
 #szPop .szpin{position:relative;z-index:1;flex:none;width:23px;height:23px;background:#b8b8b8;box-shadow:inset 0 0 0 1px #000;font-size:12px;font-weight:400;display:flex;align-items:center;justify-content:center}
 #szPop .szkt b{display:inline-block;font-size:16px;font-weight:700;background:var(--p);padding:0 4px}
 #szPop .szkt small{display:block;font-size:12px;color:#6e6e6a;margin-top:4px}
 #szPop .szbl{position:relative;display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 34px}
-#szPop .szbl::before{content:"";position:absolute;left:-23px;top:16px;width:18px;height:1px;background:repeating-linear-gradient(to right,#1a1a1a 0 1px,transparent 1px 3px)}
-#szPop .szbl::after{content:"";position:absolute;left:-9px;top:12px;width:9px;height:9px;border-radius:50%;background:#ffd400;box-shadow:inset 0 0 0 1px #1a1a1a}
+#szPop .szbl::before{content:"";position:absolute;left:-23px;top:16px;width:9px;height:1px;background:repeating-linear-gradient(to right,#1a1a1a 0 1px,transparent 1px 3px)}
+#szPop .szbl::after{content:"";position:absolute;left:-14px;top:12px;width:9px;height:9px;border-radius:50%;background:#ffd400;box-shadow:inset 0 0 0 1px #1a1a1a}
 #szPop .szbt{position:relative;height:32px;padding:0 12px;border:0;background:#ebebeb;font:inherit;font-size:14px;color:#1a1a1a;cursor:pointer;box-shadow:inset 3px 0 0 var(--c)}
 #szPop .szbt::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
 html body #szPop #p-sz .szbt.on:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:var(--neon)!important;box-shadow:inset 3px 0 0 var(--c),0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
@@ -9575,7 +9575,7 @@ html body #szPop #p-sz .szkn.on .szpin:not(#z0):not(#z1):not(#z2):not(#z3):not(#
 #szPop .szkarte{position:fixed;left:18px;right:18px;bottom:18px;z-index:5;background:#fff;border:1px solid #b8b8b8}
 #szPop .szkarte[hidden]{display:none}
 #szPop .szkh{display:flex;align-items:center;height:32px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-#szPop .szkh button{position:relative;width:32px;height:32px;flex:none;margin-right:12px;border:0;border-right:1px solid #fff;background:none;font:inherit;font-size:16px;font-weight:400;cursor:pointer}
+html body #szPop .szkh button:not(#z0):not(#z1){position:relative;width:32px;height:32px;flex:none;margin-right:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1px #1a1a1a;font:inherit;font-size:22px;font-weight:700;line-height:1;color:#1a1a1a;cursor:pointer;padding:0}
 #szPop .szkh button::after{content:"";position:absolute;inset:-6px}
 #szPop .szkb{padding:12px 18px 18px}
 #szPop .szks{font-size:16px;line-height:1.35;margin:0 0 4px}
@@ -9668,12 +9668,15 @@ function baum(){ZIEL.length=0;
   a.b.forEach(x=>{const i=ZIEL.push(Object.assign({t:x[0],s:x[1],m:x[2],p:a.p},x[3]))-1;h+='<button type="button" class="szbt" data-i="'+i+'">'+esc(x[0])+'</button>';});
   h+='</div></li>';});
  return h+'</ol></div>';}
+function stamm(pop){const ol=pop.querySelector(".szast");if(!ol||!ol.getClientRects().length)return;const L=ol.querySelectorAll(":scope>li");const last=L[L.length-1];if(!last)return;
+ const bl=last.querySelector(".szbl");const O=ol.getBoundingClientRect();const y=(bl?bl.getBoundingClientRect().top+16:last.getBoundingClientRect().top+11)-O.top;
+ ol.style.setProperty("--tb",Math.max(0,Math.round(O.height-y))+"px");}
 function reiter(pop,v){pop.querySelectorAll(".bzmod .svb").forEach(t=>{const on=t.dataset.v===v;t.classList.toggle("on",on);t.setAttribute("aria-selected",String(on));});
- pop.querySelectorAll("#p-sz>[data-mod]").forEach(d=>d.hidden=d.dataset.mod!==v);kartezu(pop);pop.querySelector(".bzpb").scrollTop=0;}
+ pop.querySelectorAll("#p-sz>[data-mod]").forEach(d=>d.hidden=d.dataset.mod!==v);kartezu(pop);pop.querySelector(".bzpb").scrollTop=0;requestAnimationFrame(()=>stamm(pop));}
 function karte(pop,kn){const i=+kn.dataset.i,z=ZIEL[i],K=pop.querySelector(".szkarte");
  pop.querySelectorAll(".szbt.on,.szkn.on").forEach(x=>x.classList.remove("on"));kn.classList.add("on");
  K.dataset.i=i;K.querySelector(".szkh").style.background=z.p;K.querySelector(".szkh span").textContent=z.t;K.setAttribute("aria-label",z.t);
- K.querySelector(".szks").textContent=z.s;K.querySelector(".szkm").textContent=z.m;K.hidden=false;K.querySelector(".szauf").focus({preventScroll:true});}
+ K.querySelector(".szks").textContent=z.s;K.querySelector(".szkm").textContent=z.m;K.hidden=false;K.dataset.y=pop.querySelector(".bzpb").scrollTop;K.querySelector(".szauf").focus({preventScroll:true});}
 function kartezu(pop){const K=pop.querySelector(".szkarte");if(K)K.hidden=true;pop.querySelectorAll(".szbt.on,.szkn.on").forEach(x=>x.classList.remove("on"));}
 function geh(z){if(!z)return;
  const pin=document.querySelector('#tstage .pin[data-k="'+z.pin+'"]');if(pin)pin.click();
@@ -9712,6 +9715,9 @@ function satzSeite(){
   const kn=e.target.closest(".szkn,.szbt");if(kn){karte(pop,kn);return;}
   const b=e.target.closest("[data-t]");if(!b)return;zu();try{openTopic(b.dataset.t);setMode("learn");}catch(x){}});
  const K=pop.querySelector(".szkarte");K.querySelector(".szkh button").onclick=()=>kartezu(pop);
+ /* Karte schließt sich, sobald gescrollt wird (mehr als 12 px) */
+ pop.querySelector(".bzpb").addEventListener("scroll",e=>{if(!K.hidden&&Math.abs(e.target.scrollTop-(+K.dataset.y||0))>12)kartezu(pop);},{passive:true});
+ addEventListener("resize",()=>{if(!pop.hidden)stamm(pop);});
  K.querySelector(".szauf").onclick=()=>{const i=K.dataset.i;kartezu(pop);zu();geh(ZIEL[i]);};
  addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)zu();});
  return pop;
