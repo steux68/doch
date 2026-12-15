@@ -9561,13 +9561,15 @@ html body #hscroll>:is(#p-rede+h2.secH,#p-rede+button+h2.secH):not(#z0):not(#z1)
 #szPop .szpin{position:relative;z-index:1;flex:none;width:23px;height:23px;background:#b8b8b8;box-shadow:inset 0 0 0 1px #000;font-size:12px;font-weight:400;display:flex;align-items:center;justify-content:center}
 #szPop .szkt b{display:inline-block;font-size:16px;font-weight:700;background:var(--p);padding:0 4px}
 #szPop .szkt small{display:block;font-size:12px;color:#6e6e6a;margin-top:4px}
-#szPop .szkn.on .szpin{background:var(--neon)}
 #szPop .szbl{position:relative;display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 34px}
 #szPop .szbl::before{content:"";position:absolute;left:-23px;top:16px;width:18px;height:1px;background:repeating-linear-gradient(to right,#1a1a1a 0 1px,transparent 1px 3px)}
 #szPop .szbl::after{content:"";position:absolute;left:-9px;top:12px;width:9px;height:9px;border-radius:50%;background:#ffd400;box-shadow:inset 0 0 0 1px #1a1a1a}
 #szPop .szbt{position:relative;height:32px;padding:0 12px;border:0;background:#ebebeb;font:inherit;font-size:14px;color:#1a1a1a;cursor:pointer;box-shadow:inset 3px 0 0 var(--c)}
 #szPop .szbt::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
-#szPop .szbt.on{background:var(--neon);box-shadow:inset 3px 0 0 var(--c),0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+html body #szPop #p-sz .szbt.on:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:var(--neon)!important;box-shadow:inset 3px 0 0 var(--c),0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
+html body #szPop #p-sz .szkn.on .szpin:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:var(--neon)!important;box-shadow:inset 0 0 0 1px #000,0 2px 6px rgba(0,0,0,.28)!important}
+#szPop .szic{flex:none;width:22px;height:22px;display:flex}
+#szPop .szic svg{width:22px;height:22px;fill:none;stroke:#1a1a1a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* Karte zum Feld: Pop-up nach Standard (32-px-Kopf in Kapitelfarbe, eckiges × links, kein Unschärfe-Schatten), Aktionsknopf 48 px */
 #szPop .szkarte{position:fixed;left:18px;right:18px;bottom:18px;z-index:5;background:#fff;border:1px solid #b8b8b8}
@@ -9622,44 +9624,47 @@ const zeile=(p)=>'<div class="tests rows2 eins"><button type="button" class="tst
 /* ---------- Übersicht: der Baum ---------- */
 const ZIEL=[];
 const AESTE=()=>[
- {n:"01",k:"Grammatik",p:"#cfe2f9",c:"#9fc3ee",go:{pin:"home"},m:"7 Gruppen · 49 Themen · 5 Werkzeuge",b:[
+ {ic:"g",n:"01",k:"Grammatik",p:"#cfe2f9",c:"#9fc3ee",go:{pin:"home"},m:"7 Gruppen · 49 Themen · 5 Werkzeuge",b:[
   ["Zeiten","Alle Zeitformen auf einen Blick – vom Plusquamperfekt bis zum Futur II.","Werkzeug",{pin:"home",sel:".sehk",txt:"ZEITEN",klick:1}],
   ["Fälle","Nominativ, Akkusativ, Dativ & Genitiv – mit Fragewörtern und Endungen.","Werkzeug",{pin:"home",sel:".sehk",txt:"FÄLLE",klick:1}],
   ["Bausteine","Sätze aus farbigen Steinen bauen: Verb auf Platz 2, Fälle, TeKaMoLo.","Werkzeug",{pin:"home",sel:"#bzTile",klick:1}],
   ["Artikel","der, die oder das? Antworten per Tipp, nicht per Tastatur.","Trainer",{pin:"home",sel:"#goArtH",klick:1}],
   ["Heute üben","15 Fragen, gemischt: zuerst deine Fehler, dann deine schwachen Themen.","Spiel",{pin:"home",sel:"#dayb",klick:1}],
   ...(typeof GROUPS!=="undefined"?GROUPS:[]).map((g,i)=>[g.n,g.t.map(t=>{const x=TOPICS.find(y=>y.t===t);return x?x.n:t}).slice(0,4).join(", ")+(g.t.length>4?" …":"."),g.t.length+" Themen",{pin:"home",sel:"#g"+i,auf:1}])]},
- {n:"02",k:"Tests",p:"#f2e2b0",c:"#f0d54f",go:{pin:"test"},m:"3 Arten zu prüfen",b:[
+ {ic:"t",n:"02",k:"Tests",p:"#f2e2b0",c:"#f0d54f",go:{pin:"test"},m:"3 Arten zu prüfen",b:[
   ["Test","Fragen nach Niveau und Bereich – 10, 20 oder 50 auf einmal.","A1–C1",{pin:"test",sel:"#goTestRow"}],
   ["Lückentext","Ganze Texte mit Lücken: Grammatik im Zusammenhang.","A1–C1",{pin:"test",sel:".tst",txt:"Lückentext"}],
   ["Text prüfen","Eigenen Text schreiben und mit LanguageTool prüfen lassen.","Werkzeug",{pin:"test",sel:".tst",txt:"Text prüfen"}]]},
- {n:"03",k:"Wörter",p:"#bfe3d4",c:"#8fcfb4",go:{pin:"gram"},m:"Grammatikwörter in 4 Teilen",b:[
+ {ic:"w",n:"03",k:"Wörter",p:"#bfe3d4",c:"#8fcfb4",go:{pin:"gram"},m:"Grammatikwörter in 4 Teilen",b:[
   ["Das Wort selbst","Die Fachwörter der Grammatik, erklärt – woher sie kommen und was sie heißen.","Grammatikwörter",{pin:"gram",sel:"#p-gram h3, #p-gram h4",txt:"Das Wort selbst"}],
   ["Die vier Fälle","Woher Nominativ, Akkusativ, Dativ und Genitiv ihre Namen haben.","Grammatikwörter",{pin:"gram",sel:"#p-gram h3, #p-gram h4",txt:"Die vier Fälle"}],
   ["Wortarten","Nomen, Verb, Adjektiv & Co. – die Namen der Wortarten.","Grammatikwörter",{pin:"gram",sel:"#p-gram h3, #p-gram h4",txt:"Wortarten"}],
   ["Formen und Laute","Umlaut, Ablaut, Endung – Wörter für Formen und Laute.","Grammatikwörter",{pin:"gram",sel:"#p-gram h3, #p-gram h4",txt:"Formen und Laute"}]]},
- {n:"04",k:"Geschichte",p:"#ddd3ef",c:"#bba9e0",go:{pin:"hist"},m:"Zeitleiste & Überraschungen",b:[
+ {ic:"z",n:"04",k:"Geschichte",p:"#ddd3ef",c:"#bba9e0",go:{pin:"hist"},m:"Zeitleiste & Überraschungen",b:[
   ["Zeitleiste","Die Geschichte der deutschen Sprache, Bild für Bild.","Zeitleiste",{pin:"hist"}],
   ["Wusstest du …?","Kurze Überraschungen rund um die deutsche Sprache.","Sammlung",{pin:"hist",sel:"#p-hist h3, #p-hist h4, #p-hist .qsec",txt:"Wusstest"}]]},
- {n:"05",k:"Hilfsmittel",p:"#e9e9e6",c:"#9a9a96",go:{pin:"links"},m:"Ausgewählte Links in 10 Gruppen",b:[
+ {ic:"h",n:"05",k:"Hilfsmittel",p:"#e9e9e6",c:"#9a9a96",go:{pin:"links"},m:"Ausgewählte Links in 10 Gruppen",b:[
   ["Wörterbücher","Duden, DWDS, LEO & Co.","Links",{pin:"links",sel:"#p-links h3, #p-links h4",txt:"Wörterbücher"}],
   ["Aussprache","Wörter hören und richtig aussprechen.","Links",{pin:"links",sel:"#p-links h3, #p-links h4",txt:"Aussprache",mehr:1}],
   ["Lesen & Hören","Einfache Nachrichten, Podcasts und Texte.","Links",{pin:"links",sel:"#p-links h3, #p-links h4",txt:"Lesen",mehr:1}],
   ["Prüfungen & Kurse","ÖSD, Goethe, telc – Prüfungen und Kurse.","Links",{pin:"links",sel:"#p-links h3, #p-links h4",txt:"Prüfungen",mehr:1}]]},
- {n:"A",k:"Zitate",p:"#f2e2b0",c:"#f0d54f",go:{pin:"quotes"},m:(typeof QUOTES!=="undefined"?QUOTES.filter(q=>q.q).length+" Zitate":"Zitate"),b:[
+ {ic:"q",n:"A",k:"Zitate",p:"#f2e2b0",c:"#f0d54f",go:{pin:"quotes"},m:(typeof QUOTES!=="undefined"?QUOTES.filter(q=>q.q).length+" Zitate":"Zitate"),b:[
   ["Über die deutsche Sprache","Was berühmte Leute über Deutsch gesagt haben.","Zitate",{pin:"quotes",sel:"#p-quotes .qchips button",txt:"Über die deutsche",klick:1}],
   ["Deutsch zu meinem Pferd","Spott und Liebe: Deutsch im Mund der Welt.","Zitate",{pin:"quotes",sel:"#p-quotes .qchips button",txt:"Pferd",klick:1}],
   ["Sprachwitz","Wortspiele und Pointen auf Deutsch.","Zitate",{pin:"quotes",sel:"#p-quotes .qchips button",txt:"Sprachwitz",klick:1}]]},
- {n:"B",k:"Redewendungen",p:"#bfe3d4",c:"#8fcfb4",go:{pin:"rede"},m:(typeof RW!=="undefined"?RW.length+" Wendungen":"Wendungen"),b:[
+ {ic:"w",n:"B",k:"Redewendungen",p:"#bfe3d4",c:"#8fcfb4",go:{pin:"rede"},m:(typeof RW!=="undefined"?RW.length+" Wendungen":"Wendungen"),b:[
   ["Helfen & Zusammenhalten","Jemandem unter die Arme greifen & Co.","Wendungen",{pin:"rede",sel:"#p-rede .qchips button",txt:"Helfen",klick:1}],
   ["Gefühle & Nerven","Die Nase voll haben, aus der Haut fahren …","Wendungen",{pin:"rede",sel:"#p-rede .qchips button",txt:"Gefühle",klick:1}],
   ["Lehnwörter","Wörter, die Deutsch von anderen Sprachen hat – und umgekehrt.","Wörter",{pin:"rede",sel:"#p-rede .qchips button",txt:"Lehnwörter",klick:1}],
   ["Scheinenglisch","Handy, Beamer, Oldtimer: klingt Englisch, ist es aber nicht.","Wörter",{pin:"rede",sel:"#p-rede .qchips button",txt:"Scheinenglisch",klick:1}]]}];
+/* Symbole: dieselben wie in der unteren Leiste (dort kopiert); nur Zitate ist neu, im gleichen Strich (22 px, 1,6, runde Enden) */
+const ZIT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7c-3 1-5 3.5-5 7a2.5 2.5 0 1 0 2.5-2.5"/><path d="M19 7c-3 1-5 3.5-5 7a2.5 2.5 0 1 0 2.5-2.5"/></svg>';
+function symbol(k){if(k==="q")return ZIT;const b=document.querySelector('nav.tabA button[data-k="'+k+'"] svg');if(!b)return "";const s=b.cloneNode(true);s.removeAttribute("class");return s.outerHTML;}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function baum(){ZIEL.length=0;
  let h='<p class="bzi">Alles, was DOCH bietet. <b>Tippe ein Feld</b>: du siehst kurz, was es ist.</p><div class="sztr"><div class="szroot"><b>DOCH!</b><small>5 Kapitel · 2 Sammlungen</small></div><ol class="szast">';
  AESTE().forEach(a=>{const ai=ZIEL.push(Object.assign({t:a.k,s:a.m,m:"Kapitel",p:a.p},a.go))-1;
-  h+='<li style="--c:'+a.c+';--p:'+a.p+'"><button type="button" class="szkn" data-i="'+ai+'"><b class="szpin">'+a.n+'</b><span class="szkt"><b>'+esc(a.k)+'</b><small>'+esc(a.m)+'</small></span></button><div class="szbl">';
+  h+='<li style="--c:'+a.c+';--p:'+a.p+'"><button type="button" class="szkn" data-i="'+ai+'"><b class="szpin">'+a.n+'</b><span class="szic" data-ic="'+a.ic+'"></span><span class="szkt"><b>'+esc(a.k)+'</b><small>'+esc(a.m)+'</small></span></button><div class="szbl">';
   a.b.forEach(x=>{const i=ZIEL.push(Object.assign({t:x[0],s:x[1],m:x[2],p:a.p},x[3]))-1;h+='<button type="button" class="szbt" data-i="'+i+'">'+esc(x[0])+'</button>';});
   h+='</div></li>';});
  return h+'</ol></div>';}
@@ -9718,7 +9723,7 @@ function eingang(pop){
  const w=document.createElement("div");w.id="szC";
  w.innerHTML='<button type="button" class="szgo" aria-label="Hier anfangen: Übersicht und ein Satz, seziert"><span class="szk" aria-hidden="true">→</span><span class="szt"><b>Hier anfangen</b><small>Was DOCH bietet · ein Satz, seziert</small></span></button>';
  H.prepend(w);
- w.querySelector("button").onclick=()=>{reiter(pop,"u");pop.hidden=false;};
+ w.querySelector("button").onclick=()=>{pop.querySelectorAll(".szic:empty").forEach(s=>s.innerHTML=symbol(s.dataset.ic));reiter(pop,"u");pop.hidden=false;};
 }
 
 /* ---------- 3  „Mehr …“ für Zitate & Hilfsmittel, gebaut wie die Redewendungen-Zeile ---------- */
