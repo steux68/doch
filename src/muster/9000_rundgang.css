@@ -3,9 +3,10 @@
    „Mehr …“ = Zeile wie bei den Redewendungen. Hier nur, was außerhalb von #p-test fehlt. */
 
 /* Eingang C auf der Karte: Zeile wie „01 Test“, mit dem weichen Schatten der Aktionsknöpfe (antippbar) */
-#szC{position:absolute;left:0;right:24px;z-index:4;margin:0}
+#szC{position:absolute;left:-9px;right:-9px;z-index:2;margin:0;background:#fff;
+ box-shadow:0 -4px 4px -2px rgba(0,0,0,.24),0 -1px 0 rgba(0,0,0,.06),0 4px 4px -2px rgba(0,0,0,.24),0 1px 0 rgba(0,0,0,.06)}
+#szC .tst:not(#z0){background:#fff;box-shadow:none;border:0;padding-left:27px;padding-right:27px}
 #szC.eng .tst:not(#z0){min-height:44px;height:44px;padding-top:0;padding-bottom:0;box-sizing:border-box}
-#szC .tst{box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
 #szC .tl,#szPop .tl{display:flex;align-items:center;gap:12px}
 #szC .no,#szPop .tst .no{width:30px;height:30px;display:grid;place-items:center;flex:none;font-size:12px;font-weight:700;background:#6e6e6a;color:#fff;border-radius:50%}
 

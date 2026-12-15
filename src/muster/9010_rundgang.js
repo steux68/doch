@@ -50,22 +50,25 @@ function satzSeite(){
  return pop;
 }
 
-/* ---------- 1  Eingang auf der Karte ---------- */
+/* ---------- 1  Eingang auf der Karte ----------
+   Die Kartenfläche (#tstage) wird um die Zeile + 2 × 18 px kürzer; die Karte ordnet sich selbst neu (resize).
+   Darunter liegt die Zeile frei, bis an die Rahmenlinien, Schatten nur oben & unten (wie die Kapitelkästen). */
 function eingang(pop){
- const st=$("tstage");if(!st)return;
+ const st=$("tstage"),tp=$("p-title");if(!st||!tp)return;
  const w=document.createElement("div");w.id="szC";w.className="tests rows2 eins";
  w.innerHTML='<button type="button" class="tst wide"><span class="tl"><span class="no">C</span><b>Ein Satz, seziert</b></span><small>6 Teile · A1–B1</small></button>';
- st.appendChild(w);
+ tp.appendChild(w);
  w.querySelector("button").onclick=()=>{pop.hidden=false;pop.querySelector(".bzpb").scrollTop=0;};
- function lage(){const S=st.getBoundingClientRect();if(!S.height)return;
-  const pins=[...st.querySelectorAll(".pin")].map(p=>p.getBoundingClientRect()).filter(r=>r.height);
-  const key=document.querySelector("#p-title .tkey");
-  const unten=Math.max(...pins.map(r=>r.bottom),S.top)-S.top;
-  const grenze=(key?key.getBoundingClientRect().top:S.bottom)-S.top;
-  w.classList.remove("eng");let h=w.offsetHeight||62;
-  if(grenze-unten<h+16){w.classList.add("eng");h=w.offsetHeight||44;}
-  w.style.top=Math.round(unten+Math.max(2,(grenze-unten-h)/2))+"px";}
- lage();setTimeout(lage,400);setTimeout(lage,1500);addEventListener("resize",()=>setTimeout(lage,60));
+ let busy=false;
+ function lage(){if(busy)return;busy=true;
+  const T=tp.getBoundingClientRect();if(!T.height){busy=false;return;}
+  w.classList.toggle("eng",T.height<640);const h=w.offsetHeight||62;
+  const H=Math.round(T.height-h-36);
+  if(Math.abs(st.getBoundingClientRect().height-H)>1){st.style.setProperty("height",H+"px","important");st.style.setProperty("min-height",H+"px","important");st.style.flex="none";
+   dispatchEvent(new Event("resize"));}
+  w.style.top=Math.round(st.getBoundingClientRect().bottom-T.top+18)+"px";
+  setTimeout(()=>{busy=false;},120);}
+ lage();setTimeout(lage,400);setTimeout(lage,1500);addEventListener("resize",()=>setTimeout(lage,80));
 }
 
 /* ---------- 3  „Mehr …“ für Zitate & Hilfsmittel, gebaut wie die Redewendungen-Zeile ---------- */
