@@ -50,3 +50,10 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - **Karte zum Feld:** unten, 32-px-Kopf in Kapitelfarbe, eckiges × links, Aktionsknopf „Öffnen →“ 48 px; schließt sich beim Scrollen.
 - Bausteine: DOCH! `2410/2411_hier-anfangen`, PASSAGE `1410/1411_hier-anfangen`.
 
+
+## Randlos (16.12.2026, DOCH! Test, Version 2026-12-16-randlos-1)
+- Seitenrand für Text & Inhalt: **8 px** (vorher 18 px). Die senkrechten gestrichelten Seitenlinien (`.rule`) entfallen.
+- Kapiteltitel-Bänder und graue Flächen/Zeilen laufen **bis zum Bildschirmrand** (Teil `2420_randlos.css`: negativer Rand −8 px + 8 px Innenabstand, Text bleibt an seinem Platz).
+- Ticks bleiben, laufen vom Rand nach innen (gleiche Höhe wie vorher) und es sind **vier** je Seite: oben, unten und zwei gleichmäßig dazwischen (`0900_ticks.js`).
+- Offen: Kleine runde Tasten (Herz, „+") ca. 16 px vom Rand halten (Zurück-Wischen am Rand, Daumen am Gehäuse). Die Kopie dieser Datei in den anderen Projekten (PASSAGE, dasein-Website/App) ist noch nicht angepasst.
+- Die ältere Fassung bleibt als Git-Tag `v2026-12-15-vor-randlos` erhalten.

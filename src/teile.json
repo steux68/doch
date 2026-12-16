@@ -1108,5 +1108,10 @@
   "tag": "<script id=\"hier-anfangen-js\">",
   "datei": "2411_hier-anfangen.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"randlos\">",
+  "datei": "2420_randlos.css",
+  "danach": "\n"
  }
 ]
