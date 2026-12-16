@@ -80,3 +80,4 @@ html body #hscroll>#szC+h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not
 html.tabs footer.copy:not(#z0):not(#z1):not(#z2):not(#z3){right:5px!important}
 /* Seitenende: kein Extra-Weiß mehr unten, die Abschlusskante endet am unteren Tick (Abstand regelt --sp in 2060_tabs.js) */
 html.tabs:not(.zit) body #hscroll:not(#z0):not(#z1):not(#z2):not(#z3){padding-bottom:0!important}
+html body .tabA:not(#z0):not(#z1){background:#fff!important}
