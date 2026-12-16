@@ -38,3 +38,6 @@ html body .grp .grh .prog:not([data-pct])::before{content:"0 %";position:absolut
 html body #hscroll .mrow.mrow:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){height:40px!important;min-height:40px!important;margin-top:0!important;margin-bottom:0!important}
 html body #hscroll>.hp:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4)+.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:12px!important}
 html body #hscroll>button.mrow.p-hist+h2.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:12px!important}
+
+/* 16.12.-7: Seitenende nach Hilfsmittel: gleiche Abschlusskante mit Schatten wie vor jedem Kapitelband */
+html.tabs:not(.zit) body #hscroll>#p-links::after{content:"";display:block;position:relative;flex:none;height:18px;margin:-16px -9px 10px;background:#fff;pointer-events:none;box-shadow:inset 0 4px 4px -2px rgba(0,0,0,.24),inset 0 1px 0 rgba(0,0,0,.06),inset 0 -2px 3px -1px rgba(0,0,0,.14),inset 0 -1px 0 rgba(0,0,0,.06)}
