@@ -53,3 +53,10 @@ html body #dsw4[data-m="s"] .knob:not(#z0):not(#z1){left:19px!important}
 /* 16.12.-8: Kapitelende: letzte Zeile/Karte ganz zeigen + 16 px Weiß darunter, bevor die Abschlusskante kommt; keine doppelte Kante */
 html body #hscroll>section.hp:not(#z0):not(#z1):not(#z2){padding-bottom:16px!important}
 html body #hscroll #p-gram .tc:not(#z0):not(#z1):not(#z2){box-shadow:none!important}
+
+/* 16.12.-9: Abstand Inhalt → Abschlusskante überall 8 px; „Mehr …“-Zeile oben und unten gleich viel Weiß; Kapitelband immer 12 px nach dem Kapitel */
+html body #hscroll>section.hp#p-home:not(#z0):not(#z1):not(#z2),html body #hscroll>section.hp#p-test:not(#z0):not(#z1):not(#z2),html body #hscroll>section.hp#p-rede:not(#z0):not(#z1):not(#z2),html body #hscroll>section.hp#p-hist:not(#z0):not(#z1):not(#z2){padding-bottom:24px!important}
+html body #hscroll>section.hp#p-gram:not(#z0):not(#z1):not(#z2){padding-bottom:16px!important}
+html body #hscroll>section.hp#p-links:not(#z0):not(#z1):not(#z2){padding-bottom:12px!important}
+html body #hscroll .mrow.mrow:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-top:0!important}
+html body #hscroll>:is(section.hp,button.mrow)+h2.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-top:12px!important}
