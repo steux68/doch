@@ -65,3 +65,15 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Kapitel-Fortschrittslinien: gleiche Länge, jede Zeile mit Zahl (auch „0 %“).
 - „Mehr …“-Zeilen: 40 px hoch, ohne Extra-Luft; 12 px bis zum nächsten Kapitelband (wie zwischen den Karten).
 - Linien und Ticks liegen über allem (z-index ganz oben).
+
+## Randlos, Stand 16.12.2026 (Version randlos-12) – gilt als Regel
+- **Linien:** Zwei senkrechte gestrichelte Linien bei 8 px links & rechts, dazu vier Ticks je Seite, alles **über allem** (z-index ganz oben). Boxen und Buchstaben reichen bis an die Linien; nur Unterkapitel sind eingerückt.
+- **Kapitelende:** Jedes Kapitel endet mit 8 px Weiß, dann der Abschlusskante (weißer 18-px-Streifen mit Schatten oben & unten), dann 12 px, dann das nächste Band. Die letzte graue Zeile eines Kapitels wird immer ganz gezeigt. Keine Doppelkante: wo eine Abschlusskante steht, hat die Karte davor **keinen** eigenen Schatten (z. B. Grammatikwörter, Konjunktiv/Ablaut).
+- **Seitenende (Hilfsmittel):** Nach dem letzten Kapitel kommt eine Abschlusskante, danach nichts mehr. Beim Scrollen bis zum Ende steht die Oberkante dieser Kante am unteren Tick (`sp()` in `2060_tabs.js`, `#hscroll` ohne Bodenpolster). Folge: Bei kurzem Inhalt landet das Band Hilfsmittel beim Antippen nicht ganz oben.
+- **„Mehr …“-Zeilen:** 40 px hoch, gleiches Weiß über und unter dem Pfeil, 12 px bis zum nächsten Band; nur eine Zeile je Kapitel (Mehr Überraschungen, Mehr Geschichte, Mehr Hilfsmittel).
+- **Tab-Sprung:** Jeder Tab landet mit seinem Band oben (`sp()`, Abstand 4 px).
+- **Karte „Hier anfangen / Was DOCH bietet“:** eigene Karte bis an den Bildschirmrand, Schatten oben & unten, 24 px Abstand zur Karte darüber und zum Kapitelband darunter, keine Doppelkante.
+- **Kopfzeile:** Logo bis 43 px hoch; Studieren · Schalter · Staunen eng (Abstand 4 px), Schalter 38×20 px.
+- **Impressum-Leiste (senkrecht):** der blaue Impressum-Kasten sitzt auf der rechten Linie (right 5 px).
+- **Cockpit:** Zahl je Niveau mit einer Nachkommastelle und Dezimalkomma; „Weiter geht’s“/„Nochmal“ bis an die Linien, Lücke 2 px.
+- Gebaut in DOCH! `2420_randlos.css`, `2430_niveau-fortschritt.js`. Alte Fassung: Branch `archiv-2026-12-15-vor-randlos`. PASSAGE & dasein-App sind noch nicht umgestellt; die Kopie dieser Datei in den anderen Projekten ist noch nicht angepasst.
