@@ -60,3 +60,7 @@ html body #hscroll>section.hp#p-gram:not(#z0):not(#z1):not(#z2){padding-bottom:1
 html body #hscroll>section.hp#p-links:not(#z0):not(#z1):not(#z2){padding-bottom:12px!important}
 html body #hscroll .mrow.mrow:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-top:0!important}
 html body #hscroll>:is(section.hp,button.mrow)+h2.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-top:12px!important}
+
+/* 16.12.-10: Grammatikwörter ohne eigenen Schatten/Rahmen (die Abschlusskante genügt), Abstand unten wie bei den anderen Kapiteln */
+html body #hscroll .gwgrid.gwgrid:not(#z0):not(#z1):not(#z2):not(#z3){box-shadow:none!important;margin-bottom:0!important}
+html body #hscroll>section.hp#p-gram:not(#z0):not(#z1):not(#z2){padding-bottom:24px!important}
