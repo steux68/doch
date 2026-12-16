@@ -1123,5 +1123,10 @@
   "tag": "<style id=\"innen-randlos\">",
   "datei": "2440_innen-randlos.css",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"schliessen\">",
+  "datei": "2450_schliessen.css",
+  "danach": "\n"
  }
 ]
