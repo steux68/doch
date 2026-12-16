@@ -18,7 +18,11 @@ function layoutPins(){const R=TST.getBoundingClientRect();if(!R.height)return;co
   const dots=PINEL.map(b=>{pt.x=+b.dataset.x;pt.y=+b.dataset.y;const q=pt.matrixTransform(m);return {b,x:q.x-R.left,y:q.y-R.top,l:b.classList.contains("l")};});
   /* fixed rows, as on the beetle page: two near the top, the rest below the map, chosen so no two leaders cross */
   dots.forEach(d=>{d.py=R.height*(+d.b.dataset.row||.5);});
-  let h="",g="";dots.forEach(d=>{d.b.style.top=d.py+"px";const c=d.b.querySelector("b").getBoundingClientRect(),cx=c.left+c.width/2-R.left,cy=d.py;
+  let h="",g="";dots.forEach(d=>{d.b.style.top=d.py+"px";
+    if(d.b.dataset.above){const sp=d.b.querySelector("span"),w=d.b.offsetWidth;d.b.style.flexDirection="column-reverse";d.b.style.left=Math.max(0,d.x-w/2)+"px";d.b.style.transform="translateY(-"+(11.5+4+(sp?sp.offsetHeight:0))+"px)";
+      const c0=d.b.querySelector("b").getBoundingClientRect(),cx0=c0.left+c0.width/2-R.left,by=c0.bottom-R.top,dy0=d.y>by?1:-1;
+      h+='<path d="M'+cx0+' '+by+'V'+(d.y-dy0*4.5)+'"/>';g+='<circle cx="'+d.x+'" cy="'+d.y+'" r="4.5"/>';return;}
+    const c=d.b.querySelector("b").getBoundingClientRect(),cx=c.left+c.width/2-R.left,cy=d.py;
     const sx=d.x>cx?c.right-R.left+4:c.left-R.left-4,dy=d.y>cy?1:-1,r=4.5;
     h+=Math.abs(d.y-cy)<1?'<path d="M'+sx+' '+cy+'H'+(d.x+(d.x>cx?-r:r))+'"/>':'<path d="M'+sx+' '+cy+'H'+d.x+'V'+(d.y-dy*r)+'"/>';g+='<circle cx="'+d.x+'" cy="'+d.y+'" r="'+r+'"/>';});
   $("tleads").innerHTML=h+g;}
