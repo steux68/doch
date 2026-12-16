@@ -8,3 +8,8 @@ html body .app{overflow-x:clip!important}
 html body .app{padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important}
 html body .rule{display:none!important}
 html body .tk,html body .tk.tk{left:0!important;right:0!important;background:repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) left top/calc(var(--tw,7px) + 8px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) left bottom/calc(var(--tw,7px) + 8px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) right top/calc(var(--tw,7px) + 8px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) right bottom/calc(var(--tw,7px) + 8px) 1px no-repeat!important}
+
+/* 16.12.-2: „Mehr …“-Zeilen einheitlich: gleiche Breite/Einrückung, kein weißer Kasten im grauen Feld;
+   die doppelte Zeile „Mehr Geschichte“ (ohne Funktion, da Geschichte komplett zu sehen ist) entfällt */
+html.tabs body #hscroll>button.mrow.p-hist,html.tabs #hscroll>button.mrow.p-hist{display:none!important}
+html body .app #p-links .mrow.rwmehr.rwmehr:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:transparent!important;margin-left:-12px!important;margin-right:-12px!important;width:calc(100% + 24px)!important;padding-left:12px!important}

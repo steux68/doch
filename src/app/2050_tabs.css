@@ -74,3 +74,5 @@ html.tabs .secH+*>:first-child{padding-top:0!important}
 #pb .fwc.fwpop .fwp{margin-top:12px!important;margin-bottom:0!important}
 #pb .fwc.fwpop details{padding-right:0!important}
 
+/* 16.12.: Platzhalter am Ende (damit auch Hilfsmittel oben am Banner startet) – die Regel [data-dmode="s"] hat ihn bisher versteckt */
+html.tabs:not(.zit) #hscroll::after{display:block!important;content:"";height:var(--sp,0px)}

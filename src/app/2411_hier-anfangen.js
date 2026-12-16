@@ -180,7 +180,7 @@ function los(){
  kuerzen(Q,"Zitate",()=>[...Q.querySelectorAll(".qlist>*")].filter(e=>getComputedStyle(e).display!=="none"||e.style.display==="none").filter(e=>!e.hidden),5,()=>Q.querySelector(".qbw"));
  /* Wusstest du …?: 5, dann „Mehr Überraschungen“ */
  const W=$("p-hist");
- if(W){const hl=W.querySelector(".hlist");if(hl)kuerzen(W,"Überraschungen",()=>[...hl.querySelectorAll(".hi")],5,()=>hl);}
+ if(W){const hl=W.querySelector(".hlist");if(hl)kuerzen(W,"Geschichte",()=>[...hl.querySelectorAll(".hi")],5,()=>hl);}
  /* Hilfsmittel: Favoriten bleiben, dann Wörterbücher mit 6 Links; alles andere unter „Mehr …“ */
  const L=$("p-links");
  if(L){const gr=[...L.children].filter(k=>k.id!=="favL");const erste=gr[0];

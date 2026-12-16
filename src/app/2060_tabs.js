@@ -31,7 +31,7 @@
   return !!document.querySelector('.pop:not([hidden]):not([style*="none"]),.tlpop:not([hidden])')&&[...document.querySelectorAll('.pop,.tlpop')].some(e=>getComputedStyle(e).display!=='none');}
  function mark(){nav.querySelectorAll('button').forEach(b=>{const on=!frei&&!zit&&tab===b.dataset.k;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});nav.hidden=offen();}
  function sp(){const last=START.h;if(!last||zit)return;const old=parseFloat(SC.style.getPropertyValue('--sp'))||0;
-  SC.style.setProperty('--sp',Math.max(0,Math.ceil(SC.clientHeight-(SC.scrollHeight-old-topOf(last))-84))+'px');}
+  SC.style.setProperty('--sp',Math.max(0,Math.ceil(SC.clientHeight-(SC.scrollHeight-old-topOf(last))-4))+'px');}
  function tph(){const pt=$('p-title');if(!pt)return;SC.style.setProperty('--tph',Math.max(0,Math.floor(nav.getBoundingClientRect().top-pt.getBoundingClientRect().top-SC.scrollTop))+'px');}
  if(window.ResizeObserver){const ro=new ResizeObserver(()=>tph());ro.observe(SC);ro.observe(nav);const h=document.querySelector('header');if(h)ro.observe(h);}
  addEventListener('load',()=>tph());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>tph());
