@@ -41,3 +41,15 @@ html body #hscroll>button.mrow.p-hist+h2.secH:not(#z0):not(#z1):not(#z2):not(#z3
 
 /* 16.12.-7: Seitenende nach Hilfsmittel: gleiche Abschlusskante mit Schatten wie vor jedem Kapitelband */
 html.tabs:not(.zit) body #hscroll>#p-links::after{content:"";display:block;position:relative;flex:none;height:18px;margin:-16px -9px 10px;background:#fff;pointer-events:none;box-shadow:inset 0 4px 4px -2px rgba(0,0,0,.24),inset 0 1px 0 rgba(0,0,0,.06),inset 0 -2px 3px -1px rgba(0,0,0,.14),inset 0 -1px 0 rgba(0,0,0,.06)}
+
+/* 16.12.-8: Kopfzeile eine Spur größer (Logo, Studieren/Staunen), Lücke bleibt */
+html body .app .titlebar:not(#z0):not(#z1):not(#z2){height:58px!important}
+html body .app .titlebar .logo svg:not(#z0):not(#z1):not(#z2),html body .app .titlebar .logo:not(#z0):not(#z1):not(#z2){height:min(43px,12vw)!important}
+html body #dsw4:not(#z0):not(#z1):not(#z2){font-size:min(13px,3.6vw)!important;gap:8px!important}
+html body #dsw4 .pill:not(#z0):not(#z1){width:38px!important;height:20px!important;border-radius:10px!important}
+html body #dsw4 .knob:not(#z0):not(#z1){width:15px!important;height:15px!important}
+html body #dsw4[data-m="s"] .knob:not(#z0):not(#z1){left:19px!important}
+
+/* 16.12.-8: Kapitelende: letzte Zeile/Karte ganz zeigen + 16 px Weiß darunter, bevor die Abschlusskante kommt; keine doppelte Kante */
+html body #hscroll>section.hp:not(#z0):not(#z1):not(#z2){padding-bottom:16px!important}
+html body #hscroll #p-gram .tc:not(#z0):not(#z1):not(#z2){box-shadow:none!important}
