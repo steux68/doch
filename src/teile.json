@@ -1110,6 +1110,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<script id=\"niveau-fortschritt-js\">",
+  "datei": "2430_niveau-fortschritt.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<style id=\"randlos\">",
   "datei": "2420_randlos.css",
   "danach": "\n"

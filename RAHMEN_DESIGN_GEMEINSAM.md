@@ -57,3 +57,11 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Ticks bleiben, laufen vom Rand nach innen (gleiche Höhe wie vorher) und es sind **vier** je Seite: oben, unten und zwei gleichmäßig dazwischen (`0900_ticks.js`).
 - Offen: Kleine runde Tasten (Herz, „+") ca. 16 px vom Rand halten (Zurück-Wischen am Rand, Daumen am Gehäuse). Die Kopie dieser Datei in den anderen Projekten (PASSAGE, dasein-Website/App) ist noch nicht angepasst.
 - Die ältere Fassung bleibt als Git-Tag `v2026-12-15-vor-randlos` erhalten.
+
+## Randlos, Fortsetzung (16.12.2026, Version randlos-6)
+- Kästen und Texte reichen bis an die senkrechten Linien (8 px vom Rand). Eingerückt bleiben nur Unterkapitel und der Inhalt innerhalb eines Kastens mit sichtbarem Rand (z. B. Grundgerüst).
+- Cockpit: Niveau-Leiste, darunter eine Zeile mit dem **Fortschritt je Niveau** (Alle, A1–C1) als Zahl mit einer Nachkommastelle („8,1 %“; Dezimalkomma). Maß: Durchschnitt der besten Ergebnisse aller Themen des Niveaus, gleiches Maß wie der % bei jedem Kapitel. Aktives Niveau fett.
+- „Weiter geht’s“ und „Nochmal“ bis an die Linien, Lücke 2 px (wie in der Niveau-Leiste), 2 px unter der Zahlenzeile.
+- Kapitel-Fortschrittslinien: gleiche Länge, jede Zeile mit Zahl (auch „0 %“).
+- „Mehr …“-Zeilen: 40 px hoch, ohne Extra-Luft; 12 px bis zum nächsten Kapitelband (wie zwischen den Karten).
+- Linien und Ticks liegen über allem (z-index ganz oben).

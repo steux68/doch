@@ -25,3 +25,16 @@ html body #hscroll #p-links .rows.links>div:not(#z0):not(#z1):not(#z2):not(#z3):
 html body #hscroll .sehb.sehb:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body #hscroll .gwgrid.gwgrid:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:0!important;margin-right:0!important;width:100%!important}
 html body #hscroll .mrow.mrow:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){padding-left:0!important}
 html body #hscroll #p-home #cockpit #sehb:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-left:0!important;margin-right:0!important;width:100%!important}
+
+/* 16.12.-6: Cockpit bis an die Linien; Weiter/Nochmal wie die Niveau-Leiste (Lücke 2 px); Fortschritt je Niveau */
+html body #hscroll #p-home #cockpit .rcb:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){padding-left:0!important;padding-right:0!important;gap:2px!important;margin:2px 0 4px!important}
+html body #hscroll #p-home #cockpit>.lvsel:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin:0!important}
+html body #hscroll #p-home #cockpit .lvp{display:flex;gap:2px;margin:2px 0 4px;order:1}
+html body #hscroll #p-home #cockpit .lvp span{flex:1 1 0;min-width:0;font-size:12px;line-height:16px;color:#6e6e6a;text-align:left;padding:0 8px;white-space:nowrap}
+html body #hscroll #p-home #cockpit .lvp span.on{color:#1a1a1a;font-weight:700}
+
+/* 16.12.-6b: jede Fortschrittszeile mit Zahl (auch 0 %); „Mehr …“-Zeilen kompakt, Abstand wie zwischen Karten */
+html body .grp .grh .prog:not([data-pct])::before{content:"0 %";position:absolute;right:0;bottom:6px;font-size:12px;line-height:1;color:#9a9a96}
+html body #hscroll .mrow.mrow:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){height:40px!important;min-height:40px!important;margin-top:0!important;margin-bottom:0!important}
+html body #hscroll>.hp:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4)+.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:12px!important}
+html body #hscroll>button.mrow.p-hist+h2.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:12px!important}
