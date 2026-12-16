@@ -6,7 +6,8 @@ html body .tabA{padding-left:0!important;padding-right:0!important}
 html body .app section.home,html body .app .hbody,html body .app .hp,html body .app .tc{overflow:visible!important}
 html body .app{overflow-x:clip!important}
 html body .app{padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important}
-html body .rule{display:none!important}
+html body .app>.rule,html body .rule{display:block!important;position:absolute!important;top:0!important;bottom:0!important;z-index:2147483000!important}
+html body .rule.l{left:8px!important}html body .rule.r{right:8px!important}
 html body .tk,html body .tk.tk{left:0!important;right:0!important;background:repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) left top/calc(var(--tw,7px) + 8px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) left bottom/calc(var(--tw,7px) + 8px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) right top/calc(var(--tw,7px) + 8px) 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 4px,transparent 4px 7px) right bottom/calc(var(--tw,7px) + 8px) 1px no-repeat!important}
 
 /* 16.12.-2: „Mehr …“-Zeilen einheitlich: gleiche Breite/Einrückung, kein weißer Kasten im grauen Feld;
