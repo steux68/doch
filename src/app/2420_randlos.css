@@ -13,3 +13,7 @@ html body .tk,html body .tk.tk{left:0!important;right:0!important;background:rep
    die doppelte Zeile „Mehr Geschichte“ (ohne Funktion, da Geschichte komplett zu sehen ist) entfällt */
 html.tabs body #hscroll>button.mrow.p-hist,html.tabs #hscroll>button.mrow.p-hist{display:none!important}
 html body .app #p-links .mrow.rwmehr.rwmehr:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:transparent!important;margin-left:-12px!important;margin-right:-12px!important;width:calc(100% + 24px)!important;padding-left:12px!important}
+
+/* 16.12.-3: Ticks über allem (auch über Text, Leiste, Banner); „Mehr …“-Zeilen ohne Extra-Luft darunter */
+html body .app>.tk,html body .tk{z-index:2147483000!important}
+html.tabs body #hscroll #p-hist .tc:last-child{padding-bottom:0!important}
