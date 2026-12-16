@@ -1,7 +1,7 @@
 html.tabs #hscroll{margin-left:-8px!important;margin-right:-8px!important;padding-left:8px!important;padding-right:8px!important;box-sizing:border-box!important;width:calc(100% + 16px)!important}
 html body #hscroll .secH.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:-8px!important;margin-right:-8px!important;padding-left:8px!important;padding-right:8px!important;padding-inline:8px!important;width:auto!important}
 html body #hscroll .grp.grp:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body #hscroll .tests.tests:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body #hscroll .tst.wide.tst.wide:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body #hscroll .bk.bk:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body #hscroll .tc.tlsec.tc.tlsec:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body #hscroll .rwi.rwi:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body #hscroll .hi.hi:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:-8px!important;margin-right:-8px!important;padding-left:calc(var(--pl,0px) + 8px)!important;padding-right:calc(var(--pr,0px) + 8px)!important;box-sizing:border-box!important}
-html body #hscroll .rwi,html body #hscroll .hi{--pl:8px;--pr:8px}
+html body #hscroll .rwi,html body #hscroll .hi{--pl:0px;--pr:0px}
 html body .tabA{padding-left:0!important;padding-right:0!important}
 html body .app section.home,html body .app .hbody,html body .app .hp,html body .app .tc{overflow:visible!important}
 html body .app{overflow-x:clip!important}
@@ -13,8 +13,15 @@ html body .tk,html body .tk.tk{left:0!important;right:0!important;background:rep
 /* 16.12.-2: „Mehr …“-Zeilen einheitlich: gleiche Breite/Einrückung, kein weißer Kasten im grauen Feld;
    die doppelte Zeile „Mehr Geschichte“ (ohne Funktion, da Geschichte komplett zu sehen ist) entfällt */
 html.tabs body #hscroll>button.mrow.p-hist,html.tabs #hscroll>button.mrow.p-hist{display:none!important}
-html body .app #p-links .mrow.rwmehr.rwmehr:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){background:transparent!important;margin-left:-12px!important;margin-right:-12px!important;width:calc(100% + 24px)!important;padding-left:12px!important}
 
 /* 16.12.-3: Ticks über allem (auch über Text, Leiste, Banner); „Mehr …“-Zeilen ohne Extra-Luft darunter */
 html body .app>.tk,html body .tk{z-index:2147483000!important}
 html.tabs body #hscroll #p-hist .tc:last-child{padding-bottom:0!important}
+
+/* 16.12.-5: Kästen & Buchstaben bis an die senkrechten Linien (8 px); Einrückungen nur bei Unterkapiteln */
+html body #hscroll #p-links.hp.hp:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:-8px!important;margin-right:-8px!important;padding-left:8px!important;padding-right:8px!important}
+html body #hscroll #p-links .tc:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){padding-left:0!important;padding-right:0!important}
+html body #hscroll #p-links .rows.links>div:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){padding-left:0!important;padding-right:0!important}
+html body #hscroll .sehb.sehb:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4),html body #hscroll .gwgrid.gwgrid:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:0!important;margin-right:0!important;width:100%!important}
+html body #hscroll .mrow.mrow:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){padding-left:0!important}
+html body #hscroll #p-home #cockpit #sehb:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-left:0!important;margin-right:0!important;width:100%!important}
