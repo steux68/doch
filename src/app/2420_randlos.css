@@ -64,3 +64,8 @@ html body #hscroll>:is(section.hp,button.mrow)+h2.secH:not(#z0):not(#z1):not(#z2
 /* 16.12.-10: Grammatikwörter ohne eigenen Schatten/Rahmen (die Abschlusskante genügt), Abstand unten wie bei den anderen Kapiteln */
 html body #hscroll .gwgrid.gwgrid:not(#z0):not(#z1):not(#z2):not(#z3){box-shadow:none!important;margin-bottom:0!important}
 html body #hscroll>section.hp#p-gram:not(#z0):not(#z1):not(#z2){padding-bottom:24px!important}
+
+/* 16.12.-11: Studieren/Staunen näher am Schalter; Karte „Hier anfangen“ → 8 px Weiß → Abschlusskante → Band Grammatik wie bei den anderen Kapiteln */
+html body #dsw4:not(#z0):not(#z1):not(#z2){gap:4px!important}
+html body #hscroll>#szC+h2.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-top:36px!important}
+html body #hscroll>#szC+h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)::before{display:block!important}
