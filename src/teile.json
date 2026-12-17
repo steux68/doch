@@ -1128,5 +1128,10 @@
   "tag": "<style id=\"schliessen\">",
   "datei": "2450_schliessen.css",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"rot-wandert\">",
+  "datei": "2460_rot-wandert.css",
+  "danach": "\n"
  }
 ]

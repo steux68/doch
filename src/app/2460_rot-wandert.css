@@ -1,0 +1,10 @@
+/* 17.12.2026 (Steuart): Das Rot der Startkarte wandert langsam durchs Rot-Spektrum (warmes Rot → tiefes Karmin → Grundrot).
+   Je Land 3 s, jedes Land 1 s später: Deutschland 0 s, Österreich 1 s, Schweiz 2 s, Liechtenstein 3 s. Läuft erst nach dem Aufbau der Karte
+   (html.karte hat Vorrang), bei „weniger Bewegung“ bleibt das Grundrot #e30613 stehen. Rosa Länder & Südtirol bleiben ruhig. */
+@keyframes rotwandert{0%,100%{fill:#e30613}33%{fill:#ff3d1f}66%{fill:#b8001e}}
+#tmap :is(path.co,circle.co)[data-c]{animation:rotwandert 3s ease-in-out var(--d,0s) infinite}
+#tmap [data-c="DEU"]{--d:0s}
+#tmap [data-c="AUT"]{--d:1s}
+#tmap [data-c="CHE"]{--d:2s}
+#tmap [data-c="LIE"]{--d:3s}
+@media (prefers-reduced-motion:reduce){#tmap :is(path.co,circle.co)[data-c]{animation:none}}

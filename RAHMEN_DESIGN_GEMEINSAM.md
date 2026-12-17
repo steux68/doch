@@ -77,3 +77,8 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - **Impressum-Leiste (senkrecht):** der blaue Impressum-Kasten sitzt auf der rechten Linie (right 5 px).
 - **Cockpit:** Zahl je Niveau mit einer Nachkommastelle und Dezimalkomma; „Weiter geht’s“/„Nochmal“ bis an die Linien, Lücke 2 px.
 - Gebaut in DOCH! `2420_randlos.css`, `2430_niveau-fortschritt.js`. Alte Fassung: Branch `archiv-2026-12-15-vor-randlos`. PASSAGE & dasein-App sind noch nicht umgestellt; die Kopie dieser Datei in den anderen Projekten ist noch nicht angepasst.
+
+## Startkarte: wanderndes Rot (17.12.2026, Steuart)
+- Die roten Länder (Deutschland, Österreich, Schweiz, Liechtenstein) wandern langsam durchs Rot-Spektrum: Grundrot #e30613 → warmes Rot #ff3d1f → tiefes Karmin #b8001e → Grundrot. 3 s je Durchlauf, endlos; jedes Land 1 s später (DE 0 s, AT 1 s, CH 2 s, LI 3 s). Rosa Länder & Südtirol bleiben ruhig.
+- Bewusste Ausnahme zur Farbliste (die beiden Zusatztöne stehen in `tests/standard_basis.json`). Läuft erst nach dem Kartenaufbau; bei „weniger Bewegung“ bleibt das Grundrot stehen.
+- Gebaut in DOCH! `src/app/2460_rot-wandert.css`.
