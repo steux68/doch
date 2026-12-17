@@ -30,4 +30,4 @@ html body #dsw4:not(#z0):not(#z1):not(#z2){font-size:12px!important;letter-spaci
 html body #dsw4 .pill:not(#z0):not(#z1){border:1px solid #3a3c37!important}
 html body #dsw4 .knob:not(#z0):not(#z1){border:0!important;box-shadow:0 0 0 1px #3a3c37!important;top:2px!important;left:2px!important}
 html body #dsw4[data-m="s"] .knob:not(#z0):not(#z1){left:19px!important}
-html body #dsw4:not(#z0):not(#z1):not(#z2){margin-right:10px!important}
+html body #dsw4:not(#z0):not(#z1):not(#z2){margin-right:8px!important}
