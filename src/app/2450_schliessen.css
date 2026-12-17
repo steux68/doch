@@ -25,3 +25,9 @@ html body #topic .titlebar #back#back:not(#z0):not(#z1):not(#z2):not(#z3){left:0
 html body #bzPop #bzX:not(#z0):not(#z1):not(#z2):not(#z3){left:-14px!important}
 html body #pop #px:not(#z0):not(#z1):not(#z2){transform:translateX(-6px)}
 html body #setpop #setx:not(#z0):not(#z1):not(#z2){transform:translateX(18px)}
+/* 17.12. Schalter Studieren/Staunen genau wie Wissen/Wunder (PASSAGE) und Werk/Wunder (dasein): 12 px, Abstand 4, Rand 1 px #3a3c37, Knopf ohne Rand mit 1-px-Ring */
+html body #dsw4:not(#z0):not(#z1):not(#z2){font-size:12px!important;letter-spacing:.06em!important;gap:4px!important}
+html body #dsw4 .pill:not(#z0):not(#z1){border:1px solid #3a3c37!important}
+html body #dsw4 .knob:not(#z0):not(#z1){border:0!important;box-shadow:0 0 0 1px #3a3c37!important;top:2px!important;left:2px!important}
+html body #dsw4[data-m="s"] .knob:not(#z0):not(#z1){left:19px!important}
+html body #dsw4:not(#z0):not(#z1):not(#z2){margin-right:10px!important}
