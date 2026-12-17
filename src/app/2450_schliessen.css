@@ -20,3 +20,8 @@ html body #bzPop #bzX:not(#z0):not(#z1):not(#z2){font-size:0!important;-webkit-t
 /* 17.12. Titelleiste wie im dasein-Pop-up (Steuart): keine Karte, kein Balken-Schatten – nur der schwebende Zurück-Knopf, der rote Titel daneben und die Punktlinie darunter */
 html body #topic .titlebar #ttl#ttl:not(#z0):not(#z1):not(#z2){background:transparent!important;border-left:0!important;color:#e30613!important;height:40px!important;padding-left:44px!important;box-shadow:none!important}
 html body #topic .titlebar #back#back:not(#z0):not(#z1):not(#z2){left:4px!important;top:4px!important}
+/* 17.12. Zurück- & Schließen-Knöpfe bündig mit den gestrichelten Linien (links bzw. rechts); der Schatten darf über die Linie ragen */
+html body #topic .titlebar #back#back:not(#z0):not(#z1):not(#z2):not(#z3){left:0!important}
+html body #bzPop #bzX:not(#z0):not(#z1):not(#z2):not(#z3){left:-14px!important}
+html body #pop #px:not(#z0):not(#z1):not(#z2){transform:translateX(-6px)}
+html body #setpop #setx:not(#z0):not(#z1):not(#z2){transform:translateX(18px)}
