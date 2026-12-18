@@ -1,0 +1,79 @@
+/* 18.12. Bausteine fein (Steuart): Satzbau, Fälle, Zeiten & TeKaMoLo in derselben Grafik wie «Ein Satz», Spiel & Lernen.
+   Verb = Farbe der Satzklammer (statt rotem Rahmen) · gewählt = Neon + weicher Schatten (statt schwarzem Rahmen) · Fehler = ✕ + rote Strichlinie · sonst nur feine Punktlinien, Schrift leicht.
+   Nur Aussehen: zurück = Eintrag bausteine-fein-css aus teile.json nehmen. */
+html body #bzPop#bzPop#bzPop :is(#bzSatz,#bzZeit,#bzTkml,#bzFall){outline:0}
+html body #bzPop#bzPop#bzPop #p-bau .bzsv{outline:0!important}
+html body #bzPop#bzPop#bzPop #p-bau .bzsv::after{content:none!important}
+html body #bzPop#bzPop#bzPop.sx-bz #p-bau .sx-bzn+.bzl+*+.bzl{background:none!important;padding-top:4px}
+/* Felder */
+html body #bzPop#bzPop#bzPop #p-bau .bzr{border:1px dotted #b8b8b8!important}
+html body #bzPop#bzPop#bzPop #p-bau .bzf{padding:24px 0 0!important;gap:0;min-height:112px;background-image:none!important;outline:0!important}
+html body #bzPop#bzPop#bzPop #p-bau .bzf+.bzf{border-left:1px dotted #b8b8b8!important}
+html body #bzPop#bzPop#bzPop #p-bau .bzf .lb{height:24px;justify-content:flex-start;padding:0 0 0 8px;font-size:11px}
+html body #bzPop#bzPop#bzPop #p-bau .bzf.k .lb{background:var(--mkey)!important}
+html body #bzPop#bzPop#bzPop #p-bau #tkR .lb{padding:0 0 0 4px;letter-spacing:0}
+html body #bzPop#bzPop#bzPop #p-bau .bzf.hot{background:#f4f4f2!important}
+html body #bzPop#bzPop#bzPop #p-bau .bzf.ueber{background:#ebebeb!important}
+/* Breite: «geblieben» auf Platz 2 & «angekommen» am Ende müssen auch bei 360 px ganz hineinpassen */
+html body #bzPop#bzPop#bzPop #p-bau .bzf.vf{flex-basis:19%}
+html body #bzPop#bzPop#bzPop #p-bau .bzf.v1{flex-basis:22.5%}
+html body #bzPop#bzPop#bzPop #p-bau .bzf.v2{flex-basis:28%}
+/* Steine */
+html body #bzPop#bzPop#bzPop #p-bau .bzs,html body .bzs.zug.zug.zug{font:300 16px/18px CarlitoLeicht,Carlito,Lato,sans-serif;padding:4px 8px;color:#1a1a1a;outline:0!important;box-shadow:none!important}
+html body #bzPop#bzPop#bzPop #p-bau .bzf .bzs{width:100%;min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;hyphens:auto}
+html body #bzPop#bzPop#bzPop #p-bau .bzf .bzs+.bzs{border-top:1px dotted #b8b8b8}
+html body #bzPop#bzPop#bzPop #p-bau .bzf .bzs{padding:4px}
+html body #bzPop#bzPop#bzPop #p-bau .bzf .lb{padding-left:4px}
+html body #bzPop#bzPop#bzPop #p-bau #tkR .bzs{padding:4px;font-size:14px;line-height:16px}
+html body #bzPop#bzPop#bzPop #p-bau .bzs:is(.v1,.v2){background:var(--mkey)}
+html body #bzPop#bzPop#bzPop #p-bau .bzs:is(.kj,.w){background:#fff;font-weight:700}
+html body #bzPop#bzPop#bzPop #p-bau .bzt .bzs:is(.ang,.kj,.w){border:1px dotted #b8b8b8}
+html body #bzPop#bzPop#bzPop #p-bau .bzs.sel,html body .bzs.zug.zug.zug{background:#cdff3e!important;font-weight:700;border-color:transparent!important;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
+html body #bzPop#bzPop#bzPop #p-bau .bzs.err{background:#fff;color:#e30613;border:1px dashed #e30613!important}
+html body #bzPop#bzPop#bzPop #p-bau .bzf .bzs.err{display:block;padding-top:12px}
+html body #bzPop#bzPop#bzPop #p-bau .bzta{margin:0;font-size:11px;line-height:12px}
+/* Das Verb braucht: Wer? Was? */
+html body #bzPop#bzPop#bzPop #p-bau .bzp{outline:0;border:1px dotted #b8b8b8;font:300 16px/22px CarlitoLeicht,Carlito,Lato,sans-serif;box-shadow:none!important}
+html body #bzPop#bzPop#bzPop #p-bau .bzp.ok{border-color:transparent}
+html body #bzPop#bzPop#bzPop #p-bau .bzp.vb{border-color:transparent;background:var(--mkey);color:#1a1a1a;font-weight:700}
+/* Satz zwischen den Pfeilen: 22 px leicht, Verb in der Farbe der Satzklammer */
+html body #bzPop#bzPop#bzPop #p-bau .zzt{font-size:22px;line-height:30px}
+html body #bzPop#bzPop#bzPop #p-bau :is(.zzv,.bzvb){padding:0 4px;background:var(--mkey);color:#1a1a1a!important}
+html body #bzPop#bzPop#bzPop #p-bau .np.bzerr{outline:1px dashed #e30613}
+html body #bzPop#bzPop#bzPop #p-bau .bzlu{border-bottom:1px dotted #b8b8b8}
+/* Hinweis: Etikett links, Text in der Spalte daneben (wie Warum) */
+html body #bzPop#bzPop#bzPop #p-bau .bzm{position:relative;padding:8px 8px 8px var(--lab);font:300 16px/22px CarlitoLeicht,Carlito,Lato,sans-serif;color:#1a1a1a}
+html body #bzPop#bzPop#bzPop #p-bau .bzm::before{position:absolute;left:8px;top:12px;font:700 11px/16px Carlito,Lato,sans-serif;letter-spacing:.14em}
+html body #bzPop#bzPop#bzPop #p-bau .bztk{padding:8px;font-size:12px}
+/* Farben-Zeile, Konjunktionen, Knöpfe, Alle Zeiten */
+html body #bzPop#bzPop#bzPop #p-bau .bzg{margin:0;padding:8px;border-top:1px dotted #b8b8b8}
+html body #bzPop#bzPop#bzPop #p-bau .bzg i.v{background:var(--mkey);outline:0}
+html body #bzPop#bzPop#bzPop #p-bau .bzg i:is(.g,.q,.kk){background:#fff;outline:1px dotted #8a8a86}
+html body #bzPop#bzPop#bzPop #p-bau .bzkj button{box-shadow:none;background:#ebebeb;font:300 16px/22px CarlitoLeicht,Carlito,Lato,sans-serif}
+html body #bzPop#bzPop#bzPop #p-bau .bzkj{gap:4px;margin:0 8px 8px}
+html body #bzPop#bzPop#bzPop #p-bau .bzkj button.on{background:#cdff3e;color:#1a1a1a;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
+html body #bzPop#bzPop#bzPop #p-bau .bza{gap:8px;padding:8px}
+html body #bzPop#bzPop#bzPop #p-bau .bza .bzb{background:#ebebeb;color:#1a1a1a;font-size:12px}
+html body #bzPop#bzPop#bzPop #p-bau .bza .bzb::before,html body #bzPop#bzPop#bzPop #p-bau .bza .bzb::after{content:none}
+html body #bzPop#bzPop#bzPop #p-bau .zzl{gap:0}
+html body #bzPop#bzPop#bzPop #p-bau .zzl button{border:0;background:#fff;font:300 16px/22px CarlitoLeicht,Carlito,Lato,sans-serif}
+html body #bzPop#bzPop#bzPop #p-bau .zzl button:nth-child(odd){background:#f4f4f2}
+html body #bzPop#bzPop#bzPop #p-bau .zzl button.on{background:#cdff3e;font-weight:700}
+/* Fälle */
+html body #bzPop#bzPop#bzPop #p-bau #fzS{gap:0;padding:0;background:#fff;border:1px dotted #b8b8b8}
+html body #bzPop#bzPop#bzPop #p-bau .bzslot{box-shadow:none;outline:0}
+html body #bzPop#bzPop#bzPop #p-bau .bzslot+.bzslot{border-left:1px dotted #b8b8b8}
+html body #bzPop#bzPop#bzPop #p-bau .bzslot.hot{background:#f4f4f2}
+html body #bzPop#bzPop#bzPop #p-bau .bzslot.ueber{background:#ebebeb}
+html body #bzPop#bzPop#bzPop #p-bau .bzin{min-height:52px;outline:0;box-shadow:none!important;font:300 16px/22px CarlitoLeicht,Carlito,Lato,sans-serif}
+html body #bzPop#bzPop#bzPop #p-bau .bzin.err{outline:1px dashed #e30613;outline-offset:-1px;background:#fff!important;color:#e30613}
+html body #bzPop#bzPop#bzPop #p-bau .bzin.err::before{content:"✕ ";font-weight:700}
+html body #bzPop#bzPop#bzPop #p-bau .bzin u{border-bottom:1px dotted #1a1a1a}
+html body #bzPop#bzPop#bzPop #p-bau .bzno{outline:0;border:1px dotted #b8b8b8;font:300 16px/22px CarlitoLeicht,Carlito,Lato,sans-serif}
+html body #bzPop#bzPop#bzPop #p-bau .bzno.sel{border-color:transparent;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
+html body #bzPop#bzPop#bzPop #p-bau #fzCh .svb.on{background:#cdff3e!important;color:#1a1a1a!important;font-weight:700;outline:0;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
+html body #bzPop#bzPop#bzPop #p-bau #fzCh .svb.on.err{background:#fff!important;color:#e30613!important;outline:1px dashed #e30613;outline-offset:-1px;box-shadow:none!important}
+html body #bzPop#bzPop#bzPop #p-bau .fztab td.on{outline:0;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
+/* Gelöst: leere Steine-Zeile klappt zu, damit der fertige Satz & die Knöpfe zu sehen sind */
+html body #bzPop#bzPop#bzPop #p-bau [data-mod]:has(>.bzd:not([hidden])) :is(.bzt,.bzl:has(+.bzt)){display:none!important}
+html body #bzPop#bzPop#bzPop #p-bau [data-mod]:has(>.bzd:not([hidden]))>.bzm{border:0;background-image:none}

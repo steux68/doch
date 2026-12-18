@@ -1156,6 +1156,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<style id=\"bausteine-fein-css\">",
+  "datei": "2451_bausteine-fein.css",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"mein-ziel-js\">",
   "datei": "2471_mein-ziel.js",
   "danach": "\n"
