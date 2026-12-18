@@ -1,0 +1,29 @@
+/* 18.12. Bausteine «Ein Satz»: Grafik gemessen an Spiel (#sxTop, .sx-q, Warum) & Satzbau → Lernen (Felder). Keine Rahmen, nur feine Punktlinien; Farbe nur am gewählten Teil. */
+#p-bau #bzEin i{font:700 11px/16px Carlito,Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e30613}
+#p-bau #bzEin button{margin:0;border:0;border-radius:0;background:none;color:#1a1a1a;cursor:pointer;position:relative}
+#p-bau #bzEin .bzst{display:grid;grid-template-columns:1fr 1fr;height:100%;text-align:left!important;letter-spacing:0;text-transform:none}
+#p-bau #bzEin .esz{display:block;padding:4px 8px;text-align:left}
+#p-bau #bzEin .esz+.esz{border-left:1px dotted #b8b8b8}
+#p-bau #bzEin .esz :is(i,b){display:block}
+#p-bau #bzEin .esz b{font:700 16px/24px Carlito,Lato,sans-serif;letter-spacing:0;text-transform:none;color:#1a1a1a}
+#p-bau #bzEin .esq{display:flex;align-items:center;justify-content:center;height:118px;width:calc(100% - 72px);margin:0 auto;padding:0;text-align:center}
+#p-bau #bzEin .esw{display:inline;padding:0;font:300 22px/30px CarlitoLeicht,Carlito,Lato,sans-serif}
+#p-bau #bzEin .esw::after{content:"";position:absolute;inset:-4px 0}
+#p-bau #bzEin .esw:is(.an,.mit){padding:0 4px}
+#p-bau #bzEin .esl{padding:12px 8px 8px;font:700 11px/16px Carlito,Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e30613}
+#p-bau #bzEin .esg{display:grid;grid-template-columns:72px 68px minmax(0,1fr) 88px;border:1px dotted #b8b8b8}
+#p-bau #bzEin .esf+.esf{border-left:1px dotted #b8b8b8}
+#p-bau #bzEin .esf>i{display:block;padding:4px 8px;letter-spacing:.04em;background:#ededeb}
+#p-bau #bzEin .esf.v>i{background:var(--mkey)}
+#p-bau #bzEin .esb{display:block;width:100%;min-height:44px;padding:0 8px;text-align:left;font:300 16px/22px CarlitoLeicht,Carlito,Lato,sans-serif}
+#p-bau #bzEin .esb+.esb{border-top:1px dotted #b8b8b8}
+#p-bau #bzEin .an{font-weight:700}
+#p-bau #bzEin :is(.an,.mit).v{background:var(--mkey)}
+#p-bau #bzEin .an:is(.nom,.ang){background:#ededeb}
+#p-bau #bzEin .an.dat{background:#c3ccfc}
+#p-bau #bzEin .an.akk{background:#f0be83}
+#p-bau #bzEin .eswarum{display:grid;grid-template-columns:88px 1fr;margin-top:18px;padding:0 0 8px;border-bottom:1px dotted #b8b8b8}
+#p-bau #bzEin .eswarum>i{padding:4px 0 0 8px}
+#p-bau #bzEin #esMsg{margin:0;font:300 16px/22px CarlitoLeicht,Carlito,Lato,sans-serif;color:#1a1a1a}
+#p-bau #bzEin #esGo{margin-top:8px;padding:0;font:700 12px/16px Carlito,Lato,sans-serif;color:#e30613;border-bottom:1px dotted #e30613}
+#p-bau #bzEin #esGo::after{content:"";position:absolute;inset:-14px -8px}

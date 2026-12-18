@@ -858,6 +858,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<script id=\"bausteine-satz-js\">",
+  "datei": "2048_bausteine-satz.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"bausteine-pop-js\">",
   "datei": "2049_bausteine-pop.js",
   "danach": "\n"
@@ -1028,6 +1033,11 @@
  {
   "tag": "<style id=\"pfeile-fest-css\">",
   "datei": "2395_pfeile-fest.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"bausteine-satz-css\">",
+  "datei": "2048_bausteine-satz.css",
   "danach": "\n"
  },
  {
