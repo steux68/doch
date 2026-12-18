@@ -1,0 +1,2 @@
+/* 18.12.2026: Was nicht zu sehen ist, ruht (siehe 2481_ruhe.js). Sichtbares läuft unverändert. */
+[data-ruht],[data-ruht] *,[data-ruht]::before,[data-ruht]::after,[data-ruht] *::before,[data-ruht] *::after{animation-play-state:paused!important}

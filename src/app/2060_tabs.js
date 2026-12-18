@@ -66,7 +66,7 @@
 /* 15.12.: 5 statt 10 (Steuart: je 5, dann „Mehr …“).
    Redewendungen: nur die ersten 10 zeigen, dann „mehr“ (Steuart 29.11.: sonst zu lang beim Durchscrollen) */
 (function(){
- const N=5,P=document.getElementById('p-rede');if(!P)return;let auf=false,btn=null,busy=false;
+ const N=5,P=document.getElementById('p-rede');if(!P)return;let auf=false,btn=null,busy=false,mo=null;
  function cap(){const qs=P.querySelector('.qbs');if(!qs||busy)return;busy=true;
   const alle=[...qs.querySelectorAll('.rwi')];alle.forEach(r=>r.classList.remove('rwcut'));
   const sicht=alle.filter(r=>r.offsetParent!==null||getComputedStyle(r).display!=='none');
@@ -79,10 +79,12 @@
   if(!btn.isConnected){const w=P.querySelector('.qbw');if(w)w.after(btn);else P.appendChild(btn);}
   const rest=sicht.length-N;btn.hidden=rest<=0;btn.classList.toggle('auf',auf);
   btn.querySelector('.cvt').textContent=auf?'weniger':'mehr';btn.querySelector('small').textContent=auf?'':'noch '+rest;
-  btn.setAttribute('aria-expanded',String(auf));busy=false;}
+  btn.setAttribute('aria-expanded',String(auf));busy=false;
+  /* 18.12.: eigene Änderungen verwerfen, sonst löst cap() sich über den Beobachter endlos selbst aus */
+  if(mo)mo.takeRecords();}
  /* Filter wechselt die Liste: neu kürzen, wieder zu */
  P.addEventListener('click',e=>{if(e.target.closest('#rchips button')){auf=false;setTimeout(cap,30);}},true);
- let mt=0;new MutationObserver(()=>{if(busy)return;clearTimeout(mt);mt=setTimeout(cap,0);}).observe(P,{childList:true,subtree:true});
+ let mt=0;mo=new MutationObserver(()=>{if(busy)return;clearTimeout(mt);mt=setTimeout(cap,0);});mo.observe(P,{childList:true,subtree:true});
  cap();setTimeout(cap,500);
 })();
 

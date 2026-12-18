@@ -9,4 +9,5 @@
 .tt .pk i{position:absolute;left:0;top:-2px;height:6px;background:#e30613;max-width:100%}
 .tt .pk i[style="width:0%"]{display:none}
 .tt .prog em{font-style:normal;font-size:12px;color:#333;min-width:34px;text-align:right}
-.tt .pk:has(i[style="width:0%"])+em{color:#8c918a}
+/* 18.12.: Klasse statt :has(i[style=…]) – die alte Regel ließ den Browser bei jeder Stiländerung die ganze Seite neu berechnen. Nie :has() mit [style] verwenden. */
+.tt .prog em.n0.n0{color:#8c918a}

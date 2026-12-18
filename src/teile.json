@@ -1164,5 +1164,15 @@
   "tag": "<script id=\"mein-ziel-js\">",
   "datei": "2471_mein-ziel.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"ruhe-css\">",
+  "datei": "2480_ruhe.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"ruhe-js\">",
+  "datei": "2481_ruhe.js",
+  "danach": "\n"
  }
 ]

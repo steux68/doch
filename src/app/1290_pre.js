@@ -5,7 +5,7 @@ var el=document.createElement("div");el.id="pre";el.hidden=true;document.getElem
 function nm(t){var x=TOPICS.find(function(y){return y.t===t});return x?x.n:null}
 function upd(){var t=typeof T!=="undefined"?T:null,l=(PRE[t]||[]).filter(nm);
  var show=l.length&&!document.getElementById("topic").hidden;
- el.hidden=!show;if(!show){el.innerHTML="";return}
+ if(el.hidden===!!show)el.hidden=!show;if(!show){if(el.firstChild)el.innerHTML="";return}
  var h='<span class="pl">Zuerst</span>';
  l.forEach(function(x,i){h+=(i?'<span class="ps">·</span>':'')+'<button type="button" data-t="'+x+'">'+nm(x)+'</button>'});
  if(el.dataset.k!==t){el.innerHTML=h;el.dataset.k=t}}
