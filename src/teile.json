@@ -740,6 +740,11 @@
   "danach": "\n"
  },
  {
+  "tag": "<script id=\"mein-ziel-ebenen\">",
+  "datei": "1835_mein-ziel-ebenen.js",
+  "danach": "\n"
+ },
+ {
   "tag": "<script id=\"common-wire\">",
   "datei": "1840_common-wire.js",
   "danach": "\n"
@@ -1132,6 +1137,16 @@
  {
   "tag": "<style id=\"rot-wandert\">",
   "datei": "2460_rot-wandert.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"mein-ziel-css\">",
+  "datei": "2470_mein-ziel.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"mein-ziel-js\">",
+  "datei": "2471_mein-ziel.js",
   "danach": "\n"
  }
 ]

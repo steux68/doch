@@ -68,6 +68,8 @@ ANSICHTEN = [
     ('15_impressum', ["()=>document.getElementById('cogb').click()"]),
     ('16_modalverben', ["()=>{openTopic('modal');idx=3;render()}"]),  # 13.12.: Wer schiebt? ist jetzt Lernkarte 4
     ('17_modalverben_wie_sicher', ["()=>{openTopic('modal');idx=9;render()}"]),
+    ('18_mein_ziel_themen', [klick('#szC .szgo'), klick('#mzPop [data-l="B1"]'), klick('#mzPop [data-m="b"]')]),
+    ('19_mein_ziel_plan', ["()=>{store.ziel=[{l:'C1',t:null}];save()}", klick('#szC .szgo')]),
 ]
 
 
