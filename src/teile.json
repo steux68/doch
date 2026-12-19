@@ -1174,5 +1174,15 @@
   "tag": "<script id=\"ruhe-js\">",
   "datei": "2481_ruhe.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"kapitel-umriss-css\">",
+  "datei": "2490_kapitel-umriss.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"kapitel-umriss-js\">",
+  "datei": "2491_kapitel-umriss.js",
+  "danach": "\n"
  }
 ]
