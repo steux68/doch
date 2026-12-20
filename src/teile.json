@@ -1184,5 +1184,10 @@
   "tag": "<script id=\"kapitel-umriss-js\">",
   "datei": "2491_kapitel-umriss.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"themen-uebergang-js\">",
+  "datei": "2492_themen-uebergang.js",
+  "danach": "\n"
  }
 ]
