@@ -19,7 +19,7 @@ function upd(){if(app.dataset.mode!=="game"||typeof MC==="undefined"||!MC||!MC.l
  e+=modes.map(m=>'<button type="button" class="gm" data-b="'+m[0]+'" aria-pressed="'+m[2]+'">'+m[1]+'</button>').join("");
  if(e)h+='<div class="gw g1">'+e+'</div>';
  h+=L("Stand")+'<div class="gw"><span class="gs">Punkte <b>'+MC.score+'</b> / '+n+' \u00b7 Serie <b>'+streak+'</b> \u00b7 Beste <b>'+best+'</b></span>'+neu+'</div>';
- row.className="kopf";if(row.dataset.h===h&&row.firstChild)return;row.dataset.h=h;row.innerHTML=h;
+ if(row.className!=="kopf")row.className="kopf";if(row.dataset.h===h&&row.firstChild)return;row.dataset.h=h;row.innerHTML=h;
  row.querySelector(".gn").onclick=()=>{const r=$("bR");if(r)r.click();};
  const gp=row.querySelector(".gp");if(gp)gp.onclick=mehr;
  row.querySelectorAll(".gc").forEach(b=>b.onclick=()=>{const x=document.querySelector('#artNbar button[data-n="'+b.dataset.n+'"]');if(x)x.click();});

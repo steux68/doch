@@ -180,6 +180,15 @@
   }catch(e){console.warn('sehenstil',e);}
  }
  /* 20.12.2026: sofort statt im nächsten Bild – sonst wird ein Thema erst im alten Zustand gezeichnet und springt dann */
- const mo=new MutationObserver(()=>{run();mo.takeRecords();});mo.observe(app,{subtree:true,childList:true,attributes:true,attributeFilter:['data-mode','hidden','disabled','class']});
+ /* 21.12.2026: run() ändert selbst Klassen & Knoten – während run() nicht beobachten, sonst Endlosschleife (Artikel → Spiel hing).
+    Zusätzlich höchstens 20 Läufe pro Bild; danach erst im nächsten Bild weiter. */
+ const OPT={subtree:true,childList:true,attributes:true,attributeFilter:['data-mode','hidden','disabled','class']};
+ let laeufe=0,spaeter=false;
+ const mo=new MutationObserver(()=>{
+  if(laeufe>20){if(!spaeter){spaeter=true;requestAnimationFrame(()=>{spaeter=false;laeufe=0;sicher();});}return;}
+  laeufe++;if(laeufe===1)requestAnimationFrame(()=>{laeufe=0;});
+  sicher();});
+ function sicher(){mo.disconnect();try{run();}finally{mo.takeRecords();mo.observe(app,OPT);}}
+ mo.observe(app,OPT);
  setInterval(run,250);run();
 })();
