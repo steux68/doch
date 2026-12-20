@@ -92,3 +92,8 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Die roten Länder (Deutschland, Österreich, Schweiz, Liechtenstein) wandern langsam durchs Rot-Spektrum: Grundrot #e30613 → warmes Rot #ff3d1f → tiefes Karmin #b8001e → Grundrot. 3 s je Durchlauf, endlos; jedes Land 1 s später (DE 0 s, AT 1 s, CH 2 s, LI 3 s). Rosa Länder & Südtirol bleiben ruhig.
 - Bewusste Ausnahme zur Farbliste (die beiden Zusatztöne stehen in `tests/standard_basis.json`). Läuft erst nach dem Kartenaufbau; bei „weniger Bewegung“ bleibt das Grundrot stehen.
 - Gebaut in DOCH! `src/app/2460_rot-wandert.css`.
+
+## Untere Leiste & Weiterlernen gleich · Stand 20.12.2026
+- **Leiste:** Alle fünf Felder haben denselben feinen Rand (1 px, rgba(0,0,0,.08)), das weiße Feld #d6d6d2. Alle Zeichen sind Linien, keines ist gefüllt (auch Zitate).
+- **„Weiterlernen“ (PASSAGE), „Weiter geht’s“ & „Nochmal“ (DOCH!):** rechts derselbe lange Pfeil, 24 px; gespiegelter Zurück-Pfeil (`--pfeilvor`). Ganze Breite = eine Zeile, halbe Breite = zwei Zeilen.
+- Bausteine: PASSAGE `1470_einheit-leiste-pfeil.css`, DOCH! `2500_einheit-leiste-pfeil.css`.

@@ -1189,5 +1189,10 @@
   "tag": "<script id=\"themen-uebergang-js\">",
   "datei": "2492_themen-uebergang.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"einheit-leiste-pfeil\">",
+  "datei": "2500_einheit-leiste-pfeil.css",
+  "danach": "\n"
  }
 ]
