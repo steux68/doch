@@ -9,6 +9,6 @@ html body #p-home #cockpit :is(#resume,#errc):not(#z0):not(#z1):not(#z2):not(#z3
 .grh .pm svg{display:block;width:24px;height:24px;margin:0 auto;fill:none;stroke:#1a1a1a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .grp.open .grh .pm svg{transform:rotate(180deg)}
 /* 20.12. Banner „Mein Ziel“ = „Was PASSAGE bietet“: gleich hoch & etwas kleiner (Inhalt 60 px, 18 px Weiß oben & unten), Symbol 44 × 46, Text bei 82 px */
-html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){margin-top:19.5px!important;padding-bottom:18px!important}
-html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13)::before{top:-19.5px!important}
+html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){margin-top:18px!important;padding-bottom:18px!important;border-top:1.5px solid transparent!important}
+html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13)::before{top:calc(-18px - 1.5px)!important}
 #szC .szgo.szgo{height:60px;padding-top:0;padding-bottom:0}
