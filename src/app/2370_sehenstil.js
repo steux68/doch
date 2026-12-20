@@ -179,6 +179,7 @@
   lege(el,m);
   }catch(e){console.warn('sehenstil',e);}
  }
- let t=0;new MutationObserver(()=>{if(!t)t=requestAnimationFrame(()=>{t=0;run();});}).observe(app,{subtree:true,childList:true,attributes:true,attributeFilter:['data-mode','hidden','disabled','class']});
+ /* 20.12.2026: sofort statt im nächsten Bild – sonst wird ein Thema erst im alten Zustand gezeichnet und springt dann */
+ const mo=new MutationObserver(()=>{run();mo.takeRecords();});mo.observe(app,{subtree:true,childList:true,attributes:true,attributeFilter:['data-mode','hidden','disabled','class']});
  setInterval(run,250);run();
 })();
