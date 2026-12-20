@@ -119,7 +119,7 @@ function zH(){
  h+='<div class="snhw" style="--hl:'+SOL(t)+'">'+hero(s,0,t>0,t<5)+'</div>'+optsH(plain(form(VZ[st.v],t,st.p)));
  h+=bildT(t,hide);
  h+='<div class="snctl">'+sel1("snzp","Person",PR,st.p,.7)+selV()+selR("snzl","Satz",["Kurz","+ Nebensatz","Frage"],st.zl,2.3)+'</div>';
- h+='<div class="snc snant">Alle Zeiten</div>'+zAll(t,hide)+acc(x);
+ h+='<div class="snc snant">Alle Zeiten</div>'+zAll(t,hide)+(VZ[st.v].de&&!hide?'<p class="notiz">[In Deutschland meist mit „haben“: '+PR[st.p]+' '+HAB[st.p]+' '+VZ[st.v].pp+']</p>':'')+acc(x);
  return h;}
 const ZNAME=["Plusquamperfekt","Präteritum","Perfekt","Präsens","Futur I","Futur II"];
 function zAll(t,hide){const v=VZ[st.v];

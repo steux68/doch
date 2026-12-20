@@ -136,7 +136,7 @@ const st={nn:0,fv:0,fvc:-1,p:0,zl:0,v:0,fl:0,fm:"bsp",rat:false,ans:null,r:"B",v
 const PR=["ich","du","er","wir","ihr","sie"],CAP=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const HAB=["habe","hast","hat","haben","habt","haben"],HATT=["hatte","hattest","hatte","hatten","hattet","hatten"],WERD=["werde","wirst","wird","werden","werdet","werden"],WILL=["will","willst","will","wollen","wollt","wollen"],SEIN=["bin","bist","ist","sind","seid","sind"],WAR=["war","warst","war","waren","wart","waren"];
 const PE=["e","st","t","en","t","en"];
-/* [sehen-verben] die 30 häufigsten Verben (ohne Modalverben, die haben eine eigene Seite) + lernen & spielen; nach Gruppen (gr), darin nach Häufigkeit. o = Ergänzung, pr = unregelmäßige Präsensformen (Text = ganzes Wort, [Stamm,Endung] = Endung) */
+/* [sehen-verben] die 30 häufigsten Verben (ohne Modalverben, die haben eine eigene Seite) + lernen & spielen; nach Gruppen (gr), darin nach Häufigkeit. de:1 = österreichisch mit „sein“, in Deutschland mit „haben“ (Notiz unter der Tabelle). o = Ergänzung, pr = unregelmäßige Präsensformen (Text = ganzes Wort, [Stamm,Endung] = Endung) */
 const VZ=[
  {gr:"regelmäßig",inf:"lernen",s:"lern",ps:"lern",pte:["te","test","te","ten","tet","ten"],pp:"gelernt",a:HAB,a0:HATT,fi:"haben",ns:"die Prüfung bestehen",nv:WILL},
  {gr:"regelmäßig",inf:"spielen",s:"spiel",ps:"spiel",pte:["te","test","te","ten","tet","ten"],pp:"gespielt",a:HAB,a0:HATT,fi:"haben",ns:"Zeit",nv:HAB,o:"Fußball"},
@@ -152,9 +152,7 @@ const VZ=[
  {gr:"unregelmäßig",inf:"wissen",s:"wiss",ps:"wuss",pte:["te","test","te","ten","tet","ten"],pp:"gewusst",a:HAB,a0:HATT,fi:"haben",ns:"klug",nv:SEIN,o:"die Antwort",pr:["weiß","weißt","weiß",null,null,null]},
  {gr:"unregelmäßig",inf:"sehen",s:"seh",ps:"sah",pte:["","st","","en","t","en"],pp:"gesehen",a:HAB,a0:HATT,fi:"haben",ns:"neugierig",nv:SEIN,o:"den Film",pr:[null,"siehst","sieht",null,null,null]},
  {gr:"unregelmäßig",inf:"lassen",s:"lass",ps:"ließ",pte:["","t","","en","t","en"],pp:"gelassen",a:HAB,a0:HATT,fi:"haben",ns:"krank",nv:SEIN,o:"den Hund zu Hause",pr:[null,"lässt","lässt",null,null,null]},
- {gr:"unregelmäßig",inf:"stehen",s:"steh",ps:"stand",pte:["","est","","en","et","en"],pp:"gestanden",a:HAB,a0:HATT,fi:"haben",ns:"auf den Bus warten",nv:WILL,o:"hier"},
  {gr:"unregelmäßig",inf:"finden",s:"find",ps:"fand",pte:["","est","","en","et","en"],pp:"gefunden",a:HAB,a0:HATT,fi:"haben",ns:"eine Karte",nv:HAB,o:"den Weg",pr:[null,["find","est"],["find","et"],null,["find","et"],null]},
- {gr:"unregelmäßig",inf:"liegen",s:"lieg",ps:"lag",pte:["","st","","en","t","en"],pp:"gelegen",a:HAB,a0:HATT,fi:"haben",ns:"krank",nv:SEIN,o:"im Bett"},
  {gr:"unregelmäßig",inf:"heißen",s:"heiß",ps:"hieß",pte:["","t","","en","t","en"],pp:"geheißen",a:HAB,a0:HATT,fi:"haben",ns:"verheiratet",nv:SEIN,o:"Müller",pr:[null,["heiß","t"],null,null,null,null]},
  {gr:"unregelmäßig",inf:"denken",s:"denk",ps:"dach",pte:["te","test","te","ten","tet","ten"],pp:"gedacht",a:HAB,a0:HATT,fi:"haben",ns:"müde",nv:SEIN,o:"an morgen"},
  {gr:"unregelmäßig",inf:"nehmen",s:"nehm",ps:"nahm",pte:["","st","","en","t","en"],pp:"genommen",a:HAB,a0:HATT,fi:"haben",ns:"nach Hause fahren",nv:WILL,o:"den Zug",pr:[null,"nimmst","nimmt",null,null,null]},
@@ -167,6 +165,8 @@ const VZ=[
  {gr:"mit sein",inf:"gehen",s:"geh",ps:"ging",pte:["","st","","en","t","en"],pp:"gegangen",a:SEIN,a0:WAR,fi:"sein",ns:"müde",nv:SEIN},
  {gr:"mit sein",inf:"bleiben",s:"bleib",ps:"blieb",pte:["","st","","en","t","en"],pp:"geblieben",a:SEIN,a0:WAR,fi:"sein",ns:"krank",nv:SEIN},
  {gr:"mit sein",inf:"fahren",s:"fahr",ps:"fuhr",pte:["","st","","en","t","en"],pp:"gefahren",a:SEIN,a0:WAR,fi:"sein",ns:"müde",nv:SEIN,o:"nach Hause",pr:[null,"fährst","fährt",null,null,null]},
+ {gr:"mit sein",inf:"stehen",s:"steh",ps:"stand",pte:["","est","","en","et","en"],pp:"gestanden",a:SEIN,a0:WAR,fi:"sein",de:1,ns:"auf den Bus warten",nv:WILL,o:"hier"},
+ {gr:"mit sein",inf:"liegen",s:"lieg",ps:"lag",pte:["","st","","en","t","en"],pp:"gelegen",a:SEIN,a0:WAR,fi:"sein",de:1,ns:"krank",nv:SEIN,o:"im Bett"},
  {gr:"Hilfsverben",inf:"sein",s:"",ps:"war",pte:["","st","","en","t","en"],pp:"gewesen",a:SEIN,a0:WAR,fi:"sein",ns:"lange gearbeitet",nv:HAB,o:"müde",pr:["bin","bist","ist","sind","seid","sind"]},
  {gr:"Hilfsverben",inf:"haben",s:"hab",ps:"hat",pte:["te","test","te","ten","tet","ten"],pp:"gehabt",a:HAB,a0:HATT,fi:"haben",ns:"frei",nv:SEIN,o:"Zeit",pr:[null,"hast","hat",null,null,null]},
  {gr:"Hilfsverben",inf:"werden",s:"werd",ps:"wurd",pte:["e","est","e","en","et","en"],pp:"geworden",a:SEIN,a0:WAR,fi:"sein",ns:"lange gearbeitet",nv:HAB,o:"müde",pr:[null,"wirst","wird",null,["werd","et"],null]}];
