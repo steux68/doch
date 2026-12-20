@@ -119,4 +119,4 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 
 ## Sehen (DOCH!) · Stand 20.12.2026
 - Die Tabelle „Alle Zeiten“ steht **still**: keine Bewegung, kein Pulsieren. Die Ringe von „Mein Ziel“ heißen nur noch `circle.zr`, weil die Zeilen der Tabelle auch `.zr` heißen.
-- Verb-Vorrat: `VZ` in `0650_app2-tname.js`, nach Gruppen (`gr`) sortiert. Neue Verben dort eintragen.
+- Verb-Vorrat: `VZ` in `0650_app2-tname.js`, die 30 häufigsten Verben ohne Modalverben, dazu lernen & spielen; nach Gruppen (`gr`) sortiert. Neue Verben dort eintragen.
