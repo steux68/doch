@@ -136,7 +136,7 @@ const st={nn:0,fv:0,fvc:-1,p:0,zl:0,v:0,fl:0,fm:"bsp",rat:false,ans:null,r:"B",v
 const PR=["ich","du","er","wir","ihr","sie"],CAP=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const HAB=["habe","hast","hat","haben","habt","haben"],HATT=["hatte","hattest","hatte","hatten","hattet","hatten"],WERD=["werde","wirst","wird","werden","werdet","werden"],WILL=["will","willst","will","wollen","wollt","wollen"],SEIN=["bin","bist","ist","sind","seid","sind"],WAR=["war","warst","war","waren","wart","waren"];
 const PE=["e","st","t","en","t","en"];
-/* [sehen-verben] die 30 häufigsten Verben (ohne Modalverben, die haben eine eigene Seite) + lernen & spielen; nach Gruppen (gr), darin nach Häufigkeit. de:1 = österreichisch mit „sein“, in Deutschland mit „haben“ (Notiz unter der Tabelle). o = Ergänzung, pr = unregelmäßige Präsensformen (Text = ganzes Wort, [Stamm,Endung] = Endung) */
+/* [sehen-verben] die 30 häufigsten Verben (ohne Modalverben, die haben eine eigene Seite) + lernen & spielen; nach Gruppen (gr), darin nach Häufigkeit. de:1 = österreichisch mit „sein“, in Deutschland mit „haben“ (Notiz neben der Bildung). o = Ergänzung, pr = unregelmäßige Präsensformen (Text = ganzes Wort, [Stamm,Endung] = Endung) */
 const VZ=[
  {gr:"regelmäßig",inf:"lernen",s:"lern",ps:"lern",pte:["te","test","te","ten","tet","ten"],pp:"gelernt",a:HAB,a0:HATT,fi:"haben",ns:"die Prüfung bestehen",nv:WILL},
  {gr:"regelmäßig",inf:"spielen",s:"spiel",ps:"spiel",pte:["te","test","te","ten","tet","ten"],pp:"gespielt",a:HAB,a0:HATT,fi:"haben",ns:"Zeit",nv:HAB,o:"Fußball"},

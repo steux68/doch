@@ -103,6 +103,7 @@ function bildT(t,hide){
   else fo=MK(f.st,col)+(e?" + "+MK(e,col):"");}
  else if(t==0||t==2||t==4)fo=MK(f.fin,col)+" + "+MK(f.rest,col);
  else{const q=f.rest.split(" ");fo=MK(f.fin,col)+" + "+MK(q[0],col)+" + "+MK(q[1],col);}
+ if(v.de&&!hide&&(t==0||t==2||t==5))fo+=' <span class="notiz">[in Deutschland: '+(t==0?HATT[p]:t==2?HAB[p]:'haben')+']</span>';
  return bildH(lab,fo);}
 function bildF(c,g,hide){
  const base=ART[0][g]+" "+NL[st.nn].f[0],x=SVKC[c];
@@ -119,7 +120,7 @@ function zH(){
  h+='<div class="snhw" style="--hl:'+SOL(t)+'">'+hero(s,0,t>0,t<5)+'</div>'+optsH(plain(form(VZ[st.v],t,st.p)));
  h+=bildT(t,hide);
  h+='<div class="snctl">'+sel1("snzp","Person",PR,st.p,.7)+selV()+selR("snzl","Satz",["Kurz","+ Nebensatz","Frage"],st.zl,2.3)+'</div>';
- h+='<div class="snc snant">Alle Zeiten</div>'+zAll(t,hide)+(VZ[st.v].de&&!hide?'<p class="notiz">[In Deutschland meist mit „haben“: '+PR[st.p]+' '+HAB[st.p]+' '+VZ[st.v].pp+']</p>':'')+acc(x);
+ h+='<div class="snc snant">Alle Zeiten</div>'+zAll(t,hide)+acc(x);
  return h;}
 const ZNAME=["Plusquamperfekt","Präteritum","Perfekt","Präsens","Futur I","Futur II"];
 function zAll(t,hide){const v=VZ[st.v];

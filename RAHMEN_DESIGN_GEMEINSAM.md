@@ -122,5 +122,5 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Verb-Vorrat: `VZ` in `0650_app2-tname.js`, die 30 häufigsten Verben ohne Modalverben, dazu lernen & spielen; nach Gruppen (`gr`) sortiert. Neue Verben dort eintragen.
 
 ## Notizen · Stand 20.12.2026 (Steuart)
-- Kleine Anmerkungen (Varianten, Ausnahmen, Österreich / Deutschland) stehen **in eckigen Klammern**, 12 px, grau #6e6e6a, linke Kante 16 px, 8 px unter dem Inhalt, zu dem sie gehören. Ein kurzer Satz, höchstens eine Zeile. Nicht kleiner als 12 px, nie rot, nie fett.
-- Beispiel: [In Deutschland meist mit „haben“: ich habe gestanden]. Baustein DOCH!: Klasse `.notiz` (`2500_einheit-leiste-pfeil.css`).
+- Kleine Anmerkungen (Varianten, Ausnahmen, Österreich / Deutschland) stehen **in eckigen Klammern**, 12 px, grau #6e6e6a, **direkt hinter dem Wort, zu dem sie gehören** (8 px Abstand, gleiche Zeile). Nie als eigener Absatz darunter: das wirkt wie etwas Getrenntes. Nur das Nötigste, nicht kleiner als 12 px, nie rot, nie fett.
+- Beispiel: bin + gestanden [in Deutschland: habe]. Baustein DOCH!: Klasse `.notiz` (`2500_einheit-leiste-pfeil.css`).
