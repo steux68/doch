@@ -110,6 +110,7 @@ function bildF(c,g,hide){
  return bildH(x.f,c==0?base:base+" → "+nounH(c,g,CC()[c],false,false));}
 const NSEL=NL.map(n=>ART[0][n.g]+" "+n.f[0]);
 function sel1(id,label,opts,cur,flex){return '<div class="snc1" style="flex:'+flex+'"><label class="snl3" for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map((o,i)=>'<option value="'+i+'"'+(i==cur?' selected':'')+'>'+o+'</option>').join("")+'</select></div>';}
+function selV(){const gr=[...new Set(VZ.map(v=>v.gr))];return '<div class="snc1 snvb" style="flex:1.5"><label class="snl3" for="snzv">Verb</label><select id="snzv">'+gr.map(g=>'<optgroup label="'+g+'">'+VZ.map((v,i)=>v.gr===g?'<option value="'+i+'"'+(i==st.v?' selected':'')+'>'+v.inf+'</option>':'').join("")+'</optgroup>').join("")+'</select></div>';}
 function selR(id,label,opts,cur,flex){return '<div class="snc1 rich" style="flex:'+flex+'"><label class="snl3" for="'+id+'">'+label+'</label><div class="disp"><b>'+opts[cur]+'</b></div><select id="'+id+'">'+opts.map((o,i)=>'<option value="'+i+'"'+(i==cur?' selected':'')+'>'+o+'</option>').join("")+'</select></div>';}
 function zH(){
  const t=SV.cur.t,hide=st.rat&&st.ans==null,s=zSent(t,st.p,hide),x=SVT[t],f=FILL();
@@ -117,7 +118,7 @@ function zH(){
  h+='<div class="svg" style="--n:6">'+SVCFG.t.chips.map((c,i)=>'<span role="button" tabindex="0" class="svb svk fr'+(t==i?' on':'')+'" data-a="t:'+i+'"'+(t==i?' style="background:'+f[i]+'"':'')+'>'+c+'</span>').join("")+'</div>';
  h+='<div class="snhw" style="--hl:'+SOL(t)+'">'+hero(s,0,t>0,t<5)+'</div>'+optsH(plain(form(VZ[st.v],t,st.p)));
  h+=bildT(t,hide);
- h+='<div class="snctl">'+sel1("snzp","Person",PR,st.p,.7)+sel1("snzv","Verb",VZ.map(v=>v.inf),st.v,1)+selR("snzl","Satz",["Kurz","+ Nebensatz","Frage"],st.zl,2.3)+'</div>';
+ h+='<div class="snctl">'+sel1("snzp","Person",PR,st.p,.7)+selV()+selR("snzl","Satz",["Kurz","+ Nebensatz","Frage"],st.zl,2.3)+'</div>';
  h+='<div class="snc snant">Alle Zeiten</div>'+zAll(t,hide)+acc(x);
  return h;}
 const ZNAME=["Plusquamperfekt","Präteritum","Perfekt","Präsens","Futur I","Futur II"];

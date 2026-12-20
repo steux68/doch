@@ -17,3 +17,6 @@ html body #hscroll #p-gram .gwz:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not
 html body #hscroll :is(#p-rede h4.qsec,#p-hist .tline,#p-hist .tc>h3,#p-links .tc>h3):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){padding-left:8px!important}
 html body #hscroll #p-links .rows.links>div:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){padding-left:8px!important;padding-right:8px!important}
 html body #hscroll .mrow.mrow:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){padding-left:8px!important}
+/* 20.12. Sehen: Person & Verb – das ganze Feld öffnet die Auswahl (vorher nur 30 px hoch), Text & Winkel bleiben am Platz */
+html body #sv .snctl:not(.snans)>.snc1:not(.rich) select:not(#z0):not(#z1){position:absolute;left:0;top:0;width:100%;height:100%;padding:18px 24px 0 8px;background-position:right 9px top 33px}
+html body #sv .snctl:not(.snans)>.snc1:not(.rich)>label:not(#z0):not(#z1){pointer-events:none;position:relative;z-index:1}

@@ -116,3 +116,7 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - **Punkttitel:** Größe so, dass der längste Titel zwischen 16 px links & rechts passt (Rechnung `(W-32)*1.01`).
 - **Unter dem ersten Titel zwei halbe Knöpfe**, 56 px hoch, Fuge 2 px: DOCH! „Weiter geht’s“ & „Nochmal“, PASSAGE „Weiterlernen“ & „Spielen“ (vor der ersten Aufgabe „Anfangen“ mit R1). Kein Erklärsatz darüber oder darunter.
 - **Markierung unten:** Beim Öffnen ist nichts markiert. Sobald der Banner oben ankommt, ist das erste Kapitel markiert, in beiden Apps.
+
+## Sehen (DOCH!) · Stand 20.12.2026
+- Die Tabelle „Alle Zeiten“ steht **still**: keine Bewegung, kein Pulsieren. Die Ringe von „Mein Ziel“ heißen nur noch `circle.zr`, weil die Zeilen der Tabelle auch `.zr` heißen.
+- Verb-Vorrat: `VZ` in `0650_app2-tname.js`, nach Gruppen (`gr`) sortiert. Neue Verben dort eintragen.
