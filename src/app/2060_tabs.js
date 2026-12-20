@@ -53,7 +53,7 @@
   e.stopImmediatePropagation();e.preventDefault();if(k==='quotes'){setZit(true);return;}if(PIN[k]){frei=false;tab=PIN[k];mark();zurueckMerken();jump(PIN[k],true);}},true);
  /* beim Scrollen: Markierung wandert mit */
  let spyR=0;function spy(){spyR=0;if(Date.now()<lock||zit)return;const y=SC.getBoundingClientRect().top+90;let k=null;
-  TABS.forEach(([x])=>{const e=START[x];if(e&&e.getBoundingClientRect().top<=y)k=x;});
+  TABS.forEach(([x])=>{const e=(x===TABS[0][0]&&$('szC'))||START[x];/* der Banner „Mein Ziel“ gehört schon zu Grammatik */if(e&&e.getBoundingClientRect().top<=y)k=x;});
   if(k)frei=false;if(k&&k!==tab)tab=k;if(!k&&SC.scrollTop<40){tab=null;}mark();}
  SC.addEventListener('scroll',()=>{if(!spyR)spyR=requestAnimationFrame(spy);if(SC.scrollTop>SC.clientHeight*.6)zurueckMerken();},{passive:true});
  addEventListener('popstate',()=>{if(!tg)return;tg=0;
@@ -112,7 +112,7 @@
 (function(){/* gleiche Bandgröße in allen drei Apps: Größe so, dass das längste Wort aller Apps (und jedes sichtbare Band) gerade passt; nichts wird gestaucht */
 let capR=0;function CAP(){if(!capR){const m=document.createElement('canvas').getContext('2d');m.font='600 200px DdBand,Carlito,sans-serif';const t=m.measureText('H');capR=(t.actualBoundingBoxAscent||140)/200;if(capR<.5||capR>.9)capR=.7;}return capR;}
 const NAMES=['GRAMMATIK','TESTS','GRAMMATIKWÖRTER','REDEWENDUNGEN','GESCHICHTE','HILFSMITTEL','ZITATE','IMPRESSUM','DRESSURAUFGABEN','PFERDEWISSEN','MATERIAL & LINKS','ÜBER UNS','LEISTUNGEN','PROJEKTE','DOWNLOADS','KONTAKT'];
-function BH(W){const cx=document.createElement('canvas').getContext('2d');cx.font='600 100px DdBand,Carlito,sans-serif';const all=NAMES.concat([...document.querySelectorAll('.secH')].map(x=>(x.dataset.t||x.dataset.bt||x.textContent||'').toUpperCase()));let m=0;all.forEach(n=>{m=Math.max(m,cx.measureText(n).width/100+n.length*.02);});return Math.min(34,W*.985/m/1.4286);}
+function BH(W){const cx=document.createElement('canvas').getContext('2d');cx.font='600 100px DdBand,Carlito,sans-serif';const all=NAMES.concat([...document.querySelectorAll('.secH')].map(x=>(x.dataset.t||x.dataset.bt||x.textContent||'').toUpperCase()));let m=0;all.forEach(n=>{m=Math.max(m,cx.measureText(n).width/100+n.length*.02);});return Math.min(34,(W-32)*1.01/m/1.4286);}
 function fit(){document.querySelectorAll('.secH').forEach(h=>{if(!h.clientWidth)return;if(!h.firstElementChild){const t=h.textContent;h.dataset.t=t;h.innerHTML='<span>'+t.replace(/[äöüÄÖÜ]/g,m=>'<span class="u">'+({ä:'a',ö:'o',ü:'u',Ä:'A',Ö:'O',Ü:'U'})[m]+'</span>')+'</span>';}const sp=h.firstElementChild;sp.style.transform='none';h.style.setProperty('--bh',BH(h.clientWidth).toFixed(2)+'px');{const bhx=BH(h.clientWidth);h.style.setProperty('font-size',((bhx-1.2)/CAP()).toFixed(3)+'px','important');}const w=1,av=1;
   /* erster Buchstabe bündig an den linken Bandrand (I, E, H … haben sonst einen Spalt) */
   const k=w>av?av/w:1,cs=getComputedStyle(h),cx=document.createElement('canvas').getContext('2d');cx.font='600 '+cs.fontSize+' '+cs.fontFamily;
