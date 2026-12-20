@@ -1116,11 +1116,6 @@
   "danach": "\n"
  },
  {
-  "tag": "<style id=\"hier-anfangen-css\">",
-  "datei": "2410_hier-anfangen.css",
-  "danach": "\n"
- },
- {
   "tag": "<script id=\"hier-anfangen-js\">",
   "datei": "2411_hier-anfangen.js",
   "danach": "\n"
@@ -1193,6 +1188,11 @@
  {
   "tag": "<style id=\"einheit-leiste-pfeil\">",
   "datei": "2500_einheit-leiste-pfeil.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"banner-fest\">",
+  "datei": "2510_banner-fest.css",
   "danach": "\n"
  }
 ]

@@ -2,10 +2,17 @@
 
 Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Aussehen.
 
+## BANNER FEST · Stand 20.12.2026 (Steuart) – NICHT ÄNDERN, gilt vor allem anderen
+- „Was PASSAGE bietet“ (PASSAGE) & „Mein Ziel“ (DOCH!) sind **immer genau gleich groß**: Punktlinie bis Punktlinie **97,5 px** (1,5 Linie + 18 Weiß + 60 Inhalt + 18 Weiß). Symbol 44 × 46 px bei 16 px, Text bei 72 px, Titel 22 px, Pfeilspitze im weißen 26-px-Kreis.
+- **Allgemeine Abstandsregeln (37 px usw.) gelten für das Banner nicht.** Wer Abstände, Kapitel oder Ränder umbaut, lässt das Banner in Ruhe.
+- **Eine einzige Datei** gestaltet es: PASSAGE `1480_banner-fest.css`, DOCH! `2510_banner-fest.css`. Keine Banner-Regel in anderen Dateien.
+- `tests/banner_check.py` (gleich in beiden Apps, läuft mit `rundgang.py` bei jedem Push) misst nach & schlägt bei jeder Abweichung an.
+- Ändern nur, wenn Steuart es ausdrücklich sagt: dann Datei, Test & diese Regel in **beiden** Apps.
+
 ## Kapitel-Look · Stand 19.12.2026 (Steuart) – GILT, ersetzt Kapitelband, Kapitelkästen & Randlos-Endkanten der drei Phone-Apps
 - **Titel:** graue **gepunktete Umriss-Buchstaben** (SVG-Strich #6e6e6a, 1,2 px, Punktmuster 0 / 2,1, runde Enden), **links** bündig an der linken Linie, **kein Farbband**, keine Umlautpunkte in Bandfarbe. Schrift wie bisher (35 px, Großbuchstaben). Lesetext bleibt echter Text (Screenreader), die Umrisse sind `aria-hidden`.
 - **Trennung:** **eine** gepunktete Linie (L2, 1,5 px #b8b8b8) am Ende jedes Kapitels – auch die Titelseite –, direkt darunter ein **weicher Schatten** (Fassung F: 11 px hoch, von rgba(0,0,0,.13) sanft bis 0, genau unter der Linie, über die ganze Breite gleich). Keine zweite Linie, keine Kantenstreifen, keine Kastenschatten, keine Punktreihen. Seitenende: nur die Linie.
-- **Abstände (überall gleich, gemessen 20.12.2026):** sichtbarer Inhalt → Linie **37 px** und Linie → Titelschrift **37 px** (Box 33 px, Schrift sitzt ca. 4 px tiefer); Titel → Text 18 px. Karten („Mein Ziel“, „Was PASSAGE bietet“) sind ein eigenes Kapitel: 37 px Weiß oben & unten, Linie + Schatten oben & unten. Gilt auch für Titelseite (außer dasein-App: dort ca. 73 px, Pins fest) und Seitenende. Beim Ändern von Inhalt nachmessen (Skript-Idee: Textzeilen-/Box-Unterkanten bis Linie), die Werte stehen als `padding-bottom` je Kapitel am Ende der Umriss-Teile.
+- **Abstände (überall gleich, gemessen 20.12.2026):** sichtbarer Inhalt → Linie **37 px** und Linie → Titelschrift **37 px** (Box 33 px, Schrift sitzt ca. 4 px tiefer); Titel → Text 18 px. Das Banner („Mein Ziel“, „Was PASSAGE bietet“) ist ausgenommen: siehe „BANNER FEST“. Gilt auch für Titelseite (außer dasein-App: dort ca. 73 px, Pins fest) und Seitenende. Beim Ändern von Inhalt nachmessen (Skript-Idee: Textzeilen-/Box-Unterkanten bis Linie), die Werte stehen als `padding-bottom` je Kapitel am Ende der Umriss-Teile.
 - **Unten, Reiter:** die vier inaktiven Reiter **blasser** (Kapitelfarbe 38 % auf Weiß, Symbol & Text #6e6e6a); aktiver Reiter wie bisher (Farbe + Schatten, 2 px angehoben).
 - **Gebaut:** dasein-App `0950_titel-umriss.css` + `0960_titel-umriss.js`; DOCH! `2490_kapitel-umriss.css` + `2491_kapitel-umriss.js`; PASSAGE `1460_kapitel-umriss.css` + `1461_kapitel-umriss.js`. Wer den Look ändern will, ändert **diese Dateien**, nicht die alten Band-Regeln (die sind nur überdeckt).
 - **Fallen:** alte Regeln haben `:not(#zN)` mit `!important` – neue brauchen gleich viele oder mehr `:not(#zN)` (+ `html body`). Titelseite `overflow:clip` schneidet ein `::after` unten ab: Schatten daher als `::before` am Anfang des nächsten Kapitels. Prüfen: 360 px, Linie & Schatten lückenlos, `standard_check.py` (Sonderwerte 33 / 15 px sind gewollt → `--basis`).
@@ -54,7 +61,7 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Going back: remove the file's entry from `teile.json`, raise the version & rebuild.
 
 ## „Hier anfangen“ & Übersichtsbaum · Stand 15.12.2026
-- **Eingang:** weißer Kasten mit weichem Schatten (L4), links Symbol grau #6e6e6a (DOCH!: Baum mit Gehirn, PASSAGE: geflügelter Pferdekopf), Kicker „HIER ANFANGEN“ 12 px gesperrt, Titel „Was … bietet“ 22 px fett, Zeile darunter 16 px kursiv (DOCH! *ein Sprachbaum*, PASSAGE *Wissen von A bis X*), rechts leuchtender 36-px-Pfeil-Punkt wie die Käfer-Pins von dasein-design. Steht als Banner („schau hier zuerst“) oben im ersten Kapitelkasten, **über** dem Kapiteltitel; der Titel folgt mit 18 px Abstand. „Weiterlernen“ (Neon, 44 px, eine Zeile) gehört zum Kapitel und steht unter dem Titel.
+- **Eingang:** das Banner, Maße & Aussehen nur nach „BANNER FEST“ ganz oben.
 - **Baum:** Stamm & Äste gepunktet (1 an, 2 aus), Pins 23 px grau mit Nummer, gelber Punkt am Ast. Jedes Kapitel ein weißer Kasten mit L4-Schatten, Titelband in blasser Kapitelfarbe mit Zeichen aus der unteren Leiste.
 - **Felder im Baum:** schlichte graue Felder #ebebeb, 32 px, 14 px Schrift, 4 px Abstand, **ohne Farbstrich** (keine Kapitelfarbe am Rand). Aktiv = Neon + weicher Schatten (L4), sonst nichts.
 - **Karte zum Feld:** unten, 32-px-Kopf in Kapitelfarbe, eckiges × links, Aktionsknopf „Öffnen →“ 48 px; schließt sich beim Scrollen.
@@ -82,7 +89,6 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - **Seitenende (Hilfsmittel):** Nach dem letzten Kapitel kommt eine Abschlusskante, danach nichts mehr. Beim Scrollen bis zum Ende steht die Oberkante dieser Kante am unteren Tick (`sp()` in `2060_tabs.js`, `#hscroll` ohne Bodenpolster). Folge: Bei kurzem Inhalt landet das Band Hilfsmittel beim Antippen nicht ganz oben.
 - **„Mehr …“-Zeilen:** 40 px hoch, gleiches Weiß über und unter dem Pfeil, 12 px bis zum nächsten Band; nur eine Zeile je Kapitel (Mehr Überraschungen, Mehr Geschichte, Mehr Hilfsmittel).
 - **Tab-Sprung:** Jeder Tab landet mit seinem Band oben (`sp()`, Abstand 4 px).
-- **Karte „Hier anfangen / Was DOCH bietet“:** eigene Karte bis an den Bildschirmrand, Schatten oben & unten, 24 px Abstand zur Karte darüber und zum Kapitelband darunter, keine Doppelkante.
 - **Kopfzeile:** Logo bis 43 px hoch; Studieren · Schalter · Staunen eng (Abstand 4 px), Schalter 38×20 px.
 - **Impressum-Leiste (senkrecht):** der blaue Impressum-Kasten sitzt auf der rechten Linie (right 5 px).
 - **Cockpit:** Zahl je Niveau mit einer Nachkommastelle und Dezimalkomma; „Weiter geht’s“/„Nochmal“ bis an die Linien, Lücke 2 px.
@@ -104,9 +110,6 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - **Winkel nach unten / oben:** auf- & zuklappen auf derselben Seite, nie nach rechts. „Mehr …“ im Neonkreis, Kapitelzeilen in DOCH! ohne Kreis (24 px, 1,8). Nie „+“ oder „–“.
 - **↗** nur klein im Text hinter Links ins Internet, nie als Knopf. **PDF** behält sein eigenes Symbol.
 - „Was DOCH bietet“ gibt es seit 18.12. nicht mehr; dort steht „Mein Ziel“.
-
-## Banner über dem ersten Kapitel · Stand 20.12.2026 (gilt vor den 37 px oben)
-- „Was PASSAGE bietet“ & „Mein Ziel“ (DOCH!) sind genau gleich hoch: Inhalt 60 px, 18 px Weiß oben & unten, Linie zu Linie 97,5 px. Symbol 44 × 46 px, Text ab 82 px, Pfeilkreis 26 px.
 
 ## Eine linke Kante & zwei halbe Knöpfe · Stand 20.12.2026 (gilt vor älteren Angaben oben)
 - **Linke Kante 16 px:** Punkttitel, Zeichen, Kreise & Texte beginnen überall bei 16 px (8 px neben der Rahmenlinie), rechts genauso. Graue & grüne Flächen, Bilder & Zeitleisten gehen bis zur Linie (8 px).

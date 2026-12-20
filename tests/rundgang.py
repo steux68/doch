@@ -157,6 +157,8 @@ def main():
     if fehler:
         sys.exit('JS-Fehler:\n  ' + '\n  '.join(fehler))
     print('keine JS-Fehler')
+    import subprocess
+    sys.exit(subprocess.call([sys.executable, os.path.join(ROOT, 'tests', 'banner_check.py')]))
 
 
 if __name__ == '__main__':

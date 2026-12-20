@@ -2,27 +2,20 @@
    EINE gepunktete Linie (L2) am Ende jedes Kapitels mit weichem Schatten darunter (Fassung F); gleiche Abstände überall;
    die vier inaktiven Reiter blasser (38 %). Ersetzt Farbband, Randlos-Kante (18px-Streifen) & Zeitleisten-Unterkante. */
 html body #hscroll>h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){background:none!important;box-shadow:none!important;position:relative;margin-top:33px!important;margin-bottom:18px!important;padding:0!important}
-html body #hscroll>#szC+h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){margin-top:33px!important}
 html body h2.secH.um>span{visibility:hidden!important}
 h2.secH>svg.umr{position:absolute;left:8px;top:0;width:calc(100% - 8px);height:100%;overflow:visible;pointer-events:none}
 h2.secH>svg.umr text{font:inherit;letter-spacing:.04em;fill:none;stroke:#6e6e6a;stroke-width:1.2px;stroke-linecap:round;stroke-dasharray:0 2.1}
 /* Linie + Schatten: ein Streifen am Anfang des Abstands über dem Titel (Linie oben, Schatten fällt darunter) */
-html body #hscroll>h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13)::before,
-html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13)::before{content:"";display:block;position:absolute;left:-9px;right:-9px;top:-33px;height:12px;pointer-events:none;z-index:5;
+html body #hscroll>h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13)::before{content:"";display:block;position:absolute;left:-9px;right:-9px;top:-33px;height:12px;pointer-events:none;z-index:5;
  box-shadow:none;
  background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat,
  linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.095) 18%,rgba(0,0,0,.06) 36%,rgba(0,0,0,.032) 54%,rgba(0,0,0,.013) 72%,rgba(0,0,0,.004) 88%,rgba(0,0,0,0)) left 1.5px/100% 10.5px no-repeat}
-html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13)::before{top:-33px}
-html body #hscroll>#szC{position:relative}
 /* Seitenende: nur die Linie */
 html body #p-links:not(#z0):not(#z1):not(#z2)::after{height:1.5px!important;margin:0 -9px 10px!important;box-shadow:none!important;background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat!important}
 /* Reiter */
 html body .tabA:not(#z0):not(#z1) button:not([aria-current=page]){background:color-mix(in srgb,var(--c) 38%,#fff)!important;color:#6e6e6a!important}
 html body .tabA:not(#z0):not(#z1) button:not([aria-current=page]) svg{stroke:#6e6e6a!important}
-/* Karte „Mein Ziel“ = eigenes Kapitel: 33 px Weiß über & unter dem Inhalt, Linie + Schatten darunter (kommt vom Titel danach) */
-html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){margin-top:33px!important;padding-bottom:33px!important}
 /* Weiß über der Linie überall gleich (gemessen: sichtbarer Inhalt → Linie = 37 px, wie Linie → Titel) */
-html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){margin-top:31px!important;padding-bottom:28px!important}
 html body #hscroll>#p-home:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){padding-bottom:33px!important}
 html body #hscroll>#p-test:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13),html body #hscroll>#p-gram:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){padding-bottom:37px!important}
 html body #hscroll>#p-links:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){padding-bottom:27px!important}

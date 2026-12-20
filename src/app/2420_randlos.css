@@ -67,13 +67,8 @@ html body #hscroll>section.hp#p-gram:not(#z0):not(#z1):not(#z2){padding-bottom:2
 
 /* 16.12.-11: Studieren/Staunen näher am Schalter; Karte „Hier anfangen“ → 8 px Weiß → Abschlusskante → Band Grammatik wie bei den anderen Kapiteln */
 html body #dsw4:not(#z0):not(#z1):not(#z2){gap:4px!important}
-html body #hscroll>#szC+h2.secH:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-top:36px!important}
-html body #hscroll>#szC+h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)::before{display:block!important}
 
 /* 16.12.-12: „Was DOCH bietet“ = eigene Karte bis zum Rand, Schatten oben & unten, gleicher Abstand zur Karte darüber (Karte) und zum Band darunter; keine Doppelkante */
-html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin:36px -8px 0!important;width:calc(100% + 16px)!important}
-html body #hscroll>#szC .szgo:not(#z0):not(#z1):not(#z2){padding-left:26px;padding-right:26px;box-shadow:none!important}
-html body #hscroll>#szC+h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-top:36px!important}
 /* Impressum-Leiste: blauer Kasten sitzt auf der rechten Linie (8 px) */
 html.tabs footer.copy:not(#z0):not(#z1):not(#z2):not(#z3){right:5px!important}
 /* Seitenende: kein Extra-Weiß mehr unten, die Abschlusskante endet am unteren Tick (Abstand regelt --sp in 2060_tabs.js) */
@@ -81,5 +76,3 @@ html.tabs:not(.zit) body #hscroll:not(#z0):not(#z1):not(#z2):not(#z3){padding-bo
 html body .tabA:not(#z0):not(#z1){background:#fff!important}
 
 /* 16.12.-14: Reihenfolge überall gleich: Titelseite → Kantenstreifen → Karte „Was DOCH bietet“ → Kantenstreifen → Kapitel (Streifen = Ende der Karte davor, Abstand, Anfang der Karte danach) */
-html body #hscroll>#szC::before{display:block!important}
-html body #hscroll>#szC+h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)::before{display:block!important}

@@ -1,18 +1,7 @@
 /* 2470 «Mein Ziel» (18.12.2026). Seite wie Bausteine (32-px-Kopf, Inhalt scrollt, feste Leiste unten), Streifen wie Tests. Keine neuen Farben & Größen. */
 
-/* ---------- Eingang: großer Knopf über „Grammatik“ (schmaler als bisher) ---------- */
-#szC .szgo{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:4px 18px;border:0;background:#fff;font:inherit;color:#1a1a1a;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#szC .szbaum{flex:none;width:44px;height:46px;color:#6e6e6a}
-#szC .szbaum svg,#mzPop .ic svg{display:block;width:100%;height:100%;overflow:visible}
-#szC .szt{flex:1;min-width:0}
-#szC .szt b{display:block;font-size:22px;line-height:1.1;font-weight:700}
-#szC .szt i{display:block;font-size:16px;line-height:1.2;font-style:italic;color:#3a3c37}
-#szC .szt small{display:block;font-size:14px;line-height:1.2;color:#3a3c37}
-#szC .mzstr{max-width:180px;margin-top:0}
-#szC .szpf{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08)}
-#szC .szpf svg{display:block;width:26px;height:26px}
-#szC .szpf path{fill:#1a1a1a}
-#szC .szgo:active{background:#ebebeb}
+/* Eingang (Banner „Mein Ziel“): alles in 2510_banner-fest.css */
+#mzPop .ic svg{display:block;width:100%;height:100%;overflow:visible}
 
 /* Zielscheibe: drei Ringe laufen vom roten Punkt nach außen (wie die Kreise in der dasein-App) */
 .zr{fill:none;stroke:#e30613;stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center;animation:mzziel 3s ease-out infinite}
