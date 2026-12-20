@@ -88,7 +88,7 @@ function svGridHTML(row,col){const R=["Nom","Akk","Dat","Gen"],C=["M","N","F","P
 function sehLine(){const sv=document.getElementById("sv"),pa=document.getElementById("svpath");if(!sv||!pa)return;
   const on=sv.querySelector(".svk.on"),w=sv.querySelector(".sns .end")||sv.querySelector(".sns .g")||sv.querySelector(".sns .np");if(!on||!w){pa.setAttribute("d","");return;}
   const W=sv.getBoundingClientRect(),c=on.getBoundingClientRect(),r=w.getBoundingClientRect();
-  const x1=c.left+c.width/2-W.left,y1=c.bottom-W.top+2,x2=r.left+r.width/2-W.left,y2=r.top-W.top-3,ym=y1+Math.min(14,(y2-y1)/2);
+  const x1=c.left+c.width/2-W.left,y1=c.bottom-W.top+2,x2=r.left+r.width/2-W.left,y2=r.bottom-W.top+3,ym=y1+Math.min(14,(y2-y1)/2);
   pa.setAttribute("d","M"+x1+" "+y1+" V"+ym+" H"+x2+" V"+y2);}
 addEventListener("resize",()=>{try{sehLine()}catch(e){}});
 function svGlue(){const sv=document.getElementById("sv");if(!sv)return;const S=sv.getBoundingClientRect(),cs=[...sv.querySelectorAll(".fr")];
