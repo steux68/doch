@@ -101,7 +101,7 @@ function zurueck(){
  if(seite==="wahl"){if(ersetzen){store.ziel=ersetzen;ersetzen=null;}neu=null;if(ziel().length)return zeige("plan");}
  schliessen();}
 function oeffnen(){ersetzen=null;pop.hidden=false;neu=null;zeige(ziel().length?"plan":"wahl");}
-function schliessen(){if(ersetzen&&!ziel().length)store.ziel=ersetzen;ersetzen=null;pop.hidden=true;knopf();const h=$("hscroll"),c=$("szC");if(h&&c)h.scrollTop+=c.getBoundingClientRect().top-h.getBoundingClientRect().top-36;}
+function schliessen(){if(ersetzen&&!ziel().length)store.ziel=ersetzen;ersetzen=null;pop.hidden=true;knopf();const h=$("hscroll"),c=$("szC");if(h&&c)h.scrollTop+=c.getBoundingClientRect().top-h.getBoundingClientRect().top-20;}
 pop.querySelector(".x").onclick=zurueck;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)zurueck();});
 /* Zurück-Taste: jede Seite ist eine Ebene (angemeldet in 1835_mein-ziel-ebenen.js) */
