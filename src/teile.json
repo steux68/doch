@@ -1194,5 +1194,15 @@
   "tag": "<style id=\"banner-fest\">",
   "datei": "2510_banner-fest.css",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"artikel-hinweis-css\">",
+  "datei": "2521_artikel-hinweis.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"artikel-hinweis-js\">",
+  "datei": "2520_artikel-hinweis.js",
+  "danach": "\n"
  }
 ]

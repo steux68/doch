@@ -80,6 +80,7 @@
    if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;}}
   set(rows.querySelector('.sx-far'),'hidden',!lg||!lg.textContent.trim()||!farbig());
   schluessel(f);
+  if(window.artTipp)window.artTipp(rows);
  }
  /* Kleiner Farbschlüssel direkt unter dem Satz (12.12., Steuart: immer in der Nähe, auch bei Farbschwäche); erst nach der Antwort, nur die Farben dieses Satzes */
  function schluessel(f){
