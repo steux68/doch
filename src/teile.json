@@ -1204,5 +1204,15 @@
   "tag": "<script id=\"artikel-hinweis-js\">",
   "datei": "2520_artikel-hinweis.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"flach-css\">",
+  "datei": "2530_flach.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"flach-js\">",
+  "datei": "2531_flach.js",
+  "danach": "\n"
  }
 ]

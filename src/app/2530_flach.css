@@ -1,0 +1,44 @@
+/* 21.12.2026 (Steuart, PROBE): die Architekten-Hand. Alles flach, eckig & fein gezeichnet. Ersetzt den weichen Schatten L4 an Knöpfen & Reitern,
+   die blassen Reiterfarben, den Schatten unter der Kapitellinie & die grauen Zeilen. Diese Datei liegt als letzte über den alten Regeln.
+   (:not(#x1…#x20) = 20 erfundene IDs: nur Gewicht, damit die alten Regeln mit !important sicher überdeckt sind.) */
+/* 1. Kein weicher Schatten: Knöpfe = feine schwarze Kontur, gewählt = flaches Neon */
+html body :is(.bks,.wbig,#p-bau .bzb,#goGame,#bzGo,#back,#bzX,button[aria-label*="schließen" i],button[aria-label*="close" i],.sx-a,.tlar,.mzgo):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){box-shadow:inset 0 0 0 1px #1a1a1a!important;border-radius:0!important}
+html body :is(.bks,.wbig,#p-bau .bzb,#goGame,#bzGo):not(.neon):not(:disabled):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background-color:#fff!important}
+html body :is(.wbig,#p-bau .bzb,#goGame,#bzGo,.mzgo):is(:disabled,[disabled],[aria-disabled=true]):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){box-shadow:inset 0 0 0 1px #c9c9c4!important}
+html body :is(.lvb,.h.on,.on,[aria-pressed=true],[aria-selected=true],[aria-checked=true],#bksN *,.bk button:not(.bks),#mLearn,#seg button,.svb,.mznr,.stand):not(.tabA button):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){box-shadow:none!important}
+html body :is(#seg,.bzmod):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::before{box-shadow:none!important}
+html body #sehb:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){box-shadow:inset 0 0 0 1px #c9c9c4!important}
+/* 2. Alles Rechteckige hat Ecken: Schalter & „Mehr …“ */
+html body #dsw4 :is(.pill,.knob):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){border-radius:0!important}
+html body #dsw4 .knob:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){box-shadow:none!important;outline:1px solid #3a3c37}
+html body :is(#dsw4,#dsw4 *,.rip):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::before,html body :is(#dsw4 *,.rip):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::after{animation:none!important;border-color:transparent!important;box-shadow:none!important}
+html body .rip:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){display:none!important}
+html body svg.pl:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:#fff!important;box-shadow:inset 0 0 0 1px #1a1a1a!important;border-radius:0!important}
+html body svg.pl circle:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){display:none!important}
+html body svg.pl path:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){stroke:#1a1a1a!important;stroke-linecap:butt!important;stroke-linejoin:miter!important}
+/* 3. Ein Kreis ist immer eine Nummer auf dem Plan: in Listen steht nur die Zahl */
+html body .no:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:none!important;color:#6e6e6a!important;box-shadow:none!important;font-size:16px!important;font-weight:400!important}
+/* 4. Die Nummer der Titelseite sitzt auf der Punktlinie ihres Kapitels; Linie ohne Schatten, Umriss etwas dunkler */
+html body #hscroll>h2.secH:not(.zq):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::before{background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat!important}
+html body #hscroll>h2.secH[data-nr]:not(.zq):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::after{content:attr(data-nr);display:block;position:absolute;left:16px;top:-45px;width:26px;height:26px;box-sizing:border-box;border:1px solid #1a1a1a;border-radius:50%;background:#b8b8b8;font:400 14px/24px Carlito,Lato,sans-serif;letter-spacing:0;text-align:center;color:#1a1a1a;z-index:6;pointer-events:none}
+html body h2.secH>svg.umr text:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){stroke:#3a3c37}
+/* 5. Punktlinie statt grauer Zeilen */
+html body #hscroll :is(.grp,.tst.wide,.bk,.rwi,.hi,.gwz):not(.rwcut):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left bottom/100% 1.5px no-repeat,#fff!important}
+html body #hscroll .rwcut:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background-color:#fff!important}
+html body #hscroll :is(.tests,.grh,.tc.df,.lvsel):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background-color:transparent!important}
+/* Zeilenlinien gehen nur bis zu den Rahmenlinien, die Kapitellinie bis zum Rand; vor einer Kapitellinie keine zweite Linie */
+html body #hscroll :is(.grp,.tst.wide,.bk,.rwi):not(.rwcut):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) center bottom/calc(100% - 16px) 1.5px no-repeat,#fff!important}
+html body #hscroll :is(#goSet,.grp:last-child):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:#fff!important}
+html body #mzPop .in .r:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) center bottom/calc(100% - 16px) 1.5px no-repeat,#fff!important}
+/* 6. Volle, flache Farbe = hier sind Sie; die anderen Reiter weiß mit Kontur */
+html body .tabA button:not([aria-current=page]):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:#fff!important;border-color:#c9c9c4!important}
+html body .tabA button[aria-current=page]:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){box-shadow:none!important;translate:none!important;transform:none!important;border-color:transparent!important}
+html body .tabA svg :not(text):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20),html body .tabA svg:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){stroke-linecap:butt!important;stroke-linejoin:miter!important}
+html body .grh .pm svg:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){stroke-linecap:butt;stroke-linejoin:miter}
+/* Zurück & los: gleicher Pfeil, eckige Enden */
+html{--pfeil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='1.8'%3E%3Cpath d='M20 12H4M11 5l-7 7 7 7'/%3E%3C/svg%3E");
+ --pfeilvor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='1.8'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E")}
+/* nach oben = Nordpfeil (wie auf der Website) */
+html body #toTop:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:none!important;border:0!important;box-shadow:none!important}
+html body #toTop svg:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){width:34px!important;height:34px!important}
+#toTop .nk{fill:#fff;stroke:#1a1a1a;stroke-width:1.1}#toTop .nd{fill:#1a1a1a;stroke:#1a1a1a;stroke-width:1}
