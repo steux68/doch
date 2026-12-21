@@ -31,3 +31,7 @@ html body #mvPop .mvb:not(#_){position:relative;top:4px}
 html body #mvPop .mvnav:not(#_):not(#__){position:relative;top:-4px}
 html body #topic #theo #sv>.svg.svbd:not(#_):not(#__):not(#___){margin-top:4px!important}
 html body #sv>.svtg.schiebt:has(+.svbd):not(#_):not(#__){margin-bottom:12px!important}
+
+/* 21.12.2026: Theorie-Liste beginnt unter dem Schieber (sonst scrollt sie durch ihn durch); 12 px sichtbar darunter */
+html body .app[data-mode="theo"] #topic #theo:has(>.tlist):not(#_){margin-top:0!important;padding-top:4px!important}
+html body .app[data-mode="theo"] #topic #theo>.tlist:first-child:not(#_){top:0!important}
