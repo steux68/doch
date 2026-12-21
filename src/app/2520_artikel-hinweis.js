@@ -230,6 +230,7 @@ Gelände|Gelände|4|Ge
   if(d.f===2)s='Der letzte Teil entscheidet: <b>'+a+'</b> '+gross(d.t)+'.';
   else if(d.f===5){const k=art(q.noun,d.p);
    s=k==='er'?'Plural auf -er: nie die, meist <b>das</b>.':k==='en'?'Plural auf -n oder -en: meist <b>die</b>.':k==='um'?'Plural mit Umlaut: fast nie das, meist <b>der</b>.':d.p?'Der Plural spricht gegen die. Dann rate <b>der</b>.':'Kein Hinweis im Wort. Dann rate <b>der</b>.';}
+  else if(d.f===1&&d.t==='nis'){kopf='Frage 1 von 5: Endung, aber nicht sicher';s='-nis ist meist <b>das</b>, manchmal die: die Erlaubnis, die Kenntnis.';}
   else if(d.f)s=punkt(d.s||q.why);
   else{let x=d.s||(/^Keine Regel/.test(q.why)?'':q.why);if(/Ausnahme/.test(x))kopf='Ausnahme';x=x.replace(/^Ausnahme: /,'').replace(/: Ausnahme/,'');s=(x?punkt(x)+' ':'')+L;}
   return '<b class="ah-k">'+kopf+'</b><span class="ah-s">'+s+'</span>';}
