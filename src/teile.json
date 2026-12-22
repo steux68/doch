@@ -1214,5 +1214,15 @@
   "tag": "<script id=\"kapitel-stand-js\">",
   "datei": "2530_kapitel-stand.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"frisch-css\">",
+  "datei": "2540_frisch.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"frisch-js\">",
+  "datei": "2541_frisch.js",
+  "danach": "\n"
  }
 ]

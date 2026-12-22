@@ -23,7 +23,7 @@
  function loese(h){if(los)zurueck();const g=grau(h);if(!g)return;const r=g.getBoundingClientRect(),c=getComputedStyle(h);
   F.style.cssText='left:'+r.left+'px;top:'+halt(h)+'px;width:'+r.width+'px;height:'+r.height+'px;font:'+c.font;
   F.replaceChildren(g.cloneNode(true));F.firstChild.removeAttribute('class');
-  const q=getComputedStyle(g.querySelector('text')),z=F.querySelector('text').style;z.font=q.font;z.letterSpacing=q.letterSpacing;z.fontKerning=q.fontKerning;z.fontStretch=q.fontStretch;F.hidden=false;h.classList.add('kapw');los=h;}
+  const q=getComputedStyle(g.querySelector('text')),z=F.querySelector('text').style;z.font=q.font;z.letterSpacing=q.letterSpacing;z.fontKerning=q.fontKerning;z.fontStretch=q.fontStretch;z.fill=q.fill;/* Kapitelfarbe, 2540_frisch.css */F.hidden=false;h.classList.add('kapw');los=h;}
  function zurueck(){const h=los;if(!h)return;los=null;sprung=0;const g=grau(h),d=F.getBoundingClientRect().top-h.getBoundingClientRect().top;
   F.hidden=true;h.classList.remove('kapw');if(!g||!g.animate||aus()||d<2||d>innerHeight*1.5)return;
   h.classList.add('kapl');const t=y=>'translateY('+y+'px)';

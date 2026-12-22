@@ -5,8 +5,7 @@
 html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){position:relative;width:calc(100% + 16px)!important;margin:18px -8px 0!important;padding:0 0 18px!important;border-top:1.5px solid transparent!important}
 html body #hscroll>#szC:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13)::before{content:"";display:block;position:absolute;left:-9px;right:-9px;top:calc(-18px - 1.5px);height:12px;pointer-events:none;z-index:5;
  box-shadow:none;
- background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat,
- linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.095) 18%,rgba(0,0,0,.06) 36%,rgba(0,0,0,.032) 54%,rgba(0,0,0,.013) 72%,rgba(0,0,0,.004) 88%,rgba(0,0,0,0)) left 1.5px/100% 10.5px no-repeat}
+ background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat} /* 22.12. (Steuart): Schatten unter der Linie weg, Maße unverändert */
 html body #hscroll>#szC+h2.secH:not(.zq):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){margin-top:33px!important}
 html body #hscroll #szC .szgo:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){display:flex;align-items:center;justify-content:flex-start;gap:12px;box-sizing:border-box;width:calc(100% - 16px);height:60px;min-height:60px;margin:0 8px;padding:0 8px;border:0;border-radius:0;background:#fff;box-shadow:none!important;font:inherit;color:#1a1a1a;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #szC .szbaum{flex:none;width:44px;height:46px;color:#6e6e6a}
