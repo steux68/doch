@@ -1,0 +1,16 @@
+/* 22.12.2026 (Steuart, PROBE „frisch“): alles bleibt, wie es ist. Neu ist nur Farbe in dem, was schon da ist, & eine scharfe Kante zwischen den Kapiteln.
+   --kf = Kapitelfarbe = dieselbe Farbe wie der aktive Reiter unten. (:not(#x1…#x20) ist nur Gewicht gegen alte Regeln.) */
+html body #hscroll>:is(h2[data-kk=g],#p-home):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#b2cff1}
+html body #hscroll>:is(h2[data-kk=t],#p-test):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#f3dd72}
+html body #hscroll>:is(h2[data-kk=w],#p-gram,#p-rede):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#a5d9c3}
+html body #hscroll>:is(h2[data-kk=z],#p-hist):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#c9bae6}
+html body #hscroll>:is(h2[data-kk=h],#p-links):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#dededb}
+/* 1. zwischen den Kapiteln: glatter Farbstreifen, 4 px, in der Farbe des Kapitels, das beginnt (statt Punktlinie & Schatten) */
+html body #hscroll>h2.secH:not(.zq):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::before{height:4px!important;background:var(--kf)!important}
+/* 2. Titel: dieselben gepunkteten Buchstaben, innen mit der Kapitelfarbe gefüllt, Punkte schärfer */
+html body #hscroll>h2.secH:not(.zq)>svg.umr text:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){fill:var(--kf);stroke:#3a3c37;stroke-width:1px}
+/* 3. Nummern & Niveau-Schildchen in der Kapitelfarbe */
+html body #hscroll :is(.grh,.tst) .no:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:var(--kf)!important;color:#1a1a1a!important}
+html body #hscroll .gwz>i:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:var(--kf)!important;color:#1a1a1a!important}
+/* 4. Grundgerüst: Kasten ohne Schatten (die Knöpfe behalten ihren) */
+html body #sehb:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){box-shadow:none!important}
