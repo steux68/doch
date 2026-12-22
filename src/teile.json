@@ -1224,5 +1224,10 @@
   "tag": "<script id=\"frisch-js\">",
   "datei": "2541_frisch.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"zitate-ruhig-css\">",
+  "datei": "2550_zitate-ruhig.css",
+  "danach": "\n"
  }
 ]

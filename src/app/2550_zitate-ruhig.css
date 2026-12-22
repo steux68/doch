@@ -1,0 +1,9 @@
+/* 22.12.2026, Nacht (Steuart): Zitate (Staunen) aufgeräumt.
+   Der Titel stand oben im Rahmenkasten, sein altes gelbes Band aber noch unter dem Rahmen: Band weg, Titel fest oben im Kasten. */
+html.tabs.zit body #hscroll>h2.secH.zq:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){position:absolute!important;top:18px!important;left:0!important;right:0!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;z-index:2;pointer-events:none}
+html.tabs.zit body #hscroll{position:relative}
+/* nur EINE Punktlinie unter dem Rahmen: die zweite (über «Über die deutsche Sprache») entfällt */
+html.tabs.zit body #p-quotes>.tc>h3:first-of-type:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:none!important;border-top:0!important}
+/* Seitenende wie Hilfsmittel: rund 18 px vom «Mehr …»-Kreis bis zum unteren Tick (--sp aus 2060_tabs.js = Platz hinter der Leiste − 28) */
+html.tabs.zit body #hscroll>#p-quotes:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){padding-bottom:0!important}
+html.tabs.zit body #hscroll:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){padding-bottom:calc(var(--sp,24px) + 24px + 12px)!important}
