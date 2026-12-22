@@ -129,9 +129,9 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - Kleine Anmerkungen (Varianten, Ausnahmen, Österreich / Deutschland) stehen **in eckigen Klammern**, 12 px, grau #6e6e6a, **direkt hinter dem Wort, zu dem sie gehören** (8 px Abstand, gleiche Zeile). Nie als eigener Absatz darunter: das wirkt wie etwas Getrenntes. Nur das Nötigste, nicht kleiner als 12 px, nie rot, nie fett.
 - Beispiel: bin + gestanden [in Deutschland: habe]. Baustein DOCH!: Klasse `.notiz` (`2500_einheit-leiste-pfeil.css`).
 
-## Kapitelfarbe „frisch“ · Stand 22.12.2026 (Steuart) – gilt für DOCH!, ersetzt dort Punktlinie & Schatten zwischen den Kapiteln
+## Kapitelfarbe „frisch“ · Stand 22.12.2026 (Steuart) – gilt für DOCH!
 - **Eine Regel:** Die Farbe kommt immer vom Reiter unten (`--kf`): Grammatik #b2cff1 · Tests #f3dd72 · Wörter & Redewendungen #a5d9c3 · Geschichte #c9bae6 · Hilfsmittel #dededb.
-- **Zwischen den Kapiteln:** glatter Farbstreifen, 4 px, volle Breite, in der Farbe des Kapitels, das beginnt. Kein Schatten, keine Punktlinie. Abstände unverändert.
+- **Zwischen den Kapiteln (Steuart, 22.12., 16 h, gilt in ALLEN drei Apps):** nur die Punktlinie (L2, 1,5 px #b8b8b8), volle Breite. Kein Schatten, kein Farbstreifen, auch beim Banner nicht. Abstände unverändert.
 - **Titel:** gepunktete Hülle (#3a3c37, 1 px), Füllung in der Kapitelfarbe statt Grau; auch das sich lösende Innere (Kapitelwechsel) hat sie.
 - **Nummernkreise & Niveau-Schildchen** (Grammatikwörter) in der Kapitelfarbe, Schrift #1a1a1a. Grundgerüst-Kasten ohne Schatten; Knöpfe behalten ihren Schatten.
 - **Gebaut:** `2540_frisch.css` + `2541_frisch.js`, Banner-Schatten in `2510_banner-fest.css` (Maße gleich). Alter Look: Zweig `archiv-2026-12-22-vor-frisch`. PASSAGE, dasein-App & Website sind noch nicht umgestellt.
