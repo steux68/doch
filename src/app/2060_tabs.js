@@ -33,7 +33,7 @@
  function sp(){const last=START.h;if(!last)return;const tb=document.querySelector('.tk.b');if(!tb)return;
   /* 16.12.: Ende der Seite = Oberkante der Abschlusskante auf Höhe des unteren Ticks, danach nichts mehr */
   const z=SC.getBoundingClientRect().bottom-tb.getBoundingClientRect().top;SC.style.setProperty('--sp',Math.max(0,Math.round(z-28))+'px');}
- function tph(){sp();const pt=$('p-title');if(!pt)return;SC.style.setProperty('--tph',Math.max(0,Math.floor(nav.getBoundingClientRect().top-pt.getBoundingClientRect().top-SC.scrollTop))+'px');}
+ function tph(){sp();const pt=$('p-title');if(!pt)return;SC.style.setProperty('--tph',Math.max(0,Math.ceil(nav.getBoundingClientRect().top-pt.getBoundingClientRect().top-SC.scrollTop))/* 22.12. aufrunden: sonst schaut auf Handys mit krummen Pixelwerten die Punktlinie des Banners über der Leiste heraus */+'px');}
  if(window.ResizeObserver){const ro=new ResizeObserver(()=>tph());ro.observe(SC);ro.observe(nav);const h=document.querySelector('header');if(h)ro.observe(h);}
  addEventListener('load',()=>tph());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>tph());
  function jump(k,sm){const el=START[k];if(!el)return;sp();lock=Date.now()+1200;
@@ -52,8 +52,15 @@
  document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.pin[data-k]');if(!p)return;const k=p.dataset.k;
   e.stopImmediatePropagation();e.preventDefault();if(k==='quotes'){setZit(true);return;}if(PIN[k]){frei=false;tab=PIN[k];mark();zurueckMerken();jump(PIN[k],true);}},true);
  /* beim Scrollen: Markierung wandert mit */
- let spyR=0;function spy(){spyR=0;if(Date.now()<lock||zit)return;const y=SC.getBoundingClientRect().top+90;let k=null;
-  TABS.forEach(([x])=>{const e=(x===TABS[0][0]&&$('szC'))||START[x];/* der Banner „Mein Ziel“ gehört schon zu Grammatik */if(e&&e.getBoundingClientRect().top<=y)k=x;});
+ /* 22.12.: Anfang jedes Kapitels als Scroll-Stelle. Das letzte Kapitel ist kurz & käme sonst nie an die Reihe: es beginnt spätestens 160 px vor dem Seitenende. */
+ function kapStarts(){const max=SC.scrollHeight-SC.clientHeight;return TABS.map(([x])=>{const e=(x===TABS[0][0]&&$('szC'))||START[x];/* der Banner „Mein Ziel“ gehört schon zu Grammatik */
+  if(!e)return[x,Infinity,Infinity];let y=topOf(e)-90,o=topOf(START[x])-4;/* o = Titel ganz oben: dort beginnt die Füllung bei 0 */
+  if(x==='h'){y=Math.min(y,max-160);o=Math.min(o,max-160);}return[x,y,o];});}
+ window.KAP={starts:kapStarts,tab:()=>(frei||zit)?null:tab,springt:()=>Date.now()<lock,titel:()=>START[tab]||null,
+  da:()=>{const e=START[tab];return !e||Math.abs(e.getBoundingClientRect().top-SC.getBoundingClientRect().top-4)<6||SC.scrollTop>=SC.scrollHeight-SC.clientHeight-2;}};
+ let spyR=0;function spy(){spyR=0;if(Date.now()<lock||zit)return;const y=SC.scrollTop,S=kapStarts(),alt=TABS.findIndex(t=>t[0]===tab);let k=null;
+  /* zurück erst 40 px hinter der Grenze: kein Flackern */
+  S.forEach(([x,a],i)=>{if(y>=a-(i<=alt?40:0))k=x;});
   if(k)frei=false;if(k&&k!==tab)tab=k;if(!k&&SC.scrollTop<40){tab=null;}mark();}
  SC.addEventListener('scroll',()=>{if(!spyR)spyR=requestAnimationFrame(spy);if(SC.scrollTop>SC.clientHeight*.6)zurueckMerken();},{passive:true});
  addEventListener('popstate',()=>{if(!tg)return;tg=0;

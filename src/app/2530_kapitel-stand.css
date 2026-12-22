@@ -7,7 +7,8 @@ html body .tabA:not(#z0):not(#z1):not(#z2) button[aria-current=page]{background:
  color-mix(in srgb,var(--c) 38%,#fff)!important}
 html.tabs nav.tabA:not([hidden])~.scrR{display:none}
 /* Titel: die gepunktete Hülle bleibt stehen, das Grau (.umf) füllt sie. Gelöst (.kapw) ist die Hülle leer & das Grau steht als .kapF still am Bildschirm; beim Zurückfedern (.kapl) liegt es über dem Text. */
-h2.secH>svg.umf{position:absolute;left:16px;top:0;width:calc(100% - 24px);height:100%;overflow:visible;pointer-events:none}
+/* linke Kante & Breite: 2500_einheit-leiste-pfeil.css, zusammen mit der Hülle */
+h2.secH>svg.umf{position:absolute;top:0;height:100%;overflow:visible;pointer-events:none}
 h2.secH>svg.umf text,.kapF text{font:inherit;letter-spacing:.04em;fill:#b8b8b8}
 h2.secH.kapw>svg.umf{visibility:hidden}
 html body #hscroll>h2.secH.kapl{z-index:6;mix-blend-mode:multiply}

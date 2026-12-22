@@ -1204,5 +1204,15 @@
   "tag": "<script id=\"artikel-hinweis-js\">",
   "datei": "2520_artikel-hinweis.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"kapitel-stand-css\">",
+  "datei": "2530_kapitel-stand.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"kapitel-stand-js\">",
+  "datei": "2530_kapitel-stand.js",
+  "danach": "\n"
  }
 ]
