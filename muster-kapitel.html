@@ -8477,7 +8477,7 @@ html.tabs:not(.zit) #hscroll::after{display:block!important;content:"";height:va
  function kapStarts(){const max=SC.scrollHeight-SC.clientHeight;return TABS.map(([x])=>{const e=(x===TABS[0][0]&&$('szC'))||START[x];/* der Banner „Mein Ziel“ gehört schon zu Grammatik */
   if(!e)return[x,Infinity,Infinity];let y=topOf(e)-90,o=topOf(START[x])-4;/* o = Titel ganz oben: dort beginnt die Füllung bei 0 */
   if(x==='h'){y=Math.min(y,max-160);o=Math.min(o,max-160);}return[x,y,o];});}
- window.KAP={starts:kapStarts,tab:()=>(frei||zit)?null:tab,springt:()=>Date.now()<lock,
+ window.KAP={starts:kapStarts,tab:()=>(frei||zit)?null:tab,springt:()=>Date.now()<lock,titel:()=>START[tab]||null,
   da:()=>{const e=START[tab];return !e||Math.abs(e.getBoundingClientRect().top-SC.getBoundingClientRect().top-4)<6||SC.scrollTop>=SC.scrollHeight-SC.clientHeight-2;}};
  let spyR=0;function spy(){spyR=0;if(Date.now()<lock||zit)return;const y=SC.scrollTop,S=kapStarts(),alt=TABS.findIndex(t=>t[0]===tab);let k=null;
   /* zurück erst 40 px hinter der Grenze: kein Flackern */
@@ -10719,41 +10719,71 @@ Gelände|Gelände|4|Ge
 })();
 </script>
 <style id="kapitel-stand-css">/* 22.12.2026 (Steuart): Kapitelwechsel spüren. 1) Der aktive Reiter füllt sich mit seiner Kapitelfarbe, soweit das Kapitel durchgescrollt ist (--p = 0–100);
-   die rote Scroll-Anzeige sitzt dabei als Kante im Reiter statt an der rechten Linie (in der Theorie bleibt sie rechts).
-   2) Beim Wechsel erscheint der Name (wie im Reiter, ohne Nummer) kurz groß in durchsichtigem Grau; blockiert nichts. */
+   die Kante ist eine sehr feine gepunktete Linie (L2). Sie ersetzt hier die rote Scroll-Anzeige rechts (in der Theorie bleibt sie).
+   2) Das Grau im Kapiteltitel löst sich beim Vorbeiscrollen aus der gepunkteten Hülle, steht bis zu einem Drittel Bildschirm lang still & federt dann zurück (früher, wenn der Finger loslässt). */
 html body .tabA:not(#z0):not(#z1):not(#z2) button[aria-current=page]{background:
- linear-gradient(#e30613,#e30613) calc(var(--p,0)*1%) 0/3px 100% no-repeat,
+ repeating-linear-gradient(to bottom,#6e6e6a 0 1px,transparent 1px 3px) calc(var(--p,0)*1%) 0/.9px 100% no-repeat,
  linear-gradient(color-mix(in srgb,var(--d) 80%,#fff),color-mix(in srgb,var(--d) 80%,#fff)) 0 0/calc(var(--p,0)*1%) 100% no-repeat,
  color-mix(in srgb,var(--c) 38%,#fff)!important}
 html.tabs nav.tabA:not([hidden])~.scrR{display:none}
-.kapB{position:fixed;left:0;right:0;z-index:55;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
- font-family:DdBand,Carlito,sans-serif;font-weight:600;text-transform:uppercase;color:rgba(26,26,26,.2);opacity:0;visibility:hidden;transition:opacity .35s ease-out,visibility 0s .35s}
-.kapB.an{opacity:1;visibility:visible;transition:opacity .12s ease-out}
-.kapB span{font-size:min(15.5vw,76px);line-height:1.2;letter-spacing:.02em}
-@media (prefers-reduced-motion:reduce){.kapB,.kapB.an{transition:none}}
+/* Titel: die gepunktete Hülle bleibt stehen, das Grau (.umf) füllt sie. Gelöst (.kapw) ist die Hülle leer & das Grau steht als .kapF still am Bildschirm; beim Zurückfedern (.kapl) liegt es über dem Text. */
+h2.secH>svg.umf{position:absolute;left:16px;top:0;width:calc(100% - 24px);height:100%;overflow:visible;pointer-events:none}
+h2.secH>svg.umf text,.kapF text{font:inherit;letter-spacing:.04em;fill:#b8b8b8}
+h2.secH.kapw>svg.umf{visibility:hidden}
+html body #hscroll>h2.secH.kapl{z-index:6;mix-blend-mode:multiply}
+.kapF{position:fixed;z-index:45;pointer-events:none;mix-blend-mode:multiply;margin:0}
+.kapF[hidden]{display:none}
+.kapF svg{display:block;width:100%;height:100%;overflow:visible}
 </style>
-<script id="kapitel-stand-js">/* 22.12.2026: gehört zu 2530_kapitel-stand.css. Braucht window.KAP aus 2060_tabs.js. */
+<script id="kapitel-stand-js">/* 22.12.2026: gehört zu 2530_kapitel-stand.css. Braucht window.KAP aus 2060_tabs.js & die Umriss-Titel aus 2491_kapitel-umriss.js. */
 (function(){
  const SC=document.getElementById('hscroll'),nav=document.querySelector('nav.tabA');if(!SC||!nav||!window.KAP)return;
- const B=document.createElement('div');B.className='kapB';B.setAttribute('aria-hidden','true');B.innerHTML='<span></span>';document.body.appendChild(B);
- const K=[...nav.querySelectorAll('button')],DAUER=750;let alt=null,offen=false,raf=0,ruhe=0,aus=0,seit=0;
- function zeig(){offen=false;const i=K.findIndex(b=>b.dataset.k===KAP.tab());if(i<0||nav.hidden)return;
-  const r=SC.getBoundingClientRect(),u=nav.getBoundingClientRect().top;B.style.top=r.top+'px';B.style.height=(u-r.top)+'px';
-  B.firstChild.textContent=K[i].querySelector('span').textContent;
-  B.classList.add('an');clearTimeout(aus);aus=setTimeout(()=>B.classList.remove('an'),DAUER);}
- /* nach dem Antippen erst zeigen, wenn die Seite angekommen ist */
- function warte(){clearTimeout(ruhe);ruhe=setTimeout(()=>{if(!offen)return;if(KAP.da()||Date.now()-seit>1400)zeig();else warte();},90);}
- function merke(){if(!offen){offen=true;seit=Date.now();}warte();}
+ const K=[...nav.querySelectorAll('button')],TI=[...SC.querySelectorAll(':scope>h2.secH')],H=TI.filter(h=>!h.classList.contains('zq'));
+ const mq=matchMedia('(prefers-reduced-motion: reduce)'),WEIT=.33;
+ /* 1) Reiter füllen */
+ let raf=0;
  function stand(){raf=0;const k=KAP.tab(),S=KAP.starts(),i=S.findIndex(s=>s[0]===k);
   if(i>=0){const a=S[i][2],e=i<S.length-1?S[i+1][1]:SC.scrollHeight-SC.clientHeight;
-   const p=e>a?Math.max(0,Math.min(1,(SC.scrollTop-a)/(e-a))):1;K[i].style.setProperty('--p',(p*100).toFixed(1));}
-  if(k!==alt){alt=k;if(k){if(offen||KAP.springt())merke();else zeig();}else B.classList.remove('an');}}
+   const p=e>a?Math.max(0,Math.min(1,(SC.scrollTop-a)/(e-a))):1;K[i].style.setProperty('--p',(p*100).toFixed(1));}}
  const req=()=>{if(!raf)raf=requestAnimationFrame(stand);};
- SC.addEventListener('scroll',()=>{req();if(offen)warte();},{passive:true});
- nav.addEventListener('click',e=>{if(e.target.closest('button')){offen=false;B.classList.remove('an');merke();req();}});
- new MutationObserver(()=>{if(nav.hidden)B.classList.remove('an');req();}).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-current','hidden']});
- addEventListener('resize',req);
+ /* 2) Grau im Titel */
+ function grau(h){const u=h.querySelector(':scope>svg.umr');if(!u)return null;let g=h.querySelector(':scope>svg.umf');
+  if(!g){g=u.cloneNode(true);g.setAttribute('class','umf');h.insertBefore(g,u);}
+  const a=u.querySelector('text'),b=g.querySelector('text');if(b.getAttribute('x')!==a.getAttribute('x'))b.setAttribute('x',a.getAttribute('x'));if(b.textContent!==a.textContent)b.textContent=a.textContent;return g;}
+ TI.forEach(h=>{grau(h);new MutationObserver(()=>grau(h)).observe(h,{childList:true,subtree:true,attributes:true,attributeFilter:['x']});});
+ const F=document.createElement('div');F.className='kapF';F.hidden=true;F.setAttribute('aria-hidden','true');document.body.appendChild(F);
+ const scharf=new Set();let los=null,sprung=0,ruhe=0,finger=false,wart=0;
+ const oben=()=>SC.getBoundingClientRect().top,hoch=()=>nav.getBoundingClientRect().top-oben(),
+  /* Höhe, auf der das Grau stehen bleibt; das letzte Kapitel kommt nie so weit hinauf & löst sich deshalb tiefer */
+  halt=h=>{const e=h.getBoundingClientRect().top-(SC.scrollHeight-SC.clientHeight-SC.scrollTop);return Math.round(Math.min(oben()+hoch()-60,Math.max(oben()+hoch()*(WEIT+.08),e+hoch()*.2)));};
+ const aus=()=>nav.hidden||document.documentElement.classList.contains('zit');
+ function loese(h){if(los)zurueck();const g=grau(h);if(!g)return;const r=g.getBoundingClientRect(),c=getComputedStyle(h);
+  F.style.cssText='left:'+r.left+'px;top:'+halt(h)+'px;width:'+r.width+'px;height:'+r.height+'px;font:'+c.font;
+  F.replaceChildren(g.cloneNode(true));F.firstChild.removeAttribute('class');
+  const q=getComputedStyle(g.querySelector('text')),z=F.querySelector('text').style;z.font=q.font;z.letterSpacing=q.letterSpacing;z.fontKerning=q.fontKerning;z.fontStretch=q.fontStretch;F.hidden=false;h.classList.add('kapw');los=h;}
+ function zurueck(){const h=los;if(!h)return;los=null;sprung=0;const g=grau(h),d=F.getBoundingClientRect().top-h.getBoundingClientRect().top;
+  F.hidden=true;h.classList.remove('kapw');if(!g||!g.animate||aus()||d<2||d>innerHeight*1.5)return;
+  h.classList.add('kapl');const t=y=>'translateY('+y+'px)';
+  const a=g.animate([{transform:t(d),easing:'cubic-bezier(.5,0,.5,1)'},{transform:t(-11),offset:.55,easing:'ease-in-out'},{transform:t(5),offset:.78,easing:'ease-in-out'},{transform:t(0)}],{duration:560});
+  a.onfinish=a.oncancel=()=>h.classList.remove('kapl');}
+ function schau(){if(mq.matches)return;if(aus()){if(los)zurueck();return;}if(sprung)return;
+  const W=hoch()*WEIT,ziel=KAP.springt()?KAP.titel():null;
+  H.forEach(h=>{const y=h.getBoundingClientRect().top,P=halt(h);
+   if(y>P+4)scharf.add(h);
+   else if(scharf.has(h)){scharf.delete(h);if(y>P-W&&(!KAP.springt()||h===ziel))loese(h);}
+   if(los===h&&(P-y>=W||y>P+4))zurueck();});}
+ function fertig(){if(los&&!sprung&&!finger)zurueck();}
+ /* Reiter angetippt: das Grau steht schon in der Mitte & fällt in seine Hülle, sobald die Seite angekommen ist */
+ nav.addEventListener('click',e=>{if(!e.target.closest('button')||mq.matches)return;const h=KAP.titel();if(!h||aus())return;
+  scharf.clear();if(los)zurueck();loese(h);if(!los)return;const s=sprung=Date.now();clearInterval(wart);let still=0,y0=-1;
+  wart=setInterval(()=>{if(sprung!==s){clearInterval(wart);return;}const y=SC.scrollTop;still=y===y0?still+1:0;y0=y;const t=Date.now()-s;
+   if((t>250&&still>1&&KAP.da())||t>1500){clearInterval(wart);zurueck();}},50);});
+ SC.addEventListener('scroll',()=>{req();schau();clearTimeout(ruhe);ruhe=setTimeout(fertig,130);},{passive:true});
+ SC.addEventListener('touchstart',()=>{finger=true;if(sprung)zurueck();},{passive:true});
+ ['touchend','touchcancel'].forEach(t=>SC.addEventListener(t,()=>{finger=false;fertig();},{passive:true}));
+ new MutationObserver(()=>{if(aus()&&los)zurueck();req();}).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-current','hidden']});
+ addEventListener('resize',()=>{if(los)zurueck();req();});
  if(window.ResizeObserver){const ro=new ResizeObserver(req);SC.querySelectorAll(':scope>section').forEach(s=>ro.observe(s));}
- req();
+ req();schau();
 })();
 </script>

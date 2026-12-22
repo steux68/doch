@@ -56,7 +56,7 @@
  function kapStarts(){const max=SC.scrollHeight-SC.clientHeight;return TABS.map(([x])=>{const e=(x===TABS[0][0]&&$('szC'))||START[x];/* der Banner „Mein Ziel“ gehört schon zu Grammatik */
   if(!e)return[x,Infinity,Infinity];let y=topOf(e)-90,o=topOf(START[x])-4;/* o = Titel ganz oben: dort beginnt die Füllung bei 0 */
   if(x==='h'){y=Math.min(y,max-160);o=Math.min(o,max-160);}return[x,y,o];});}
- window.KAP={starts:kapStarts,tab:()=>(frei||zit)?null:tab,springt:()=>Date.now()<lock,
+ window.KAP={starts:kapStarts,tab:()=>(frei||zit)?null:tab,springt:()=>Date.now()<lock,titel:()=>START[tab]||null,
   da:()=>{const e=START[tab];return !e||Math.abs(e.getBoundingClientRect().top-SC.getBoundingClientRect().top-4)<6||SC.scrollTop>=SC.scrollHeight-SC.clientHeight-2;}};
  let spyR=0;function spy(){spyR=0;if(Date.now()<lock||zit)return;const y=SC.scrollTop,S=kapStarts(),alt=TABS.findIndex(t=>t[0]===tab);let k=null;
   /* zurück erst 40 px hinter der Grenze: kein Flackern */
