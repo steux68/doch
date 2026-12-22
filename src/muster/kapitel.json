@@ -1,0 +1,5 @@
+{"ziel": "muster-kapitel.html",
+ "ersetze": {"2060_tabs.js": "2060_tabs.js"},
+ "hinten": [
+  {"tag": "<style id=\"kapitel-stand-css\">", "datei": "2530_kapitel-stand.css", "danach": "\n"},
+  {"tag": "<script id=\"kapitel-stand-js\">", "datei": "2530_kapitel-stand.js", "danach": "\n"}]}

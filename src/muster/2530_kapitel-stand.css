@@ -1,0 +1,13 @@
+/* 22.12.2026 (Steuart): Kapitelwechsel spüren. 1) Der aktive Reiter füllt sich mit seiner Kapitelfarbe, soweit das Kapitel durchgescrollt ist (--p = 0–100);
+   die rote Scroll-Anzeige sitzt dabei als Kante im Reiter statt an der rechten Linie (in der Theorie bleibt sie rechts).
+   2) Beim Wechsel erscheint der Name (wie im Reiter, ohne Nummer) kurz groß in durchsichtigem Grau; blockiert nichts. */
+html body .tabA:not(#z0):not(#z1):not(#z2) button[aria-current=page]{background:
+ linear-gradient(#e30613,#e30613) calc(var(--p,0)*1%) 0/3px 100% no-repeat,
+ linear-gradient(color-mix(in srgb,var(--d) 80%,#fff),color-mix(in srgb,var(--d) 80%,#fff)) 0 0/calc(var(--p,0)*1%) 100% no-repeat,
+ color-mix(in srgb,var(--c) 38%,#fff)!important}
+html.tabs nav.tabA:not([hidden])~.scrR{display:none}
+.kapB{position:fixed;left:0;right:0;z-index:55;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+ font-family:DdBand,Carlito,sans-serif;font-weight:600;text-transform:uppercase;color:rgba(26,26,26,.2);opacity:0;visibility:hidden;transition:opacity .35s ease-out,visibility 0s .35s}
+.kapB.an{opacity:1;visibility:visible;transition:opacity .12s ease-out}
+.kapB span{font-size:min(15.5vw,76px);line-height:1.2;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){.kapB,.kapB.an{transition:none}}
