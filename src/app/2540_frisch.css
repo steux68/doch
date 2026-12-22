@@ -7,9 +7,7 @@ html body #hscroll>:is(h2[data-kk=z],#p-hist):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x1
 html body #hscroll>:is(h2[data-kk=h],#p-links):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#dededb}
 /* 1. zwischen den Kapiteln (Steuart 22.12., 16 h): nur die Punktlinie (L2), ohne Schatten, ohne Farbstreifen */
 html body #hscroll>h2.secH:not(.zq):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20)::before{height:1.5px!important;background:repeating-linear-gradient(to right,#b8b8b8 0 1.5px,transparent 1.5px 4.5px) left top/100% 1.5px no-repeat!important}
-/* 2. Titel: die gepunktete Hülle wie bisher, Punkte schärfer; die Füllung (.umf, 2530_kapitel-stand) hat die Kapitelfarbe statt Grau & nimmt sie beim Lösen mit (.kapF) */
-html body #hscroll>h2.secH:not(.zq)>svg.umr text:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){stroke:#3a3c37;stroke-width:1px}
-html body #hscroll>h2.secH:not(.zq)>svg.umf text:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){fill:var(--kf)}
+/* 2. Titel: grau wie in PASSAGE (Steuart 22.12., 18 h); keine Kapitelfarbe im Titel, siehe 2491 & 2530 */
 /* 3. Nummern & Niveau-Schildchen in der Kapitelfarbe */
 html body #hscroll :is(.grh,.tst) .no:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:var(--kf)!important;color:#1a1a1a!important}
 html body #hscroll .gwz>i:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){background:var(--kf)!important;color:#1a1a1a!important}
