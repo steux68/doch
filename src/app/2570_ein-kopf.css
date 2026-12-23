@@ -17,3 +17,9 @@ html body #setpop .pbar #setx:not(#z0):not(#z1):not(#z2):not(#z3)::after{display
 html body .grp .grh .prog.n0::before{color:transparent!important}
 html body .tt em.n0{visibility:hidden!important}
 html body .app #panel #tx #sxKey{right:16px}
+/* 23.12.2026, 19:11 (Steuart): Weiß unter dem Kopf überall gleich: 12 px von der unteren Punktlinie bis zum Inhalt */
+html body .app[data-topic] .titlebar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){height:36px!important;min-height:0!important}
+html body .app:is([data-topic=lueck],[data-topic=write]) #theo:not(#z0):not(#z1):not(#z2){padding-top:40px!important}
+html body .app[data-topic=write] #theo:not(#z0):not(#z1):not(#z2):not(#z3){padding-top:35px!important}
+html body .app:is([data-topic=lueck],[data-topic=write]) #theo:not(#z0):not(#z1):not(#z2)>.tc:first-of-type{padding-top:0!important}
+html body #setpop .pbar+*:not(#z0):not(#z1):not(#z2){padding-top:14px!important}
