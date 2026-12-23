@@ -1229,5 +1229,15 @@
   "tag": "<style id=\"zitate-ruhig-css\">",
   "datei": "2550_zitate-ruhig.css",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"seitenmenue-css\">",
+  "datei": "2560_seitenmenue.css",
+  "danach": "\n"
+ },
+ {
+  "tag": "<script id=\"seitenmenue-js\">",
+  "datei": "2561_seitenmenue.js",
+  "danach": "\n"
  }
 ]

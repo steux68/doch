@@ -71,6 +71,8 @@ ANSICHTEN = [
     ('18_mein_ziel_themen', [klick('#szC .szgo'), klick('#mzPop [data-l="B1"]'), klick('#mzPop [data-m="b"]')]),
     ('19_mein_ziel_plan', ["()=>{store.ziel=[{l:'C1',t:null}];save()}", klick('#szC .szgo')]),
     ('20_bausteine_satz', ['()=>bzAuf()', klick('#bzPop [data-m="e"]'), klick('#bzEin .sx-r')]),
+    ('21_seitenmenue', [tab('home', 'g'), klick('#bmG')]),
+    ('22_seitenmenue_thema', ["()=>openTopic('modal')", klick('#bmG')]),
 ]
 
 

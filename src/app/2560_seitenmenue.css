@@ -1,0 +1,53 @@
+/* 2560 Seitenmenü (23.12.2026, Steuart): verschiebbare Lasche am Rand & Balken von Rand zu Rand.
+   Neonstreifen der Lasche: bewusste Ausnahme von Steuart zu „Neon nur für aktiv“. */
+#bmG{position:fixed;left:0;top:60%;z-index:2147483040;width:44px;height:72px;margin:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:transform .25s,opacity .25s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#bmG.li span{right:auto;left:2px}
+#bmG.li svg{transform:scaleX(-1)}
+#bmG.hoch span{background:#cdff3e;width:32px;right:6px}
+#bmG.hoch.li span{right:auto;left:6px}
+/* Haus auf der Seite: schmaler Neonstreifen am Rand, durchsichtig graue Spitze zeigt, wohin sich der Baum öffnet */
+#bmG svg{position:absolute;right:0;top:0;width:30px;height:72px;transform:scaleX(-1)}
+#bmG.li svg{right:auto;left:0;transform:none}
+#bmG .d{fill:rgba(110,110,106,.2);stroke:rgba(110,110,106,.4);stroke-width:.75}
+#bmG .s{fill:#cdff3e;stroke:rgba(110,110,106,.4);stroke-width:.75}
+#bmG.hoch .d{fill:#cdff3e}
+#bmG.li.weg{transform:translateX(-24px)}
+#bmG.weg:not(.li){transform:translateX(24px)}
+#bmG.weg{opacity:0;pointer-events:none;visibility:hidden}
+#bmG:focus-visible{outline:2px solid #1a1a1a}
+#bmS{position:fixed;inset:0;z-index:2147483050;background:rgba(0,0,0,.28);opacity:0;visibility:hidden;touch-action:none}
+#bmP{position:fixed;top:0;right:0;bottom:0;z-index:2147483060;width:min(85%,412px);background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);transform:translateX(105%);visibility:hidden;display:flex;flex-direction:column;touch-action:pan-y;color:#1a1a1a;font-size:16px;text-align:left}
+#bmP.li{right:auto;left:0}
+#bmP.an,#bmS.an{visibility:visible}
+#bmP.sanft,#bmS.sanft{transition:transform .25s ease-out,opacity .25s,visibility .25s}
+#bmP *{touch-action:pan-y}
+#bmP button{font-family:inherit;border:0;border-radius:0;margin:0;color:#1a1a1a;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+#bmP button:focus-visible{outline:2px solid #1a1a1a;outline-offset:-2px}
+#bmP .bmk{flex:none;display:flex;align-items:center;height:32px;margin:calc(env(safe-area-inset-top,0px) + 12px) 8px 0;background:#ebebeb;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#bmP .bmk button{position:relative;width:32px;height:32px;padding:0;margin-right:12px;background:#fff;box-shadow:inset 0 0 0 1px #1a1a1a;font-size:22px;font-weight:700;line-height:1;text-align:center}
+#bmP .bmk button::after{content:"";position:absolute;inset:-6px}
+#bmP .bmb{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 8px calc(env(safe-area-inset-bottom,0px) + 24px)}
+/* Wurzel */
+#bmP .bmw{display:block;height:44px;padding:0 0 0 12px;background:none;font-size:22px;font-weight:700;letter-spacing:.06em;color:#e30613}
+#bmP .bmw small{font-size:12px;font-weight:400;letter-spacing:0;color:#6e6e6a;margin-left:8px}
+#bmP ol{list-style:none;margin:0;padding:0}
+/* Kapitel: links ein schmaler Aufstand (4 px) über den ganzen offenen Ast, neon = hier bist du */
+#bmP .bma>li{position:relative;margin:0 0 4px;padding:0 0 0 4px;background:linear-gradient(#b8b8b8,#b8b8b8) left top/4px 100% no-repeat}
+#bmP .bma>li.hier{background-image:linear-gradient(#cdff3e,#cdff3e)}
+#bmP .bmv,#bmP .bmg{display:flex;align-items:center;width:100%;padding:0 12px 0 8px;font-size:16px}
+#bmP .bmv{height:48px;gap:12px;background:var(--p);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+#bmP .bmv b{flex:1;font-weight:700}
+#bmP .bmv>svg:first-child{flex:none;width:22px;height:22px;fill:none;stroke:#1a1a1a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#bmP .bmw2{flex:none;width:24px;height:24px;fill:none;stroke:#1a1a1a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#bmP [aria-expanded="true"]>.bmw2{transform:rotate(180deg)}
+#bmP [hidden]{display:none}
+/* Gruppen & Themen: Zeilen grau / weiß im Wechsel, keine Linien */
+#bmP .bmg{height:44px;background:#f4f4f2}
+#bmP .bmg span{flex:1}
+#bmP .bmz>li:nth-child(even)>.bmg{background:#fff}
+#bmP .bmg[aria-expanded="true"]{font-weight:700}
+#bmP .bmt{display:block;width:100%;min-height:44px;padding:8px 12px 8px 8px;background:#fff;font-size:16px;line-height:1.2}
+#bmP .bmi>.bmf>.bmt:nth-child(even){background:#f4f4f2}
+#bmP .bmu .bmt{padding-left:24px;min-height:44px}
+#bmP .bmt.on{background:#cdff3e;font-weight:700}
+@media (prefers-reduced-motion:reduce){#bmG,#bmP.sanft,#bmS.sanft,#bmP .bmw2{transition:none}}

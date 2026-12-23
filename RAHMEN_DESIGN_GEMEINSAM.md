@@ -138,3 +138,11 @@ Bei großen Änderungen zuerst Vorher/Nachher-Bild, dann bauen, `tests/rundgang*
 - **Titel (Steuart, 22.12., 18 h, gilt in allen drei Apps):** innen Grau #b8b8b8, gepunktete Hülle #6e6e6a 1,2 px wie in PASSAGE. Keine Kapitelfarbe im Titel.
 - **Nummernkreise & Niveau-Schildchen** (Grammatikwörter) in der Kapitelfarbe, Schrift #1a1a1a. Grundgerüst-Kasten ohne Schatten; Knöpfe behalten ihren Schatten.
 - **Gebaut:** `2540_frisch.css` + `2541_frisch.js`, Banner-Schatten in `2510_banner-fest.css` (Maße gleich). Alter Look: Zweig `archiv-2026-12-22-vor-frisch`. PASSAGE, dasein-App & Website sind noch nicht umgestellt.
+
+## Seitenmenü (DOCH!) · Stand 23.12.2026 (Steuart: „push, Feinheiten später“)
+- **Lasche = Haus auf der Seite:** 6 px Neonstreifen am Bildschirmrand, dann durchsichtig graue Spitze, 72 px hoch, Tippfläche 44 × 72. Die Spitze zeigt, wohin sich das Menü öffnet. Der Neonstreifen ist eine bewusste Ausnahme zu „Neon nur für aktiv“.
+- Antippen = auf. **Kein Wischen am Rand** (Zurück-Geste & Kurzwahl-Programme). Lange drücken (0,45 s) = verschieben; springt an den näheren Rand, Seite & Höhe gemerkt (`doch_baum_ort`).
+- Immer da, nur nicht unter Pop-ups; sitzt sie rechts, fehlt sie auf der Titelseite (Impressum).
+- **Menü = Balken von Rand zu Rand** (8 px), 48 px, Kapitelfarbe, Zeichen aus der unteren Leiste, Winkel nach unten. Keine Nummern, kein Stamm. Links ein **Aufstand** 4 px über den offenen Ast, grau; neon = hier bist du.
+- **Der erste Tipp klappt immer auf**, nie weg von der Seite. Zeilen 44 px grau / weiß, aktuelles Thema neon, immer nur ein Ast offen. Kein Fortschritt im Menü.
+- Bausteine: DOCH! `2560_seitenmenue.css`, `2561_seitenmenue.js`, Zurück-Ebene in `1835`. Zurück: Branch `vor-seitenmenue`.
