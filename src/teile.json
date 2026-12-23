@@ -1256,5 +1256,11 @@
   "tag": "<style id=\"weiter-knopf-css\">",
   "datei": "2590_weiter-knopf.css",
   "danach": "\n"
+ },
+ {
+  "art": "style",
+  "tag": "<style id=\"ergebnis-css\">",
+  "datei": "2600_ergebnis.css",
+  "danach": "\n"
  }
 ]

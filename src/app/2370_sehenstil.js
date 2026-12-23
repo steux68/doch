@@ -84,6 +84,8 @@
  }
  /* 23.12. (Steuart): großer „Weiter“-Knopf unter den Zeilen, für den Daumen; nur nach der Antwort. Löst denselben Knopf aus wie der Pfeil oben */
  function weiterKnopf(on){
+  /* „Noch eine Runde“ steht im Panel & gehört nur zur Ergebnisseite */
+  const wn=$('wNew');if(wn&&!(app.dataset.mode==='game'&&document.querySelector('.stage.res')))wn.remove();
   let w=$('sxW');const next=$('gnE'),zeigen=on&&typeof MC!=='undefined'&&!!MC&&!!MC.done&&usable(next)&&!document.querySelector('.stage.res');
   if(!zeigen){if(w)w.remove();return;}
   const panel=$('panel');

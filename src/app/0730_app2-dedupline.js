@@ -120,7 +120,7 @@ function mcTyped(){if(!MC||MC.done)return;const q=MC.list[MC.i],inp=$("ans").val
   $("res").innerHTML=ok?"":r==="near"?'<p class="nr"><b>Fast richtig.</b> Du: '+markDiff(inp.trim(),q.o[q.c])+' · richtig: <b>'+esc(q.o[q.c])+'</b>. '+why+'</p>':'<p class="nr bad">Richtig: <b>'+esc(q.o[q.c])+'</b></p>';
   $("gt").textContent=q.why;mcCount();(STAGE[q.t]||gStage)(q,true);$("bW").className="primary";if(MC.i===MC.list.length-1)$("bW").textContent="Ergebnis →";}
 function mcCount(){const q=MC.list[MC.i];$("ct").innerHTML=(q&&q.lv?'<span class="lv">'+q.lv+'</span> ':"")+(MC.i+1)+" / "+MC.list.length+" · "+MC.score+" richtig";}
-function mcRender(){if(!MC||MC.t!==T)mcStart(T);clearTimeout(MC.tm);$("stage").classList.remove("res");const q=MC.list[MC.i];MC.done=false;const typed=canType(q);document.querySelector(".app").classList.toggle("typ",!!typed);
+function mcRender(){if(!MC||MC.t!==T)mcStart(T);clearTimeout(MC.tm);$("stage").classList.remove("res");{const w=$("wNew");if(w)w.remove();}const q=MC.list[MC.i];MC.done=false;const typed=canType(q);document.querySelector(".app").classList.toggle("typ",!!typed);
   if(q.t==="prep")prLegend(false);else $("lg").innerHTML=LG[q.t]||(GT[q.t]&&GT[q.t].lg)||"";
     (STAGE[q.t]||gStage)(q,false);$("bd").textContent=(BADGE[q.t]||(q=>GT[q.t].badge))(q);mcCount();
   {const need=(["art","fall","prep","adj","pron","gen"].includes(T)||(typeof GT!=="undefined"&&GT[T]))&&!ERRMODE;let bar=$("artNbar");
@@ -145,7 +145,7 @@ function mcNext(){if(!MC.done){if($("ans")&&!$("ans").disabled){mcTyped();return
   const n=MC.list.length,s=MC.score,b=store.best||(store.best={});if(!ERRMODE&&(b[MC.t]==null||s/n>b[MC.t]))b[MC.t]=s/n;save();
   const per=Object.entries(MC.per).map(([t,[a,m]])=>'<div><span>'+(TNAME[t]||GT[t].name)+'</span><span>'+a+' / '+m+'</span></div>').join("");
   $("lg").innerHTML="";$("stage").classList.add("res");$("stage").innerHTML='<p class="en big">'+s+' von '+n+' richtig</p><p class="en">'+(s/n>=.85?"Sehr gut!":s/n>=.6?"Gut. Noch eine Runde?":"Schau dir Lernen und Theorie noch einmal an.")+'</p>'+(MC.t==="test"?'<div class="rows" style="max-width:320px;margin:0 auto;width:100%">'+per+'</div>':'')+(Object.keys(mistakes()).length?'<p class="en">Deine Fehler: '+Object.keys(mistakes()).length+'. Sie kommen in den nächsten Runden wieder.</p>':'');
-  $("bd").textContent="Ergebnis"+((TESTLV||store.level)&&(TESTLV||store.level)!=="all"?" · "+(TESTLV||store.level):"");$("cardbody").innerHTML='<p id="tx">Runde fertig</p><p id="gt">'+esc(TIP[MC.t]||(GT[MC.t]&&GT[MC.t].tip)||"")+'</p>';{const w=document.createElement("button");w.type="button";w.id="wNew";w.className="wbig";w.textContent="Noch eine Runde \u2192";w.onclick=()=>{const r=$("bR");if(r)r.click()};$("stage").appendChild(w)}
+  $("bd").textContent="Ergebnis"+((TESTLV||store.level)&&(TESTLV||store.level)!=="all"?" · "+(TESTLV||store.level):"");$("cardbody").innerHTML='<p id="tx">Runde fertig</p><p id="gt">'+esc(TIP[MC.t]||(GT[MC.t]&&GT[MC.t].tip)||"")+'</p>';{const w=document.createElement("button");w.type="button";w.id="wNew";w.className="wbig";w.innerHTML='<span>Noch eine Runde</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M17 7l5 5-5 5"/></svg>';w.onclick=()=>{const r=$("bR");if(r)r.click()};const alt=$("wNew");if(alt)alt.remove();$("cardbody").after(w)}
   setBtns("btns1",[btn("bR","Noch eine Runde","primary",()=>{MC=null;render()}),btn("bL",MC.t==="test"?"Start":"Zu Lernen","",()=>MC.t==="test"?goHome():setMode("learn"))]);}
 
 /* ---------- Satzbau ---------- */
