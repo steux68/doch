@@ -78,7 +78,7 @@
   if(lg){let h=lg.innerHTML;const q=aktFrage(),gm=q&&app.dataset.mode==='game',F=gm&&farbF(q),kl=F?F.map(x=>x[1]):(gm&&GAPK[q.t]?[GAPK[q.t]]:null);
    if(kl){const d=document.createElement('div');d.innerHTML=h;[...d.children].forEach(x=>{if(x.classList.contains('lgc')){if(!kl.some(c=>x.classList.contains(c)))x.remove();return;}[...x.querySelectorAll('.wt')].forEach(b=>{if(!kl.some(c=>b.classList.contains(c)))b.remove();});[...x.childNodes].forEach(n=>{if(n.nodeType===3&&/^[\s+]*$/.test(n.textContent))n.remove();});if(!x.querySelector('.wt'))x.remove();});h=d.innerHTML;}
    if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;}}
-  set(rows.querySelector('.sx-far'),'hidden',!lg||!lg.textContent.trim()||!farbig());
+  set(rows.querySelector('.sx-far'),'hidden',app.dataset.mode==='game'||!lg||!lg.textContent.trim()||!farbig());
   schluessel(f);
   if(window.artTipp)window.artTipp(rows);
  }
@@ -87,7 +87,14 @@
   const tx=$('tx'),zeigen=!!(tx&&f&&MC.done&&app.dataset.mode==='game'&&f.textContent.trim()&&farbig());let k=$('sxKey');
   if(!zeigen){if(k)k.remove();return;}
   if(!k||k.parentNode!==tx){if(k)k.remove();k=document.createElement('div');k.id='sxKey';k.setAttribute('aria-label','Farbschlüssel');tx.appendChild(k);}
-  if(k.dataset.h!==f.innerHTML){k.dataset.h=f.innerHTML;k.innerHTML=f.innerHTML;}
+  /* 23.12. (Steuart): nicht das Musterwort der Legende („weil“), sondern das Wort aus diesem Satz („ob“) */
+  const W=[...tx.querySelectorAll('.wt')].filter(e=>!e.closest('#sxKey')&&da(e)),h=f.innerHTML+'|'+W.map(e=>e.className+e.textContent).join('|');
+  if(k.dataset.h!==h){k.dataset.h=h;k.innerHTML=f.innerHTML;const frei=W.slice(),art=e=>['k','v','x','r','a','s','ng'].find(c=>e.classList.contains(c));
+   k.querySelectorAll(':scope>span').forEach(sp=>{const B=[...sp.querySelectorAll('b.wt')];if(!B.length)return;
+    const sep=B[1]&&B[0].nextSibling?B[0].nextSibling.textContent:' ',ende=B[B.length-1].nextSibling?B[B.length-1].nextSibling.textContent:'',gut=[];
+    B.forEach(b=>{const i=frei.findIndex(e=>art(e)===art(b));if(i<0)return;b.textContent=frei.splice(i,1)[0].textContent.replace(/[.,!?;:]+$/,'').trim();gut.push(b);});
+    if(!gut.length){sp.remove();return;}
+    sp.textContent='';gut.forEach((b,i)=>{if(i)sp.append(sep);sp.append(b);});sp.append(ende);});}
  }
  function artikel(){
   const o=document.querySelector('#panel .opts.gen'),w=o&&[...o.children].map(b=>b.textContent.replace(/[^a-zäöü]/gi,'')).join(' ')==='der die das';

@@ -1239,5 +1239,10 @@
   "tag": "<script id=\"seitenmenue-js\">",
   "datei": "2561_seitenmenue.js",
   "danach": "\n"
+ },
+ {
+  "tag": "<style id=\"ein-kopf-css\">",
+  "datei": "2570_ein-kopf.css",
+  "danach": "\n"
  }
 ]

@@ -46,7 +46,7 @@ function los(){
  const S=document.createElement("div"),P=document.createElement("div"),G=document.createElement("button");
  S.id="bmS";P.id="bmP";P.setAttribute("role","dialog");P.setAttribute("aria-modal","true");P.setAttribute("aria-label","Übersicht");P.innerHTML=h;
  G.id="bmG";G.type="button";G.className="weg";G.setAttribute("aria-label","Übersicht öffnen (lange drücken: verschieben)");
- G.innerHTML='<svg viewBox="0 0 30 72" aria-hidden="true"><path class="d" d="M8 .5L29 36L8 71.5"/><path class="s" d="M0 0H8V72H0Z"/></svg>';
+ G.innerHTML='<svg viewBox="0 0 30 72" aria-hidden="true"><path class="d" d="M8 .5L16 36L8 71.5"/><path class="s" d="M0 0H8V72H0Z"/></svg>';
  document.body.append(G,S,P);
  /* ---------- Aufklappen: immer nur ein Ast ---------- */
  const klapp=(b,an)=>{b.setAttribute("aria-expanded",String(an));(b.classList.contains("bmv")?b.closest("li").querySelector(".bmi"):b.nextElementSibling).hidden=!an;};
