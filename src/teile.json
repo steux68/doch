@@ -1244,5 +1244,17 @@
   "tag": "<style id=\"ein-kopf-css\">",
   "datei": "2570_ein-kopf.css",
   "danach": "\n"
+ },
+ {
+  "art": "style",
+  "tag": "<style id=\"niveau-knoepfe-css\">",
+  "datei": "2580_niveau-knoepfe.css",
+  "danach": "\n"
+ },
+ {
+  "art": "style",
+  "tag": "<style id=\"weiter-knopf-css\">",
+  "datei": "2590_weiter-knopf.css",
+  "danach": "\n"
  }
 ]

@@ -54,7 +54,7 @@
   const sr=$('srow'),gc=sr?[...sr.querySelectorAll('.gc')]:[],gm=sr?sr.querySelector('.gm'):null,gs=sr?sr.querySelectorAll('.gs b'):[];
   const on=app.dataset.mode==='game'&&(gc.length>0||!!gm)&&gs.length>=3&&da($('gqpop'));app.classList.toggle('sx-on',on);
   let t=$('sxTop'),rows=$('sxRows');
-  if(!on){if(rows)rows.remove();if(t)t.remove();return;}
+  if(!on){if(rows)rows.remove();if(t)t.remove();weiterKnopf(false);return;}
   if(!t){t=document.createElement('div');t.id='sxTop';t.innerHTML='<div><span>Fragen</span><select id="sxN" aria-label="Anzahl Fragen"></select></div><div><span>Modus</span><select id="sxM" aria-label="Modus: wählen oder tippen"><option value="0">Wählen</option><option value="1">Tippen</option></select></div><div><span>Punkte</span><b id="sxP"></b></div>';
    sr.after(t);
    $('sxN').onchange=e=>{const b=[...$('srow').querySelectorAll('.gc')].find(x=>x.textContent.trim()===e.target.value);b&&b.click();};
@@ -71,7 +71,7 @@
    panel.appendChild(rows);
    rows.querySelector('.sx-reg button').onclick=()=>$('mTheo').click();
    rows.querySelector('.sx-neu').onclick=()=>{const b=$('srow').querySelector('.gn');b&&b.click();};}
-  if(panel.lastElementChild!==rows)panel.appendChild(rows);
+  if([...panel.children].filter(x=>x.id!=='sxW').pop()!==rows)panel.appendChild(rows);
   set(rows.querySelector('.sx-reg'),'hidden',!da($('mTheo'))||!!$('panel').querySelector('.wxl'));
   const s='Serie '+gs[1].textContent+' · Beste '+gs[2].textContent;set($('sxS'),'textContent',s);
   const lg=sr.querySelector('.lg'),f=rows.querySelector('.sx-f');
@@ -79,8 +79,18 @@
    if(kl){const d=document.createElement('div');d.innerHTML=h;[...d.children].forEach(x=>{if(x.classList.contains('lgc')){if(!kl.some(c=>x.classList.contains(c)))x.remove();return;}[...x.querySelectorAll('.wt')].forEach(b=>{if(!kl.some(c=>b.classList.contains(c)))b.remove();});[...x.childNodes].forEach(n=>{if(n.nodeType===3&&/^[\s+]*$/.test(n.textContent))n.remove();});if(!x.querySelector('.wt'))x.remove();});h=d.innerHTML;}
    if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;}}
   set(rows.querySelector('.sx-far'),'hidden',app.dataset.mode==='game'||!lg||!lg.textContent.trim()||!farbig());
-  schluessel(f);
+  schluessel(f);weiterKnopf(true);
   if(window.artTipp)window.artTipp(rows);
+ }
+ /* 23.12. (Steuart): großer „Weiter“-Knopf unter den Zeilen, für den Daumen; nur nach der Antwort. Löst denselben Knopf aus wie der Pfeil oben */
+ function weiterKnopf(on){
+  let w=$('sxW');const next=$('gnE'),zeigen=on&&typeof MC!=='undefined'&&!!MC&&!!MC.done&&usable(next)&&!document.querySelector('.stage.res');
+  if(!zeigen){if(w)w.remove();return;}
+  const panel=$('panel');
+  if(!w){w=document.createElement('button');w.type='button';w.id='sxW';w.className='wbig';w.innerHTML='<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M17 7l5 5-5 5"/></svg>';
+   w.onclick=()=>{const n=$('gnE');if(usable(n))n.click();const sc=$('gqpop');if(sc)sc.scrollTop=0;setTimeout(run,30);};}
+  if(panel.lastElementChild!==w)panel.appendChild(w);
+  set(w.firstChild,'textContent',/Ergebnis/.test(($('bW')||{}).textContent||'')?'Ergebnis':'Weiter');
  }
  /* Kleiner Farbschlüssel direkt unter dem Satz (12.12., Steuart: immer in der Nähe, auch bei Farbschwäche); erst nach der Antwort, nur die Farben dieses Satzes */
  function schluessel(f){

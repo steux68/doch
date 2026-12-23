@@ -1,0 +1,4 @@
+/* 23.12.2026: Niveau-Knöpfe in Lückentext & Text prüfen wie alle Auswahl-Knöpfe: graue Fläche, kein Punktrand (Aktiv = L4 bleibt) */
+html body .app[data-mode="theo"] :is(#llv,#wlv):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) button[aria-pressed="false"]{background:#ebebeb!important}
+html body .app[data-mode="theo"] :is(#llv,#wlv):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) button{display:flex!important;align-items:center;justify-content:center;height:32px!important;padding:0!important;text-align:center!important}
+html body .app[data-mode="theo"] :is(#llv,#wlv):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) button[aria-pressed="true"]{background:#cdff3e!important}
