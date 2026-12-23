@@ -27,11 +27,13 @@ function los(){
     if(!sicht(h)&&m&&m.getAttribute("aria-expanded")!=="true")m.click();setTimeout(()=>rolle(h),60);})])};
  /* ---------- Baum: Balken von Rand zu Rand, erster Tipp klappt auf ---------- */
  const reihen=L=>'<div class="bmf">'+L.map(x=>feld(x[0],ziel(x[1]),x[2])).join("")+'</div>';
- let h='<div class="bmk"><button type="button" id="bmX" aria-label="Schließen">×</button><span>Übersicht</span></div><div class="bmb"><button type="button" class="bmw" data-z="'+
-  ziel(()=>SC.scrollTo({top:0}))+'">DOCH! <small>zur Titelseite</small></button><ol class="bma">';
+ const LG=document.querySelector("h1.logo svg,.logo svg"),lg=LG?(()=>{const n=LG.cloneNode(true),o=LG.querySelectorAll("*"),m=n.querySelectorAll("*");
+   o.forEach((e,i)=>{const c=getComputedStyle(e);["fill","stroke","stroke-width","font-family","font-weight","font-size","letter-spacing","paint-order"].forEach(k=>m[i].style.setProperty(k,c.getPropertyValue(k),"important"));m[i].removeAttribute("id");});return n.outerHTML;})():"DOCH!";
+ let h='<i class="bmr l"></i><i class="bmr r"></i><i class="bmq"></i><div class="bmk"><button type="button" id="bmX" aria-label="Schließen">×</button><span>Übersicht</span></div><div class="bmb"><button type="button" class="bmw" aria-label="DOCH! zur Titelseite" data-z="'+
+  ziel(()=>SC.scrollTo({top:0}))+'"><span class="bmlogo">'+lg+'</span><small>zur Titelseite</small></button><ol class="bma">';
  [["g","Grammatik","var(--k-gramm)"],["t","Tests","var(--k-tests)"],["w","Wörter","var(--k-woerter)"],["z","Geschichte","var(--k-gesch)"],["h","Hilfsmittel","var(--k-hilf)"]].forEach(([k,n,p])=>{
   const ic=NAV.querySelector('button[data-k="'+k+'"] svg').cloneNode(true);ic.removeAttribute("class");
-  h+='<li data-k="'+k+'" style="--p:'+p+'"><button type="button" class="bmv" aria-expanded="false">'+ic.outerHTML+'<b>'+n+'</b>'+PF+'</button><div class="bmi" hidden>';
+  h+='<li data-k="'+k+'" style="--p:'+p+'"><button type="button" class="bmv" aria-expanded="false"><span class="bmic">'+ic.outerHTML+'</span><b>'+n+'</b>'+PF+'</button><div class="bmi" hidden>';
   if(k==="g"){h+=reihen([["Kapitel ansehen",()=>tab("g")]])+'<ol class="bmz">';
    [["Grundgerüst",["Zeiten","Fälle","Bausteine","Artikel"].map(w=>[w,()=>(w==="Bausteine"?$("bzTile"):w==="Artikel"?$("goArtH"):seh(w)).click()])]]
     .concat(GROUPS.map(g=>[g.n,g.t.map(t=>[name(t),()=>openTopic(t),' data-t="'+t+'"'])]))
@@ -44,7 +46,7 @@ function los(){
  const S=document.createElement("div"),P=document.createElement("div"),G=document.createElement("button");
  S.id="bmS";P.id="bmP";P.setAttribute("role","dialog");P.setAttribute("aria-modal","true");P.setAttribute("aria-label","Übersicht");P.innerHTML=h;
  G.id="bmG";G.type="button";G.className="weg";G.setAttribute("aria-label","Übersicht öffnen (lange drücken: verschieben)");
- G.innerHTML='<svg viewBox="0 0 30 72" aria-hidden="true"><path class="d" d="M6 .5L29 36L6 71.5Z"/><path class="s" d="M0 .5H6V71.5H0Z"/></svg>';
+ G.innerHTML='<svg viewBox="0 0 30 72" aria-hidden="true"><path class="d" d="M8 .5L29 36L8 71.5"/><path class="s" d="M0 0H8V72H0Z"/></svg>';
  document.body.append(G,S,P);
  /* ---------- Aufklappen: immer nur ein Ast ---------- */
  const klapp=(b,an)=>{b.setAttribute("aria-expanded",String(an));(b.classList.contains("bmv")?b.closest("li").querySelector(".bmi"):b.nextElementSibling).hidden=!an;};
@@ -59,9 +61,10 @@ function los(){
   P.querySelectorAll(".bmt.on").forEach(x=>{x.classList.remove("on");x.removeAttribute("aria-current");});
   P.querySelectorAll(".bma>li").forEach(l=>l.classList.toggle("hier",l.dataset.k===k));
   nur(".bmv",k?P.querySelector('li[data-k="'+k+'"] .bmv'):null);nur(".bmg",null);
+  if(!on&&k&&!t){const e=P.querySelector('li[data-k="'+k+'"] .bmt');e.classList.add("on");e.setAttribute("aria-current","page");}
   if(on){on.classList.add("on");on.setAttribute("aria-current","page");nur(".bmg",on.closest(".bmu").previousElementSibling);}
   const B=P.querySelector(".bmb");B.scrollTop=0;
-  if(on)B.scrollTop=Math.max(0,on.closest("li").getBoundingClientRect().top-B.getBoundingClientRect().top-44);}
+  if(on)B.scrollTop=Math.max(0,on.closest("li").getBoundingClientRect().top-B.getBoundingClientRect().top-66);}
  /* ---------- Auf & zu ---------- */
  let auf=false;const W=()=>P.offsetWidth;
  /* Platz der Lasche: Seite l/r & Höhe 0–1, je Gerät gemerkt */
@@ -80,7 +83,7 @@ function los(){
  S.addEventListener("click",schliesse);
  addEventListener("keydown",e=>{if(auf&&e.key==="Escape"){e.stopPropagation();schliesse();}},true);
  P.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.id==="bmX")return schliesse();
+ if(b.id==="bmX")return schliesse();
   if(b.classList.contains("bmv")){nur(".bmg",null);return auf1(".bmv",b);}
   if(b.classList.contains("bmg"))return auf1(".bmg",b);
   if(b.dataset.z===undefined)return;
