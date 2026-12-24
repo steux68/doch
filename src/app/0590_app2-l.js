@@ -29,7 +29,7 @@ GT.vkas={name:"Verben & Fälle",badge:"Verb",tip:"Lerne den Fall zusammen mit de
  {b:"Reflexiv",st:ruleSt("mich oder mir?",["Ich wasche mich. (Akkusativ)","Ich wasche mir die Hände. (Dativ)","Ich kaufe mir ein Buch. (Dativ)"]),tx:"Mit einem weiteren Objekt wird mich zu mir",gt:"Hat der Satz schon ein Akkusativobjekt, steht das Reflexivpronomen im Dativ."},
  {b:"Genitiv",st:ruleSt("bedürfen · gedenken",["Das bedarf einer Erklärung.","Wir gedenken der Opfer."]),tx:"Sehr wenige Verben, formal (C1)",gt:"Im Alltag selten. Du begegnest ihnen in Reden, Gesetzen und schriftlichen Berichten."}],
  q:[
- {s:"Ich helfe ___ Nachbarn.",o:["dem","den","der"],why:"helfen + Dativ: dem Nachbarn.",lv:"A2"},
+ {s:"Ich helfe ___ Nachbarn. (der Nachbar)",o:["dem","den","der"],why:"helfen + Dativ: dem Nachbarn.",lv:"A2"},
  {s:"Wir besuchen ___ Großeltern.",o:["die","den","der"],why:"besuchen + Akkusativ: die Großeltern.",lv:"A1"},
  {s:"Das Pferd gehört ___.",o:["mir","mich","ich"],why:"gehören + Dativ: mir.",lv:"A2"},
  {s:"Der Entwurf gefällt ___ Kundin.",o:["der","die","den"],why:"gefallen + Dativ; feminin → der Kundin.",lv:"A2"},
@@ -154,7 +154,7 @@ GT.nebs={name:"Nebensätze",badge:"Nebensatz",tip:"Wähle die Konjunktion nach d
  {s:"Weil es regnet, ___ zu Hause.",o:["bleiben wir","wir bleiben","wir bleiben nicht"],why:"Nach einem Nebensatz am Anfang steht das Verb des Hauptsatzes zuerst: bleiben wir.",lv:"A2"},
  {s:"Ich lerne Deutsch, ___ ich in Wien arbeiten kann.",o:["damit","um","dass"],why:"damit + Nebensatz nennt den Zweck, wenn es ein eigenes Subjekt gibt: ich … kann.",lv:"B1"},
  {s:"Es ist so laut, ___ ich nicht schlafen kann.",o:["dass","damit","weil"],why:"so … dass nennt die Folge.",lv:"B1"},
- {s:"___ es regnet, gehen wir spazieren.",o:["Obwohl","Weil","Damit"],why:"Der Regen hält uns nicht auf: obwohl.",lv:"B1"},
+ 
  {s:"Ich bin müde, ___ ich schlecht geschlafen habe.",o:["weil","obwohl","damit"],why:"Schlechter Schlaf ist der Grund: weil.",lv:"B1"},
  {s:"Nachdem ich gegessen ___, ging ich spazieren.",o:["hatte","habe","war"],why:"nachdem + Plusquamperfekt vor dem Präteritum: gegessen hatte.",lv:"B1"},
  {s:"Er ruft an, ___ er nach Hause kommt.",o:["sobald","damit","obwohl"],why:"Sofort danach: sobald.",lv:"B1"},

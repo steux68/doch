@@ -69,13 +69,11 @@ const FALL_Q=[
  {s:"Ohne ___ Laptop kann ich nicht arbeiten.",n:"mein Laptop",cs:"Akkusativ",o:["meinen","mein","meinem"],why:"ohne hat immer den Akkusativ: mein → meinen.",lv:"A2"},
  {s:"Seit ___ Jahr wohne ich in Wien.",n:"ein Jahr",cs:"Dativ",o:["einem","ein","einen"],why:"seit steht immer mit Dativ: ein → einem. Präsens, wo das Englische „have lived“ sagt.",lv:"A2"},
  {s:"Der Mantel gefällt ___ Frau.",n:"die Frau",cs:"Dativ",o:["der", "die", "den"],why:"gefallen + Dativ: Wem es gefällt, steht im Dativ. die → der.",lv:"A2"},
- {s:"Ich helfe ___ Nachbarn.",n:"der Nachbar",cs:"Dativ",o:["dem", "den", "der"],why:"helfen + Dativ. Nachbar ist ein n-Nomen: dem Nachbarn.",lv:"A2"},
  {s:"Wir gratulieren ___ Chefin zum Geburtstag.",n:"die Chefin",cs:"Dativ",o:["der", "die", "den"],why:"gratulieren + Dativ: die → der.",lv:"A2"},
- {s:"Ich frage ___ Lehrer.",n:"der Lehrer",cs:"Akkusativ",o:["den", "dem", "der"],why:"fragen + Akkusativ, wie im Englischen „ask someone“.",lv:"A2"},
  {s:"Das Kleid steht ___ Tochter gut.",n:"deine Tochter",cs:"Dativ",o:["deiner", "deine", "deinen"],why:"stehen (= gut aussehen an) + Dativ.",lv:"B1"},
  {s:"Der Hund folgt ___ Kind.",n:"das Kind",cs:"Dativ",o:["dem", "das", "den"],why:"folgen + Dativ.",lv:"A2"},
  {s:"Er ruft ___ Mutter an.",n:"seine Mutter",cs:"Akkusativ",o:["seine", "seiner", "seinen"],why:"anrufen + Akkusativ, wie im Englischen „call someone“.",lv:"A2"},
- {s:"Ich schicke ___ Kunden das Angebot.",n:"der Kunde",cs:"Dativ",o:["dem", "den", "der"],why:"schicken: Person im Dativ, Sache im Akkusativ. Kunde ist ein n-Nomen: dem Kunden.",lv:"B1"},
+ {s:"Ich schicke ___ Kunden das Angebot. (der Kunde)",n:"der Kunde",cs:"Dativ",o:["dem", "den", "der"],why:"schicken: Person im Dativ, Sache im Akkusativ. Kunde ist ein n-Nomen: dem Kunden.",lv:"B1"},
  {s:"Sie erklärt ___ Studenten die Aufgabe.",n:"die Studenten",cs:"Dativ",o:["den", "die", "der"],why:"erklären: Person im Dativ (Plural den), Sache im Akkusativ.",lv:"B1"},
  {s:"Kannst du ___ Kollegin den Schlüssel geben?",n:"die Kollegin",cs:"Dativ",o:["der", "die", "den"],why:"geben: Person im Dativ, Sache im Akkusativ.",lv:"A2"},
  {s:"Ich zeige dir ___ Garten.",n:"der Garten",cs:"Akkusativ",o:["den", "dem", "der"],why:"zeigen: dir ist die Person im Dativ, das Gezeigte steht im Akkusativ.",lv:"A2"},
@@ -110,9 +108,8 @@ const FALL_Q=[
  {s:"Kinder, habt ihr ___ Jacken mitgenommen? (ihr)",n:"eure Jacken",cs:"Akkusativ",o:["eure","euer","euren"],why:"Plural im Akkusativ: eure. Das e vor dem r fällt weg, wenn eine Endung folgt: eure, nicht euere.",lv:"A2"},
  {s:"Sie ruft ___ Mann an. (sie)",n:"ihr Mann",cs:"Akkusativ",o:["ihren","ihr","seinen"],why:"Besitzerin sie → ihr-. anrufen + Akkusativ, maskulin: ihren.",lv:"A2"},
  {s:"Frau Berger, ist das ___ Tasche? (Sie)",n:"Ihre Tasche",cs:"Nominativ",o:["Ihre","Ihr","Deine"],why:"Formelles Sie → Ihr-, mit großem Buchstaben. Tasche ist feminin: Ihre.",lv:"A2"},
- {s:"Ohne ___ Hilfe schaffe ich das nicht. (du)",n:"deine Hilfe",cs:"Akkusativ",o:["deine","dein","deiner"],why:"ohne hat immer den Akkusativ. Hilfe ist feminin: deine.",lv:"A2"},
- {s:"Sie erklärt ___ Kollegen den Plan. (sie)",n:"ihr Kollege",cs:"Dativ",o:["ihrem","ihren","seinem"],why:"erklären: Die Person steht im Dativ. Besitzerin sie → ihr-, maskulin Dativ: ihrem.",lv:"B1"},
- {s:"Der Architekt zeigt ___ Kunden den Entwurf. (er)",n:"sein Kunde",cs:"Dativ",o:["seinem","seinen","ihrem"],why:"zeigen: Die Person steht im Dativ. Besitzer er → sein-, maskulin Dativ: seinem. (Kunde bekommt -n nur in Akkusativ, Dativ und Genitiv: seinem Kunden.)",lv:"B1"}
+ {s:"Sie erklärt ___ Kollegen den Plan. (sie, ein Kollege)",n:"ihr Kollege",cs:"Dativ",o:["ihrem","ihren","seinem"],why:"erklären: Die Person steht im Dativ. Besitzerin sie → ihr-, maskulin Dativ: ihrem.",lv:"B1"},
+ {s:"Der Architekt zeigt ___ Kunden den Entwurf. (er, ein Kunde)",n:"sein Kunde",cs:"Dativ",o:["seinem","seinen","ihrem"],why:"zeigen: Die Person steht im Dativ. Besitzer er → sein-, maskulin Dativ: seinem. (Kunde bekommt -n nur in Akkusativ, Dativ und Genitiv: seinem Kunden.)",lv:"B1"}
 ].map(q=>Object.assign({k:"f",c:0},q)));
 /* ---------- data: Adjektivendungen ---------- */
 const ADJ_T={best:[["e","e","e","en"],["en","e","e","en"],["en","en","en","en"],["en","en","en","en"]],unb:[["er","es","e","en"],["en","es","e","en"],["en","en","en","en"],["en","en","en","en"]],ohne:[["er","es","e","e"],["en","es","e","e"],["em","em","er","en"],["en","en","er","er"]]};

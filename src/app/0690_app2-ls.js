@@ -74,15 +74,18 @@ function showWrite(txt,all,T0){const words=wWords(txt);
   $("wres").scrollIntoView&&$("wres").scrollIntoView({behavior:"smooth",block:"start"});}
 /* ---------- Theorie as a gallery with pop-up (like the dasein-design projects) ---------- */
 const GP={items:[],i:0,open:false};
+const tiTitel=h=>h?h.childNodes[0].textContent.trim().replace(/^\d · /,"").replace(/^Warum\? (?=[a-zäöü])/,"Warum "):"";
 function theoGallery(){GP.after=null;const tmp=document.createElement("div");tmp.innerHTML=TH[T]();GP.items=[...tmp.querySelectorAll(".tc")];
   $("theo").innerHTML='<div class="tlist">'+GP.items.map((el,i)=>{const h=el.querySelector("h3"),sm=h&&h.querySelector("small");
-    const title=h?h.childNodes[0].textContent.trim():"";const c=el.cloneNode(true);c.querySelectorAll("h3,button,select,input,svg,.hd,.bh,.bl,.h").forEach(x=>x.remove());
-    const tl=c.querySelector(".tline"),w=document.createTreeWalker(tl||c,NodeFilter.SHOW_TEXT),parts=[];while(w.nextNode())parts.push(w.currentNode.textContent);
-    const pv=parts.join(" ").replace(/\s+/g," ").replace(/ ([.,;:!?])/g,"$1").trim().slice(0,90);
+    /* 24.12.: eine Nummer reicht (01), und die Vorschau ist ein Satz: Zeile, Merksatz oder die erste Tabellenzeile */
+    const title=tiTitel(h),c=el.cloneNode(true);c.querySelectorAll("h3,button,select,input,svg,.hd,.bh,.bl,.h").forEach(x=>x.remove());
+    const glatt=x=>x.textContent.replace(/\s+/g," ").replace(/ ([.,;:!?])/g,"$1").trim(),kurz=c.querySelector(".tline")||c.querySelector(".memo");
+    const reihe=[...c.querySelectorAll(".rows>div")].map(d=>[...d.children].map(glatt).map(x=>x.replace(/^\d /,"")).filter(Boolean).join(": ")).filter(Boolean);
+    const pv=(kurz&&glatt(kurz)||reihe.join(" · ")||glatt(c)).slice(0,90);
     return '<button class="tli" id="gt'+i+'" data-i="'+i+'"><span class="no">'+String(i+1).padStart(2,"0")+'</span><span><b>'+esc(title)+'</b><span class="pv">'+esc(pv)+'</span></span><small>'+(sm?esc(sm.textContent):"")+'</small></button>';}).join("")+'</div>';
   $("theo").querySelectorAll(".tli").forEach(b=>b.onclick=()=>openPop(+b.dataset.i));}
 function openPop(i){if(!GP.items.length)return;if(!GP.open)navPush("pop");const n=GP.items.length;GP.i=(i+n)%n;GP.open=true;const el=GP.items[GP.i],h=el.querySelector("h3");
-  $("pt").textContent=h?h.childNodes[0].textContent.trim():"";$("pc").textContent=(GP.i+1)+" / "+n;
+  $("pt").textContent=tiTitel(h);$("pc").textContent=(GP.i+1)+" / "+n;
   $("pb").innerHTML=el.innerHTML;$("pop").hidden=false;$("pb").scrollTop=0;arcsSoon($("pb"));if(T==="art")bindOwn();GP.after&&GP.after();}
 function closePop(){GP.open=false;$("pop").hidden=true;$("pnav").hidden=false;}
 function refreshTheo(){if(DR.open&&DR.k==="words"){renderDrawer();return;}const i=GP.i,o=GP.open;theoGallery();if(o)openPop(i);}

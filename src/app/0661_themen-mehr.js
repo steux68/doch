@@ -48,7 +48,6 @@ mkT({k:"korrelat",group:"Stil · C1",name:"es & Korrelat",badge:"Korrelat",tip:"
  Q("Ich halte ___ für wichtig, dass alle kommen.",["es","das","dies"],"halten für verlangt das Korrelat es.","C1"),
  Q("Welcher Satz ist richtig?",["Er wartet darauf, dass der Bus kommt.","Er wartet auf, dass der Bus kommt.","Er wartet davon, dass der Bus kommt."],"warten auf + dass-Satz: darauf, dass.","B2"),
  Q("Welcher Satz ist richtig?",["Ich freue mich darauf, dich zu sehen.","Ich freue mich auf, dich zu sehen.","Ich freue mich dich zu sehen darauf."],"sich freuen auf + Infinitivgruppe: darauf, … zu.","B2"),
- Q("___ wartest du? Auf den Bus.",["Worauf","Wofür","Woran"],"warten auf → worauf.","B1"),
  Q("Sie legt Wert ___, pünktlich zu sein.",["darauf","dafür","darum"],"Wert legen auf → darauf.","C1"),
  Q("Er ist stolz ___, dass sein Team gewonnen hat.",["darauf","dafür","darüber"],"stolz sein auf → darauf.","C1"),
  Q("Er hat sich ___ abgefunden, dass das Projekt scheitert.",["damit","darauf","dafür"],"sich abfinden mit → damit.","C1")],

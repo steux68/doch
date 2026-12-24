@@ -112,7 +112,7 @@ GT.konn={name:"Konnektoren",badge:"Konnektor",tip:"Erst fragen: Schiebt der Konn
  {s:"Ich weiß nicht, ___ er heute kommt.",o:["ob","wenn","dass"],why:"Eine indirekte Ja/Nein-Frage: ob.",lv:"A2"},
  {s:"Ich glaube, ___ der Plan fertig ist.",o:["dass","ob","das"],why:"Eine Aussage wiedergeben: dass (mit ss).",lv:"A2"},
  {s:"Ich spreche langsam, ___ du mich verstehst.",o:["damit","dass","um"],why:"Zweck mit einem anderen Subjekt: damit.",lv:"B1"},
- {s:"Ich lerne Deutsch, ___ in Wien zu arbeiten.",o:["um","damit","dass"],why:"Gleiches Subjekt plus zu + Infinitiv: um … zu.",lv:"B1"},
+ 
  {s:"Ich trinke keinen Kaffee, ___ Tee.",o:["sondern","aber","oder"],why:"Nach einer Verneinung die Korrektur: sondern.",lv:"A2"},
  {s:"___ mehr ich übe, desto besser spreche ich.",o:["Je","So","Wenn"],why:"Festes Paar: je … desto.",lv:"B1"},
  {s:"Ich komme später, weil ___.",o:["der Bus Verspätung hat","der Bus hat Verspätung","hat der Bus Verspätung"],why:"weil: Verb am Ende.",lv:"A2"},

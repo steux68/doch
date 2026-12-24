@@ -1262,5 +1262,7 @@
   "tag": "<style id=\"ergebnis-css\">",
   "datei": "2600_ergebnis.css",
   "danach": "\n"
- }
+ },
+ {"art": "style", "tag": "<style id=\"nachschlagen-css\">", "datei": "2610_nachschlagen.css", "danach": "\n"},
+ {"art": "script", "tag": "<script id=\"nachschlagen-js\">", "datei": "2611_nachschlagen.js", "danach": "\n"}
 ]

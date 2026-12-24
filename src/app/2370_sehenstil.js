@@ -65,15 +65,16 @@
   const cur=gc.find(b=>b.getAttribute('aria-pressed')==='true'||/\b(on|act|active|sel)\b/.test(b.className));
   if(cur&&document.activeElement!==sel)set(sel,'value',cur.textContent.trim());
   set($('sxM'),'disabled',!gm);if(gm&&document.activeElement!==$('sxM'))set($('sxM'),'value',String(+(gm.getAttribute('aria-pressed')==='true')));
-  const p=gs[0].textContent;set($('sxP'),'textContent',p.includes('/')?p:p+' / '+(gs[0].nextSibling?(gs[0].nextSibling.textContent.match(/\d+/)||['0'])[0]:'0'));
+  const p=gs[0].textContent,noch0=!+((gs[0].nextSibling&&gs[0].nextSibling.textContent.match(/\d+/))||p.match(/\d+$/)||[0])[0];   /* 24.12.: keine Nullen, solange nichts beantwortet ist */
+  set($('sxP'),'textContent',noch0?'–':p.includes('/')?p:p+' / '+(gs[0].nextSibling?(gs[0].nextSibling.textContent.match(/\d+/)||['0'])[0]:'0'));
   const panel=$('panel');
-  if(!rows){rows=document.createElement('div');rows.id='sxRows';rows.innerHTML='<div class="sx-reg"><span class="sx-k">Regel</span><button type="button">Regel →</button></div><div><span class="sx-k">Stand</span><span id="sxS"></span><button type="button" class="sx-neu">Neu</button></div><div class="sx-far"><span class="sx-k">Farben</span><span class="sx-f"></span></div>';
+  if(!rows){rows=document.createElement('div');rows.id='sxRows';rows.innerHTML='<div class="sx-reg"><span class="sx-k">Regel</span><button type="button">ansehen →</button></div><div><span class="sx-k">Stand</span><span id="sxS"></span><button type="button" class="sx-neu">Neu</button></div><div class="sx-far"><span class="sx-k">Farben</span><span class="sx-f"></span></div>';
    panel.appendChild(rows);
    rows.querySelector('.sx-reg button').onclick=()=>$('mTheo').click();
    rows.querySelector('.sx-neu').onclick=()=>{const b=$('srow').querySelector('.gn');b&&b.click();};}
   if([...panel.children].filter(x=>x.id!=='sxW').pop()!==rows)panel.appendChild(rows);
   set(rows.querySelector('.sx-reg'),'hidden',!da($('mTheo'))||!!$('panel').querySelector('.wxl'));
-  const s='Serie '+gs[1].textContent+' · Beste '+gs[2].textContent;set($('sxS'),'textContent',s);
+  const s=noch0&&!+gs[2].textContent?'–':noch0?'Beste '+gs[2].textContent:'Serie '+gs[1].textContent+' · Beste '+gs[2].textContent;set($('sxS'),'textContent',s);
   const lg=sr.querySelector('.lg'),f=rows.querySelector('.sx-f');
   if(lg){let h=lg.innerHTML;const q=aktFrage(),gm=q&&app.dataset.mode==='game',F=gm&&farbF(q),kl=F?F.map(x=>x[1]):(gm&&GAPK[q.t]?[GAPK[q.t]]:null);
    if(kl){const d=document.createElement('div');d.innerHTML=h;[...d.children].forEach(x=>{if(x.classList.contains('lgc')){if(!kl.some(c=>x.classList.contains(c)))x.remove();return;}[...x.querySelectorAll('.wt')].forEach(b=>{if(!kl.some(c=>b.classList.contains(c)))b.remove();});[...x.childNodes].forEach(n=>{if(n.nodeType===3&&/^[\s+]*$/.test(n.textContent))n.remove();});if(!x.querySelector('.wt'))x.remove();});h=d.innerHTML;}

@@ -106,7 +106,7 @@ GT.indef={name:"Indefinitpronomen & Partikeln",badge:"Stil",tip:"man, jemand, et
  {s:"Ich habe ___ davon erzählt.",o:["niemandem","niemanden","niemandes"],why:"erzählen steht mit Dativ: niemandem.",lv:"B1"},
  {s:"Ich möchte etwas ___ trinken. (kalt)",o:["Kaltes","kaltes","Kalt"],why:"etwas + großgeschriebenes sächliches Adjektiv: etwas Kaltes.",lv:"B1"},
  {s:"Alles ___ zum Geburtstag!",o:["Gute","Guten","Gutes"],why:"Die feste Wendung ist Alles Gute.",lv:"B1"},
- {s:"Das ist alles, ___ ich weiß.",o:["was","das","dass"],why:"Nach alles ist das Relativwort was.",lv:"B1"},
+ 
  {s:"Er schenkt ___ Kind ein Buch. (jeder)",o:["jedem","jedes","jeden"],why:"schenken steht mit Dativ: jedem Kind.",lv:"B1"},
  {s:"___ Leute mögen keine Pilze.",o:["Manche","Mancher","Jedes"],why:"manche + Nomen im Plural = einige Leute.",lv:"B1"},
  {s:"Ich habe nur ___ Freunde hier.",o:["wenige","wenig","weniger"],why:"wenige + Nomen im Plural = nicht viele.",lv:"B1"},
