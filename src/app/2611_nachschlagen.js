@@ -108,7 +108,7 @@ function los(){
  function vInhalt(){const h=thema(),da=h?GROUPS.findIndex(g=>g.t.includes(h)):-1;
   V.innerHTML='<div class="nkL">'+GG.map((g,i)=>'<button type="button" data-g="'+i+'"><b>'+g[0]+'</b><i aria-hidden="true">'+streifen(g[0])+'</i></button>').join("")+'</div><div>'+
    KAP.map((g,i)=>{const L=g.t||g.z.map(z=>z[0]),ein=g.z&&g.z.length===1;
-    return '<div class="nkG" data-k="'+i+'"><button type="button" class="nkP"'+(ein?"":' aria-expanded="false"')+'><b>'+esc(g.n)+'</b><span class="nkl">'+L.map(x=>{const m=x===h?"mark":"span";return g.t?"<"+m+' data-n="'+x+'">'+esc(name(x))+"</"+m+">":esc(x);}).join(DOT)+'</span>'+(ein?'<span class="nkgo" aria-hidden="true">→</span>':PF)+'</button><div class="nkU" hidden></div></div>';}).join("")+'</div>';
+    return '<div class="nkG" data-k="'+i+'"><button type="button" class="nkP"'+(ein?"":' aria-expanded="false"')+'><b>'+esc(g.n)+'</b> <span class="nkl">'+L.map(x=>{const m=x===h?"mark":"span";return g.t?"<"+m+' data-n="'+x+'">'+esc(name(x))+"</"+m+">":esc(x);}).join(DOT)+'</span>'+(ein?'<span class="nkgo" aria-hidden="true">→</span>':PF)+'</button><div class="nkU" hidden></div></div>';}).join("")+'</div>';
   if(da>=0)gruppe(V.querySelector('.nkG[data-k="'+da+'"] .nkP'),true,true);}
  const FIL=["","N","A","D","G","E","V"];
  function vAZ(){const L=filt?W.filter(x=>x.s.some(s=>fall(filt)?fall(s.z)&&s.z.includes(filt):s.z===filt)):W;let c="";const bu=[];
