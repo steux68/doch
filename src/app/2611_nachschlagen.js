@@ -19,7 +19,8 @@ E("deren",["Genitiv","g","feminin & Plural im Relativsatz: die Frau, deren Auto"
 E("mir dir ihm ihnen",["Dativ","d","Pronomen: Wem?","fall"]);
 E("mich dich ihn",["Akkusativ","a","Pronomen: Wen?","fall"]);
 E("sich",["Reflexiv","","Das Pronomen zeigt auf das Subjekt zurück: er wäscht sich","refl"]);
-E("mit nach bei seit von zu aus gegenüber",["Dativ","d","Diese Präposition steht immer mit Dativ","pfall"]);
+E("zu",["Dativ","d","Präposition: zu dem = zum, zu der = zur","pfall"],["zu + Infinitiv","","Ich versuche, zu kommen","zuinf"]);
+E("mit nach bei seit von aus gegenüber",["Dativ","d","Diese Präposition steht immer mit Dativ","pfall"]);
 E("für durch gegen ohne um",["Akkusativ","a","Diese Präposition steht immer mit Akkusativ","pfall"]);
 E("in an auf über unter vor hinter neben zwischen",["Wo?","d","kein Wechsel des Orts: Dativ","prep"],["Wohin?","a","Ziel einer Bewegung: Akkusativ","prep"]);
 E("wegen trotz statt innerhalb außerhalb",["Genitiv","g","So in der Schrift: wegen des Regens. Mündlich oft Dativ","gen"]);
@@ -33,6 +34,36 @@ E("worden",["Passiv im Perfekt","","Das Haus ist gebaut worden","pass"]);
 E("nicht kein keine keinen",["Verneinung","","kein vor Nomen ohne bestimmten Artikel, sonst meist nicht","neg"]);
 E("doch ja mal halt eben",["Modalpartikel","","ändert den Ton, nicht den Inhalt","mpart"]);
 E("muss kann darf soll will mag",["Modalverb","","ich und er haben dieselbe Form, ohne -t. Der Infinitiv steht am Ende","modal"]);
+/* Fachwörter: So sagt es die Schule, so heißt es in DOCH! */
+E("perfekt vergangenheit partizip",["Zeitform","","haben oder sein + Partizip II am Ende: ich habe gewartet, ich bin gegangen","perf praet"]);
+E("präteritum",["Zeitform","","die geschriebene Vergangenheit: ich wartete, ich ging","praet"]);
+E("plusquamperfekt",["Zeitform","","vor der Vergangenheit: hatte oder war + Partizip II","perf"]);
+E("futur zukunft",["Zeitform","","werden + Infinitiv: ich werde kommen","praet"]);
+E("präsens gegenwart",["Zeitform","","Stamm + Endung: ich mache, du machst","praes"]);
+E("nominativ",["Wer? Was?","n","der Fall des Subjekts: Der Mann kommt","fall art"]);
+E("akkusativ",["Wen? Was?","a","der Fall des direkten Objekts: Ich sehe den Mann","fall vkas pfall"]);
+E("dativ",["Wem?","d","Ich helfe dem Mann. Auch nach mit, nach, bei, seit, von, zu, aus","fall vkas pfall prep"]);
+E("genitiv",["Wessen?","g","das Auto des Mannes","gen"]);
+E("fall fälle kasus deklination",["Vier Fälle","","Nominativ, Akkusativ, Dativ, Genitiv","fall vkas pfall gen"]);
+E("wechselpräposition wechselpräpositionen",["Wo oder wohin?","","in, an, auf, über, unter, vor, hinter, neben, zwischen","prep"]);
+E("präposition präpositionen",["Präposition","","Jede hat ihren Fall","pfall prep vprep"]);
+E("wortstellung satzstellung verbposition",["Wortstellung","","Im Hauptsatz steht das Verb an Stelle 2, im Nebensatz am Ende","satz nebs felder tekamolo"]);
+E("nebensatz nebensätze konjunktion konjunktionen",["Verb ans Ende","","weil, dass, wenn, obwohl: Das Verb geht ans Ende","nebs konn"]);
+E("adjektiv adjektive endung endungen",["Adjektiv","","Schau zuerst auf das Wort davor","adj komp"]);
+E("komparativ superlativ steigerung vergleich",["Vergleich","","schön, schöner, am schönsten","komp"]);
+E("konjunktiv",["Konjunktiv","","II: hätte, wäre, würde. I: Er sagt, er sei krank","k2 k1"]);
+E("aktiv passiv",["Passiv","","werden + Partizip II: Das Haus wird gebaut","pass pers"]);
+E("befehl imperativ",["Befehl oder Bitte","","Komm! Kommt! Kommen Sie!","imperativ"]);
+E("verneinung negation",["Verneinung","","kein oder nicht?","neg"]);
+E("artikel genus geschlecht",["der, die, das","","Lerne jedes Nomen mit seinem Artikel","art"]);
+E("plural mehrzahl",["Plural","","Der Artikel ist immer die","plural"]);
+E("relativsatz relativpronomen",["Relativsatz","","Er beschreibt ein Nomen: der Mann, der dort steht","rel"]);
+E("komma",["Komma","","trennt Satzteile mit eigenem Verb","komma"]);
+E("trennbar trennbare vorsilbe",["Trennbares Verb","","Die Vorsilbe geht ans Ende: ich rufe an","praes"]);
+E("reflexiv",["Reflexiv","","ich wasche mich","refl"]);
+E("modalverb modalverben",["Modalverb","","können, müssen, dürfen, sollen, wollen, mögen","modal modsub"]);
+E("man jemand niemand etwas nichts jeder",["Indefinitpronomen","","meint niemanden Bestimmten: Man sagt, … Das Verb steht wie bei er","indef"]);
+E("infinitiv",["Infinitiv","","mit zu: Ich versuche, zu kommen. Nach Modalverben ohne zu","zuinf modal"]);
 const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const RE=w=>new RegExp("(^|[^\\p{L}])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\p{L}])","iu");
 window.nachschlagen=function(host,open){
@@ -50,7 +81,7 @@ window.nachschlagen=function(host,open){
    (r.length?'<div class="nsz">'+r.map(x=>'<div><b'+(x[1]?' style="background:'+F[x[1]]+'"':'')+'>'+e(x[0])+'</b><span>'+e(x[2])+'</span></div>').join("")+'</div>':"")+
    (B.length?'<h4>Im Satz</h4><div class="nss">'+B.map(x=>'<p>'+e(x[0]).replace(re,(m,a,b)=>a+"<b>"+b+"</b>")+'</p>').join("")+'</div>':"")+
    (th.length?'<h4>Thema öffnen</h4><div class="nst">'+th.slice(0,4).map(t=>'<button type="button" data-t="'+t+'"><span>'+e(T[t]||t)+'</span><i aria-hidden="true">→</i></button>').join("")+'</div>':"")+
-   (!r.length&&!B.length&&!th.length?'<p class="nsn">„'+e(w)+'“ kommt in DOCH! nicht vor. Das Wörterbuch hilft weiter: Hilfsmittel, Duden & DWDS.</p>':"");}
+   (!r.length&&!B.length&&!th.length?'<p class="nsn">Zu „'+e(roh)+'“ steht hier keine Grammatik. Vielleicht hilft das Wörterbuch: Hilfsmittel, Duden & DWDS.</p>':"");}
  I.addEventListener("input",los);
  host.addEventListener("click",v=>{const b=v.target.closest("button");if(!b)return;if(b.dataset.w){I.value=b.dataset.w;los();}else if(b.dataset.t&&open)open(b.dataset.t);});
  leer();window.nsSuche=w=>{I.value=w;los();};
