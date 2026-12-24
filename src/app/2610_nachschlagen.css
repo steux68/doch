@@ -21,13 +21,18 @@
 #bmP .nkZ h4{background:var(--pl) 0 0/100% 1px no-repeat}
 #bmP h4.nkh{font-size:12px;text-transform:uppercase}
 #bmP #nkV>h4:first-child{padding-top:0}
-#bmP .nkZ:not(.nkvoll){padding-right:24px}
+#bmP .nkZ:not(.nkvoll){padding-right:calc(24px + 12px)}
 #bmP .nkW.nkfu .nkn b{font-weight:700}
-/* Griffregister: der Daumen fährt über die Buchstaben */
-#bmP .nkA{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0px) + 236px);bottom:12px;z-index:4;width:20px;display:flex;flex-direction:column;touch-action:none;-webkit-user-select:none;user-select:none}
-#bmP .nkA::before{content:"";position:absolute;inset:0 0 0 -12px}
-#bmP .nkA span{position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;color:#6e6e6a;touch-action:none}
-#bmP .nkA span.nkan{background:#cdff3e;color:#1a1a1a;font-weight:700}
+/* Griffregister (24.12., Steuart): große Buchstaben bis unter die Reiter. Der Neonkreis zeigt, wo man gerade liest, & wandert beim Scrollen mit; antippen oder mit dem Daumen fahren springt hin */
+#bmP .nkA{position:absolute;right:8px;top:236px;bottom:12px;z-index:4;width:36px;display:flex;flex-direction:column;touch-action:none;-webkit-user-select:none;user-select:none}
+#bmP .nkA::before{content:"";position:absolute;inset:0 -8px}
+#bmP .nkA.weich{transition:top .18s ease-out}
+#bmP .nkA span{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;font-family:var(--L);font-size:22px;line-height:1;color:#6e6e6a;touch-action:none}
+#bmP .nkA span.nkan{font-family:var(--N);font-weight:700;color:#1a1a1a}
+#bmP .nkKr{position:absolute;inset:0;pointer-events:none;transition:transform .18s ease-out}
+#bmP .nkKr::before{content:"";position:absolute;left:50%;top:0;width:30px;height:30px;border-radius:50%;background:#cdff3e;box-shadow:var(--sch);transform:translate(-50%,-50%)}
+@media(max-height:719px){#bmP .nkA span{font-size:16px}#bmP .nkKr::before{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){#bmP .nkKr,#bmP .nkA.weich{transition:none}}
 /* Fragen */
 #bmP .nkn b.nkfr{display:inline;font-weight:700}
 #bmP .nkQ .nkR{font-size:16px;line-height:21px}

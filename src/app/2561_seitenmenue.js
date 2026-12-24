@@ -142,7 +142,7 @@ nah|Vergleich|nah, näher, am nächsten|unregelmäßig|komp
 neben|D|neben dem Bett|Wo? Dativ|prep
 neben|A|neben das Bett|Wohin? Akkusativ|prep
 nicht|Verneinung|Ich arbeite nicht.|für alles andere: Verben, Adjektive, Nomen mit der oder mein|neg
-nicht nur … sondern auch|2|*nicht nur* schön, *sondern auch* praktisch|beides, das zweite betont|dopp
+nicht nur … sondern auch|2|*nicht nur* klug, *sondern auch* nett|beides, das zweite betont|dopp
 nichts|Indefinit|nichts Neues|danach: Adjektiv groß, mit -es|indef
 niemand|Indefinit|Niemand ist da.|keine Person|indef
 ob|E|ich weiß nicht, ob er kommt|eine Ja/Nein-Frage im Nebensatz|nebs
@@ -269,7 +269,7 @@ Relativsatz|der, die, das|der Mann, der dort steht|beschreibt ein Nomen|rel
 Satzklammer|Satzbau|Ich rufe dich an.|Zwei Teile des Verbs, der zweite steht am Ende|satz felder praes
 Steigerung|-er, -sten|schnell, schneller, am schnellsten|Vergleich|komp
 Subjekt|N|Der Mann schläft.|Wer? Was? Steht im Nominativ|fall
-TeKaMoLo|wann, warum, wie, wo|morgen mit dem Zug nach Wien|die übliche Reihenfolge der Angaben|tekamolo
+TeKaMoLo|Satzbau|morgen mit dem Zug nach Wien|wann, warum, wie, wo: die übliche Reihenfolge der Angaben|tekamolo
 Trennbares Verb|… an|Ich rufe dich an.|Die Vorsilbe geht ans Ende|praes
 Verneinung|nicht, kein|Ich habe kein Auto.|kein oder nicht?|neg
 Vorfeld|Satzbau|Heute gehe ich ins Kino.|der Platz vor dem Verb|felder satz

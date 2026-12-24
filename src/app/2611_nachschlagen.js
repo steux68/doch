@@ -77,7 +77,7 @@ function los(){
    (S.length?'<dl>'+reihe("Im Satz",S.map(s=>'<span class="nks">'+fett(s[0],x.w)+'</span>').join(""))+'</dl>':"")+raus(th.slice(0,3));};
  const kurz2=b=>b[1]&&(b[0]+b[1]).length<30?b[0]+" · "+b[1]:b[0];/* zweites Beispiel nur, wenn es in die Zeile passt */
  const zWort=x=>{const z=[...new Set(x.s.map(s=>s.z))],f=[...new Set(z.filter(fall).join(""))].join(""),r=z.filter(k=>!fall(k));
-  return zeile({n:x.w,s:kurz2(x.s.map(s=>ohne(s.b))),z:(f?zeichen(f):"")+(r.length&&f.length<2?zeichen(r[0]):""),e:()=>eWort(x),fu:!x.f,k:1});};
+  return zeile({n:x.w,s:kurz2(x.s.slice(0,f&&r.length?1:2).map(s=>ohne(s.b))),z:(f?zeichen(f):"")+(r.length&&f.length<2?zeichen(r[0]):""),e:()=>eWort(x),fu:!x.f,k:1});};
  /* Eintrag Frage: zwei Sätze nebeneinander sagen mehr als eine Regel */
  const titel=q=>q.split(/( oder | mit (?=Komma)|\?)/).map((p,i)=>i%2?esc(p):p?'<b class="nkfr">'+esc(p)+'</b>':"").join("");
  const eFrage=f=>'<div class="nkQ">'+f.a.map(a=>{const nein=a[0].startsWith("✕"),w=a[0].replace(/^✕\s*/,""),m=/^(mit|ohne) |^Position|^Ende$/.test(w)?"":w.split(" … ")[0];
@@ -115,7 +115,7 @@ function los(){
   V.innerHTML='<div class="nkF" role="group" aria-label="Zeigen">'+FIL.map(f=>'<button type="button" data-f="'+f+'" aria-pressed="'+(filt===f)+'" aria-label="'+(f?(fall(f)?FN[f][1]+", ":"")+klar(f):"Alle")+'"'+(fall(f)?' class="nkf'+FN[f][0]+'"':"")+'>'+(f?(fall(f)?FN[f][1]:bild(f)):"Alle")+'</button>').join("")+'</div>'+
    '<p class="nkX" aria-live="polite">'+(filt?esc(klar(filt))+": "+L.length+" Wörter":L.length+" Wörter. ■ = hier steht das Verb")+'</p>'+
    '<div class="nkZ'+(L.length<24?" nkvoll":"")+'">'+L.map(x=>{const a=x.w[0].toUpperCase().normalize("NFD")[0];let k="";if(a!==c){c=a;bu.push(a);k='<h4 data-a="'+a+'">'+a+'</h4>';}return k+zWort(x);}).join("")+'</div>';
-  AZ.innerHTML=bu.map(a=>'<span data-a="'+a+'">'+a+'</span>').join("");AZ.hidden=L.length<24;}
+  AZ.innerHTML='<i class="nkKr"></i>'+bu.map(a=>'<span data-a="'+a+'">'+a+'</span>').join("");AZ.hidden=L.length<24;azNeu();}
  function vFragen(){V.innerHTML='<h4 class="nkh">Dies oder das?</h4>'+F.map(zFrage).join("")+'<h4 class="nkh">Warum?</h4>'+WARUM.map(zWarum).join("");}
  /* Suche: alle drei Listen auf einmal, dieselben Zeilen */
  function vSuche(q){const k=q.toLowerCase(),r=new RegExp("(^|[^\\p{L}])"+rx(k),"u"),an=s=>r.test(String(s).toLowerCase());
@@ -131,7 +131,7 @@ function los(){
  function zeigen(){const w=I.value.trim();q("nkC").hidden=!w;TA.classList.toggle("nksu",!!w);TA.style.setProperty("--rt",RT);
   TA.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-selected",String(!w&&i===RT));b.tabIndex=i===RT?0:-1;});V.setAttribute("aria-labelledby","nkT"+RT);
   AZ.hidden=true;Object.keys(TUN).forEach(k=>delete TUN[k]);stand=null;if(w)vSuche(w);else{[vInhalt,vAZ,vFragen][RT]();if(!RT)stand=thema();}}
- const anfang=()=>{const h=B.querySelector(".bmw").offsetHeight;if(B.scrollTop>h)B.scrollTop=h;};
+ const anfang=()=>{const h=B.querySelector(".bmw").offsetHeight;if(B.scrollTop>h)B.scrollTop=h;azNeu();};
  /* ---------- Aufklappen: immer nur eines, das Angetippte bleibt an seinem Platz ---------- */
  const fest=(b,f)=>{const y=b.getBoundingClientRect().top;f();B.scrollTop+=b.getBoundingClientRect().top-y;};
  const holen=el=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(el.isConnected)holen1(el);}));
@@ -145,7 +145,7 @@ function los(){
  function eintrag(b,an,still){const o=b.closest(".nkO");if(an===!!o)return;
   fest(b,()=>{V.querySelectorAll(".nkO").forEach(x=>{const k=x.querySelector(".nkW");k.setAttribute("aria-expanded","false");k.querySelector(".nkw").remove();x.replaceWith(k);});
    if(an){const d=document.createElement("div"),e=document.createElement("div");d.className="nkO";e.className="nkE";b.replaceWith(d);d.append(b,e);e.innerHTML=TUN[b.dataset.r].e();b.setAttribute("aria-expanded","true");b.insertAdjacentHTML("beforeend",PF);}});
-  if(an&&!still)holen(b.closest(".nkO"));}
+  mit();if(an&&!still)holen(b.closest(".nkO"));}
  /* Verweis auf ein Thema: im Register bleiben */
  function verweis(t){I.value="";RT=0;zeigen();oeffneThema(t);}
  function oeffneThema(t){const i=GROUPS.findIndex(g=>g.t.includes(t));if(i<0)return;gruppe(V.querySelector('.nkG[data-k="'+i+'"] .nkP'),true,true);const b=V.querySelector('.nkW[data-th="'+t+'"]');eintrag(b,true,true);holen(b.closest(".nkO"));b.focus({preventScroll:true});}
@@ -169,11 +169,23 @@ function los(){
   const aus=e=>{if(x0===null)return;x0=null;if(!an)return;taz=Date.now();TA.classList.remove("zieht");const n=e.type==="pointercancel"?RT:Math.round(v);if(n===RT){TA.style.setProperty("--rt",RT);return;}RT=n;zeigen();anfang();};
   TA.addEventListener("pointerup",aus);TA.addEventListener("pointercancel",aus);}
  P.querySelector(".bmw").addEventListener("click",()=>gehe(()=>{if(DOC.classList.contains("zit"))$("dsw4").click();SC.scrollTo({top:0});}));q("bmX").addEventListener("click",()=>schliesse());
- /* Griffregister: mit dem Daumen über die Buchstaben fahren */
- {let z=false,t=0;const hin=y=>{const L=[...AZ.children],r=AZ.getBoundingClientRect(),s=L[Math.max(0,Math.min(L.length-1,Math.floor((y-r.top)/r.height*L.length)))];if(!s||s.classList.contains("nkan"))return;L.forEach(x=>x.classList.toggle("nkan",x===s));
-   const h=V.querySelector('h4[data-a="'+s.dataset.a+'"]');B.scrollTop+=h.getBoundingClientRect().top-KO.getBoundingClientRect().bottom;try{navigator.vibrate&&navigator.vibrate(4);}catch(e){}};
-  AZ.addEventListener("pointerdown",e=>{z=true;clearTimeout(t);try{AZ.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();hin(e.clientY);});AZ.addEventListener("pointermove",e=>{if(z)hin(e.clientY);});
-  const aus=()=>{z=false;t=setTimeout(()=>AZ.querySelectorAll(".nkan").forEach(x=>x.classList.remove("nkan")),600);};AZ.addEventListener("pointerup",aus);AZ.addEventListener("pointercancel",aus);}
+ /* ---------- Griffregister: der Kreis zeigt, wo man liest; antippen oder mit dem Daumen fahren springt hin ---------- */
+ let akt=-1,halt=false,greift=false,von=0,bild1=0,BU=[],KOP=[];
+ function setze(i){if(i===akt)return;const L=BU;if(L[akt])L[akt].classList.remove("nkan");akt=i;if(!L[i])return;L[i].classList.add("nkan");AZ.firstChild.style.transform="translateY("+(i+.5)/L.length*100+"%)";}
+ /* Die Leiste beginnt unter der Filterzeile & wächst beim Scrollen bis unter die Reiter. Unter dem Daumen bleibt sie stehen */
+ const leiste=()=>{const x=V.querySelector(".nkX");if(x&&!greift)AZ.style.top=Math.round(Math.max(KO.getBoundingClientRect().bottom,x.getBoundingClientRect().bottom))+"px";};
+ /* Leselinie: ein Drittel unter den Reitern. Am Anfang & nach einem Sprung ganz oben, am Ende ganz unten: So kommt jeder Buchstabe dran */
+ function lesen(){const o=KO.getBoundingClientRect().bottom,H=B.getBoundingClientRect().bottom-o,s=B.scrollTop,m=B.scrollHeight-B.clientHeight,l=m<H?H*s/(m||1):Math.max(Math.min(H/3,Math.abs(s-von)),H-(m-s));
+  let n=0;KOP.forEach((h,i)=>{if(h.getBoundingClientRect().top<=o+l+1)n=i;});setze(n);}
+ function mit(){if(AZ.hidden)return;leiste();if(!halt)lesen();}
+ function azNeu(){if(AZ.hidden)return;BU=[...AZ.querySelectorAll("span")];KOP=[...V.querySelectorAll(".nkZ h4")];BU.forEach(x=>x.classList.remove("nkan"));akt=-1;halt=false;von=B.scrollTop;mit();}
+ B.addEventListener("scroll",()=>{if(!bild1&&!AZ.hidden)bild1=requestAnimationFrame(()=>{bild1=0;mit();});},{passive:true});
+ ["pointerdown","wheel"].forEach(n=>B.addEventListener(n,()=>{halt=false;},{passive:true}));addEventListener("resize",()=>mit());
+ {const hin=y=>{const L=BU,r=AZ.getBoundingClientRect(),i=Math.max(0,Math.min(L.length-1,Math.floor((y-r.top)/r.height*L.length)));if(i===akt&&halt)return;setze(i);halt=true;
+   /* A = ganz nach oben, mit der Filterzeile */
+   B.scrollTop=i?KOP[i].getBoundingClientRect().top-B.getBoundingClientRect().top+B.scrollTop-KO.offsetHeight:Math.min(B.scrollTop,B.querySelector(".bmw").offsetHeight);von=B.scrollTop;try{navigator.vibrate&&navigator.vibrate(4);}catch(e){}};
+  AZ.addEventListener("pointerdown",e=>{greift=true;try{AZ.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();hin(e.clientY);});AZ.addEventListener("pointermove",e=>{if(greift)hin(e.clientY);});
+  const aus=()=>{if(!greift)return;greift=false;AZ.classList.add("weich");leiste();setTimeout(()=>AZ.classList.remove("weich"),220);};AZ.addEventListener("pointerup",aus);AZ.addEventListener("pointercancel",aus);}
  /* ---------- Auf & zu, Ziehen, Lasche: wie bisher (2561) ---------- */
  let auf=false;const WB=()=>P.offsetWidth;
  let ort={s:"l",y:.6};try{const o=JSON.parse(localStorage.getItem("doch_baum_ort"));if(o&&(o.s==="l"||o.s==="r")&&o.y>=0&&o.y<=1)ort=o;}catch(e){}
