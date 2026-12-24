@@ -1,25 +1,42 @@
-/* 2610 Nachschlagen im Seitenmenü (24.12.2026) */
-.ns{background:#fff;color:#1a1a1a;font-family:Carlito,Calibri,sans-serif;text-align:left}
-.ns .nsf{display:flex;align-items:center;gap:12px;height:48px;padding:0 calc(12px + 4px);background:repeating-linear-gradient(to right,#8a8a86 0 1px,transparent 1px 3px) bottom/100% 1px no-repeat}
-.ns .nsf svg{width:20px;height:20px;flex:none;fill:none;stroke:#1a1a1a;stroke-width:1.8}
-.ns .nsf input{flex:1;min-width:0;border:0;outline:0;background:none;font:16px Carlito,Calibri,sans-serif;color:#1a1a1a;height:44px;padding:0;border-radius:0;box-shadow:none;-webkit-appearance:none;appearance:none}
-.ns .nsf:focus-within{background-color:#f4f4f2}
-.ns .nsc{display:flex;flex-wrap:wrap;gap:0;padding:12px calc(12px + 4px)}
-.ns .nsc button{height:32px;padding:0 12px;border:0;border-radius:0;background:#ebebeb;font:14px Carlito,Calibri,sans-serif;color:#1a1a1a}
-.ns .nsw{margin:0;padding:12px calc(12px + 4px) 8px;font-size:35px;line-height:1.1;font-weight:300;font-family:CarlitoLeicht,Carlito,Calibri,sans-serif}
-.ns .nsz>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;padding:8px calc(12px + 4px);min-height:44px}
-.ns .nsz>div:nth-child(odd){background:#f4f4f2}
-.ns .nsz b{font-size:12px;padding:4px 8px;background:#ebebeb;line-height:1.2;justify-self:start}
-.ns .nsz span{font-size:14px;line-height:1.35}
-.ns h4{margin:0;padding:18px calc(12px + 4px) 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#e30613}
-.ns .nss p{margin:0;padding:8px calc(12px + 4px);font-size:16px;line-height:1.35}
-.ns .nss p:nth-child(odd),.ns .nst button:nth-child(odd){background:#f4f4f2}
-.ns .nst button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 calc(12px + 4px);border:0;border-radius:0;background:#fff;font:700 16px Carlito,Calibri,sans-serif;color:#1a1a1a;text-align:left}
-.ns .nst i{font-style:normal;font-size:22px}
-.ns .nsn{padding:0 calc(12px + 4px) 12px;margin:0;font-size:16px}
-#bmP .bmb.ns-auf .bma{display:none}
-.ns .nsc button{margin:0 .15em .15em 0}
-/* Mein Ziel: gleicher Kopf wie überall (§ 7) */
+/* 2610 Register, zweiter Teil: A–Z, Fragen, Suche */
+/* Bedeutungen, untereinander wie im Wörterbuch */
+#bmP .nkM .nkz{margin:0;align-items:flex-start;flex-wrap:wrap;align-content:flex-start;padding-right:8px}
+#bmP .nkM .nksb{margin:4px 0}
+#bmP .nkM small{display:block;font-size:11px;line-height:12px;color:#6e6e6a}
+#bmP .nkM .nkt>b{display:block;font-size:16px;font-weight:400;line-height:19px;color:#1a1a1a}
+#bmP .nkM .nkt{font-size:14px;line-height:19px;color:#6e6e6a}
+/* Thema öffnen: raus aus dem Nachschlagen, hinein ins Lernen */
+#bmP .nkH button{display:flex;justify-content:space-between;align-items:center;width:100%;height:44px;padding:0 8px;background:var(--pl) 0 0/100% 1px no-repeat}
+#bmP .nkH b{font-size:14px}
+#bmP .nkH i{font-style:normal;font-size:22px}
+/* A–Z: oben Farbschlüssel = Filter */
+#bmP .nkF{grid-template-columns:1.1fr repeat(4,1fr) 1.3fr 1.3fr}
+#bmP .nkF button{position:relative;display:flex;align-items:center;justify-content:center;height:32px;min-width:0;background-color:#ebebeb;font-size:11px;font-weight:700;letter-spacing:.04em}
+#bmP .nkF button::after{content:"";position:absolute;inset:-4px 0 -12px}
+#bmP .nkF .nkfn{background-color:#ededeb}#bmP .nkF .nkfa{background-color:#f0be83}#bmP .nkF .nkfd{background-color:#c3ccfc}#bmP .nkF .nkfg{background-color:#a98ae0}
+#bmP .nkF .nksb{width:36px;height:12px}
+#bmP .nkF button[aria-pressed="true"]{background-color:#cdff3e;box-shadow:var(--sch)}
+#bmP .nkX{height:24px;margin:0;padding:4px 8px 0;font-size:12px;line-height:18px;color:#6e6e6a}
+#bmP h4{margin:0;padding:12px 8px 4px;font-size:14px;font-weight:700;letter-spacing:.12em;line-height:16px;color:#e30613}
+#bmP .nkZ h4{background:var(--pl) 0 0/100% 1px no-repeat}
+#bmP h4.nkh{font-size:12px;text-transform:uppercase}
+#bmP #nkV>h4:first-child{padding-top:0}
+#bmP .nkZ:not(.nkvoll){padding-right:24px}
+#bmP .nkW.nkfu .nkn b{font-weight:700}
+/* Griffregister: der Daumen fährt über die Buchstaben */
+#bmP .nkA{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0px) + 236px);bottom:12px;z-index:4;width:20px;display:flex;flex-direction:column;touch-action:none;-webkit-user-select:none;user-select:none}
+#bmP .nkA::before{content:"";position:absolute;inset:0 0 0 -12px}
+#bmP .nkA span{position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;color:#6e6e6a;touch-action:none}
+#bmP .nkA span.nkan{background:#cdff3e;color:#1a1a1a;font-weight:700}
+/* Fragen */
+#bmP .nkn b.nkfr{display:inline;font-weight:700}
+#bmP .nkQ .nkR{font-size:16px;line-height:21px}
+#bmP .nkQ .nkr{font-size:14px;font-weight:700;line-height:21px;padding-right:8px}
+#bmP .nkQ .nknein .nkr{color:#e30613}
+#bmP .nkQ small{display:block;font-family:var(--N);font-size:12px;line-height:15px;color:#6e6e6a}
+#bmP p.nksk{font-size:22px;line-height:27px}
+#bmP p.nkx{margin:0;padding:8px;font-size:16px;line-height:21px}
+/* Mein Ziel: gleicher Kopf wie überall (§ 7), unverändert aus 2610 */
 html body #mzPop .kopf:not(#z0){top:-2px!important;margin:12px 8px 0!important;height:32px!important;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) 0 0/100% 1px no-repeat,repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) 0 100%/100% 1px no-repeat!important;color:#e30613!important;text-indent:44px!important}
 html body #mzPop .x:not(#z0){left:0!important;top:0!important;width:32px!important;height:32px!important;background:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
 html body #mzPop .x:not(#z0)::after{content:"";position:absolute;inset:-8px}

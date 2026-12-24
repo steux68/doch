@@ -1,0 +1,5 @@
+/* 2612 Kennwörter auf der Grammatik-Seite (live seit 24.12.2026): Wörter statt Nullen, Wörter statt der doppelten Niveau-Angabe */
+html body #groups .tt .r{display:block!important}
+html body #groups .tt .r .kw{display:block!important;font-size:12px!important;font-weight:400!important;line-height:15px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #groups .grh small.kw{color:#6e6e6a!important}
+html body #groups .tt:not(.dim) .r .kw{color:#6e6e6a!important}

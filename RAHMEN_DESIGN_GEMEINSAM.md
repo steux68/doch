@@ -1,6 +1,6 @@
 # Gemeinsamer Design-Standard · DOCH!, PASSAGE, dasein-App
 
-**Stand 23.12.2026, abends.** Eine Datei, überall gleich: in den drei Repos & im Projekt „P97_DOCH!“. Wer etwas ändert, ändert alle vier Kopien. Hier steht nur, was **heute gilt**; Abgelöstes steht kurz ganz unten.
+**Stand 24.12.2026, abends.** Eine Datei, überall gleich: in den drei Repos & im Projekt „P97_DOCH!“. Wer etwas ändert, ändert alle vier Kopien. Hier steht nur, was **heute gilt**; Abgelöstes steht kurz ganz unten.
 
 Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Aussehen. Keine neue Farbe, Größe, Linie oder Abstand ohne Mock-up & Ja von Steuart.
 
@@ -69,9 +69,10 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Beim Öffnen ist nichts markiert. Die rote Scroll-Anzeige gibt es nur noch in der Theorie.
 
 ## 10 · Seitenmenü „Übersicht“ (alle drei Apps)
-- **Lasche:** Neonstreifen vom Bildschirmrand bis zur Rahmenlinie, davor eine durchsichtig graue Spitze bis x = 16 px, 72 px hoch, Tippfläche 44 × 72. Antippen = auf. Kein Wischen am Rand. Lange drücken (0,45 s) = verschieben, Platz wird gemerkt. Nicht unter Pop-ups; rechts nicht auf der Titelseite.
-- **Menü:** Kopf wie Abschnitt 7, darunter das Logo („zur Titelseite“), dann die fünf Kapitel mit Punktlinien dazwischen. Keine Farben, kein Grau, kein Fortschritt. Kapitel 58 px, Zeilen 44 px, Textachse 54 px. Der erste Tipp klappt auf, immer nur ein Kapitel offen.
-- Teile: DOCH! `2560` / `2561`, PASSAGE `1119` / `1500`, dasein-App `0665` / `1010` (gleicher Motor, nur `…-inhalt.js` verschieden).
+- **Lasche:** Neonstreifen vom Bildschirmrand bis zur Rahmenlinie, davor eine durchsichtig graue Spitze bis x = 16 px, 72 px hoch, Tippfläche 44 × 72. Antippen = auf. Kein Wischen am Rand. Lange drücken (0,45 s) = verschieben, Platz wird gemerkt. Nicht unter Pop-ups; rechts nicht auf der Titelseite. DOCH!: auf der Titelseite steht daneben [Übersicht], mit den Farben von [Impressum].
+- **Menü DOCH! (seit 24.12.), ein kleines Nachschlagewerk:** Suchfeld & drei Reiter Inhalt · A–Z · Fragen. Fett = Name, grau = was darin steckt; jeder Name im Inhalt ist antippbar. Überall dieselbe Zeile: Name, darunter Beispielwörter, rechts ein Zeichen. Der erste Tipp klappt auf, nur eines offen, nur das Offene ist eine Karte. Verweise bleiben im Menü, Knöpfe & lange Pfeile führen auf die Seite. Farbe nur für Fall, Zeit & Artikel, kein Fortschritt. Eigenes Haus (Shadow DOM): Die Stile der App gelten dort nicht.
+- **Menü PASSAGE & dasein-App:** Kopf wie Abschnitt 7, darunter das Logo („zur Titelseite“), dann die fünf Kapitel mit Punktlinien dazwischen. Keine Farben, kein Grau, kein Fortschritt. Kapitel 58 px, Zeilen 44 px, Textachse 54 px. Der erste Tipp klappt auf, immer nur ein Kapitel offen.
+- Teile: DOCH! `2560` / `2561` (Daten) & `2610` / `2611`; dieselben Beispielwörter auf der Grammatik-Seite `2612` / `2613`, PASSAGE `1119` / `1500`, dasein-App `0665` / `1010` (gleicher Motor, nur `…-inhalt.js` verschieden).
 
 ## 11 · Knöpfe, Reiter, Pfeile
 - **Reiter & Auswahl:** 32 px, #ebebeb, 14 px, aktiv L4. Reiter sind Schieber: antippen oder ziehen. Darunter immer 12 px, nichts springt.

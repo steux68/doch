@@ -1,94 +1,223 @@
-/* 2611 Nachschlagen (24.12.2026, Steuart: „the new ideas, fine“). Ein Wort eintippen: Fall in Farbe, Sätze aus den Fragen der App, Weg zum Thema.
-   Liegt oben im Seitenmenü. Die Erklärungen stehen unten in E(…): [Etikett, Fall-Farbe, Erklärung, Themen]. Zurück: beide Teile aus teile.json nehmen. */
+/* 2611 Register (live seit 24.12.2026; ersetzt das Seitenmenü vom 23.12. & „Wort nachschlagen“, alter Stand: Branch vor-register). Drei Wege hinein, wie in jedem Nachschlagewerk:
+   Inhalt (nach Themen) · A–Z (nach Wörtern) · Fragen (nach Zweifeln). Eine Regel: Der erste Tipp klappt auf.
+   Verweise bleiben im Register, Knöpfe & lange Pfeile führen auf die Seite.
+   Texte: Kennwort = TOPICS.tag, Regel = GT.tip / TIP, Beispiel = Theorie, Warum = WHY, Sätze = Fragen der App; der Rest in 2561 (Daten). */
 (function(){
-function index(){if(window.FIND)return;const s=[],da={},auf=(L,t)=>L.forEach(x=>{if(!x.o||!x.s.includes("___"))return;const a=x.o[x.c||0],z=x.s.replace("___",a).replace(/\s*\([^)]*\)/g,"").replace(/<[^>]+>/g,"").trim();if(z.includes("___")||z.length>110||da[z])return;da[z]=1;s.push([z,t,x.lv||"",a]);});
- Object.keys(GT).forEach(t=>{if(!["fehler","zungen","oest"].includes(t))auf(GT[t].q,t);});auf(PQ,"prep");auf(GEN_Q,"gen");auf(ADJ_Q,"adj");auf(FALL_Q,"fall");
- const T={};GROUPS.forEach(g=>g.t.forEach(t=>{const x=TOPICS.find(y=>y.t===t);if(x)T[t]=x.n;}));window.FIND={t:T,s};}
-const F={n:"#ededeb",a:"#f0be83",d:"#c3ccfc",g:"#a98ae0"},
-D={}; const E=(w,...r)=>w.split(" ").forEach(x=>D[x]=r);
-/* [Etikett, Farbe, Erklärung, Themen] */
-E("der",["Nominativ","n","maskulin: der Mann","art fall"],["Dativ","d","feminin: mit der Frau","fall pfall"],["Genitiv","g","feminin & Plural: das Haus der Frau, der Kinder","gen"]);
-E("die",["Nominativ","n","feminin & Plural: die Frau, die Kinder","art fall"],["Akkusativ","a","feminin & Plural, gleiche Form: ich sehe die Frau","fall"]);
-E("das",["Nominativ","n","neutrum: das Kind","art fall"],["Akkusativ","a","neutrum, gleiche Form: ich sehe das Kind","fall"]);
-E("dem",["Dativ","d","maskulin & neutrum: dem Mann, dem Kind","fall pfall"]);
-E("den",["Akkusativ","a","maskulin: ich sehe den Mann","fall"],["Dativ","d","Plural: mit den Kindern","fall plural"]);
-E("des",["Genitiv","g","maskulin & neutrum: des Mannes, des Kindes","gen"]);
-E("denen",["Dativ","d","Plural im Relativsatz: die Leute, denen ich helfe","rel"]);
-E("dessen",["Genitiv","g","maskulin & neutrum im Relativsatz: der Mann, dessen Auto","rel"]);
-E("deren",["Genitiv","g","feminin & Plural im Relativsatz: die Frau, deren Auto","rel"]);
-E("mir dir ihm ihnen",["Dativ","d","Pronomen: Wem?","fall"]);
-E("mich dich ihn",["Akkusativ","a","Pronomen: Wen?","fall"]);
-E("sich",["Reflexiv","","Das Pronomen zeigt auf das Subjekt zurück: er wäscht sich","refl"]);
-E("zu",["Dativ","d","Präposition: zu dem = zum, zu der = zur","pfall"],["zu + Infinitiv","","Ich versuche, zu kommen","zuinf"]);
-E("mit nach bei seit von aus gegenüber",["Dativ","d","Diese Präposition steht immer mit Dativ","pfall"]);
-E("für durch gegen ohne um",["Akkusativ","a","Diese Präposition steht immer mit Akkusativ","pfall"]);
-E("in an auf über unter vor hinter neben zwischen",["Wo?","d","kein Wechsel des Orts: Dativ","prep"],["Wohin?","a","Ziel einer Bewegung: Akkusativ","prep"]);
-E("wegen trotz statt innerhalb außerhalb",["Genitiv","g","So in der Schrift: wegen des Regens. Mündlich oft Dativ","gen"]);
-E("weil dass obwohl wenn damit falls bevor nachdem sobald",["Verb ans Ende","","Leitet einen Nebensatz ein. Das konjugierte Verb geht ans Ende","nebs konn"]);
-E("und aber oder sondern denn",["Position 0","","Steht außerhalb des Satzes. Danach normale Wortstellung","konn"]);
-E("deshalb deswegen trotzdem dennoch außerdem",["Verb folgt direkt","","Steht selbst im Satz. Am Anfang kommt gleich danach das Verb","konn"]);
-E("hätte wäre würde könnte müsste dürfte",["Konjunktiv II","","unwirklich, höflich oder vorsichtig","k2"]);
-E("sei",["Konjunktiv I","","indirekte Rede: Er sagt, er sei krank","k1"],["Imperativ","","du-Form von sein: Sei still!","imperativ"]);
-E("wurde wurden",["Präteritum","","von werden: Sie wurde Ärztin","praet"],["Passiv","","Das Haus wurde gebaut","pass"]);
-E("worden",["Passiv im Perfekt","","Das Haus ist gebaut worden","pass"]);
-E("nicht kein keine keinen",["Verneinung","","kein vor Nomen ohne bestimmten Artikel, sonst meist nicht","neg"]);
-E("doch ja mal halt eben",["Modalpartikel","","ändert den Ton, nicht den Inhalt","mpart"]);
-E("muss kann darf soll will mag",["Modalverb","","ich und er haben dieselbe Form, ohne -t. Der Infinitiv steht am Ende","modal"]);
-/* Fachwörter: So sagt es die Schule, so heißt es in DOCH! */
-E("perfekt vergangenheit partizip",["Zeitform","","haben oder sein + Partizip II am Ende: ich habe gewartet, ich bin gegangen","perf praet"]);
-E("präteritum",["Zeitform","","die geschriebene Vergangenheit: ich wartete, ich ging","praet"]);
-E("plusquamperfekt",["Zeitform","","vor der Vergangenheit: hatte oder war + Partizip II","perf"]);
-E("futur zukunft",["Zeitform","","werden + Infinitiv: ich werde kommen","praet"]);
-E("präsens gegenwart",["Zeitform","","Stamm + Endung: ich mache, du machst","praes"]);
-E("nominativ",["Wer? Was?","n","der Fall des Subjekts: Der Mann kommt","fall art"]);
-E("akkusativ",["Wen? Was?","a","der Fall des direkten Objekts: Ich sehe den Mann","fall vkas pfall"]);
-E("dativ",["Wem?","d","Ich helfe dem Mann. Auch nach mit, nach, bei, seit, von, zu, aus","fall vkas pfall prep"]);
-E("genitiv",["Wessen?","g","das Auto des Mannes","gen"]);
-E("fall fälle kasus deklination",["Vier Fälle","","Nominativ, Akkusativ, Dativ, Genitiv","fall vkas pfall gen"]);
-E("wechselpräposition wechselpräpositionen",["Wo oder wohin?","","in, an, auf, über, unter, vor, hinter, neben, zwischen","prep"]);
-E("präposition präpositionen",["Präposition","","Jede hat ihren Fall","pfall prep vprep"]);
-E("wortstellung satzstellung verbposition",["Wortstellung","","Im Hauptsatz steht das Verb an Stelle 2, im Nebensatz am Ende","satz nebs felder tekamolo"]);
-E("nebensatz nebensätze konjunktion konjunktionen",["Verb ans Ende","","weil, dass, wenn, obwohl: Das Verb geht ans Ende","nebs konn"]);
-E("adjektiv adjektive endung endungen",["Adjektiv","","Schau zuerst auf das Wort davor","adj komp"]);
-E("komparativ superlativ steigerung vergleich",["Vergleich","","schön, schöner, am schönsten","komp"]);
-E("konjunktiv",["Konjunktiv","","II: hätte, wäre, würde. I: Er sagt, er sei krank","k2 k1"]);
-E("aktiv passiv",["Passiv","","werden + Partizip II: Das Haus wird gebaut","pass pers"]);
-E("befehl imperativ",["Befehl oder Bitte","","Komm! Kommt! Kommen Sie!","imperativ"]);
-E("verneinung negation",["Verneinung","","kein oder nicht?","neg"]);
-E("artikel genus geschlecht",["der, die, das","","Lerne jedes Nomen mit seinem Artikel","art"]);
-E("plural mehrzahl",["Plural","","Der Artikel ist immer die","plural"]);
-E("relativsatz relativpronomen",["Relativsatz","","Er beschreibt ein Nomen: der Mann, der dort steht","rel"]);
-E("komma",["Komma","","trennt Satzteile mit eigenem Verb","komma"]);
-E("trennbar trennbare vorsilbe",["Trennbares Verb","","Die Vorsilbe geht ans Ende: ich rufe an","praes"]);
-E("reflexiv",["Reflexiv","","ich wasche mich","refl"]);
-E("modalverb modalverben",["Modalverb","","können, müssen, dürfen, sollen, wollen, mögen","modal modsub"]);
-E("man jemand niemand etwas nichts jeder",["Indefinitpronomen","","meint niemanden Bestimmten: Man sagt, … Das Verb steht wie bei er","indef"]);
-E("infinitiv",["Infinitiv","","mit zu: Ich versuche, zu kommen. Nach Modalverben ohne zu","zuinf modal"]);
-const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const RE=w=>new RegExp("(^|[^\\p{L}])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\p{L}])","iu");
-window.nachschlagen=function(host,open){
- host.classList.add("ns");
- host.innerHTML='<label class="nsf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg><input id="nsin" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wort nachschlagen" aria-label="Wort nachschlagen"></label><div class="nsr" aria-live="polite"></div>';
- const I=host.querySelector("input"),R=host.querySelector(".nsr");
- const leer=()=>{R.innerHTML='<div class="nsc">'+["dem","wegen","obwohl","hätte"].map(w=>'<button type="button" data-w="'+w+'">'+w+'</button>').join("")+'</div>';};
- function los(){index();const roh=I.value.trim(),w=roh.toLowerCase();host.classList.toggle("an",!!w);if(!w){leer();return;}
-  const T=window.FIND.t,r=D[w]||[],re=RE(w),S=window.FIND.s.filter(x=>re.test(x[0])).sort((a,b)=>(b[3].toLowerCase()===w)-(a[3].toLowerCase()===w));
-  const th=[...new Set(r.flatMap(x=>x[3].split(" ")))];
-  if(!th.length){const z={};S.forEach(x=>z[x[1]]=(z[x[1]]||0)+1);Object.keys(z).sort((a,b)=>z[b]-z[a]).slice(0,3).forEach(t=>th.push(t));}
-  if(w.length>3)Object.keys(T).forEach(t=>{if((' '+T[t].toLowerCase()).includes(' '+w)&&!th.includes(t))th.unshift(t);});
-  const seen={},B=S.filter(x=>x[0].length<74&&!/→|…|\//.test(x[0])&&!seen[x[1]+x[3]]&&(seen[x[1]+x[3]]=1)).slice(0,3);
-  R.innerHTML='<p class="nsw">'+e(roh)+'</p>'+
-   (r.length?'<div class="nsz">'+r.map(x=>'<div><b'+(x[1]?' style="background:'+F[x[1]]+'"':'')+'>'+e(x[0])+'</b><span>'+e(x[2])+'</span></div>').join("")+'</div>':"")+
-   (B.length?'<h4>Im Satz</h4><div class="nss">'+B.map(x=>'<p>'+e(x[0]).replace(re,(m,a,b)=>a+"<b>"+b+"</b>")+'</p>').join("")+'</div>':"")+
-   (th.length?'<h4>Thema öffnen</h4><div class="nst">'+th.slice(0,4).map(t=>'<button type="button" data-t="'+t+'"><span>'+e(T[t]||t)+'</span><i aria-hidden="true">→</i></button>').join("")+'</div>':"")+
-   (!r.length&&!B.length&&!th.length?'<p class="nsn">Zu „'+e(roh)+'“ steht hier keine Grammatik. Vielleicht hilft das Wörterbuch: Hilfsmittel, Duden & DWDS.</p>':"");}
- I.addEventListener("input",los);
- host.addEventListener("click",v=>{const b=v.target.closest("button");if(!b)return;if(b.dataset.w){I.value=b.dataset.w;los();}else if(b.dataset.t&&open)open(b.dataset.t);});
- leer();window.nsSuche=w=>{I.value=w;los();};
-};
-function einbauen(){const w=document.querySelector("#bmP .bmw");if(!w){setTimeout(einbauen,300);return;}if(document.getElementById("nsin"))return;
- const d=document.createElement("div");w.after(d);nachschlagen(d,t=>{const b=document.querySelector('#bmP .bmt[data-t="'+t+'"]');if(b)b.click();else openTopic(t);});
- new MutationObserver(()=>d.parentElement.classList.toggle("ns-auf",d.classList.contains("an"))).observe(d,{attributes:true,attributeFilter:["class"]});
- document.getElementById("bmG").addEventListener("click",()=>{const i=document.getElementById("nsin");if(i.value){i.value="";i.dispatchEvent(new Event("input"));}},true);}
-einbauen();
+"use strict";
+function los(){
+ const $=id=>document.getElementById(id),NAV=document.querySelector("nav.tabA"),SC=$("hscroll"),APP=document.querySelector(".app"),DOC=document.documentElement;
+ if(typeof openTopic!=="function"||typeof GROUPS==="undefined"||!NAV||!SC||!APP||!$("bzTile")||!$("sehb")){setTimeout(los,200);return;}
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ const ruhig=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const DOT='<i aria-hidden="true">\u00a0·</i> ',PFEIL='<i aria-hidden="true">→</i>';
+ const PF='<svg class="nkw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
+ /* ---------- Daten ---------- */
+ const TI=t=>TOPICS.find(x=>x.t===t)||{},XT=window.REG_T||{},NAME={satz:"Satzbau",tekamolo:"TeKaMoLo",konn3:"Weitere Konnektoren"};
+ const name=t=>NAME[t]||TI(t).n||t,kenn=t=>(XT[t]&&XT[t].tag)||TI(t).tag||"";
+ const stufe=t=>{const m=(TI(t).ds||"").match(/([ABC][12])(?:–([ABC][12]))?\s*$/);return m?m[0].trim():"";};
+ const regel=t=>(XT[t]&&XT[t].tip)||(GT[t]&&GT[t].tip)||(typeof TIP!=="undefined"&&TIP[t])||"";
+ const beispiel=t=>{if(XT[t]&&XT[t].ex)return XT[t].ex;const m=((GT[t]&&GT[t].th)||"").match(/<p class="tline">([\s\S]*?)<\/p>/);return m?m[1].replace(/<[^>]+>/g,"").trim():"";};
+ const PRE=window.REG_PRE,danach=t=>Object.keys(PRE).filter(x=>PRE[x].includes(t));
+ const W=[];window.REG_W.trim().split("\n").forEach(l=>{const [w,z,b,e,t]=l.split("|"),s={z,b,e,t:t.split(" ")},y=W.find(k=>k.w===w);if(y)y.s.push(s);else W.push({w,s:[s],f:/^[A-ZÄÖÜ]|^n-/.test(w)});});
+ const ord=new Intl.Collator("de",{sensitivity:"base"});W.sort((a,b)=>ord.compare(a.w,b.w)||a.f-b.f);
+ const AL={};window.REG_A.trim().split("\n").forEach(l=>{const [a,z]=l.split("=");a.split(" ").forEach(x=>AL[x]=z.split(","));});
+ const F=[];window.REG_F.trim().split("\n").forEach(l=>{const p=l.split("|");if(p.length===2)F.push({q:p[0],t:p[1].split(" "),a:[]});else F[F.length-1].a.push(p);});
+ const WARUM=GROUPS.flatMap(g=>g.t).filter(t=>typeof WHY!=="undefined"&&WHY[t]).map(t=>({t,k:WHY[t]}));
+ /* ---------- Zeichen: Fall in Farbe, Platz des Verbs als kleines Bild ---------- */
+ const FN={N:["n","NOM","Nominativ"],A:["a","AKK","Akkusativ"],D:["d","DAT","Dativ"],G:["g","GEN","Genitiv"]};
+ const BT={E:"Verb ans Ende",V:"Verb folgt direkt",O:"Position 0",Z:"zu + Infinitiv","2":"zwei Teile"};
+ const RE_=(x,b,k)=>'<rect'+(k?' class="'+k+'"':"")+' x="'+x+'" y="2" width="'+b+'" height="8"/>';
+ const BILD={E:RE_(.5,9,"nkk")+RE_(11.5,9)+RE_(22.5,9)+RE_(33.5,9,"nkv"),V:RE_(.5,9,"nkk")+RE_(11.5,9,"nkv")+RE_(22.5,9)+RE_(33.5,9),O:RE_(.5,9,"nkk")+RE_(14,8)+RE_(24,8,"nkv")+RE_(34,8)};
+ const bild=z=>'<svg class="nksb" viewBox="0 0 43 12" role="img" aria-label="'+BT[z]+'">'+BILD[z]+'</svg>';
+ const fall=z=>/^[NADG]+$/.test(z),klar=z=>fall(z)?[...z].map(c=>FN[c][2]).join(" & "):BT[z]||z;
+ const zeichen=z=>fall(z)?[...z].map(c=>'<span class="nkfz nkf'+FN[c][0]+'" aria-label="'+FN[c][1]+", "+FN[c][2]+'">'+FN[c][1]+'</span>').join(""):BILD[z]?bild(z):'<span>'+esc(BT[z]||z)+'</span>';
+ /* ---------- Ziele auf den Seiten (benutzen die vorhandenen Knöpfe) ---------- */
+ const tab=k=>NAV.querySelector('button[data-k="'+k+'"]').click();
+ const rolle=e=>{if(e)SC.scrollTo({top:e.getBoundingClientRect().top-SC.getBoundingClientRect().top+SC.scrollTop-4});};
+ const dann=(k,f)=>()=>{tab(k);setTimeout(f,1250);},sicht=e=>!!e&&e.getClientRects().length>0;
+ const band=id=>[...SC.querySelectorAll(":scope>.secH")].find(h=>h.nextElementSibling===$(id));
+ const seh=w=>[...document.querySelectorAll("#sehb .sehk")].find(e=>e.textContent.trim().startsWith(w));
+ const hilf=x=>dann("h",()=>{const h=[...document.querySelectorAll("#p-links h3")].find(e=>e.textContent.trim()===x),m=document.querySelector("#p-links .szmehr");
+   if(!sicht(h)&&m&&m.getAttribute("aria-expanded")!=="true")m.click();setTimeout(()=>rolle(h),60);});
+ const seite=(t,m)=>()=>{openTopic(t);if(m!=="learn")setMode(m);};
+ const GG=[["Zeiten",()=>seh("Zeiten").click()],["Fälle",()=>seh("Fälle").click()],["Bausteine",()=>$("bzTile").click()],["Artikel",()=>$("goArtH").click()]];
+ const KAP=GROUPS.map(g=>({n:g.n,t:g.t})).concat([
+  {n:"Tests",z:[["Test","gemischt, aus allen Themen",()=>tab("t")],["Lückentext","ganze Texte, A1–C1",()=>$("goLueck").click()],["Text prüfen","selbst schreiben",()=>$("goWrite").click()],["Mein Ziel","Stufe & Themen wählen",()=>document.querySelector("#szC .szgo").click()],["Lernstand","was schon geübt ist",()=>tab("g")]]},
+  {n:"Wörter",z:[["Grammatikwörter","woher Dativ & Co. kommen",()=>tab("w")],["Redewendungen","mit Bedeutung & Beispiel",()=>rolle(band("p-rede"))]]},
+  {n:"Geschichte",z:[["Zeitleiste","vom Germanischen bis heute",()=>tab("z")],["Wusstest du …?","Zahlen & Überraschungen",dann("z",()=>rolle([...document.querySelectorAll("#p-hist h3")].find(e=>/^Wusstest/.test(e.textContent.trim()))))]]},
+  {n:"Hilfsmittel",z:[...document.querySelectorAll("#p-links h3")].map(h=>h.textContent.trim()).filter(x=>x!=="Meine Favoriten").map(x=>[x,"",hilf(x)])},
+  {n:"Staunen",z:[["Zitate","über die deutsche Sprache",()=>{if(!DOC.classList.contains("zit"))$("dsw4").click();}]]},
+  {n:"Info",z:[["Info & Einstellungen","Anleitung, Timer",()=>{tab("t");$("goSet").click();}],["Impressum","Datenschutz, Bildnachweise",()=>$("cogb").click()]]}]);
+ /* ---------- Die Zeile, überall dieselbe ---------- */
+ let nr=0;const TUN={};
+ const zeile=o=>{const i="r"+(++nr);TUN[i]=o;return '<button type="button" class="nkW'+(o.on?" nkon":"")+(o.fu?" nkfu":"")+(o.k?" nkku":"")+'" data-r="'+i+'"'+(o.t?' data-th="'+o.t+'"':"")+(o.e?' aria-expanded="false"':"")+(o.on?' aria-current="page"':"")+'><span class="nkn"><b>'+(o.h||esc(o.n))+'</b>'+(o.s?'<small>'+esc(o.s)+'</small>':"")+'</span>'+(o.z?'<span class="nkz'+(o.go?" nkpf":"")+'">'+o.z+'</span>':"")+'</button>';};
+ const reihe=(l,x)=>x?'<div class="nkR"><dt>'+l+'</dt><dd>'+x+'</dd></div>':"";
+ const kette=(L,mehr)=>L.map((x,i)=>'<span class="nkv">'+x+(i<L.length-1||mehr?DOT:"")+'</span>').join("")+(mehr?"…":"");
+ const vT=t=>'<button type="button" data-v="'+t+'">'+esc(name(t))+'</button>',vW=w=>'<button type="button" data-w="'+esc(w)+'">'+esc(w)+'</button>';
+ const raus=L=>'<div class="nkH">'+L.map(t=>'<button type="button" data-t="'+t+'"><b>'+esc(name(t))+'</b>'+PFEIL+'</button>').join("")+'</div>';
+ /* Eintrag Thema: Regel, Beispiel, Nachbarn, Wörter, drei Türen */
+ const eThema=t=>{const w=W.filter(x=>!x.f&&x.s.some(s=>s.t.includes(t))).map(x=>x.w),n=12;
+  return '<p>'+esc(regel(t))+'</p><dl>'+reihe("Beispiel",beispiel(t).split(" · ").map(x=>'<span class="nks">'+esc(x)+'</span>').join(""))+reihe("Zuerst",kette((PRE[t]||[]).map(vT)))+reihe("Danach",kette(danach(t).map(vT)))+reihe("Wörter",kette(w.slice(0,n).map(vW),w.length>n))+'</dl>'+
+   '<div class="nkB">'+[["learn","Lernen"],["game","Spiel"],["theo","Theorie"]].map(m=>'<button type="button" data-t="'+t+'" data-m="'+m[0]+'">'+m[1]+'</button>').join("")+'</div>';};
+ const zThema=(t,on)=>zeile({n:name(t),s:kenn(t),z:stufe(t),e:()=>eThema(t),on,t});
+ /* Eintrag Wort: Bedeutungen, zwei Sätze aus der App, Themen */
+ function index(){if(window.FIND)return;const s=[],da={},auf=(L,t)=>L.forEach(x=>{if(!x.o||!x.s.includes("___"))return;const a=x.o[x.c||0],z=x.s.replace("___",a).replace(/\s*\([^)]*\)/g,"").replace(/<[^>]+>/g,"").trim();if(z.includes("___")||z.length>110||da[z])return;da[z]=1;s.push([z,t,x.lv||"",a,x.p,x.m]);});
+  Object.keys(GT).forEach(t=>{if(!["fehler","zungen","oest"].includes(t))auf(GT[t].q,t);});auf(PQ,"prep");auf(GEN_Q,"gen");auf(ADJ_Q,"adj");auf(FALL_Q,"fall");window.FIND={s};}
+ const RE=w=>new RegExp("(^|[^\\p{L}])("+rx(w)+")(?![\\p{L}])","iu"),ohne=s=>String(s).replace(/\*/g,""),fett=(s,w)=>/\*/.test(s)?esc(s).replace(/\*([^*]+)\*/g,"<b>$1</b>"):w?esc(s).replace(RE(esc(w)),(m,a,b)=>a+"<b>"+b+"</b>"):esc(s);
+ /* leichte Sätze zuerst, keine Zwillinge, keine Vorsilben am Satzende (lade … ein) */
+ const VOR=/^(ab|an|auf|aus|bei|durch|ein|mit|nach|über|um|unter|vor|zu)$/,OHNE=/^(ein|viel|ihr)$/;
+ const saetze=(w,n,th)=>{if(th&&OHNE.test(w))return [];index();const re=RE(w),k=w.toLowerCase(),ende=VOR.test(k)?new RegExp("[^\\p{L}]"+k+"[.!?]","iu"):null,out=[],wo=s=>new Set(s.toLowerCase().match(/\p{L}+/gu));
+  window.FIND.s.filter(x=>(!th||th.includes(x[1]))&&re.test(x[0])&&x[0].length<74&&!/→|…|\/|^Richtig ist/.test(x[0])&&!(ende&&ende.test(x[0]))).sort((a,b)=>(b[3].toLowerCase()===k)-(a[3].toLowerCase()===k)||(a[2]<b[2]?-1:a[2]>b[2]?1:0))
+   .some(x=>{const a=wo(x[0]);if(!out.some(y=>{const b=wo(y[0]);return [...a].filter(z=>b.has(z)).length>=Math.min(a.size,b.size)*.6;}))out.push(x);return out.length>=n;});return out;};
+ /* Wechselpräposition: ein Satz mit Wo?, einer mit Wohin? */
+ const wowohin=x=>{const e=(window.REG_S||{})[x.w];if(e)return e.map(s=>[s]);if(!(x.s.some(s=>s.z==="D")&&x.s.some(s=>s.z==="A"&&s.t.includes("prep"))))return null;index();const f=m=>window.FIND.s.filter(s=>s[1]==="prep"&&s[4]===x.w&&s[5]===m&&RE(x.w).test(s[0])&&!/\b(in|an) (dem|das)\b/i.test(s[0])).sort((a,b)=>a[0].length-b[0].length)[0],l=[f("wo"),f("wohin")].filter(Boolean);return l.length===2?l:null;};
+ const eWort=x=>{const th=[...new Set(x.s.flatMap(s=>s.t))],S=x.f||/ |…/.test(x.w)?[]:wowohin(x)||saetze(x.w,2,th);
+  return '<ol class="nkM">'+x.s.map(s=>'<li class="nkR"><span class="nkz">'+zeichen(s.z)+(BILD[s.z]?'<small>'+BT[s.z]+'</small>':"")+'</span><span class="nkt"><b>'+fett(s.b,x.f?"":x.w)+'</b>'+esc(s.e)+'</span></li>').join("")+'</ol>'+
+   (S.length?'<dl>'+reihe("Im Satz",S.map(s=>'<span class="nks">'+fett(s[0],x.w)+'</span>').join(""))+'</dl>':"")+raus(th.slice(0,3));};
+ const kurz2=b=>b[1]&&(b[0]+b[1]).length<30?b[0]+" · "+b[1]:b[0];/* zweites Beispiel nur, wenn es in die Zeile passt */
+ const zWort=x=>{const z=[...new Set(x.s.map(s=>s.z))],f=[...new Set(z.filter(fall).join(""))].join(""),r=z.filter(k=>!fall(k));
+  return zeile({n:x.w,s:kurz2(x.s.map(s=>ohne(s.b))),z:(f?zeichen(f):"")+(r.length&&f.length<2?zeichen(r[0]):""),e:()=>eWort(x),fu:!x.f,k:1});};
+ /* Eintrag Frage: zwei Sätze nebeneinander sagen mehr als eine Regel */
+ const titel=q=>q.split(/( oder | mit (?=Komma)|\?)/).map((p,i)=>i%2?esc(p):p?'<b class="nkfr">'+esc(p)+'</b>':"").join("");
+ const eFrage=f=>'<div class="nkQ">'+f.a.map(a=>{const nein=a[0].startsWith("✕"),w=a[0].replace(/^✕\s*/,""),m=/^(mit|ohne) |^Position|^Ende$/.test(w)?"":w.split(" … ")[0];
+   return '<div class="nkR'+(nein?" nknein":"")+'"><span class="nkr">'+(nein?"✕ ":"")+esc(w)+'</span><span>'+fett(a[1],m)+'<small>'+esc(a[2])+'</small></span></div>';}).join("")+'</div>'+raus(f.t);
+ const zFrage=f=>zeile({h:titel(f.q),n:f.q,s:f.t.map(name).join(" · "),e:()=>eFrage(f),k:1});
+ const eWarum=w=>'<p class="nksk">'+esc(w.k[0])+'</p><p>'+esc(w.k[3])+'</p>'+raus([w.t]);
+ const zWarum=w=>zeile({n:w.k[2],s:name(w.t),e:()=>eWarum(w),k:1});
+ /* ---------- Aufbau ---------- */
+ const LG=document.querySelector("h1.logo svg,.logo svg"),lg=LG?(()=>{const n=LG.cloneNode(true),o=LG.querySelectorAll("*"),m=n.querySelectorAll("*");
+   o.forEach((e,i)=>{const c=getComputedStyle(e);["fill","stroke","stroke-width","font-family","font-weight","font-size","letter-spacing","paint-order"].forEach(k=>m[i].style.setProperty(k,c.getPropertyValue(k),"important"));m[i].removeAttribute("id");});return n.outerHTML;})():"DOCH!";
+ const S=document.createElement("div"),P=document.createElement("div"),G=document.createElement("button");
+ S.id="bmS";P.id="bmP";P.setAttribute("role","dialog");P.setAttribute("aria-modal","true");P.setAttribute("aria-label","Übersicht");
+ P.innerHTML='<i class="bmr l"></i><i class="bmr r"></i><div class="bmk"><button type="button" id="bmX" aria-label="Schließen">×</button><span>Übersicht</span></div><div class="bmb"><button type="button" class="bmw" aria-label="DOCH! zur Titelseite"><span class="bmlogo">'+lg+'</span><small>zur Titelseite</small></button>'+
+  '<div class="nkK"><div class="nkS"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg><input id="nkI" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wort, Thema oder Frage" aria-label="Suchen: Wort, Thema oder Frage"><button type="button" id="nkC" aria-label="Suche leeren" hidden>×</button></div>'+
+  '<div class="nkT" role="tablist" aria-label="Übersicht">'+["Inhalt","A–Z","Fragen"].map((n,i)=>'<button type="button" role="tab" id="nkT'+i+'" aria-controls="nkV" data-tab="'+i+'">'+n+'</button>').join("")+'</div></div>'+
+  '<div id="nkV" role="tabpanel"></div></div><div class="nkA" aria-hidden="true" hidden></div>';
+ G.id="bmG";G.type="button";G.className="weg";G.setAttribute("aria-label","Übersicht öffnen (lange drücken: verschieben)");
+ G.innerHTML='<svg viewBox="0 0 30 72" aria-hidden="true"><path class="d" d="M8 .5L16 36L8 71.5"/><path class="s" d="M0 0H8V72H0Z"/></svg><span class="bmn" aria-hidden="true">[Übersicht]</span>';
+ /* Eigenes Haus (Shadow DOM): Die rund 3.700 Stilregeln der App gelten hier nicht. Das macht das Register schnell, & kein Name stößt mit einem anderen zusammen */
+ const H=document.createElement("div"),R0=H.attachShadow({mode:"open"}),ST=document.createElement("style");H.id="bmH";
+ ST.textContent=["seitenmenue-css","nachschlagen-css"].map(i=>($(i)||{}).textContent||"").join("\n");P.classList.toggle("leicht",DOC.classList.contains("leicht"));R0.append(ST,S,P);
+ document.body.append(G,H);
+ {const i=$("infoLink"),n=G.querySelector(".bmn");if(i){const c=getComputedStyle(i);n.style.background=c.backgroundColor;n.style.color=c.color;}else n.remove();}
+ const q=i=>R0.getElementById(i),B=P.querySelector(".bmb"),V=q("nkV"),I=q("nkI"),TA=P.querySelector(".nkT"),AZ=P.querySelector(".nkA"),KO=P.querySelector(".nkK");
+ const thema=()=>{const t=$("topic");return t&&getComputedStyle(t).display!=="none"?APP.dataset.topic||"?":null;};
+ let RT=0,filt="",stand=null;
+ const streifen=w=>{const e=seh(w)||(w==="Bausteine"?$("bzTile"):w==="Artikel"?$("goArtH"):null);return e?[...e.querySelectorAll("i s")].map(s=>{const c=getComputedStyle(s);return c.boxShadow!=="none"?'<s class="ver"></s>':'<s style="background:'+(c.backgroundImage!=="none"?c.backgroundImage:c.backgroundColor)+'"></s>';}).join(""):"";};
+ function vInhalt(){const h=thema(),da=h?GROUPS.findIndex(g=>g.t.includes(h)):-1;
+  V.innerHTML='<div class="nkL">'+GG.map((g,i)=>'<button type="button" data-g="'+i+'"><b>'+g[0]+'</b><i aria-hidden="true">'+streifen(g[0])+'</i></button>').join("")+'</div><div>'+
+   KAP.map((g,i)=>{const L=g.t||g.z.map(z=>z[0]),ein=g.z&&g.z.length===1;
+    return '<div class="nkG" data-k="'+i+'"><button type="button" class="nkP"'+(ein?"":' aria-expanded="false"')+'><b>'+esc(g.n)+'</b><span class="nkl">'+L.map(x=>{const m=x===h?"mark":"span";return g.t?"<"+m+' data-n="'+x+'">'+esc(name(x))+"</"+m+">":esc(x);}).join(DOT)+'</span>'+(ein?'<span class="nkgo" aria-hidden="true">→</span>':PF)+'</button><div class="nkU" hidden></div></div>';}).join("")+'</div>';
+  if(da>=0)gruppe(V.querySelector('.nkG[data-k="'+da+'"] .nkP'),true,true);}
+ const FIL=["","N","A","D","G","E","V"];
+ function vAZ(){const L=filt?W.filter(x=>x.s.some(s=>fall(filt)?fall(s.z)&&s.z.includes(filt):s.z===filt)):W;let c="";const bu=[];
+  V.innerHTML='<div class="nkF" role="group" aria-label="Zeigen">'+FIL.map(f=>'<button type="button" data-f="'+f+'" aria-pressed="'+(filt===f)+'" aria-label="'+(f?(fall(f)?FN[f][1]+", ":"")+klar(f):"Alle")+'"'+(fall(f)?' class="nkf'+FN[f][0]+'"':"")+'>'+(f?(fall(f)?FN[f][1]:bild(f)):"Alle")+'</button>').join("")+'</div>'+
+   '<p class="nkX" aria-live="polite">'+(filt?esc(klar(filt))+": "+L.length+" Wörter":L.length+" Wörter. ■ = hier steht das Verb")+'</p>'+
+   '<div class="nkZ'+(L.length<24?" nkvoll":"")+'">'+L.map(x=>{const a=x.w[0].toUpperCase().normalize("NFD")[0];let k="";if(a!==c){c=a;bu.push(a);k='<h4 data-a="'+a+'">'+a+'</h4>';}return k+zWort(x);}).join("")+'</div>';
+  AZ.innerHTML=bu.map(a=>'<span data-a="'+a+'">'+a+'</span>').join("");AZ.hidden=L.length<24;}
+ function vFragen(){V.innerHTML='<h4 class="nkh">Dies oder das?</h4>'+F.map(zFrage).join("")+'<h4 class="nkh">Warum?</h4>'+WARUM.map(zWarum).join("");}
+ /* Suche: alle drei Listen auf einmal, dieselben Zeilen */
+ function vSuche(q){const k=q.toLowerCase(),r=new RegExp("(^|[^\\p{L}])"+rx(k),"u"),an=s=>r.test(String(s).toLowerCase());
+  const teile=k.split(/\s+/),kurz=w=>w.toLowerCase().replace(/ … /g," "),ganz=W.filter(x=>kurz(x.w)===kurz(k)),gen=ganz.length||teile.length<2?ganz:W.filter(x=>teile.includes(x.w.toLowerCase())),al=(AL[k]||(teile.length>1&&!gen.length?teile.flatMap(x=>AL[x]||[]):0)||(k.length>3?[...new Set(Object.keys(AL).filter(a=>a.startsWith(k)).flatMap(a=>AL[a]))]:[])).map(n=>W.find(x=>x.w===n)).filter(x=>x&&!gen.includes(x));
+  const w=[...new Set(gen.concat(al,W.filter(x=>an(x.w))))].slice(0,8);
+  const ALLE=GROUPS.flatMap(g=>g.t),t=[...new Set(gen.concat(al).slice(0,2).flatMap(x=>x.s.flatMap(s=>s.t)).concat(ALLE.filter(t=>an(name(t)))).concat(ALLE.filter(t=>an(kenn(t))),k.length>2?ALLE.filter(t=>an(TI(t).ds||"")):[]))].slice(0,6);
+  const f=F.filter(x=>an(x.q)).concat(k.length>4?F.filter(x=>!an(x.q)&&x.a.some(a=>an(ohne(a[1])))):[]).slice(0,5),g=k.length>2?WARUM.filter(x=>an(x.k[0])||an(x.k[1])||an(x.k[2])||an(name(x.t))).slice(0,3):[];
+  const s=k.length>1&&!gen.length&&!al.length?saetze(q,3):[],kopf=(n,l)=>l.length?'<h4 class="nkh">'+n+'</h4>':"";
+  V.innerHTML=kopf("Wörter",w)+w.map(zWort).join("")+kopf("Themen",t)+t.map(x=>zThema(x)).join("")+kopf("Fragen",f.concat(g))+f.map(zFrage).join("")+g.map(zWarum).join("")+
+   kopf("Im Satz",s)+s.map(x=>'<p class="nkx">'+fett(x[0],q)+'</p>').join("")+
+   (w.length+t.length+f.length+g.length+s.length?"":'<p class="nkx">Zu „'+esc(q)+'“ steht hier keine Grammatik. Die Bedeutung findest du im Wörterbuch: Hilfsmittel, Duden & DWDS.</p>');
+  if(gen.length||(AL[k]&&al.length===1))eintrag(V.querySelector(".nkW"),true);}
+ function zeigen(){const w=I.value.trim();q("nkC").hidden=!w;TA.classList.toggle("nksu",!!w);TA.style.setProperty("--rt",RT);
+  TA.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-selected",String(!w&&i===RT));b.tabIndex=i===RT?0:-1;});V.setAttribute("aria-labelledby","nkT"+RT);
+  AZ.hidden=true;Object.keys(TUN).forEach(k=>delete TUN[k]);stand=null;if(w)vSuche(w);else{[vInhalt,vAZ,vFragen][RT]();if(!RT)stand=thema();}}
+ const anfang=()=>{const h=B.querySelector(".bmw").offsetHeight;if(B.scrollTop>h)B.scrollTop=h;};
+ /* ---------- Aufklappen: immer nur eines, das Angetippte bleibt an seinem Platz ---------- */
+ const fest=(b,f)=>{const y=b.getBoundingClientRect().top;f();B.scrollTop+=b.getBoundingClientRect().top-y;};
+ const holen=el=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(el.isConnected)holen1(el);}));
+ function holen1(el){const o=el.getBoundingClientRect(),k=KO.getBoundingClientRect().bottom,u=B.getBoundingClientRect().bottom-12;let d=0;
+  if(o.bottom>u)d=Math.min(o.bottom-u,o.top-k-4);if(o.top<k+4)d=o.top-k-4;
+  if(Math.abs(d)<3)return;const h=B.querySelector(".bmw").offsetHeight,z=B.scrollTop+d;B.scrollTo({top:z>0&&z<h?h:z,behavior:ruhig()?"auto":"smooth"});}
+ function gruppe(b,an,still){const g=KAP[+b.parentNode.dataset.k],u=b.nextElementSibling,h=thema();
+  fest(b,()=>{V.querySelectorAll('.nkP[aria-expanded="true"]').forEach(x=>{x.setAttribute("aria-expanded","false");x.nextElementSibling.hidden=true;x.nextElementSibling.innerHTML="";});
+   if(an){b.setAttribute("aria-expanded","true");u.hidden=false;u.innerHTML=g.t?g.t.map(t=>zThema(t,t===h)).join(""):g.z.map(z=>zeile({n:z[0],s:z[1],z:PFEIL,go:z[2]})).join("");}});
+  if(an&&!still)holen(b.parentNode);}
+ function eintrag(b,an,still){const o=b.closest(".nkO");if(an===!!o)return;
+  fest(b,()=>{V.querySelectorAll(".nkO").forEach(x=>{const k=x.querySelector(".nkW");k.setAttribute("aria-expanded","false");k.querySelector(".nkw").remove();x.replaceWith(k);});
+   if(an){const d=document.createElement("div"),e=document.createElement("div");d.className="nkO";e.className="nkE";b.replaceWith(d);d.append(b,e);e.innerHTML=TUN[b.dataset.r].e();b.setAttribute("aria-expanded","true");b.insertAdjacentHTML("beforeend",PF);}});
+  if(an&&!still)holen(b.closest(".nkO"));}
+ /* Verweis auf ein Thema: im Register bleiben */
+ function verweis(t){I.value="";RT=0;zeigen();oeffneThema(t);}
+ function oeffneThema(t){const i=GROUPS.findIndex(g=>g.t.includes(t));if(i<0)return;gruppe(V.querySelector('.nkG[data-k="'+i+'"] .nkP'),true,true);const b=V.querySelector('.nkW[data-th="'+t+'"]');eintrag(b,true,true);holen(b.closest(".nkO"));b.focus({preventScroll:true});}
+ const suche=w=>{I.value=w;zeigen();anfang();};
+ function gehe(f){schliesse();if(thema())$("back").click();setTimeout(f,80);}
+ V.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+  if(D.g!==undefined)return gehe(GG[+D.g][1]);
+  if(b.classList.contains("nkP")){const g=KAP[+b.parentNode.dataset.k],n=e.target.closest("[data-n]");if(n&&b.getAttribute("aria-expanded")!=="true")return oeffneThema(n.dataset.n);return g.z&&g.z.length===1?gehe(g.z[0][2]):gruppe(b,b.getAttribute("aria-expanded")!=="true");}
+  if(D.f!==undefined){filt=filt===D.f?"":D.f;zeigen();const n=V.querySelector('[data-f="'+filt+'"]');n&&n.focus({preventScroll:true});return;}
+  if(D.v)return verweis(D.v);if(D.w)return suche(D.w);if(D.t)return gehe(seite(D.t,D.m||"learn"));
+  const o=TUN[D.r];if(!o)return;if(o.go)return gehe(o.go);eintrag(b,b.getAttribute("aria-expanded")!=="true");});
+ I.addEventListener("input",()=>{zeigen();anfang();});I.addEventListener("focus",()=>B.classList.add("tippt"));I.addEventListener("blur",()=>setTimeout(()=>B.classList.remove("tippt"),250));
+ I.addEventListener("keydown",e=>{if(e.key==="Enter")I.blur();});
+ q("nkC").addEventListener("click",()=>{I.value="";zeigen();anfang();I.focus({preventScroll:true});});
+ let taz=0;TA.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||Date.now()-taz<350)return;I.value="";RT=+b.dataset.tab;zeigen();anfang();});
+ TA.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();RT=(RT+d+3)%3;I.value="";zeigen();q("nkT"+RT).focus();});
+ /* Reiter sind Schieber (§ 11): antippen oder ziehen. Der Zug gehört dem Reiter, nicht dem Menü */
+ {let x0=null,an=false,v=0;TA.addEventListener("pointerdown",e=>{if(e.button||I.value.trim())return;x0=e.clientX;an=false;v=RT;e.stopPropagation();});
+  TA.addEventListener("pointermove",e=>{if(x0===null)return;const dx=e.clientX-x0;if(!an){if(Math.abs(dx)<8)return;an=true;TA.classList.add("zieht");try{TA.setPointerCapture(e.pointerId);}catch(x){}}
+   v=Math.max(0,Math.min(2,RT+dx*3/(TA.clientWidth-8)));TA.style.setProperty("--rt",v);});
+  const aus=e=>{if(x0===null)return;x0=null;if(!an)return;taz=Date.now();TA.classList.remove("zieht");const n=e.type==="pointercancel"?RT:Math.round(v);if(n===RT){TA.style.setProperty("--rt",RT);return;}RT=n;zeigen();anfang();};
+  TA.addEventListener("pointerup",aus);TA.addEventListener("pointercancel",aus);}
+ P.querySelector(".bmw").addEventListener("click",()=>gehe(()=>{if(DOC.classList.contains("zit"))$("dsw4").click();SC.scrollTo({top:0});}));q("bmX").addEventListener("click",()=>schliesse());
+ /* Griffregister: mit dem Daumen über die Buchstaben fahren */
+ {let z=false,t=0;const hin=y=>{const L=[...AZ.children],r=AZ.getBoundingClientRect(),s=L[Math.max(0,Math.min(L.length-1,Math.floor((y-r.top)/r.height*L.length)))];if(!s||s.classList.contains("nkan"))return;L.forEach(x=>x.classList.toggle("nkan",x===s));
+   const h=V.querySelector('h4[data-a="'+s.dataset.a+'"]');B.scrollTop+=h.getBoundingClientRect().top-KO.getBoundingClientRect().bottom;try{navigator.vibrate&&navigator.vibrate(4);}catch(e){}};
+  AZ.addEventListener("pointerdown",e=>{z=true;clearTimeout(t);try{AZ.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();hin(e.clientY);});AZ.addEventListener("pointermove",e=>{if(z)hin(e.clientY);});
+  const aus=()=>{z=false;t=setTimeout(()=>AZ.querySelectorAll(".nkan").forEach(x=>x.classList.remove("nkan")),600);};AZ.addEventListener("pointerup",aus);AZ.addEventListener("pointercancel",aus);}
+ /* ---------- Auf & zu, Ziehen, Lasche: wie bisher (2561) ---------- */
+ let auf=false;const WB=()=>P.offsetWidth;
+ let ort={s:"l",y:.6};try{const o=JSON.parse(localStorage.getItem("doch_baum_ort"));if(o&&(o.s==="l"||o.s==="r")&&o.y>=0&&o.y<=1)ort=o;}catch(e){}
+ const VZ_=()=>ort.s==="l"?-1:1,OBEN=68,UNTEN=()=>innerHeight-84-72;
+ function platz(){const l=ort.s==="l";G.classList.toggle("li",l);P.classList.toggle("li",l);G.style.left=l?"0px":(innerWidth-44)+"px";G.style.top=Math.round(Math.min(UNTEN(),Math.max(OBEN,ort.y*innerHeight)))+"px";
+  if(!auf)lage(WB()*1.05,false);}
+ const merken=()=>{try{localStorage.setItem("doch_baum_ort",JSON.stringify(ort));}catch(e){}};
+ const lage=(x,sanft)=>{P.classList.toggle("sanft",!!sanft);S.classList.toggle("sanft",!!sanft);P.style.transform="translateX("+VZ_()*x+"px)";S.style.opacity=String(Math.max(0,1-x/WB()));};
+ let gemerkt=false;/* beim Öffnen steht immer der Inhalt da; neu gezeichnet wird nur, wenn sich etwas geändert hat */
+ const frisch=()=>{if(RT||filt||I.value||stand===null&&!V.firstChild||stand!==thema()||V.querySelector('[aria-expanded="true"]')){I.value="";RT=0;filt="";zeigen();}};
+ const hierEinmal=()=>{if(!gemerkt){gemerkt=true;frisch();B.scrollTop=0;const on=V.querySelector(".nkW.nkon");if(on){const o=on.getBoundingClientRect(),u=B.getBoundingClientRect();if(o.bottom>u.bottom-60)B.scrollTop=on.closest(".nkG").getBoundingClientRect().top-u.top-KO.offsetHeight;}}};
+ function oeffne(){if(!auf)hierEinmal();auf=true;P.classList.add("an");S.classList.add("an");P.offsetWidth;lage(0,true);G.classList.add("weg");APP.inert=true;NAV.inert=true;q("bmX").focus({preventScroll:true});if(window.AppBack)AppBack.sync();}
+ function schliesse(){auf=false;gemerkt=false;lage(WB()*1.05,true);P.classList.remove("an");S.classList.remove("an");APP.inert=false;NAV.inert=false;if(R0.activeElement)R0.activeElement.blur();griff();if(window.AppBack)AppBack.sync();}
+ window.bmAuf=()=>auf;window.bmZu=schliesse;window.nkSuche=suche;window.nkTab=i=>{I.value="";RT=i;zeigen();};
+ S.addEventListener("click",schliesse);
+ addEventListener("keydown",e=>{if(auf&&e.key==="Escape"){e.stopPropagation();schliesse();}},true);
+ let kl=0,kl2=0;
+ function ziehen(el,beiZug,ende){let x0=null,y0,t0,an=false;
+  el.addEventListener("pointerdown",e=>{if(e.button||e.target.closest(".nkA,input"))return;x0=e.clientX;y0=e.clientY;t0=Date.now();an=false;});
+  el.addEventListener("pointermove",e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;
+   if(!an){if(Math.abs(dx)<8||Math.abs(dx)<1.5*Math.abs(dy))return;an=true;try{el.setPointerCapture(e.pointerId);}catch(x){}}
+   beiZug(dx);});
+  const fertig=(e,ab)=>{if(x0===null)return;const dx=e.clientX-x0,v=dx/Math.max(1,Date.now()-t0);x0=null;if(an){kl=Date.now();ende(ab?0:dx,ab?0:v);}};
+  el.addEventListener("pointerup",e=>fertig(e));el.addEventListener("pointercancel",e=>fertig(e,true));
+  el.addEventListener("click",e=>{if(Date.now()-kl<350){e.stopImmediatePropagation();e.preventDefault();}},true);}
+ {let x0=null,y0=0,t=0,los1=false;
+  const ende=()=>{clearTimeout(t);x0=null;if(!los1)return;los1=false;kl2=Date.now();const b=G.getBoundingClientRect();ort={s:b.left+22<innerWidth/2?"l":"r",y:Math.min(1,Math.max(0,b.top/innerHeight))};G.classList.remove("hoch");platz();merken();griff();};
+  G.addEventListener("pointerdown",e=>{if(e.button)return;x0=e.clientX;y0=e.clientY;los1=false;try{G.setPointerCapture(e.pointerId);}catch(x){}
+   t=setTimeout(()=>{los1=true;G.classList.add("hoch");try{navigator.vibrate&&navigator.vibrate(15);}catch(x){}},450);});
+  G.addEventListener("pointermove",e=>{if(x0===null)return;if(!los1){if(Math.hypot(e.clientX-x0,e.clientY-y0)>10)clearTimeout(t);return;}
+   G.style.left=Math.min(innerWidth-44,Math.max(0,e.clientX-22))+"px";G.style.top=Math.min(UNTEN(),Math.max(OBEN,e.clientY-36))+"px";});
+  G.addEventListener("pointerup",ende);G.addEventListener("pointercancel",ende);G.addEventListener("contextmenu",e=>e.preventDefault());
+  G.addEventListener("keydown",e=>{const d={ArrowUp:-.05,ArrowDown:.05}[e.key];if(d)ort.y=Math.min(1,Math.max(0,ort.y+d));else if(e.key==="ArrowLeft")ort.s="l";else if(e.key==="ArrowRight")ort.s="r";else return;e.preventDefault();platz();merken();});}
+ [P,S].forEach(el=>ziehen(el,dx=>lage(Math.max(0,VZ_()*dx),false),(dx,v)=>VZ_()*dx>70||VZ_()*v>.4?schliesse():oeffne()));
+ G.addEventListener("click",()=>{if(Date.now()-kl2>350)oeffne();});
+ const POP=["sp","mvPop","bkov","setpop","qpop","tlpop","bzPop","mzPop"];
+ function griff(){const t=thema();
+  const weg=auf||POP.some(i=>{const e=$(i);return e&&!e.hidden&&getComputedStyle(e).display!=="none"&&getComputedStyle(e).visibility!=="hidden";})||(typeof GP!=="undefined"&&!!GP.open)||
+   (ort.s==="r"&&!t&&SC.scrollTop<SC.clientHeight*.6&&!DOC.classList.contains("zit"));
+  G.classList.toggle("weg",weg);G.classList.toggle("titel",!t&&SC.scrollTop<SC.clientHeight*.4&&!DOC.classList.contains("zit"));}
+ /* In einer ruhigen Sekunde vorbereiten: Inhalt zeichnen, Satzsammlung ordnen */
+ const ruhe=window.requestIdleCallback||(f=>setTimeout(f,1500));ruhe(()=>{if(!auf)zeigen();ruhe(index);},{timeout:4000});
+ window.nkHaus=R0;
+ platz();addEventListener("resize",platz);griff();setInterval(griff,300);SC.addEventListener("scroll",()=>requestAnimationFrame(griff),{passive:true});
+}
+los();
 })();
