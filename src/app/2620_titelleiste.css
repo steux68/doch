@@ -1,0 +1,9 @@
+/* 25.12.2026 (Steuart): Titelleiste der Startseite, ein Maß für alle drei Apps: Logo ab x 16, Linie y 65, Schalter x 281 / y 34. */
+html body .home .titlebar .brand:not(#z0):not(#z1){box-sizing:border-box!important;padding-left:6px!important}
+html body .app .titlebar .logo svg:not(#z0):not(#z1):not(#z2):not(#z3),html body .app .titlebar .logo:not(#z0):not(#z1):not(#z2):not(#z3){height:min(40.75px,12vw)!important}
+html body #dsw4 .t2:not(#z0):not(#z1){box-sizing:border-box;width:45px}
+html body .home .titlebar .logo svg:not(#z0):not(#z1):not(#z2):not(#z3){translate:.4px 0}
+/* Ring um den gelben Knopf hört nach dem ersten Tipp auf (wie in PASSAGE) */
+html.gseen #dsw4 .knob::after{animation:none!important;opacity:0!important}
+/* Kapitelwechsel: Inhalt → Linie 12 px wie überall */
+html body #hscroll>#p-test:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23){margin-bottom:-2px!important}

@@ -1266,5 +1266,7 @@
  {"art": "style", "tag": "<style id=\"nachschlagen-css\">", "datei": "2610_nachschlagen.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"nachschlagen-js\">", "datei": "2611_nachschlagen.js", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"kennwort-css\">", "datei": "2612_kennwort.css", "danach": "\n"},
- {"art": "script", "tag": "<script id=\"kennwort-js\">", "datei": "2613_kennwort.js", "danach": "\n"}
+ {"art": "script", "tag": "<script id=\"kennwort-js\">", "datei": "2613_kennwort.js", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"titelleiste-css\">", "datei": "2620_titelleiste.css", "danach": "\n"},
+ {"art": "script", "tag": "<script id=\"titelleiste-js\">", "datei": "2621_titelleiste.js", "danach": "\n"}
 ]
