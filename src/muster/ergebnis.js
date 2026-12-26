@@ -1,4 +1,4 @@
-/* TESTKOPIE (26.12.2026): Am Ende einer Runde stehen die falschen Sätze da, mit Grund, & „Nur diese“ üben. */
+/* Ergebnisseite (26.12.2026): Am Ende einer Runde stehen die falschen Sätze da, mit Grund, & „Nur diese“ üben. */
 (function(){
  const PF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M17 7l5 5-5 5"/></svg>';
  const app=()=>document.body;
@@ -11,7 +11,8 @@
   const F=falsch();if(!F.length)return;
   const n=MC.list.length,s=MC.score,w=[...new Set(F.map(f=>wort(f.q)))],eins=F.length>1&&w.length===1&&w[0];
   const zeile=f=>{const q=f.q,satz=esc(String(q.s).replace(/\s*\([^()]+\)\s*$/,'').replace(/\[(.+?)\]/,'$1')).replace('___','<b>'+esc(q.o[q.c])+'</b>');
-   return '<div class="z"><p>'+satz+'</p><small><em>✕ '+esc(f.du||'keine Antwort')+'</em>'+esc(q.why||'')+'</small></div>';};
+   const richtig=String(q.s).indexOf('___')<0?'<p><b>✓ '+esc(q.o[q.c])+'</b></p>':'';
+   return '<div class="z"><p>'+satz+'</p>'+richtig+'<small><em>✕ '+esc(f.du||'keine Antwort')+'</em>'+esc(q.why||'')+'</small></div>';};
   const st=document.getElementById('stage');
   st.innerHTML='<div class="erg"><div class="kopf"><b>'+s+' von '+n+'</b><span>'+F.length+(F.length===1?' Fehler':' Fehler')+(eins?', alle bei einem Wort':'')+'</span></div>'+
    '<div class="hakt"><i>HIER HAKT ES</i>'+(eins?'<div>'+esc(eins)+'</div>':'')+'</div><div class="liste">'+F.map(zeile).join('')+'</div>'+
