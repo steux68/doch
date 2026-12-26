@@ -1,0 +1,5 @@
+{"ziel":"ergebnis-test.html",
+ "ohne":["0860_upd.js"],
+ "hinten":[
+  {"tag":"<style id=\"erg-css\">","datei":"ergebnis.css","danach":"\n"},
+  {"tag":"<script id=\"erg-js\">","datei":"ergebnis.js","danach":"\n"}]}
