@@ -7174,7 +7174,7 @@ try{if(document.getElementById("p-test").firstChild)renderTest();}catch(e){}
 <style id="menue-linien-css">#hscroll>.hb.hb[data-i="0"]{margin-top:14px!important}#hscroll>.hb.hb[data-i="0"]{margin-bottom:-1px!important}html body #hscroll>.hb.hb[data-i]{background-image:none!important}html body #hscroll>.hb.hb[data-i]::before,html body #hscroll>.hb.hb[data-i]::after{display:none!important}</style>
 <style id="header-einheit-css">.titlebar{height:54px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important}.titlebar .logo svg{height:38px!important;width:auto!important}.titlebar .logo{height:38px!important;width:auto!important}#dsw4 .pill{width:28px!important;height:15px!important}#dsw4 .pill .knob,#dsw4 .knob{width:9px!important;height:9px!important}#dsw4{gap:4px!important}#dsw4 .t2{color:#555!important}#dsw4{min-width:104px!important;justify-content:flex-end}</style>
 <script id="mein-ziel-ebenen">/* Weg (Probe) bei der Zurück-Taste anmelden: oberste Ebene */
-if(window.AppBack)AppBack.add({open:function(){return !!window.wgAuf&&wgAuf();},close:function(){wgZu();}});
+[2,1].forEach(function(n){if(window.AppBack)AppBack.add({open:function(){return !!window.wgTief&&wgTief()>=n;},close:function(){wgZu();}});});
 /* 23.12. Seitenmenü (2561): oberste Ebene, vor Mein Ziel */
 if(window.AppBack)AppBack.add({open:function(){return !!window.bmAuf&&bmAuf();},close:function(){bmZu();}});
 /* 18.12. Mein Ziel (2471) bei der Zurück-Taste anmelden: vor common-wire (1840), damit es die oberste Ebene ist. Plan = 1, Auswahl über dem Plan = 2. */
@@ -10213,7 +10213,8 @@ html body #bzPop#bzPop#bzPop #p-bau .fztab td.on{outline:0;font-weight:700;box-s
 html body #bzPop#bzPop#bzPop #p-bau [data-mod]:has(>.bzd:not([hidden])) :is(.bzt,.bzl:has(+.bzt)){display:none!important}
 html body #bzPop#bzPop#bzPop #p-bau [data-mod]:has(>.bzd:not([hidden]))>.bzm{border:0;background-image:none}
 </style>
-<script id="mein-ziel-js">/* 2471 «Mein Ziel» (18.12.2026, Steuart): der große Knopf über „Grammatik“ (statt „Was DOCH bietet“) führt zum Lernplan.
+<script id="mein-ziel-js">/* TESTSEITE weg.html (26.12.2026): wie 2471, dazu nur drei Dinge: (1) der Eingang ist eine Hälfte neben „Mein Weg“, (2) die Liste heißt „Dein Plan“ statt „Dein Weg“, (3) was in „Mein Weg“ offen ist, steht oben. */
+/* 2471 «Mein Ziel» (18.12.2026, Steuart): der große Knopf über „Grammatik“ (statt „Was DOCH bietet“) führt zum Lernplan.
    EINE Seite, drei Streifen wie bei Tests: 01 Stufe ↓ 02 Themen (Alle | Bestimmte) ↓ 03 Los. Danach zeigt der Knopf den Plan.
    store.ziel = [{l:"B1",t:null|[Themen]}]   (t:null = alle Themen dieser Stufe). Die Niveau-Leiste (store.level) bleibt unberührt.
    Ein Thema zählt für eine Stufe ab 5 Fragen; „sicher“ = mindestens 5 Antworten & 80 % richtig (wie 2090_stufe.js).
@@ -10294,33 +10295,46 @@ function planSeite(){
  const S=plan(),ok=S.filter(x=>sicher(...x)).length,nx=S.findIndex(x=>!sicher(...x)),Z=ziel();
  const off=S.map((x,i)=>[x,i]).filter(([x])=>!sicher(...x)),zu=S.map((x,i)=>[x,i]).filter(([x])=>sicher(...x));
  const N=5,L=alle?off.concat(zu):off.slice(0,N),rest=S.length-L.length;
+ const hakt=window.wgOffen?wgOffen():[];
+ const nf=dueCount(),vor=store.last&&tInfo(store.last.t)?store.last:null;
+ const erst=(nf?[{b:nf+" Fehler wiederholen",s:"aus Test & Spiel",fn:fehler}]:[]).concat(hakt.map(h=>({b:h.wort,s:h.l+" · "+h.thema+" · aus Mein Weg",fn:()=>{pop.hidden=true;wgLos(h.c,h.f,oeffnen);}})));
  const zeile=([[t,l],i],k)=>{const [r,n]=stand(t,l),f=sicher(t,l);
-  return '<li><button type="button" class="r'+(k%2?"":" g")+(f?" fertig":"")+(i===nx?" jetzt":"")+'" data-s="'+i+'"><span class="mznr" aria-hidden="true">'+(f?"✓":k+1)+'</span><span class="t"><b>'+E(name(t))+'</b><small>'+l+" · "+(f?"sicher":n?r+" von "+n+" richtig":"neu")+'</small></span>'+PF+'</button></li>';};
+  return '<li><button type="button" class="r'+(k%2?"":" g")+(f?" fertig":"")+(i===nx&&!erst.length?" jetzt":"")+'" data-s="'+i+'"><span class="mznr" aria-hidden="true">'+(f?"✓":k+1)+'</span><span class="t"><b>'+E(name(t))+'</b><small>'+l+" · "+(f?"sicher":n?r+" von "+n+" richtig":"neu")+'</small></span>'+PF+'</button></li>';};
  IN.innerHTML='<div class="stand"><span class="ic">'+IKON+'</span><span class="t">'+
   (Z.length===1?'<b>'+E(titel())+'</b>':Z.slice().sort((a,b)=>LV.indexOf(a.l)-LV.indexOf(b.l)).map(p=>'<span class="teil"><span>'+E(p.l+" · "+was(p))+'</span><button type="button" data-x="'+p.l+'" aria-label="'+E(p.l+" · "+was(p))+' entfernen">×</button></span>').join(""))+
   '<small>'+ok+' von '+S.length+' sicher</small>'+streif(ok,S.length)+'</span></div>'+
-  '<p class="lab">Dein Weg</p><ol class="weg">'+L.map(zeile).join("")+'</ol>'+
+  (erst.length?'<p class="lab">Zuerst: hier hakt es</p><ol class="weg">'+erst.map((h,k)=>'<li><button type="button" class="r'+(k%2?"":" g")+(k||vor?"":" jetzt")+'" data-h="'+k+'"><span class="mznr" aria-hidden="true">'+(k+1)+'</span><span class="t"><b>'+E(h.b)+'</b><small>'+E(h.s)+'</small></span>'+PF+'</button></li>').join("")+'</ol>':"")+
+  '<p class="lab">Dein Plan</p><ol class="weg">'+L.map(zeile).join("")+'</ol>'+
   (rest>0||alle&&S.length>N?'<button type="button" class="mehr" data-a="mehr" aria-expanded="'+alle+'"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(alle?"M5 15l7-7 7 7":"M5 9l7 7 7-7")+'"/></svg>'+(alle?"Weniger …":"Mehr … noch "+rest)+'</button>':"")+
   '<p class="regel">Sicher = mindestens 5 Antworten, 4 von 5 richtig.</p>'+
   '<p class="lab">Ziel ändern</p><button type="button" class="r g" data-a="dazu"><span class="t"><b>Noch etwas dazu</b><small>eine andere Stufe oder ein anderer Bereich</small></span>'+PF+'</button><button type="button" class="r" data-a="neu"><span class="t"><b>Neu wählen</b><small>Was du kannst, bleibt gespeichert</small></span>'+PF+'</button>';
+ if(!Z.length){IN.querySelector(".stand").remove();const lab=[...IN.querySelectorAll(".lab")].find(x=>x.textContent==="Dein Plan");while(lab.nextSibling)lab.nextSibling.remove();lab.insertAdjacentHTML("afterend",'<button type="button" class="r g" data-a="dazu"><span class="t"><b>Ziel wählen</b><small>Stufe & Themen</small></span>'+PF+'</button>');}
  IN.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>los(...S[+b.dataset.s]));
+ IN.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>erst[+b.dataset.h].fn());
  IN.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{store.ziel=ziel().filter(p=>p.l!==b.dataset.x);save();knopf();planSeite();});
  IN.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="mehr"){alle=!alle;const y=IN.scrollTop;planSeite();IN.scrollTop=y;}else{ersetzen=a==="neu"?ziel():null;if(a==="neu"){store.ziel=[];}neuWahl();}});
- if(nx<0)leiste("Alles sicher. Noch etwas dazu",()=>neuWahl());
+ if(vor)leiste("Weiter: "+(KURZ[vor.t]||name(vor.t)),()=>zuletzt(vor,S),{neon:1});
+ else if(hakt.length)leiste("Weiter: "+hakt[0].wort,erst[nf?1:0].fn,{neon:1});
+ else if(!Z.length)leiste("");
+ else if(nx<0)leiste("Alles sicher. Noch etwas dazu",()=>neuWahl());
  else leiste((ok||stand(...S[nx])[1]?"Weiter: ":"Los: ")+name(S[nx][0]),()=>los(...S[nx]),{neon:1});}
+let vonHier=false;
+function fehler(){vonHier=true;pop.hidden=true;ERRMODE=true;openTopic("test");$("ttl").textContent="Fehler wiederholen";setMode("game");}
+function zuletzt(v,S){const st=S.find(x=>x[0]===v.t&&!sicher(...x));if(st)return los(...st);vonHier=true;pop.hidden=true;openTopic(v.t);if(v.m!=="learn")setMode(v.m);}
+const offenes=()=>dueCount()>0||!!(window.wgOffen&&wgOffen().length)||!!(store.last&&tInfo(store.last.t));
 
 /* „Neu wählen“ abgebrochen → altes Ziel kommt zurück */
 let ersetzen=null;
 function neuWahl(){neu=null;zeige("wahl");}
 function zurueck(){
- if(seite==="wahl"){if(ersetzen){store.ziel=ersetzen;ersetzen=null;}neu=null;if(ziel().length)return zeige("plan");}
+ if(seite==="wahl"){if(ersetzen){store.ziel=ersetzen;ersetzen=null;}neu=null;if(ziel().length||offenes())return zeige("plan");}
  schliessen();}
-function oeffnen(){ersetzen=null;pop.hidden=false;neu=null;zeige(ziel().length?"plan":"wahl");}
+function oeffnen(){ersetzen=null;pop.hidden=false;neu=null;zeige(ziel().length||offenes()?"plan":"wahl");}
 function schliessen(){if(ersetzen&&!ziel().length)store.ziel=ersetzen;ersetzen=null;pop.hidden=true;knopf();const h=$("hscroll"),c=$("szC");if(h&&c)h.scrollTop+=c.getBoundingClientRect().top-h.getBoundingClientRect().top-20;}
 pop.querySelector(".x").onclick=zurueck;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)zurueck();});
 /* Zurück-Taste: jede Seite ist eine Ebene (angemeldet in 1835_mein-ziel-ebenen.js) */
-window.mzTief=()=>pop.hidden?0:seite==="plan"?1:1+(ersetzen||ziel().length?1:0);window.mzZu=zurueck;
+window.mzTief=()=>pop.hidden?0:seite==="plan"?1:1+(ersetzen||ziel().length||offenes()?1:0);window.mzZu=zurueck;
 
 /* ---------- Üben auf der Stufe des Schritts, ohne die Niveau-Leiste zu ändern ---------- */
 let akt=null;
@@ -10336,18 +10350,18 @@ function zStand(){if(!akt)return;const [r,n]=stand(...akt);Z.lastChild.textConte
 function los(t,l){const ge=stand(t,l)[1]>0||(store.seen||{})[t];akt=[t,l];pop.hidden=true;openTopic(t);if(ge)setMode("game");Z.classList.add("da");document.documentElement.classList.add("mzan");zStand();}
 Z.onclick=()=>goHome();
 function ende(){akt=null;Z.classList.remove("da");document.documentElement.classList.remove("mzan");}
-const gh=goHome;goHome=function(){const von=!!akt,x=gh.apply(this,arguments);ende();knopf();if(von)oeffnen();return x;};
+const gh=goHome;goHome=function(){const von=!!akt||vonHier,x=gh.apply(this,arguments);vonHier=false;ende();knopf();if(von)oeffnen();return x;};
 const nr=noteResult;noteResult=function(){const x=nr.apply(this,arguments);setTimeout(zStand,0);return x;};
 
 document.addEventListener("click",()=>{if(akt)setTimeout(zStand,60);});document.addEventListener("keyup",()=>{if(akt)setTimeout(zStand,60);});
 
 /* ---------- Eingang: der große Knopf ---------- */
-const knopf=()=>{const z=ziel(),S=plan(),ok=S.filter(x=>sicher(...x)).length,b=tor.firstChild;
- b.querySelector(".szt").innerHTML=z.length?'<b>Mein Ziel · '+E(LV.filter(l=>z.some(p=>p.l===l)).join(" & "))+'</b><small>'+ok+' von '+S.length+' sicher</small>'+streif(ok,S.length):'<b>Mein Ziel</b><i>Hier anfangen</i>';
- b.setAttribute("aria-label",z.length?"Mein Ziel · "+LV.filter(l=>z.some(p=>p.l===l)).join(" & ")+" "+ok+" von "+S.length+" sicher":"Mein Ziel Hier anfangen");};
+const knopf=()=>{const z=ziel(),S=plan(),ok=S.filter(x=>sicher(...x)).length,b=tor.querySelector(".zi");
+ b.querySelector(".szt").innerHTML='<b>Mein Ziel</b>'+(dueCount()?'<small>'+dueCount()+' Fehler offen</small>':z.length?'<small>'+ok+' von '+S.length+' sicher</small>'+streif(ok,S.length):'<i>Wohin will ich?</i>');
+ b.setAttribute("aria-label",dueCount()?"Mein Ziel "+dueCount()+" Fehler offen":z.length?"Mein Ziel · "+LV.filter(l=>z.some(p=>p.l===l)).join(" & ")+" "+ok+" von "+S.length+" sicher":"Mein Ziel Wohin will ich?");};
 const tor=document.createElement("div");tor.id="szC";
 /* Pfeil = der normale runde Pfeil (wie in Spiel & Sehen); die Winkel sind nur für „mehr“ & nach unten/oben */
-tor.innerHTML='<button type="button" class="szgo"><span class="szbaum">'+IKON+'</span><span class="szt"></span><span class="szpf" aria-hidden="true"><svg viewBox="-12 -12 24 24"><path d="M5.4 0L-4.6 -4.9L-2.2 0L-4.6 4.9Z"/></svg></span></button>';
+tor.innerHTML='<button type="button" class="szgo zi"><span class="szbaum">'+IKON+'</span><span class="szt"></span><span class="szpf" aria-hidden="true"><svg viewBox="-12 -12 24 24"><path d="M5.4 0L-4.6 -4.9L-2.2 0L-4.6 4.9Z"/></svg></span></button>';
 tor.firstChild.onclick=oeffnen;knopf();
 (function setzen(n){const H=$("p-home"),T=H&&[...document.querySelectorAll("#hscroll>.secH")].find(x=>x.nextElementSibling===H);
  if(T)T.before(tor);else if(n<60)setTimeout(()=>setzen(n+1),100);else if(H)H.prepend(tor);})(0);
@@ -11805,14 +11819,22 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 <style id="weg-css">/* WEG (Probe): nur das, was außerhalb der eigenen Häuser (Shadow DOM) liegt */
 /* Titelseite: 98 px kürzer, damit der Banner beim Öffnen über der Leiste steht (vorher lag er darunter) */
 html.tabs body #hscroll>#p-title.tp:not(#z0):not(#z1):not(#z2){min-height:calc(var(--tph,0px) - 98px)!important;height:calc(var(--tph,0px) - 98px)!important}
-#szC .szgo.alt{display:none!important}
+/* zwei Hälften nebeneinander, Außenmaß wie immer (2510_banner-fest.css) */
+#szC.paar{display:grid;grid-template-columns:1fr 1fr}
+#szC.paar .szgo{width:auto!important;margin:0!important;padding:0 8px 0 16px!important;min-width:0}
+#szC.paar .we{order:-1}
+@media (min-width:376px){#szC.paar .zi{padding-right:16px!important}}
+#szC.paar .szpf{display:none}
+#szC.paar .szt b,#szC.paar .szt small,#szC.paar .szt i{white-space:nowrap}
+#szC.paar .szt i{font-size:14px}
+#szC.paar .mzstr{max-width:none}
+#szC.paar .zi::before{content:"";position:absolute;left:50%;top:0;bottom:18px;width:1px;background:repeating-linear-gradient(to bottom,#8a8a86 0 1px,transparent 1px 3px)}
 /* senkrechte Zeile (Impressum, Käfer) um dieselben 98 px höher */
 html.tabs footer.copy.cv{margin-bottom:98px!important}
 /* niedrige Telefone: Legende der Karte etwas tiefer & enger, sonst liegt sie auf „Zitate“ & „Übersicht“ */
 @media (max-height:760px){html.tabs body #p-title .tkey:not(#z0):not(#z1){letter-spacing:0!important;transform:translate(8px,20px)!important}}
 /* Lasche der Übersicht nicht über dem Weg */
 html.wgan #bmG{display:none!important}
-#wgC{display:block;margin:0 -8px 18px}
 /* Zeile „Weg“ auf den Themenseiten, gleich gebaut wie „Zuerst“ */
 #wgpre{display:flex;align-items:center;height:23px;margin:0;padding:0 8px;overflow:hidden;white-space:nowrap;font-size:12px;color:#6e6e6a;position:relative}
 #wgpre[hidden]{display:none}
@@ -11826,6 +11848,8 @@ html body .app[data-mode="learn"] #wgpre{order:7;margin:12px 0 8px}
 html body .app[data-mode="learn"] #pre:not([hidden])+#wgpre{margin-top:0}
 html body .app[data-mode="learn"] #wgpre .pl{display:inline-block;width:var(--lab)}
 html body .app[data-mode="game"] #wgpre{display:none}
+/* nur noch zwei Knöpfe (26.12.): „Weiter geht’s“ & „Nochmal“ sind jetzt in Mein Ziel */
+html body #p-home #cockpit .rcb:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:none!important}
 </style>
 <script id="weg-daten">/* WEG (Probe, 25.12.2026): fünf Fragen × fünf Stufen = 25 Entscheidungen, je vier Sätze.
    Eine Spalte = eine Frage, die von A1 bis C1 wiederkommt. Eine Zeile = eine Stufe (wie im Nachschlagen).
@@ -12132,7 +12156,7 @@ pop.style.cssText="position:fixed;inset:0;z-index:300;background:#fff";document.
 const S=haus(pop,"w");S.style.height="100%";
 const zeigPop=an=>{pop.hidden=!an;pop.style.display=an?"block":"none";document.documentElement.classList.toggle("wgan",an);};zeigPop(false);
 let G=null,ansicht="",alt=null;
-const KOPF=r=>'<div class="kopf"><button type="button" class="x" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h2 tabindex="-1">Weg'+(r?" · "+E(r):"")+'</h2></div>';
+const KOPF=r=>'<div class="kopf"><button type="button" class="x" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h2 tabindex="-1">Mein Weg'+(r?" · "+E(r):"")+'</h2></div>';
 
 function los(c,f){const v=f==null?anfang(c):f;G={c,f:v,b:{},nr:0,x:{},fq:{},weil:f!=null?"Du beginnst hier":war(c)?(offen(c,v).length?"Hier war noch etwas offen":"Weiter, wo du warst"):"Du beginnst in der Mitte"};alt=null;zeigPop(true);neu();kopfFokus();}
 function neu(){const c=G.c,f=G.f,e=D[c].e[f];let ges=Z.i[c+"."+f];if(!Array.isArray(ges)||ges.length>3)ges=[];
@@ -12208,48 +12232,51 @@ const ganz=q=>{const T=q.s.split("___"),k=x=>E(x).replace(/\s*\([^)]+\)/g,"");re
 function ende(){ansicht="ende";const c=G.c,d=D[c],satzZu=f=>{const k=offen(c,f)[0];return G.fq[f+k]||d.e[f].q.find(q=>ws(c,f,q.o[0][1])===k);};Z.n[c]=(Z.n[c]||0)+1;sichern();const b=bis(c),nx=naechste(c);
  const off=[];for(let f=4;f>=0;f--)if(offen(c,f).length)off.push(f);
  const kopf=b===4?"Du kommst bis ganz oben: C1.":b<0?"Fang mit A1 an.":"Du kommst bis "+LV[b]+".";
- const tx=off.length?"Offen: "+off.map(f=>D[c].e[f].w.filter(w=>st(c,f,w[1])===-1).map(w=>w[0]).join(", ")+" ("+LV[f]+")").join(", ")+".":b===4?"Kein Wort ist offen.":"Geh die Treppe später weiter: Dann kommen andere Sätze.";
+ const tx=off.length?"Offen: "+off.map(f=>D[c].e[f].w.filter(w=>st(c,f,w[1])===-1).map(w=>w[0]).join(", ")+" ("+LV[f]+")").join(", ")+"."+(Array.isArray(store.ziel)&&store.ziel.length?" Das steht jetzt oben in „Mein Ziel“.":""):b===4?"Kein Wort ist offen.":"Geh die Treppe später weiter: Dann kommen andere Sätze.";
  const alle=D.every((x,i)=>war(i));
  S.innerHTML=KOPF(d.k)+'<div class="mi" style="display:block"><div class="er"><p class="et">'+E(d.f)+'</p><h3>'+kopf+'</h3><p class="tx le">'+E(tx)+'</p></div>'+schnitt(c)+
   (off.length?'<p class="et" style="padding:18px 16px 0">Nachschlagen</p><div class="li">'+off.slice(0,3).map(f=>{const q=satzZu(f);return '<button type="button" data-r="'+f+'"><span><b>'+E(d.e[f].w.map(w=>w[0].replace("?","")).join(" oder "))+'?</b><span class="sa le">'+ganz(q)+'</span><small>'+E(thema(stelleIn(d.e[f],q).t))+' · '+LV[f]+'</small></span>'+LANG+'</button>';}).join("")+'</div>':"")+'</div>'+
   '<div class="fuss"><button type="button" class="ha neon" data-n="'+nx+'"><span><small>'+(alle?"Deine kürzeste Treppe":"Nächste Frage")+'</small><b>'+E(D[nx].f)+'</b></span>'+LANG+'</button></div>';
  S.querySelector(".x").onclick=zu;schnittAn(S,los);
  S.querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>{G.f=+x.dataset.r;nachschlagen(stelleIn(d.e[G.f],satzZu(G.f)));});
- S.querySelector("[data-n]").onclick=()=>los(nx);kopfFokus();kapitel();tor();}
+ S.querySelector("[data-n]").onclick=()=>los(nx);kopfFokus();tor();}
+/* ---------- Eingangsseite von „Mein Weg“: die Tafel (wie der Plan bei „Mein Ziel“) ---------- */
+const stufen=()=>D.reduce((n,d,c)=>n+bis(c)+1,0);
+function tafel(){ansicht="tafel";const n=naechste(),an=D.some((d,c)=>war(c)),off=D.some((d,c)=>LV.some((x,f)=>offen(c,f).length));
+ S.innerHTML=KOPF("")+'<div class="mi" style="display:block"><div class="er"><p class="et">Wo stehe ich?</p><h3>'+(an?stufen()+" von 25 Stufen.":"Fünf Fragen, von A1 bis C1.")+'</h3><p class="tx le">'+(!an?"Sie kommen auf jeder Stufe wieder. Du beginnst in der Mitte, auf B1.":off?"Rot ist noch offen: antippen, oder einfach weitergehen.":"Kein Wort ist offen.")+'</p></div>'+schnitt(n)+'</div>'+
+  '<div class="fuss"><button type="button" class="ha neon" data-n="'+n+'"><span><small>'+(an?"Weiter":"Losgehen")+'</small><b>'+E(D[n].f)+'</b></span>'+LANG+'</button></div>';
+ S.querySelector(".x").onclick=zu;schnittAn(S,los);S.querySelector("[data-n]").onclick=()=>los(n);zeigPop(true);kopfFokus();}
 
 /* ---------- Hin & zurück zwischen Weg & Nachschlagen ---------- */
 let weg=false;const ZB=$("mzZ");
 function nachschlagen(e){weg=true;zeigPop(false);openTopic(e.t);const r=e.r;
  if(typeof r==="number"){idx=r;render();}else if(r){setMode("theo");setTimeout(()=>{if(weg)openPop(+r.slice(1));},350);}
- if(ZB){ZB.firstChild.textContent="← Zurück zum Weg";ZB.lastChild.textContent=G?LV[G.f]:"";ZB.classList.add("da");document.documentElement.classList.add("mzan");}}
+ if(ZB){ZB.firstChild.textContent="← Mein Weg";ZB.lastChild.textContent=G?LV[G.f]:"";ZB.classList.add("da");document.documentElement.classList.add("mzan");}}
 const gh=goHome;goHome=function(){const v=weg,x=gh.apply(this,arguments);if(v){weg=false;if(ZB){ZB.classList.remove("da");ZB.firstChild.textContent="← Mein Ziel";}document.documentElement.classList.remove("mzan");zeigPop(true);if(ansicht==="gang")treppe();kopfFokus();}return x;};
-function zu(){zeigPop(false);kapitel();tor();}
-window.wgAuf=()=>!pop.hidden;window.wgZu=zu;window.wgLos=los;
+/* eine Ebene zurück: Satz oder Ergebnis → Tafel → Titelseite. Von „Mein Ziel“ oder einer Themenseite aus geöffnet: direkt dorthin zurück. */
+let heim=null;
+function zu(){if(heim){const h=heim;heim=null;zeigPop(false);tor();h();return;}if(ansicht!=="tafel"){tafel();return;}zeigPop(false);tor();}
+window.wgAuf=()=>!pop.hidden;window.wgTief=()=>pop.hidden?0:heim||ansicht==="tafel"?1:2;window.wgZu=zu;window.wgLos=(c,f,nach)=>{heim=nach||null;los(c,f);};
 window.wgProbe=(c,f,i)=>{Z={s:{},i:{},n:{}};los(c,f);stelle(D[c].e[f].q[i]);};   /* nur für die Prüfung: ein bestimmter Satz */
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)zu();});
 
-/* ---------- Eingänge: Banner, Kapitel (statt „Tests“), Leiste, Karte ---------- */
+/* ---------- Eingang: nur der Banner. Leiste, Karte & „Tests“ bleiben wie in der App ---------- */
 const TI='<svg viewBox="0 0 44 46" aria-hidden="true"><path d="M1 42.5H12V32.5H22V22.5H32V12.5H43" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="37.5" cy="5" r="5" fill="#e30613"/></svg>';
+/* Titelseite: zwei Hälften in EINEM Banner (Steuart, 26.12.): links „Mein Weg: Wo stehe ich?“, rechts „Mein Ziel: Wohin will ich?“. Außenmaß des Banners unverändert. */
 let TB=null;
-function tor(){const C=$("szC");if(!C)return false;if(!TB){[...C.children].forEach(x=>x.classList.add("alt"));TB=document.createElement("button");TB.type="button";TB.className="szgo";TB.innerHTML='<span class="szbaum">'+TI+'</span><span class="szt"></span><span class="szpf" aria-hidden="true"><svg viewBox="-12 -12 24 24"><path d="M5.4 0L-4.6 -4.9L-2.2 0L-4.6 4.9Z"/></svg></span>';C.appendChild(TB);TB.onclick=()=>los(naechste());}
- const n=naechste();TB.querySelector(".szt").innerHTML='<b>Weg</b><i>'+(D.some((d,c)=>war(c))?"Weiter: "+E(D[n].f):"Fünf Fragen, von A1 bis C1")+'</i>';return true;}
-let K=null;
-function kapitel(){const P=$("p-test");if(!P||!P.firstChild)return false;if(!K||!P.contains(K.host)){const h=document.createElement("div");h.id="wgC";P.prepend(h);K=haus(h,"kp");K.host=h;}
- const n=naechste();K.innerHTML=schnitt(n)+'<div class="ka" style="padding-top:18px"><button type="button" class="ha neon" data-n="'+n+'"><span><small>'+(war(n)||D.some((d,c)=>war(c))?"Weiter":"Losgehen")+'</small><b>'+E(D[n].f)+'</b></span>'+LANG+'</button></div><p class="et" style="padding:24px 16px 0">Ohne Hilfe</p>';
- schnittAn(K,los);K.querySelector("[data-n]").onclick=()=>los(n);return true;}
-function namen(){const b=document.querySelector('nav.tabA button[data-k="t"]');if(!b)return false;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h4.5V16H12v-4.5h4.5V7H21"/></svg><span>Weg</span>';
- const p=document.querySelector('.pin[data-k="test"]');if(p){const s=p.querySelector("span");if(s)s.textContent="Weg";p.setAttribute("aria-label","02 Weg – Berlin");}
- const H=[...document.querySelectorAll("#hscroll>.secH")].find(x=>x.nextElementSibling&&x.nextElementSibling.id==="p-test");
- if(H){H.dataset.t="Weg";const s=H.querySelector(":scope>span");if(s)s.textContent="Weg";const t=H.querySelector("svg.umr text");if(t)t.textContent="WEG";if(!s&&!t)H.textContent="Weg";}return true;}
+function tor(){const C=$("szC");if(!C)return false;
+ if(!TB){C.classList.add("paar");TB=document.createElement("button");TB.type="button";TB.className="szgo we";TB.innerHTML='<span class="szbaum">'+TI+'</span><span class="szt"></span>';C.appendChild(TB);TB.onclick=()=>{heim=null;tafel();};}
+ const h=stufen(),an=D.some((d,c)=>war(c)),p=h/25*100;
+ TB.querySelector(".szt").innerHTML='<b>Mein Weg</b>'+(an?'<small>'+h+' von 25 Stufen</small><span class="mzstr'+(h?" an":"")+'" aria-hidden="true"><i style="left:calc('+p+'% - '+(p/100*8)+'px)"></i></span>':'<i>Wo stehe ich?</i>');return true;}
+/* was gerade offen ist, höchste drei: steht in „Mein Ziel“ ganz oben */
+window.wgOffen=()=>{const o=[];D.forEach((d,c)=>{for(let f=0;f<5;f++)if(offen(c,f).length){const k=offen(c,f)[0],q=d.e[f].q.find(q=>ws(c,f,q.o[0][1])===k);o.push({c,f,l:LV[f],wort:d.e[f].w.map(w=>w[0].replace("?","")).join(" oder ")+"?",thema:thema(stelleIn(d.e[f],q).t)});}});return o.sort((x,y)=>x.f-y.f).slice(0,3);};
 /* Zeile „Weg“ auf den Themenseiten: so findet auch das Nachschlagen zurück zur Treppe */
 const WP=document.createElement("div");WP.id="wgpre";WP.hidden=true;
 function zeile(){const t=typeof T!=="undefined"?T:null,tp=$("topic"),pre=$("pre");if(!tp||!pre)return;const L=[];if(t&&!tp.hidden)D.forEach((d,c)=>d.e.forEach((e,f)=>{if(e.t===t)L.push([c,f]);}));
  if(!L.length){WP.hidden=true;return;}if(WP.previousElementSibling!==pre)pre.after(WP);const k=t;if(WP.dataset.k!==k){WP.dataset.k=k;const je={};L.forEach(([c,f])=>(je[c]=je[c]||[]).push(f));
-  WP.innerHTML='<span class="pl">Weg</span>'+Object.keys(je).map((c,i)=>(i?'<span class="ps">·</span>':"")+'<button type="button" data-c="'+c+'" data-f="'+je[c][0]+'">'+E(Object.keys(je).length>1?D[c].k:D[c].f)+' '+je[c].map(f=>LV[f]).join(", ")+' →</button>').join("");
-  WP.querySelectorAll("button").forEach(b=>b.onclick=()=>{weg=false;goHome();los(+b.dataset.c,+b.dataset.f);});}WP.hidden=false;}
+  WP.innerHTML='<span class="pl">Mein Weg</span>'+Object.keys(je).map((c,i)=>(i?'<span class="ps">·</span>':"")+'<button type="button" data-c="'+c+'" data-f="'+je[c][0]+'">'+E(Object.keys(je).length>1?D[c].k:D[c].f)+' '+je[c].map(f=>LV[f]).join(", ")+' →</button>').join("");
+  WP.querySelectorAll("button").forEach(b=>b.onclick=()=>{heim=()=>{};los(+b.dataset.c,+b.dataset.f);});}WP.hidden=false;}
 setInterval(zeile,300);
-(function an(n){const a=tor(),b=kapitel(),c=namen();if((!a||!b||!c)&&n<80)setTimeout(()=>an(n+1),100);})(0);
-/* renderHome zeichnet „Tests“ neu: Kapitel danach wieder einsetzen */
-const rh=renderHome;renderHome=function(){const x=rh.apply(this,arguments);setTimeout(()=>{kapitel();namen();},0);return x;};
+(function an(n){if(!tor()&&n<80)setTimeout(()=>an(n+1),100);})(0);
 })();
 </script>

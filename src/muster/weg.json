@@ -1,6 +1,6 @@
 {"ziel":"weg.html",
  "ohne":["0860_upd.js"],
- "ersetze":{"1835_mein-ziel-ebenen.js":"weg_ebenen.js"},
+ "ersetze":{"1835_mein-ziel-ebenen.js":"weg_ebenen.js","2471_mein-ziel.js":"weg_ziel.js"},
  "vorne":[{"datei":"weg_kopf.html","danach":"\n"},
   {"tag":"<script id=\"weg-vorne\">","datei":"weg_vorne.js","danach":"\n"}],
  "hinten":[

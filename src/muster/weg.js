@@ -152,7 +152,7 @@ pop.style.cssText="position:fixed;inset:0;z-index:300;background:#fff";document.
 const S=haus(pop,"w");S.style.height="100%";
 const zeigPop=an=>{pop.hidden=!an;pop.style.display=an?"block":"none";document.documentElement.classList.toggle("wgan",an);};zeigPop(false);
 let G=null,ansicht="",alt=null;
-const KOPF=r=>'<div class="kopf"><button type="button" class="x" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h2 tabindex="-1">Weg'+(r?" · "+E(r):"")+'</h2></div>';
+const KOPF=r=>'<div class="kopf"><button type="button" class="x" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h2 tabindex="-1">Mein Weg'+(r?" · "+E(r):"")+'</h2></div>';
 
 function los(c,f){const v=f==null?anfang(c):f;G={c,f:v,b:{},nr:0,x:{},fq:{},weil:f!=null?"Du beginnst hier":war(c)?(offen(c,v).length?"Hier war noch etwas offen":"Weiter, wo du warst"):"Du beginnst in der Mitte"};alt=null;zeigPop(true);neu();kopfFokus();}
 function neu(){const c=G.c,f=G.f,e=D[c].e[f];let ges=Z.i[c+"."+f];if(!Array.isArray(ges)||ges.length>3)ges=[];
@@ -228,47 +228,50 @@ const ganz=q=>{const T=q.s.split("___"),k=x=>E(x).replace(/\s*\([^)]+\)/g,"");re
 function ende(){ansicht="ende";const c=G.c,d=D[c],satzZu=f=>{const k=offen(c,f)[0];return G.fq[f+k]||d.e[f].q.find(q=>ws(c,f,q.o[0][1])===k);};Z.n[c]=(Z.n[c]||0)+1;sichern();const b=bis(c),nx=naechste(c);
  const off=[];for(let f=4;f>=0;f--)if(offen(c,f).length)off.push(f);
  const kopf=b===4?"Du kommst bis ganz oben: C1.":b<0?"Fang mit A1 an.":"Du kommst bis "+LV[b]+".";
- const tx=off.length?"Offen: "+off.map(f=>D[c].e[f].w.filter(w=>st(c,f,w[1])===-1).map(w=>w[0]).join(", ")+" ("+LV[f]+")").join(", ")+".":b===4?"Kein Wort ist offen.":"Geh die Treppe später weiter: Dann kommen andere Sätze.";
+ const tx=off.length?"Offen: "+off.map(f=>D[c].e[f].w.filter(w=>st(c,f,w[1])===-1).map(w=>w[0]).join(", ")+" ("+LV[f]+")").join(", ")+"."+(Array.isArray(store.ziel)&&store.ziel.length?" Das steht jetzt oben in „Mein Ziel“.":""):b===4?"Kein Wort ist offen.":"Geh die Treppe später weiter: Dann kommen andere Sätze.";
  const alle=D.every((x,i)=>war(i));
  S.innerHTML=KOPF(d.k)+'<div class="mi" style="display:block"><div class="er"><p class="et">'+E(d.f)+'</p><h3>'+kopf+'</h3><p class="tx le">'+E(tx)+'</p></div>'+schnitt(c)+
   (off.length?'<p class="et" style="padding:18px 16px 0">Nachschlagen</p><div class="li">'+off.slice(0,3).map(f=>{const q=satzZu(f);return '<button type="button" data-r="'+f+'"><span><b>'+E(d.e[f].w.map(w=>w[0].replace("?","")).join(" oder "))+'?</b><span class="sa le">'+ganz(q)+'</span><small>'+E(thema(stelleIn(d.e[f],q).t))+' · '+LV[f]+'</small></span>'+LANG+'</button>';}).join("")+'</div>':"")+'</div>'+
   '<div class="fuss"><button type="button" class="ha neon" data-n="'+nx+'"><span><small>'+(alle?"Deine kürzeste Treppe":"Nächste Frage")+'</small><b>'+E(D[nx].f)+'</b></span>'+LANG+'</button></div>';
  S.querySelector(".x").onclick=zu;schnittAn(S,los);
  S.querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>{G.f=+x.dataset.r;nachschlagen(stelleIn(d.e[G.f],satzZu(G.f)));});
- S.querySelector("[data-n]").onclick=()=>los(nx);kopfFokus();kapitel();tor();}
+ S.querySelector("[data-n]").onclick=()=>los(nx);kopfFokus();tor();}
+/* ---------- Eingangsseite von „Mein Weg“: die Tafel (wie der Plan bei „Mein Ziel“) ---------- */
+const stufen=()=>D.reduce((n,d,c)=>n+bis(c)+1,0);
+function tafel(){ansicht="tafel";const n=naechste(),an=D.some((d,c)=>war(c)),off=D.some((d,c)=>LV.some((x,f)=>offen(c,f).length));
+ S.innerHTML=KOPF("")+'<div class="mi" style="display:block"><div class="er"><p class="et">Wo stehe ich?</p><h3>'+(an?stufen()+" von 25 Stufen.":"Fünf Fragen, von A1 bis C1.")+'</h3><p class="tx le">'+(!an?"Sie kommen auf jeder Stufe wieder. Du beginnst in der Mitte, auf B1.":off?"Rot ist noch offen: antippen, oder einfach weitergehen.":"Kein Wort ist offen.")+'</p></div>'+schnitt(n)+'</div>'+
+  '<div class="fuss"><button type="button" class="ha neon" data-n="'+n+'"><span><small>'+(an?"Weiter":"Losgehen")+'</small><b>'+E(D[n].f)+'</b></span>'+LANG+'</button></div>';
+ S.querySelector(".x").onclick=zu;schnittAn(S,los);S.querySelector("[data-n]").onclick=()=>los(n);zeigPop(true);kopfFokus();}
 
 /* ---------- Hin & zurück zwischen Weg & Nachschlagen ---------- */
 let weg=false;const ZB=$("mzZ");
 function nachschlagen(e){weg=true;zeigPop(false);openTopic(e.t);const r=e.r;
  if(typeof r==="number"){idx=r;render();}else if(r){setMode("theo");setTimeout(()=>{if(weg)openPop(+r.slice(1));},350);}
- if(ZB){ZB.firstChild.textContent="← Zurück zum Weg";ZB.lastChild.textContent=G?LV[G.f]:"";ZB.classList.add("da");document.documentElement.classList.add("mzan");}}
+ if(ZB){ZB.firstChild.textContent="← Mein Weg";ZB.lastChild.textContent=G?LV[G.f]:"";ZB.classList.add("da");document.documentElement.classList.add("mzan");}}
 const gh=goHome;goHome=function(){const v=weg,x=gh.apply(this,arguments);if(v){weg=false;if(ZB){ZB.classList.remove("da");ZB.firstChild.textContent="← Mein Ziel";}document.documentElement.classList.remove("mzan");zeigPop(true);if(ansicht==="gang")treppe();kopfFokus();}return x;};
-function zu(){zeigPop(false);kapitel();tor();}
-window.wgAuf=()=>!pop.hidden;window.wgZu=zu;window.wgLos=los;
+/* eine Ebene zurück: Satz oder Ergebnis → Tafel → Titelseite. Von „Mein Ziel“ oder einer Themenseite aus geöffnet: direkt dorthin zurück. */
+let heim=null;
+function zu(){if(heim){const h=heim;heim=null;zeigPop(false);tor();h();return;}if(ansicht!=="tafel"){tafel();return;}zeigPop(false);tor();}
+window.wgAuf=()=>!pop.hidden;window.wgTief=()=>pop.hidden?0:heim||ansicht==="tafel"?1:2;window.wgZu=zu;window.wgLos=(c,f,nach)=>{heim=nach||null;los(c,f);};
 window.wgProbe=(c,f,i)=>{Z={s:{},i:{},n:{}};los(c,f);stelle(D[c].e[f].q[i]);};   /* nur für die Prüfung: ein bestimmter Satz */
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)zu();});
 
-/* ---------- Eingänge: Banner, Kapitel (statt „Tests“), Leiste, Karte ---------- */
+/* ---------- Eingang: nur der Banner. Leiste, Karte & „Tests“ bleiben wie in der App ---------- */
 const TI='<svg viewBox="0 0 44 46" aria-hidden="true"><path d="M1 42.5H12V32.5H22V22.5H32V12.5H43" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="37.5" cy="5" r="5" fill="#e30613"/></svg>';
+/* Titelseite: zwei Hälften in EINEM Banner (Steuart, 26.12.): links „Mein Weg: Wo stehe ich?“, rechts „Mein Ziel: Wohin will ich?“. Außenmaß des Banners unverändert. */
 let TB=null;
-function tor(){const C=$("szC");if(!C)return false;if(!TB){[...C.children].forEach(x=>x.classList.add("alt"));TB=document.createElement("button");TB.type="button";TB.className="szgo";TB.innerHTML='<span class="szbaum">'+TI+'</span><span class="szt"></span><span class="szpf" aria-hidden="true"><svg viewBox="-12 -12 24 24"><path d="M5.4 0L-4.6 -4.9L-2.2 0L-4.6 4.9Z"/></svg></span>';C.appendChild(TB);TB.onclick=()=>los(naechste());}
- const n=naechste();TB.querySelector(".szt").innerHTML='<b>Weg</b><i>'+(D.some((d,c)=>war(c))?"Weiter: "+E(D[n].f):"Fünf Fragen, von A1 bis C1")+'</i>';return true;}
-let K=null;
-function kapitel(){const P=$("p-test");if(!P||!P.firstChild)return false;if(!K||!P.contains(K.host)){const h=document.createElement("div");h.id="wgC";P.prepend(h);K=haus(h,"kp");K.host=h;}
- const n=naechste();K.innerHTML=schnitt(n)+'<div class="ka" style="padding-top:18px"><button type="button" class="ha neon" data-n="'+n+'"><span><small>'+(war(n)||D.some((d,c)=>war(c))?"Weiter":"Losgehen")+'</small><b>'+E(D[n].f)+'</b></span>'+LANG+'</button></div><p class="et" style="padding:24px 16px 0">Ohne Hilfe</p>';
- schnittAn(K,los);K.querySelector("[data-n]").onclick=()=>los(n);return true;}
-function namen(){const b=document.querySelector('nav.tabA button[data-k="t"]');if(!b)return false;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h4.5V16H12v-4.5h4.5V7H21"/></svg><span>Weg</span>';
- const p=document.querySelector('.pin[data-k="test"]');if(p){const s=p.querySelector("span");if(s)s.textContent="Weg";p.setAttribute("aria-label","02 Weg – Berlin");}
- const H=[...document.querySelectorAll("#hscroll>.secH")].find(x=>x.nextElementSibling&&x.nextElementSibling.id==="p-test");
- if(H){H.dataset.t="Weg";const s=H.querySelector(":scope>span");if(s)s.textContent="Weg";const t=H.querySelector("svg.umr text");if(t)t.textContent="WEG";if(!s&&!t)H.textContent="Weg";}return true;}
+function tor(){const C=$("szC");if(!C)return false;
+ if(!TB){C.classList.add("paar");TB=document.createElement("button");TB.type="button";TB.className="szgo we";TB.innerHTML='<span class="szbaum">'+TI+'</span><span class="szt"></span>';C.appendChild(TB);TB.onclick=()=>{heim=null;tafel();};}
+ const h=stufen(),an=D.some((d,c)=>war(c)),p=h/25*100;
+ TB.querySelector(".szt").innerHTML='<b>Mein Weg</b>'+(an?'<small>'+h+' von 25 Stufen</small><span class="mzstr'+(h?" an":"")+'" aria-hidden="true"><i style="left:calc('+p+'% - '+(p/100*8)+'px)"></i></span>':'<i>Wo stehe ich?</i>');return true;}
+/* was gerade offen ist, höchste drei: steht in „Mein Ziel“ ganz oben */
+window.wgOffen=()=>{const o=[];D.forEach((d,c)=>{for(let f=0;f<5;f++)if(offen(c,f).length){const k=offen(c,f)[0],q=d.e[f].q.find(q=>ws(c,f,q.o[0][1])===k);o.push({c,f,l:LV[f],wort:d.e[f].w.map(w=>w[0].replace("?","")).join(" oder ")+"?",thema:thema(stelleIn(d.e[f],q).t)});}});return o.sort((x,y)=>x.f-y.f).slice(0,3);};
 /* Zeile „Weg“ auf den Themenseiten: so findet auch das Nachschlagen zurück zur Treppe */
 const WP=document.createElement("div");WP.id="wgpre";WP.hidden=true;
 function zeile(){const t=typeof T!=="undefined"?T:null,tp=$("topic"),pre=$("pre");if(!tp||!pre)return;const L=[];if(t&&!tp.hidden)D.forEach((d,c)=>d.e.forEach((e,f)=>{if(e.t===t)L.push([c,f]);}));
  if(!L.length){WP.hidden=true;return;}if(WP.previousElementSibling!==pre)pre.after(WP);const k=t;if(WP.dataset.k!==k){WP.dataset.k=k;const je={};L.forEach(([c,f])=>(je[c]=je[c]||[]).push(f));
-  WP.innerHTML='<span class="pl">Weg</span>'+Object.keys(je).map((c,i)=>(i?'<span class="ps">·</span>':"")+'<button type="button" data-c="'+c+'" data-f="'+je[c][0]+'">'+E(Object.keys(je).length>1?D[c].k:D[c].f)+' '+je[c].map(f=>LV[f]).join(", ")+' →</button>').join("");
-  WP.querySelectorAll("button").forEach(b=>b.onclick=()=>{weg=false;goHome();los(+b.dataset.c,+b.dataset.f);});}WP.hidden=false;}
+  WP.innerHTML='<span class="pl">Mein Weg</span>'+Object.keys(je).map((c,i)=>(i?'<span class="ps">·</span>':"")+'<button type="button" data-c="'+c+'" data-f="'+je[c][0]+'">'+E(Object.keys(je).length>1?D[c].k:D[c].f)+' '+je[c].map(f=>LV[f]).join(", ")+' →</button>').join("");
+  WP.querySelectorAll("button").forEach(b=>b.onclick=()=>{heim=()=>{};los(+b.dataset.c,+b.dataset.f);});}WP.hidden=false;}
 setInterval(zeile,300);
-(function an(n){const a=tor(),b=kapitel(),c=namen();if((!a||!b||!c)&&n<80)setTimeout(()=>an(n+1),100);})(0);
-/* renderHome zeichnet „Tests“ neu: Kapitel danach wieder einsetzen */
-const rh=renderHome;renderHome=function(){const x=rh.apply(this,arguments);setTimeout(()=>{kapitel();namen();},0);return x;};
+(function an(n){if(!tor()&&n<80)setTimeout(()=>an(n+1),100);})(0);
 })();
