@@ -1,0 +1,5 @@
+{"ziel":"knopf-test.html",
+ "ohne":["0860_upd.js"],
+ "hinten":[
+  {"tag":"<style id=\"knopf-css\">","datei":"knopf.css","danach":"\n"},
+  {"tag":"<script id=\"knopf-js\">","datei":"knopf.js","danach":"\n"}]}
