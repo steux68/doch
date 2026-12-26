@@ -1270,5 +1270,7 @@
  {"art": "style", "tag": "<style id=\"titelleiste-css\">", "datei": "2620_titelleiste.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"titelleiste-js\">", "datei": "2621_titelleiste.js", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"erg-fehler-css\">", "datei": "2630_ergebnis-fehler.css", "danach": "\n"},
- {"art": "script", "tag": "<script id=\"erg-fehler-js\">", "datei": "2631_ergebnis-fehler.js", "danach": "\n"}
+ {"art": "script", "tag": "<script id=\"erg-fehler-js\">", "datei": "2631_ergebnis-fehler.js", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"menue-knopf-css\">", "datei": "2640_menue-knopf.css", "danach": "\n"},
+ {"art": "script", "tag": "<script id=\"menue-knopf-js\">", "datei": "2641_menue-knopf.js", "danach": "\n"}
 ]
