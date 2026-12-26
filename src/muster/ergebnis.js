@@ -15,7 +15,7 @@
   const st=document.getElementById('stage');
   st.innerHTML='<div class="erg"><div class="kopf"><b>'+s+' von '+n+'</b><span>'+F.length+(F.length===1?' Fehler':' Fehler')+(eins?', alle bei einem Wort':'')+'</span></div>'+
    '<div class="hakt"><i>HIER HAKT ES</i>'+(eins?'<div>'+esc(eins)+'</div>':'')+'</div><div class="liste">'+F.map(zeile).join('')+'</div>'+
-   '<div class="kn"><button type="button" data-a="f"><span>Nur diese '+F.length+'</span>'+PF+'</button><button type="button" data-a="n"><span>Neue Runde</span>'+PF+'</button></div></div>';
+   '<div class="kn"><button type="button" data-a="f"><span>Nur diese '+F.length+' üben</span>'+PF+'</button><button type="button" data-a="n"><span>Neue Runde</span>'+PF+'</button></div></div>';
   app().classList.add('erg-neu');
   const weg=()=>['panel','sxRows'].forEach(id=>{const e=document.getElementById(id);if(e&&app().classList.contains('erg-neu'))e.style.setProperty('display','none','important');});
   weg();[60,300,900].forEach(ms=>setTimeout(weg,ms));
