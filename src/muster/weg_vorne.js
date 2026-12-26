@@ -1,0 +1,3 @@
+/* Testseite: eigener Name; Speicher kann in einem fremden Rahmen fehlen oder verboten sein */
+document.title="DOCH! Weg (Probe)";
+(function(){try{localStorage.setItem("_t","1");localStorage.removeItem("_t");}catch(e){var m={};var L={getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null}};Object.defineProperty(L,"length",{get:function(){return Object.keys(m).length}});try{Object.defineProperty(window,"localStorage",{value:L,configurable:true});}catch(x){}}})();
