@@ -94,8 +94,8 @@ function los(){
   '<div class="nkK"><div class="nkS"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg><input id="nkI" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wort, Thema oder Frage" aria-label="Suchen: Wort, Thema oder Frage"><button type="button" id="nkC" aria-label="Suche leeren" hidden>×</button></div>'+
   '<div class="nkT" role="tablist" aria-label="Übersicht">'+["Inhalt","A–Z","Fragen"].map((n,i)=>'<button type="button" role="tab" id="nkT'+i+'" aria-controls="nkV" data-tab="'+i+'">'+n+'</button>').join("")+'</div></div>'+
   '<div id="nkV" role="tabpanel"></div></div><div class="nkA" aria-hidden="true" hidden></div>';
- G.id="bmG";G.type="button";G.className="weg";G.setAttribute("aria-label","Übersicht öffnen (lange drücken: verschieben)");
- G.innerHTML='<svg viewBox="0 0 30 72" aria-hidden="true"><path class="d" d="M8 .5L16 36L8 71.5"/><path class="s" d="M0 0H8V72H0Z"/></svg><span class="bmn" aria-hidden="true">[Übersicht]</span>';
+ G.id="bmG";G.type="button";G.className="weg";G.setAttribute("aria-label","Wischen: Übersicht öffnen (lange drücken: verschieben)");
+ G.innerHTML='<svg viewBox="0 0 30 72" aria-hidden="true"><path class="d" d="M8 .5L16 36L8 71.5"/><path class="s" d="M0 0H8V72H0Z"/></svg><span class="bmn" aria-hidden="true">[Wischen]</span>';
  /* Eigenes Haus (Shadow DOM): Die rund 3.700 Stilregeln der App gelten hier nicht. Das macht das Register schnell, & kein Name stößt mit einem anderen zusammen */
  const H=document.createElement("div"),R0=H.attachShadow({mode:"open"}),ST=document.createElement("style");H.id="bmH";
  ST.textContent=["seitenmenue-css","nachschlagen-css"].map(i=>($(i)||{}).textContent||"").join("\n");P.classList.toggle("leicht",DOC.classList.contains("leicht"));R0.append(ST,S,P);
