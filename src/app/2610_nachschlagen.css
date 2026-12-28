@@ -47,5 +47,6 @@ html body #mzPop .x:not(#z0){left:0!important;top:0!important;width:32px!importa
 html body #mzPop .x:not(#z0)::after{content:"";position:absolute;inset:-8px}
 
 /* 28.12.2026: Duden & DWDS antippbar, wenn die Suche nichts findet */
-.nkx .nkw{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;color:#e30613;font-weight:700;text-decoration:underline}
+/* 28.12.2026: mit #bmP, sonst gewinnt der Winkel (#bmP .nkw in 2560) & Duden, DWDS stehen oben rechts übereinander */
+#bmP .nkx .nkw{position:static;display:inline-flex;align-items:center;width:auto;height:auto;min-height:44px;margin-right:18px;color:#e30613;font-weight:700;text-decoration:underline}
 .nkx .nkw:first-of-type{margin-left:0}

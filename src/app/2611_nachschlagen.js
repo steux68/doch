@@ -116,17 +116,48 @@ function los(){
    '<div class="nkZ'+(L.length<24?" nkvoll":"")+'">'+L.map(x=>{const a=x.w[0].toUpperCase().normalize("NFD")[0];let k="";if(a!==c){c=a;bu.push(a);k='<h4 data-a="'+a+'">'+a+'</h4>';}return k+zWort(x);}).join("")+'</div>';
   AZ.innerHTML='<i class="nkKr"></i>'+bu.map(a=>'<span data-a="'+a+'">'+a+'</span>').join("");AZ.hidden=L.length<24;azNeu();}
  function vFragen(){V.innerHTML='<h4 class="nkh">Dies oder das?</h4>'+F.map(zFrage).join("")+'<h4 class="nkh">Warum?</h4>'+WARUM.map(zWarum).join("");}
- /* Suche: alle drei Listen auf einmal, dieselben Zeilen */
- function vSuche(q){const k=q.toLowerCase(),r=new RegExp("(^|[^\\p{L}])"+rx(k),"u"),an=s=>r.test(String(s).toLowerCase());
-  const teile=k.split(/\s+/),kurz=w=>w.toLowerCase().replace(/ … /g," "),ganz=W.filter(x=>kurz(x.w)===kurz(k)),gen=ganz.length||teile.length<2?ganz:W.filter(x=>teile.includes(x.w.toLowerCase())),al=(AL[k]||(teile.length>1&&!gen.length?teile.flatMap(x=>AL[x]||[]):0)||(k.length>3?[...new Set(Object.keys(AL).filter(a=>a.startsWith(k)).flatMap(a=>AL[a]))]:[])).map(n=>W.find(x=>x.w===n)).filter(x=>x&&!gen.includes(x));
-  const w=[...new Set(gen.concat(al,W.filter(x=>an(x.w))))].slice(0,8);
-  const ALLE=GROUPS.flatMap(g=>g.t),t=[...new Set(gen.concat(al).slice(0,2).flatMap(x=>x.s.flatMap(s=>s.t)).concat(ALLE.filter(t=>an(name(t)))).concat(ALLE.filter(t=>an(kenn(t))),k.length>2?ALLE.filter(t=>an(TI(t).ds||"")):[]))].slice(0,6);
-  const f=F.filter(x=>an(x.q)).concat(k.length>4?F.filter(x=>!an(x.q)&&x.a.some(a=>an(ohne(a[1])))):[]).slice(0,5),g=k.length>2?WARUM.filter(x=>an(x.k[0])||an(x.k[1])||an(x.k[2])||an(name(x.t))).slice(0,3):[];
-  const s=k.length>1&&!gen.length&&!al.length?saetze(q,3):[],kopf=(n,l)=>l.length?'<h4 class="nkh">'+n+'</h4>':"";
-  V.innerHTML=kopf("Wörter",w)+w.map(zWort).join("")+kopf("Themen",t)+t.map(x=>zThema(x)).join("")+kopf("Fragen",f.concat(g))+f.map(zFrage).join("")+g.map(zWarum).join("")+
-   kopf("Im Satz",s)+s.map(x=>'<p class="nkx">'+fett(x[0],q)+'</p>').join("")+
-   (w.length+t.length+f.length+g.length+s.length?"":'<p class="nkx">Zu „'+esc(q)+'“ steht hier keine Grammatik. Die Bedeutung findest du im Wörterbuch: <a class="nkw" target="_blank" rel="noopener" href="https://www.duden.de/suchen/dudenonline/'+encodeURIComponent(q)+'">Duden</a> <a class="nkw" target="_blank" rel="noopener" href="https://www.dwds.de/wb/'+encodeURIComponent(q)+'">DWDS</a></p>');
-  if(gen.length||(AL[k]&&al.length===1))eintrag(V.querySelector(".nkW"),true);}
+ /* Suche (seit 28.12.2026, alter Stand: Branch vor-suche; Vorbilder: DWDS, Stimmt, LookUp): alle drei Listen auf einmal, dieselben Zeilen. Neu:
+    1. Zwei Wörter, z. B. „mir oder mich“: die fertige Frage steht oben & offen, egal in welcher Reihenfolge. „oder“ zählt dabei nicht als Wort.
+    2. Tippfehler: nur wenn sonst nichts da ist, das nächste Wort als Frage („Meintest du obwohl?“).
+    3. Englische Fachwörter führen zum deutschen Eintrag. Angezeigt wird weiter nur Deutsch.
+    4. Endungen („-en“): ein eigener Eintrag, was die Endung alles heißen kann. */
+ const EN={};`word order=Wortstellung;adjective,adjectives,adjective ending,adjective endings=Adjektiv;article,articles=Artikel;noun,nouns=Artikel,Genus,Plural;gender=Genus;case,cases=Kasus,Nominativ,Akkusativ,Dativ,Genitiv;nominative=Nominativ;accusative,direct object=Akkusativ;dative,indirect object=Dativ;genitive,possessive=Genitiv;tense,tenses=Zeitformen;present,present tense=Präsens;past,past tense=Perfekt,Präteritum;perfect,present perfect=Perfekt;simple past=Präteritum;past perfect=Plusquamperfekt;future,future tense=Futur;passive,passive voice=Passiv;subjunctive,conditional=Konjunktiv II,Konjunktiv I;reported speech,indirect speech=Indirekte Rede;relative clause,relative clauses,relative pronoun=Relativsatz;subordinate clause,subordinate clauses=Nebensatz;preposition,prepositions=Präposition;two-way prepositions=Wechselpräposition;pronoun,pronouns=Pronomen;conjunction,conjunctions=Konjunktion;negation=Verneinung;imperative=Imperativ;infinitive=Infinitiv;modal verb,modal verbs=Modalverb;separable verb,separable verbs=Trennbares Verb;reflexive,reflexive verbs=Reflexiv;comparative=Komparativ;superlative=Steigerung;participle,past participle=Partizip II;question word,question words=Fragewort;subject=Subjekt;object=Objekt;comma,commas=Komma;declension=Deklination`.split(";").forEach(l=>{const [a,z]=l.split("=");a.split(",").forEach(x=>EN[x]=z.split(","));});
+ const END={"-e":[["Adjektiv","der alt*e* Plan","nach der, die & das im Nominativ Singular","adj"],["Verb","ich zeichn*e*","Präsens, 1. Person","praes"],["Plural","die Tisch*e*","viele maskuline Nomen","plural"]],
+  "-en":[["Adjektiv","mit dem alt*en* Plan","nach Artikel in Dativ, Genitiv & Plural immer","adj"],["Verb","wir zeichn*en*","Infinitiv, wir & sie","praes"],["Plural","die Frau*en*","viele feminine Nomen","plural"],["Partizip II","gegang*en*","starke Verben","perf"]],
+  "-er":[["Adjektiv","ein alt*er* Plan","nach ein: -er zeigt maskulin","adj"],["Vergleich","ält*er* als","Komparativ","komp"],["Plural","die Kind*er*","oft bei neutralen Nomen","plural"]],
+  "-es":[["Adjektiv","ein alt*es* Haus","nach ein: -es zeigt neutrum","adj"],["G","die Farbe des Haus*es*","maskulin & neutrum, oft nur -s","gen"]],
+  "-em":[["Adjektiv","aus alt*em* Holz","ohne Artikel: -em zeigt den Dativ","adj"],["D","d*em*, ein*em*, mein*em*","maskulin & neutrum","fall"]],
+  "-n":[["n-Dekl.","den Kollege*n*, dem Kunde*n*","einige maskuline Nomen, überall außer im Nominativ Singular","plural"],["D","mit den Kinder*n*","Plural","plural"]]};
+ const EE=w=>({w,f:true,s:END[w].map(([z,b,e,t])=>({z,b,e,t:[t]}))});
+ const flach=s=>s.toLowerCase().replace(/ä|ae/g,"a").replace(/ö|oe/g,"o").replace(/ü|ue/g,"u").replace(/ß/g,"ss");
+ /* Wie viele Buchstaben sind anders? Zwei vertauschte zählen als einer. */
+ const weit=(a,b)=>{const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[a.length][b.length];};
+ /* Wie klingt es? obwol = obwohl, trozdem = trotzdem, wehrend = während */
+ const klang=s=>s.toLowerCase().replace(/ä|ae/g,"e").replace(/ö|oe/g,"o").replace(/ü|ue/g,"u").replace(/ß/g,"s").replace(/ph|v/g,"f").replace(/tz|ts/g,"z").replace(/ck|c(?!h)/g,"k").replace(/th|dt/g,"t").replace(/ie/g,"i").replace(/([aeiou])h/g,"$1").replace(/(.)\1+/g,"$1").replace(/[dbg]$/,c=>({d:"t",b:"p",g:"k"})[c]);
+ /* Nächstes Wort: zwei Buchstaben vertauscht (wiel) → klingt gleich → bei langen Wörtern ein bis zwei andere Buchstaben. Kurze Wörter sonst nie, sonst würde aus Stein „sein“ */
+ const nah=k=>{const f=flach(k),a=klang(k);if(f.length<3)return "";let b="",n=9;
+  W.map(x=>x.w).concat(Object.keys(AL)).filter(w=>!/ /.test(w)).forEach(w=>{const v=flach(w),c=klang(w);let m=9;
+   if(f.length>3&&f.length===v.length&&f!==v&&weit(f,v)===1&&[...f].sort().join("")===[...v].sort().join(""))m=0;else if(a===c)m=.5;
+   else if(a.length>6&&a[0]===c[0]){const d=weit(a,c);if(d<=(a.length>9?2:1))m=d;}
+   if(m<n){n=m;b=w;}});return b;};
+ function vSuche(q,statt){const k=q.toLowerCase().replace(/["„“”‚‘»«]/g,"").replace(/[?!.,]+$/,"").trim(),r=new RegExp("(^|[^\\p{L}])"+rx(k),"u"),an=s=>r.test(String(s).toLowerCase());
+  const alle=k.split(/[\s/,]+/).filter(Boolean),ohneO=alle.filter(x=>!/^(oder|or|vs)$/.test(x)),teile=ohneO.length?ohneO:alle,kurz=w=>w.toLowerCase().replace(/ … /g," ");
+  const paar=new Set(ohneO).size>1?F.filter(x=>{const l=x.q.toLowerCase().match(/[\p{L}-]+/gu)||[];return teile.every(t=>l.includes(t));}):[];
+  const ganz=W.filter(x=>kurz(x.w)===kurz(k)),endung=teile.filter(x=>END[x]).map(EE);
+  let gen=ganz.length?ganz:endung.length?endung:teile.length<2?[]:teile.flatMap(t=>W.filter(x=>x.w.toLowerCase()===t));
+  if(!gen.length&&EN[k])gen=EN[k].map(n=>W.find(x=>x.w===n)).filter(Boolean);
+  const al=(AL[k]||(teile.length>1&&!gen.length?teile.flatMap(x=>AL[x]||[]):0)||(k.length>3?[...new Set(Object.keys(AL).filter(a=>a.startsWith(k)).flatMap(a=>AL[a]))]:[])).map(n=>W.find(x=>x.w===n)).filter(x=>x&&!gen.includes(x));
+  const w=[...new Set(gen.concat(al,/^endung/.test(k)?Object.keys(END).map(EE):[],W.filter(x=>an(x.w))))].slice(0,8);
+  const ALLE=GROUPS.flatMap(g=>g.t),t=[...new Set(paar.flatMap(x=>x.t).concat(gen.concat(al).slice(0,2).flatMap(x=>x.s.flatMap(s=>s.t))).concat(ALLE.filter(t=>an(name(t)))).concat(ALLE.filter(t=>an(kenn(t))),k.length>2?ALLE.filter(t=>an(TI(t).ds||"")):[]))].slice(0,6);
+  const f=F.filter(x=>an(x.q)).concat(k.length>4?F.filter(x=>!an(x.q)&&x.a.some(a=>an(ohne(a[1])))):[]).filter(x=>!paar.includes(x)).slice(0,5),g=k.length>2?WARUM.filter(x=>an(x.k[0])||an(x.k[1])||an(x.k[2])||an(name(x.t))).slice(0,3):[];
+  const s=k.length>1&&!gen.length&&!al.length&&!paar.length?saetze(q,3):[],kopf=(n,l)=>l.length?'<h4 class="nkh">'+n+'</h4>':"";
+  const leer=!(w.length+t.length+f.length+g.length+s.length+paar.length);
+  if(leer&&!statt){const n=nah(k);if(n){vSuche(n,q);return;}}
+  const dazu=(statt?'<p class="nkx">Meintest du <b>'+esc(gen[0]?gen[0].w:al[0]&&al[0].f&&!/^(trennbar|maskulin|feminin)$/.test(q)?q[0].toUpperCase()+q.slice(1):q)+'</b>?</p>':""),aus=x=>'<p class="nkx">Zu „'+esc(x)+'“ steht hier keine Grammatik. Die Bedeutung findest du im Wörterbuch:<br><a class="nkw" target="_blank" rel="noopener" href="https://www.duden.de/suchen/dudenonline/'+encodeURIComponent(x)+'">Duden</a> <a class="nkw" target="_blank" rel="noopener" href="https://www.dwds.de/wb/'+encodeURIComponent(x)+'">DWDS</a></p>';
+  V.innerHTML=dazu+kopf("Dies oder das?",paar)+paar.map(zFrage).join("")+kopf("Wörter",w)+w.map(zWort).join("")+kopf("Themen",t)+t.map(x=>zThema(x)).join("")+kopf("Fragen",f.concat(g))+f.map(zFrage).join("")+g.map(zWarum).join("")+
+   kopf("Im Satz",s)+s.map(x=>'<p class="nkx">'+fett(x[0],q)+'</p>').join("")+(leer?aus(q):statt?aus(statt):"");
+  if(paar.length||gen.length||(AL[k]&&al.length===1))eintrag(V.querySelector(".nkW"),true);}
  function zeigen(){const w=I.value.trim();q("nkC").hidden=!w;TA.classList.toggle("nksu",!!w);TA.style.setProperty("--rt",RT);
   TA.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-selected",String(!w&&i===RT));b.tabIndex=i===RT?0:-1;});V.setAttribute("aria-labelledby","nkT"+RT);
   AZ.hidden=true;Object.keys(TUN).forEach(k=>delete TUN[k]);stand=null;if(w)vSuche(w);else{[vInhalt,vAZ,vFragen][RT]();if(!RT)stand=thema();}}
