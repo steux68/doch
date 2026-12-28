@@ -75,14 +75,21 @@ function showWrite(txt,all,T0){const words=wWords(txt);
 /* ---------- Theorie as a gallery with pop-up (like the dasein-design projects) ---------- */
 const GP={items:[],i:0,open:false};
 const tiTitel=h=>h?h.childNodes[0].textContent.trim().replace(/^\d · /,"").replace(/^Warum\? (?=[a-zäöü])/,"Warum "):"";
+/* 28.12.: Tabelle als Bildchen aus 4 × 4 Quadraten: Endungen dunkel = nicht -en, Fälle in ihrer Farbe. Nur Schmuck, darum aria-hidden */
+function mini(el){const a=el.querySelector(".adjt"),b=el.querySelector(".box");let k=[];
+  if(a)k=[...a.querySelectorAll("b")].map(x=>x.classList.contains("en")?"":"x");
+  else if(b)b.querySelectorAll(".c").forEach(x=>{const [r,s,r2,s2]=x.style.gridArea.split("/").map(y=>parseInt(y)),f=["nom","akk","dat","gen"].find(y=>x.classList.contains(y))||"nom";for(let i=r;i<r2;i++)for(let j=s;j<s2;j++)k[(i-2)*4+j-2]=f;});
+  return k.length===16?'<span class="tmini" aria-hidden="true">'+k.map(x=>'<u class="'+x+'"></u>').join("")+'</span>':"";}
 function theoGallery(){GP.after=null;const tmp=document.createElement("div");tmp.innerHTML=TH[T]();GP.items=[...tmp.querySelectorAll(".tc")];
   $("theo").innerHTML='<div class="tlist">'+GP.items.map((el,i)=>{const h=el.querySelector("h3"),sm=h&&h.querySelector("small");
     /* 24.12.: eine Nummer reicht (01), und die Vorschau ist ein Satz: Zeile, Merksatz oder die erste Tabellenzeile */
     const title=tiTitel(h),c=el.cloneNode(true);c.querySelectorAll("h3,button,select,input,svg,.hd,.bh,.bl,.h").forEach(x=>x.remove());
     const glatt=x=>x.textContent.replace(/\s+/g," ").replace(/ ([.,;:!?])/g,"$1").trim(),kurz=c.querySelector(".tline")||c.querySelector(".memo");
     const reihe=[...c.querySelectorAll(".rows>div")].map(d=>[...d.children].map(glatt).map(x=>x.replace(/^\d /,"")).filter(Boolean).join(": ")).filter(Boolean);
-    const pv=(kurz&&glatt(kurz)||reihe.join(" · ")||glatt(c)).slice(0,90);
-    return '<button class="tli" id="gt'+i+'" data-i="'+i+'"><span class="no">'+String(i+1).padStart(2,"0")+'</span><span><b>'+esc(title)+'</b><span class="pv">'+esc(pv)+'</span></span><small>'+(sm?esc(sm.textContent):"")+'</small></button>';}).join("")+'</div>';
+    /* 28.12.: Bilder & Tabellen ergeben keinen Satz. Dort steht die Vorschau von Hand in data-pv; sonst der erste Absatz. mini = kleines Bild der Tabelle */
+    c.querySelectorAll("p,div,li,td").forEach(x=>x.append(" "));const abs=c.querySelector("p");
+    const pv=el.dataset.pv||(kurz&&glatt(kurz)||reihe.join(" · ")||abs&&glatt(abs)||glatt(c)).replace(/^[·=\s]+/,"").slice(0,90);
+    return '<button class="tli" id="gt'+i+'" data-i="'+i+'"><span class="no">'+String(i+1).padStart(2,"0")+'</span><span><b>'+esc(title)+'</b><span class="pv">'+esc(pv)+'</span></span><small>'+mini(el)+(sm?esc(sm.textContent):"")+'</small></button>';}).join("")+'</div>';
   $("theo").querySelectorAll(".tli").forEach(b=>b.onclick=()=>openPop(+b.dataset.i));}
 function openPop(i){if(!GP.items.length)return;if(!GP.open)navPush("pop");const n=GP.items.length;GP.i=(i+n)%n;GP.open=true;const el=GP.items[GP.i],h=el.querySelector("h3");
   $("pt").textContent=tiTitel(h);$("pc").textContent=(GP.i+1)+" / "+n;

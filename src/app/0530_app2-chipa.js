@@ -126,7 +126,7 @@ const TH_PRON=`
 <div class="tc df"><h3>Reflexiv: mich oder mir?</h3><div class="rows">
 <div><span>mich</span><span>Kein weiteres Objekt: Ich freue <mark class="a">mich</mark>. Ich wasche <mark class="a">mich</mark>.</span></div>
 <div><span>mir</span><span>Es gibt ein weiteres Objekt: Ich wasche <mark class="d">mir</mark> die Hände. Ich merke <mark class="d">mir</mark> das.</span></div></div></div>
-<div class="tc df"><h3>Feste Ausdrücke mit Dativ</h3>`+pcs("",["Mir ist kalt.","Es tut mir leid.","Wie geht es dir?","Das ist mir egal.","Mir fällt ein …"])+`</div>`;
+<div class="tc df" data-pv="Mir ist kalt. · Es tut mir leid. · Wie geht es dir?"><h3>Feste Ausdrücke mit Dativ</h3>`+pcs("",["Mir ist kalt.","Es tut mir leid.","Wie geht es dir?","Das ist mir egal.","Mir fällt ein …"])+`</div>`;
 const TH_GEN=`
 <div class="tc df"><h3>1 · Die einfache Regel <small>B1</small></h3><p class="memo">Der Genitiv zeigt, wem etwas gehört. Der Artikel wird zu <b>des</b> (maskulin, Neutrum) oder <b>der</b> (feminin, Plural). Maskuline und neutrale Nomen bekommen <b>-s</b> oder <b>-es</b>.</p><p class="tline">das Haus des Mannes · die Tür der Wohnung</p></div>
 <div class="tc df"><h3>2 · Schritt für Schritt <small>B1</small></h3><div class="rows"><div><span>1 Besitzer</span><span>der Mann → maskulin</span></div><div><span>2 Artikel</span><span>des</span></div><div><span>3 Nomenendung</span><span>Mannes (-es anfügen)</span></div><div><span>4 Feminin oder Plural</span><span>der, und das Nomen bleibt: die Tür <b>der</b> Wohnung</span></div></div></div>
@@ -134,7 +134,7 @@ const TH_GEN=`
 
 <div class="tc df"><h3>Die Formen</h3>`+pcs("g",["des Plans","der Wand","des Hauses","der Pläne","eines Plans","einer Wand"])+`<p class="memo">Maskulin und Neutrum: <b>des</b> + Nomen <b>-(e)s</b>. Feminin und Plural: <b>der</b>, Nomen unverändert.</p></div>
 <div class="tc df"><h3>-s oder -es?</h3><div class="rows"><div><span>-es</span><span>nach s, ß, x, z, sch: des Hauses, des Platzes, des Tisches</span></div><div><span>-s</span><span>sonst: des Plans, des Entwurfs, des Gebäudes</span></div><div><span>-(e)n</span><span>schwache Nomen: des Kollegen, des Architekten, des Kunden, des Nachbarn · Sonderfall: des Namens</span></div></div></div>
-<div class="tc df"><h3>Präpositionen mit Genitiv</h3>`+pcs("g",["wegen","trotz","während","statt","anstatt","aufgrund","innerhalb","außerhalb"])+`</div>
+<div class="tc df" data-pv="wegen · trotz · während · statt"><h3>Präpositionen mit Genitiv</h3>`+pcs("g",["wegen","trotz","während","statt","anstatt","aufgrund","innerhalb","außerhalb"])+`</div>
 <div class="tc df"><h3>Mehr Präpositionen mit Genitiv <small>C1</small></h3><div class="nt" style="--nc:7.8em minmax(0,1fr)"><div class="hd"><span>GEN</span><span>Bedeutung · Beispiel</span></div>
 <div><span class="g">angesichts</span><span>in view of · <i>angesichts der Kosten</i></span></div>
 <div><span class="g">anhand</span><span>by means of, using · <i>anhand eines Beispiels</i></span></div>

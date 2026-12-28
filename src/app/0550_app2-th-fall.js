@@ -52,9 +52,9 @@ const TH_ADJ=`
 <div><span>zwei Adjektive</span><span>gleiche Endung: ein groß<b>er</b>, neu<b>er</b> Plan</span></div>
 <div><span>als Nomen</span><span>der Deutsch<b>e</b> · ein Deutsch<b>er</b> · das Gut<b>e</b></span></div>
 <div><span>unverändert</span><span>ein rosa Kleid · lila</span></div></div></div>
-<div class="tc df"><h3>Nach der · die · das</h3>`+adjTab("best","der neu<b>e</b> Plan · mit dem neu<b>en</b> Plan")+`</div>
-<div class="tc df"><h3>Nach ein · kein · mein</h3>`+adjTab("unb","ein neu<b>er</b> Plan · ein schön<b>es</b> Haus")+`</div>
-<div class="tc df"><h3>Ohne Artikel</h3>`+adjTab("ohne","frisch<b>es</b> Brot · mit groß<b>er</b> Freude")+`</div>
+<div class="tc df" data-pv="nur -e oder -en: der neue Plan"><h3>Nach der · die · das</h3>`+adjTab("best","der neu<b>e</b> Plan · mit dem neu<b>en</b> Plan")+`</div>
+<div class="tc df" data-pv="-er, -es, -e oder -en: ein neuer Plan"><h3>Nach ein · kein · mein</h3>`+adjTab("unb","ein neu<b>er</b> Plan · ein schön<b>es</b> Haus")+`</div>
+<div class="tc df" data-pv="wie bei der, die, das: frisches Brot"><h3>Ohne Artikel</h3>`+adjTab("ohne","frisch<b>es</b> Brot · mit groß<b>er</b> Freude")+`</div>
 <div class="tc df"><h3>Merkhilfe</h3><p class="memo">Ein Wort muss den Fall zeigen. Artikel klar → Adjektiv <b>-e / -en</b>. Fehlt der Artikel oder ist er unklar → das Adjektiv übernimmt die Endung des Artikels.</p><p class="tline">Graue Felder sind -en. In allen drei Tabellen sind die meisten Felder grau: Im Zweifel ist -en die beste Vermutung.</p></div>
 <div class="tc df"><h3>Komparativ &amp; Superlativ</h3><div class="rows">
 <div><span>regelmäßig</span><span>schnell · schneller · am schnellsten</span></div>

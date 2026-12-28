@@ -23,3 +23,8 @@ html body #bzPop#bzPop#bzPop #p-bau .fztab tr:not(:first-child) :is(th,td){heigh
 html body #bzPop#bzPop#bzPop #p-bau .fztab td{line-height:16px}
 html body #bzPop#bzPop#bzPop #p-bau .fztab td small{display:block;font-size:11px;line-height:12px}
 html body .box+.box{margin-top:12px}
+/* Theorie-Liste: die Tabelle als Bildchen, 4 × 4 Quadrate (28.12.) */
+html body .tli small:has(.tmini){display:flex;align-items:center;gap:8px}
+html body .tmini{display:grid;grid-template-columns:repeat(4,8px);grid-auto-rows:8px}
+html body .tmini u{background:#ebebeb;text-decoration:none;box-shadow:inset -1px -1px 0 #fff}html body .tmini .x{background:#8a8a86}
+html body .tmini .nom{background:var(--mnom)}html body .tmini .akk{background:var(--makk)}html body .tmini .dat{background:var(--mdat)}html body .tmini .gen{background:var(--mgen)}

@@ -56,7 +56,7 @@ GT.neg={name:"Verneinung",badge:"nicht · kein",tip:"Erst fragen: Ist es ein Nom
 <b class="c dat b2" style="grid-area:4/2/5/4">keinem</b><b class="c dat" style="grid-area:4/4/5/5">keiner</b><b class="c dat" style="grid-area:4/5/5/6">keinen <small>+n</small></b>
 <b class="c gen b2" style="grid-area:5/2/6/4">keines</b><b class="c gen b2" style="grid-area:5/4/6/6">keiner</b></div>
 <p class="tline">Wie ein, plus Plural. Nur <b>keinen</b> (Akk. mask.) unterscheidet sich vom Nominativ.</p></div>
-<div class="tc df"><h3>doch, nichts, nie <small>A2</small></h3>
+<div class="tc df" data-pv="Kommst du nicht? – Doch!"><h3>doch, nichts, nie <small>A2</small></h3>
 <div class="nt" style="--nc:6.4em 6em minmax(0,1fr)"><div class="hd"><span>Wort</span><span>English</span><span>Beispiel</span></div>
 <div><span class="k">doch</span><span>yes (after a negative)</span><span>Kommst du nicht? – <b>Doch!</b></span></div>
 <div><span class="g">nichts</span><span>nothing</span><span>Ich habe <b>nichts</b> gehört.</span></div>
@@ -129,13 +129,13 @@ GT.tekamolo={name:"TEKAMOLO",badge:"Te · Ka · Mo · Lo",tip:"Stelle vier Frage
 <div><span class="g">Ka</span><span>warum?</span><span>wegen des Regens, aus Angst, deshalb</span></div>
 <div><span class="g">Mo</span><span>wie?<br>womit?</span><span>schnell, gern, mit dem Zug, ohne Hilfe</span></div>
 <div><span class="g">Lo</span><span>wo?<br>wohin?</span><span>in Wien, nach Hause, aus dem Büro</span></div></div></div>
-<div class="tc df"><h3>Der ganze Satz <small>A2</small></h3>${TK([["x","","Ich"],["v","","gebe"],["o","","es"],["te","Te","morgen"],["mo","Mo","gern"],["lo","Lo","im Büro"],["v","","ab"]])}
+<div class="tc df" data-pv="Ich gebe es morgen gern im Büro ab."><h3>Der ganze Satz <small>A2</small></h3>${TK([["x","","Ich"],["v","","gebe"],["o","","es"],["te","Te","morgen"],["mo","Mo","gern"],["lo","Lo","im Büro"],["v","","ab"]])}
 <div class="nt" style="--nc:6.4em minmax(0,1fr)"><div class="hd"><span>Platz</span><span>Was steht dort</span></div>
 <div><span class="g">1</span><span>Subjekt oder ein anderer Teil (Vorfeld)</span></div>
 <div><span class="g">2</span><span>das konjugierte Verb</span></div>
 <div><span class="g">Mitte</span><span>Pronomen, dann Te – Ka – Mo – Lo</span></div>
 <div><span class="g">Ende</span><span>zweiter Verbteil: ab, gegeben, gearbeitet</span></div></div></div>
-<div class="tc df"><h3>Objekte &amp; Pronomen <small>B1</small></h3>
+<div class="tc df" data-pv="Pronomen zuerst: Ich schenke ihr einen Ring."><h3>Objekte &amp; Pronomen <small>B1</small></h3>
 <div class="nt" style="--nc:8.4em minmax(0,1fr)"><div class="hd"><span>Regel</span><span>Beispiel</span></div>
 <div><span class="k">Pronomen zuerst</span><span>Ich schenke <b>ihr</b> einen Ring.<br>Ich schenke <b>ihn</b> meiner Mutter.</span></div>
 <div><span class="k">zwei Pronomen: Akk – Dat</span><span>Ich gebe <b>es dir</b>.</span></div>

@@ -110,7 +110,7 @@ GT.pass={name:"Passiv",badge:"Passiv",tip:"Passiv = werden + Partizip II. Im Per
  th:`<div class="tc df"><h3>1 · Die einfache Regel <small>B1</small></h3><p class="memo">Das Passiv stellt die Handlung in den Vordergrund, nicht den Handelnden. <b>werden + Partizip II</b>. Das Akkusativobjekt des Aktivsatzes wird zum Subjekt.</p><p class="tline">Das Auto wird repariert.</p></div>
 <div class="tc df"><h3>2 · Schritt für Schritt <small>B1</small></h3><div class="rows"><div><span>Aktiv</span><span>Der Mechaniker repariert das Auto.</span></div><div><span>1 Objekt → Subjekt</span><span>das Auto</span></div><div><span>2 werden</span><span>wird</span></div><div><span>3 Partizip II am Ende</span><span>repariert</span></div><div><span>4 Handelnder (optional)</span><span>von + Dativ: Das Auto wird <b>vom Mechaniker</b> repariert.</span></div></div></div>
 <div class="tc df"><h3>3 · Ausnahmen &amp; mehr <small>B2–C1</small></h3><div class="rows"><div><span>Perfekt</span><span>Das Haus ist gebaut <b>worden</b>. (nicht geworden)</span></div><div><span>Mit Modalverb</span><span>Das Haus muss gebaut werden.</span></div><div><span>Dativ bleibt</span><span>Dem Mann wird geholfen.</span></div><div><span>Zustand</span><span>Die Tür ist geschlossen. = das Ergebnis, mit sein</span></div><div><span>man</span><span>Man baut das Haus. = aktiv, ohne Handelnden</span></div></div></div>
-<div class="tc df"><h3>Aktiv &amp; Passiv</h3>${PAKT}</div>
+<div class="tc df" data-pv="Das Auto wird vom Mechaniker repariert."><h3>Aktiv &amp; Passiv</h3>${PAKT}</div>
 <div class="tc df"><h3>Alle Zeiten</h3><div class="rows">
 <div><span>Präsens</span><span>Das Haus <b>wird</b> gebaut.</span></div>
 <div><span>Präteritum</span><span>Das Haus <b>wurde</b> gebaut.</span></div>

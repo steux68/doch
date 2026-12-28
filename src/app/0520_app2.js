@@ -141,7 +141,7 @@ const TH_SATZ=`
 <div><span class="g">Wie viel?</span><span>Maß</span><span><b>Wie viel</b> kostet das? <b>Wie viele</b> Zimmer? <b>Wie oft</b>? <b>Wie spät</b> ist es?</span></div>
 <div><span class="g">Welcher?</span><span>wie der</span><span><b>Welchen</b> Plan meinst du? Den neu<b>en</b>. <button class="go" data-go="adj">Adjektive →</button></span></div></div>
 <p class="tline">Das Fragewort fragt nach dem Fall oder der Präposition. Das Verb bleibt an Position 2: Wann kommst du? Eine Ja/Nein-Frage beginnt mit dem Verb: Kommst du?</p></div>
-<div class="tc df"><h3>Was füllt Verb 2?</h3>
+<div class="tc df" data-pv="gemacht · machen · an · gemacht werden"><h3>Was füllt Verb 2?</h3>
 <div class="pcs"><span class="pc k">Partizip: gemacht</span><span class="pc k">Infinitiv: machen</span><span class="pc k">Präfix: an, auf, mit</span><span class="pc k">Passiv: gemacht werden</span></div>
 <p>Modalverben, Perfekt, Futur, Passiv und trennbare Verben schließen die Klammer am Ende.</p></div>
 
