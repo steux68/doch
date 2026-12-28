@@ -22,7 +22,7 @@
  function fallbackRow(){let row=$('sxRow');if(!row){row=document.createElement('div');row.id='sxRow';$('seg').after(row);}return row;}
  /* FARBEN nur zeigen, wenn auf der Seite wirklich ein Wort gefaerbt ist (Legende verspricht sonst Farben, die es nicht gibt) */
  /* Farbe nach der Antwort (12.12.): nur wo das Lückenwort ganz einer Legendenfarbe entspricht */
- const GAPK={konn:'k',dopp:'k',konn2:'k',vprep:'k',mpart:'k'};
+ const GAPK={konn:'k',dopp:'k',konn2:'k',vprep:'k',mpart:'k',fokus:'k'};
  function aktFrage(){try{return MC.list[MC.i];}catch(e){return null;}}
  function farbF(q){const f=q&&window.FARB&&window.FARB[q.s];return f==='-'?[]:f?f.split(' ').map(x=>{const [w,c]=x.split('>');return [w.replace(/~/g,' '),c];}):null;}
  const FK=['k','v','ng','x','r','a','s','nom','akk','dat','gen'];

@@ -216,6 +216,7 @@
    "0658_satzfelder.js",
    "0659_komma.js",
    "0661_themen-mehr.js",
+   "0662_fokus.js",
    "0660_app2-nl.js",
    "0670_app2-mount.js",
    "0680_app2-zu-infinitiv-30-oct.js",
@@ -1277,6 +1278,7 @@
  {"art": "script", "tag": "<script id=\"zurueck-runde-js\">", "datei": "2632_zurueck-runde.js", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"kasten-farbe-css\">", "datei": "2650_kasten-farbe.css", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"quadrate-css\">", "datei": "2660_quadrate.css", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"fokus-css\">", "datei": "2680_fokus.css", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"ltab-css\">", "datei": "2670_lebende-tabelle.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"ltab-js\">", "datei": "2670_lebende-tabelle.js", "danach": "\n"}
 ]

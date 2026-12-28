@@ -152,7 +152,20 @@ ohne|A|ohne den Chef|immer Akkusativ|pfall
 ohne|Z|*ohne zu* fragen|mit zu + Infinitiv|zuinf
 per|ohne Artikel|per Post|mit, durch|fremdprep
 pro|ohne Artikel|fünf Euro pro Person|für jede, jeden, jedes|fremdprep
+schon|Fokuspartikel|Er kommt schon um acht.|früher oder mehr als gedacht|fokus
 schon|Modalpartikel|Das wird schon.|beruhigt|mpart
+nur|Fokuspartikel|Nur Anna war da.|niemand sonst, nichts anderes|fokus
+nur|Modalpartikel|Wo bleibt er nur?|klingt ratlos|fokus mpart
+auch|Fokuspartikel|Auch Anna war da.|noch jemand oder noch etwas|fokus
+sogar|Fokuspartikel|Sogar der Chef hat gelacht.|Das hätte man nicht erwartet|fokus
+erst|Fokuspartikel|Er kommt erst um acht.|später oder weniger als gedacht|fokus
+selbst|davor|Selbst der Chef hat gelacht.|dasselbe wie sogar|fokus
+selbst|dahinter|Der Chef selbst hat angerufen.|persönlich, kein anderer für ihn|fokus
+nicht einmal|Fokuspartikel|*Nicht einmal* Anna wusste es.|sogar mit nicht|fokus
+ausgerechnet|Fokuspartikel|Ausgerechnet heute regnet es.|das passt am schlechtesten|fokus
+gerade|Fokuspartikel|Gerade deshalb bin ich hier.|genau|fokus
+vor allem|Fokuspartikel|Ich mag Obst, *vor allem* Äpfel.|am meisten|fokus
+besonders|Fokuspartikel|Ich mag Obst, besonders Äpfel.|am meisten|fokus
 sei|Konjunktiv I|Er sagt, er sei krank.|gibt wieder, was andere sagen|k1
 sei|Imperativ|Sei still!|du-Form von sein|imperativ
 sein|Perfekt|Ich *bin* gegangen.|bei Bewegung oder Veränderung|perf
@@ -246,6 +259,7 @@ Konjunktiv II|hätte, wäre|Ich wäre gern dort.|Wunsch, Höflichkeit, Unwirklic
 Konnektor|Satz + Satz|weil, deshalb, denn|Frage zuerst: Wohin geht das Verb?|konn
 Mittelfeld|Satzbau|Ich habe heute viel gelernt.|alles zwischen den zwei Teilen des Verbs|tekamolo felder
 Modalpartikel|doch, mal, ja|Komm doch mal vorbei!|ändert den Ton, nicht den Inhalt|mpart
+Fokuspartikel|nur, auch, sogar|Nur Anna war da.|steht direkt vor dem Wort, das gemeint ist|fokus
 Modalverb|kann, muss|Ich kann schwimmen.|Der Infinitiv steht am Ende, ohne zu|modal modsub
 n-Deklination|-n, -en|der Student, den Studenten|einige maskuline Nomen bekommen -n oder -en|plural
 Nachfeld|Satzbau|…, der alle überzeugte|was nach der Satzklammer kommt|felder
@@ -311,6 +325,12 @@ dass|Ich glaube, dass er recht hat.|Hier passt welches nicht
 seit oder vor?|zeit
 seit|Ich wohne seit drei Jahren in Wien.|dauert noch an
 vor|Ich bin vor drei Jahren nach Wien gezogen.|abgeschlossen
+nur oder erst?|fokus
+nur|Ich habe nur drei Seiten gelesen.|Dabei bleibt es
+erst|Ich habe erst drei Seiten gelesen.|Bis jetzt. Es geht weiter
+erst oder schon?|fokus
+erst|Der Zug kommt erst um acht.|später als gedacht
+schon|Der Zug kommt schon um acht.|früher als gedacht
 am, um oder im?|zeit
 am|Der Kurs beginnt am Montag.|Tag & Datum
 um|Ich stehe um sieben Uhr auf.|Uhrzeit
@@ -408,7 +428,7 @@ oest:{ex:"der Paradeiser = die Tomate"},
 konn:{ex:"Ich bleibe zu Hause, weil ich krank bin."}
 };
 /* Was zuerst? (wie 1290, dazu die neueren Themen) */
-window.REG_PRE={adj:["art","fall"],nebs:["satz","konn"],rel:["fall","nebs"],gen:["art","fall"],prep:["art","fall"],pfall:["fall"],vkas:["fall"],komp:["adj"],zuinf:["modal","satz"],perf:["praes"],praet:["perf"],fall:["art"],konn:["satz"],mpart:["satz"],dopp:["konn"],konn2:["konn"],tekamolo:["satz"],vprep:["pfall"],konn3:["konn2"],pers:["pass"],modsub:["modal"],k1:["k2"],felder:["tekamolo"],korrelat:["vprep"],apposition:["fall","komma"],komma:["nebs"],refl:["fall"],pass:["perf"],fremdprep:["pfall"],wimmer:["nebs"],nom:["pass"],lang:["wortb"]};
+window.REG_PRE={adj:["art","fall"],nebs:["satz","konn"],rel:["fall","nebs"],gen:["art","fall"],prep:["art","fall"],pfall:["fall"],vkas:["fall"],komp:["adj"],zuinf:["modal","satz"],perf:["praes"],praet:["perf"],fall:["art"],konn:["satz"],mpart:["satz"],fokus:["satz"],dopp:["konn"],konn2:["konn"],tekamolo:["satz"],vprep:["pfall"],konn3:["konn2"],pers:["pass"],modsub:["modal"],k1:["k2"],felder:["tekamolo"],korrelat:["vprep"],apposition:["fall","komma"],komma:["nebs"],refl:["fall"],pass:["perf"],fremdprep:["pfall"],wimmer:["nebs"],nom:["pass"],lang:["wortb"]};
 /* Andere Formen & andere Namen: führen beim Suchen zum Eintrag */
 window.REG_A=`
 dein deine unser unsere euer eure meine meinen meinem=mein
@@ -471,7 +491,10 @@ konnektoren=Konnektor
 nebensätze=Nebensatz
 relativsätze=Relativsatz
 modalverben=Modalverb
-modalpartikeln partikel partikeln=Modalpartikel
+modalpartikeln=Modalpartikel
+fokuspartikeln gradpartikel gradpartikeln=Fokuspartikel
+partikel partikeln=Modalpartikel,Fokuspartikel
+lediglich bloß=nur
 konjunktiv=Konjunktiv I,Konjunktiv II
 komposita=Kompositum
 objekte=Objekt

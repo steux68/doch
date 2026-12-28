@@ -2,7 +2,8 @@
    Ein Feld über zwei Einheiten ist genau so groß wie zwei Quadrate mit Fuge; kleine weiße Kerben zeigen, wo die Einheit endet.
    56 px zum Lesen (Lernen, Theorie) · 44 px, wo man tippt oder anderes danebensteht (Sehen, Bausteine).
    Vorher: volle Breite, Felder 82 × 42 px. Zurück: dieses Teil aus teile.json nehmen. */
-html body :is(.box,.adjt){--eh:56px;display:grid;grid-template-columns:36px repeat(4,var(--eh));grid-template-rows:20px repeat(4,var(--eh));gap:2px;justify-content:center;width:100%;max-width:none;margin:0 auto}
+html body :is(.box,.adjt){--eh:56px;display:grid;grid-template-columns:36px repeat(4,var(--eh));grid-template-rows:20px repeat(4,var(--eh));justify-content:center;width:100%;max-width:none;margin:0 auto}
+html body :is(.box,.adjt,.fokb-r){gap:2px}
 html body .box .bh,html body .adjt .h:nth-child(-n+5){align-self:center;padding:0;text-align:center;letter-spacing:.04em}
 html body .box .bl,html body .adjt .h:not(:nth-child(-n+5)){align-self:center;padding:0 8px 0 0;text-align:right;letter-spacing:.04em}
 html body .box .c{font-size:16px;line-height:18px;align-content:center;text-align:center;border:0;background-image:none}
