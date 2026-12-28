@@ -1,0 +1,15 @@
+/* Testkopie „Kästen & Farbe“ (28.12.2026, Steuart: Ja zum Mock-up).
+   Ein Gedanke: Kasten = das Wort, um das es geht. Strich (L3) = sein Partner. Farbe im Satz nur für den Fall.
+   k Konnektor, Endung, Partikel · v Verb · x Bezugswort, Nomen im Block · r Relativpronomen · ng Verneinung · s Subjekt/Vorfeld
+   a, d, g, nom, akk, dat, gen = Fälle: unverändert farbig. */
+html body .wt:is(.k,.r,.ng):not(#f1):not(#f2):not(#f3){background:#ebebeb!important;color:#1a1a1a!important;box-shadow:none!important}
+html body .wt.v:not(#f1):not(#f2):not(#f3){background:none!important;box-shadow:inset 0 -3px 0 #8a8a86!important}
+html body .wt.x:not(#f1):not(#f2):not(#f3){background:none!important;box-shadow:inset 0 -1px 0 #8a8a86!important}
+html body .wt.s:not(#f1):not(#f2):not(#f3){background:none!important;box-shadow:none!important}
+/* Vorfeld & Nachfeld: dort ist das Vorfeld selbst das Thema */
+html body .app[data-topic="felder"] .wt.s:not(#f1):not(#f2):not(#f3):not(#f4){background:#ebebeb!important}
+/* Nominalstil: das Attribut ist kein Akkusativ, darum nicht orange */
+html body .app[data-topic="nom"] .wt.a:not(#f1):not(#f2):not(#f3){background:#ebebeb!important;color:#1a1a1a!important}
+/* Spiel: Das eingesetzte Wort ist immer das, um das es geht: Kasten & fett. Ein Verb behält dabei seinen Strich */
+html body .wt.sx-gf:is(.k,.r,.ng,.v,.x,.s):not(#f1):not(#f2):not(#f3):not(#f4){font-weight:700!important}
+html body .wt.sx-gf:is(.v,.x):not(#f1):not(#f2):not(#f3):not(#f4){background:#ebebeb!important}
