@@ -1,5 +1,4 @@
 
-.grp.open{background:rgba(205,255,62,.45)!important}
 .grp.open .gl{gap:0!important;padding:0 0 0 0!important}
 .gl .tt{background:#fff!important;min-height:52px!important;gap:8px!important;padding:8px 8px 8px!important;justify-content:space-between!important;position:relative}
 .gl .tt::after{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,#b8b8b8 0 1px,transparent 1px 3px) left bottom/100% 1px no-repeat,repeating-linear-gradient(to bottom,#b8b8b8 0 1px,transparent 1px 3px) right top/1px 100% no-repeat}
