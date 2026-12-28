@@ -97,6 +97,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Lernen: kein „Spiel“-Knopf, der Schieber genügt.
 - **Wörter im Satz (DOCH!, 28.12.):** Kasten #ebebeb & fett = das Wort, um das es geht. Strich 3 px #8a8a86 = Verb, 1 px = Bezugswort oder Nomen im Block. **Farbe im Satz nur für den Fall**, auch beim Relativpronomen. Subjekt ohne Kasten (außer Vorfeld & Nachfeld). Zeiten, Artikel, Bausteine & TeKaMoLo behalten ihre Farben. Teil `2650_kasten-farbe.css`.
 - **Fall-Tabellen (DOCH!, Steuart 28.12.):** Die Einheit ist immer ein **Quadrat**, nie auf volle Breite gezogen: 56 px zum Lesen (Lernen, Theorie), 44 px in Sehen & Bausteine. Fuge 2 px weiß; ein Feld über zwei Einheiten ist genau zwei Quadrate groß, weiße Kerben zeigen die Einheit. Spaltennamen mittig über der Spalte, Fallnamen direkt neben der Zeile, Wörter 16 px. Teil `2660_quadrate.css`.
+- **Lebende Tabelle (DOCH!, 28.12.):** Dasselbe Bild mit anderen Wörtern (der · ein · mein) bekommt Reiter direkt über der Tabelle, höchstens fünf. Die Quadrate stehen still, nur geänderte Wörter gleiten 8 px ein; Stamm leicht, Endung fett. Quadrat antippen zeigt darunter einen Satz an festem Platz. Verschiedene Abschnitte (Theorie) bleiben eine Liste. Teile `2670_lebende-tabelle`.
 - Farbdaten DOCH!: `2371_farbdaten.js`. Unklare Sätze bekommen keinen Eintrag.
 - Mein Ziel: Schritte als Streifen auf einer Seite, mit Kreis 01 / 02 / 03; der spätere Schritt bleibt grau.
 
@@ -122,7 +123,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - **Desktop-Website:** eigenes Figma-Layout; alte Linien, blasse Kapitelbänder & alter Schalter. Nur auf Wunsch angleichen.
 
 ## 16 · Zurückgehen
-Branches: `vor-kasten-farbe` (DOCH!), `vor-angleich-25-12` (alle drei), `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` & `vor-viereck-gleich` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
+Branches: `vor-lebende-tabelle`, `vor-kasten-farbe` (DOCH!), `vor-angleich-25-12` (alle drei), `vor-ein-kopf`, `vor-seitenmenue` (alle drei), `vor-kapitelwechsel` (DOCH!, PASSAGE), `vor-viereck-oben` & `vor-viereck-gleich` (PASSAGE), `archiv-2026-12-22-vor-frisch`, `archiv-2026-12-15-vor-randlos`, `vor-ziel` (DOCH!). Feine Linien: `FILIGRAN = False`. Leichte Schrift: `LEICHT = false`. Sonst den Teil aus `teile.json` nehmen, Version erhöhen, neu bauen.
 
 ## 17 · Abgelöst (nicht mehr bauen)
 Kapitelband in Farbe (14.12.) · Kapitelkästen mit Schatten «Ohne Seiten» (14.12.) · Schatten F unter der Punktlinie (19.12.) · Abschlusskanten (16.12.) · Seitenrand 18 px · dunkler Strich unter Aktivem · roter Schalterknopf · „Was DOCH bietet“ · Seitenmenü mit Farbbalken · Kopf 66 px mit gestrichelter Linie · graue & farbige Pop-up-Leisten (23.12.) · Viereck in Lernen unten, im Spiel fest 230 px, in Theorie kleiner (24.12.).

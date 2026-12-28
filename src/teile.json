@@ -1276,5 +1276,7 @@
  {"art": "style", "tag": "<style id=\"zurueck-runde-css\">", "datei": "2633_zurueck-runde.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"zurueck-runde-js\">", "datei": "2632_zurueck-runde.js", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"kasten-farbe-css\">", "datei": "2650_kasten-farbe.css", "danach": "\n"},
- {"art": "style", "tag": "<style id=\"quadrate-css\">", "datei": "2660_quadrate.css", "danach": "\n"}
+ {"art": "style", "tag": "<style id=\"quadrate-css\">", "datei": "2660_quadrate.css", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"ltab-css\">", "datei": "2670_lebende-tabelle.css", "danach": "\n"},
+ {"art": "script", "tag": "<script id=\"ltab-js\">", "datei": "2670_lebende-tabelle.js", "danach": "\n"}
 ]

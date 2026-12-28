@@ -1,6 +1,7 @@
-/* Testkopie „Lebende Tabelle“ (28.12.2026, Steuart: „Excellent go to it“).
+/* Lebende Tabelle (28.12.2026, Steuart: „Yes, push it“). Artikel, Adjektivendungen & Relativpronomen in Lernen.
    Ein Gedanke: Die 16 Quadrate stehen still, nur die Wörter wechseln. Reiter wählen die Wörter, ein Quadrat zeigt seinen Satz.
-   w = 16 Felder „Stamm|Endung“ (Nom, Akk, Dat, Gen je mask., neutr., fem., Plural), s(r,c) = [davor, danach], n = Nomen */
+   w = 16 Felder „Stamm|Endung“ (Nom, Akk, Dat, Gen je mask., neutr., fem., Plural), s(r,c) = [davor, danach], f = Frage je Fall.
+   Klasse heißt ltab, nicht lt: .lt sind die hellen Länder der Karte. Zurück: beide Teile 2670 aus teile.json nehmen (Branch vor-lebende-tabelle) */
 (function(){
  const FN=['Nom','Akk','Dat','Gen'],FK=['nom','akk','dat','gen'],FRAGE=['Wer? · Nominativ','Wen? · Akkusativ','Wem? · Dativ','Wessen? · Genitiv'],GE=['maskulin','neutral','feminin','Plural'];
  const zeilen=t=>t.trim().split('/').map(z=>z.trim().split(/\s+/));
@@ -35,15 +36,15 @@
  function feld(k,r,c){const x=T[k].reiter[Z[k].t],w=x.w[r][c];if(w==='–')return '–';const [a,b]=teil(w);
   return T[k].nurEndung?(b==='en'?'-en':'<b>-'+b+'</b>'):a+(b?'<b>'+b+'</b>':'')+(x.plusn&&r===2&&c===3?'<small>+n</small>':'');}
  function satz(k){const z=Z[k],x=T[k].reiter[z.t],w=x.w[z.r][z.c];
-  if(w==='–')return '<p class="ltS">'+x.leer[z.r]+'</p><p class="ltF">'+x.leerT+'</p>';
+  if(w==='–')return '<p class="ltabS">'+x.leer[z.r]+'</p><p class="ltabF">'+x.leerT+'</p>';
   let [a,b]=teil(w);const [v,n]=x.s(z.r,z.c);let vv=v;if(z.r===0&&k!=='rel'){if(v)vv=v[0].toUpperCase()+v.slice(1);else a=a[0].toUpperCase()+a.slice(1);}
   if(k==='rel'&&x.s===satzL&&z.r===0&&!v)a=a[0].toUpperCase()+a.slice(1);
-  return '<p class="ltS">'+vv+'<span class="ltW '+FK[z.r]+'">'+a+(b?'<b>'+b+'</b>':'')+'</span>'+n+'</p><p class="ltF">'+(x.f||FRAGE)[z.r]+' · '+GE[z.c]+'</p>';}
+  return '<p class="ltabS">'+vv+'<span class="ltabW '+FK[z.r]+'">'+a+(b?'<b>'+b+'</b>':'')+'</span>'+n+'</p><p class="ltabF">'+(x.f||FRAGE)[z.r]+' · '+GE[z.c]+'</p>';}
  const leise=(k,r,c)=>T[k].nurEndung&&teil(T[k].reiter[Z[k].t].w[r][c])[1]==='en'||T[k].reiter[Z[k].t].w[r][c]==='–';
  const name=(k,r,c)=>{const w=T[k].reiter[Z[k].t].w[r][c];return FN[r]+' '+GE[c]+': '+(w==='–'?'kein Wort':ganz(w));};
- function html(k){const z=Z[k];return '<div class="lt" data-lt="'+k+'"><div class="svg svtg ltT" role="group" aria-label="Wörter wählen">'+T[k].reiter.map((x,i)=>'<button type="button" class="svb svo'+(i===z.t?' on':'')+'" aria-pressed="'+(i===z.t)+'" data-i="'+i+'">'+x.l+'</button>').join('')+'</div>'+
+ function html(k){const z=Z[k];return '<div class="ltab" data-ltab="'+k+'"><div class="svg svtg ltabT" role="group" aria-label="Wörter wählen">'+T[k].reiter.map((x,i)=>'<button type="button" class="svb svo'+(i===z.t?' on':'')+'" aria-pressed="'+(i===z.t)+'" data-i="'+i+'">'+x.l+'</button>').join('')+'</div>'+
   '<div class="box"><span class="bh"></span>'+['mask.','neutr.','fem.','Plural'].map(x=>'<span class="bh">'+x+'</span>').join('')+FN.map((f,r)=>'<span class="bl">'+f+'</span>'+[0,1,2,3].map(c=>'<button type="button" class="c '+FK[r]+(leise(k,r,c)?' leise':'')+(r===z.r&&c===z.c?' sel':'')+'" aria-pressed="'+(r===z.r&&c===z.c)+'" aria-label="'+name(k,r,c)+'" data-f="'+r+c+'"><span>'+feld(k,r,c)+'</span></button>').join('')).join('')+'</div>'+
-  '<div class="ltU" aria-live="polite" aria-atomic="true">'+satz(k)+'</div></div>';}
+  '<div class="ltabU" aria-live="polite" aria-atomic="true">'+satz(k)+'</div></div>';}
  /* Karten: eine Tabelle statt mehrerer */
  const karte={};
  function setze(L,b,k,weg){const i=L.findIndex(c=>c.b===b);if(i<0){console.warn('tabelle: Karte fehlt',b);return;}
@@ -55,10 +56,9 @@
  function feldern(e,k,neu,alt){e.querySelectorAll('.c').forEach((b,n)=>{const r=+b.dataset.f[0],c=+b.dataset.f[1],an=r===Z[k].r&&c===Z[k].c,h=feld(k,r,c),s=b.firstElementChild;
    b.classList.toggle('sel',an);b.setAttribute('aria-pressed',an);
    if(neu&&alt[n]!==h){s.innerHTML=h;b.classList.toggle('leise',!!leise(k,r,c));b.setAttribute('aria-label',name(k,r,c));s.classList.remove('neu');void s.offsetWidth;s.classList.add('neu');}else if(neu)s.classList.remove('neu');});
-  e.querySelector('.ltU').innerHTML=satz(k);}
- document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.lt button');if(!b)return;const e=b.closest('.lt'),k=e.dataset.lt;
+  e.querySelector('.ltabU').innerHTML=satz(k);}
+ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.ltab button');if(!b)return;const e=b.closest('.ltab'),k=e.dataset.ltab;
   if(b.dataset.f){Z[k].r=+b.dataset.f[0];Z[k].c=+b.dataset.f[1];feldern(e,k,false);return;}
-  const i=+b.dataset.i;if(i===Z[k].t)return;const alt=[...e.querySelectorAll('.c')].map(x=>feld(k,+x.dataset.f[0],+x.dataset.f[1]));Z[k].t=i;e.querySelectorAll('.ltT button').forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-pressed',j===i);});
+  const i=+b.dataset.i;if(i===Z[k].t)return;const alt=[...e.querySelectorAll('.c')].map(x=>feld(k,+x.dataset.f[0],+x.dataset.f[1]));Z[k].t=i;e.querySelectorAll('.ltabT button').forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-pressed',j===i);});
   feldern(e,k,true,alt);const x=T[k].reiter[i],tx=document.getElementById('tx'),gt=document.getElementById('gt');if(tx)tx.innerHTML=x.tx;if(gt)gt.innerHTML=x.gt;});
- window.LT_TEST={T,Z,satz,html};
 })();
