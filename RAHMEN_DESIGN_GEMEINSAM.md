@@ -96,6 +96,7 @@ Grundregel: **angleichen, nichts dazuerfinden.** Gleiche Aufgabe = gleiches Auss
 - Keine Nullen, solange nichts geübt ist.
 - Lernen: kein „Spiel“-Knopf, der Schieber genügt.
 - **Wörter im Satz (DOCH!, 28.12.):** Kasten #ebebeb & fett = das Wort, um das es geht. Strich 3 px #8a8a86 = Verb, 1 px = Bezugswort oder Nomen im Block. **Farbe im Satz nur für den Fall**, auch beim Relativpronomen. Subjekt ohne Kasten (außer Vorfeld & Nachfeld). Zeiten, Artikel, Bausteine & TeKaMoLo behalten ihre Farben. Teil `2650_kasten-farbe.css`.
+- **Fall-Tabellen (DOCH!, Steuart 28.12.):** Die Einheit ist immer ein **Quadrat**, nie auf volle Breite gezogen: 56 px zum Lesen (Lernen, Theorie), 44 px in Sehen & Bausteine. Fuge 2 px weiß; ein Feld über zwei Einheiten ist genau zwei Quadrate groß, weiße Kerben zeigen die Einheit. Spaltennamen mittig über der Spalte, Fallnamen direkt neben der Zeile, Wörter 16 px. Teil `2660_quadrate.css`.
 - Farbdaten DOCH!: `2371_farbdaten.js`. Unklare Sätze bekommen keinen Eintrag.
 - Mein Ziel: Schritte als Streifen auf einer Seite, mit Kreis 01 / 02 / 03; der spätere Schritt bleibt grau.
 

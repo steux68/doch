@@ -52,9 +52,9 @@ GT.neg={name:"Verneinung",badge:"nicht · kein",tip:"Erst fragen: Ist es ein Nom
 <span class="bh"></span><span class="bh">mask.</span><span class="bh">neutr.</span><span class="bh">fem.</span><span class="bh">Plural</span>
 <span class="bl" style="grid-row:2">Nom</span><span class="bl" style="grid-row:3">Akk</span><span class="bl" style="grid-row:4">Dat</span><span class="bl" style="grid-row:5">Gen</span>
 <b class="c nom" style="grid-area:2/2/3/3">kein</b><b class="c akk" style="grid-area:3/2/4/3">keinen</b>
-<b class="c same" style="grid-area:2/3/4/4">kein</b><b class="c same" style="grid-area:2/4/4/5">keine</b><b class="c same" style="grid-area:2/5/4/6">keine</b>
-<b class="c dat" style="grid-area:4/2/5/4">keinem</b><b class="c dat" style="grid-area:4/4/5/5">keiner</b><b class="c dat" style="grid-area:4/5/5/6">keinen <small>+n</small></b>
-<b class="c gen" style="grid-area:5/2/6/4">keines</b><b class="c gen" style="grid-area:5/4/6/6">keiner</b></div>
+<b class="c same h2" style="grid-area:2/3/4/4">kein</b><b class="c same h2" style="grid-area:2/4/4/5">keine</b><b class="c same h2" style="grid-area:2/5/4/6">keine</b>
+<b class="c dat b2" style="grid-area:4/2/5/4">keinem</b><b class="c dat" style="grid-area:4/4/5/5">keiner</b><b class="c dat" style="grid-area:4/5/5/6">keinen <small>+n</small></b>
+<b class="c gen b2" style="grid-area:5/2/6/4">keines</b><b class="c gen b2" style="grid-area:5/4/6/6">keiner</b></div>
 <p class="tline">Wie ein, plus Plural. Nur <b>keinen</b> (Akk. mask.) unterscheidet sich vom Nominativ.</p></div>
 <div class="tc df"><h3>doch, nichts, nie <small>A2</small></h3>
 <div class="nt" style="--nc:6.4em 6em minmax(0,1fr)"><div class="hd"><span>Wort</span><span>English</span><span>Beispiel</span></div>

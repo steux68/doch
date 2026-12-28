@@ -2,9 +2,9 @@
 const RELT=`<div class="box" role="img" aria-label="Relativpronomen">
 <span class="bh"></span><span class="bh">mask.</span><span class="bh">neutr.</span><span class="bh">fem.</span><span class="bh">Plural</span>
 <span class="bl" style="grid-row:2">Nom</span><span class="bl" style="grid-row:3">Akk</span><span class="bl" style="grid-row:4">Dat</span><span class="bl" style="grid-row:5">Gen</span>
-<b class="c nom" style="grid-area:2/2/3/3">der</b><b class="c akk" style="grid-area:3/2/4/3">den</b><b class="c same" style="grid-area:2/3/4/4">das</b><b class="c same" style="grid-area:2/4/4/6">die</b>
-<b class="c dat" style="grid-area:4/2/5/4">dem</b><b class="c dat" style="grid-area:4/4/5/5">der</b><b class="c dat new" style="grid-area:4/5/5/6">denen</b>
-<b class="c gen new" style="grid-area:5/2/6/4">dessen</b><b class="c gen new" style="grid-area:5/4/6/6">deren</b></div>`;
+<b class="c nom" style="grid-area:2/2/3/3">der</b><b class="c akk" style="grid-area:3/2/4/3">den</b><b class="c same h2" style="grid-area:2/3/4/4">das</b><b class="c same b2 h2" style="grid-area:2/4/4/6">die</b>
+<b class="c dat b2" style="grid-area:4/2/5/4">dem</b><b class="c dat" style="grid-area:4/4/5/5">der</b><b class="c dat new" style="grid-area:4/5/5/6">denen</b>
+<b class="c gen new b2" style="grid-area:5/2/6/4">dessen</b><b class="c gen new b2" style="grid-area:5/4/6/6">deren</b></div>`;
 GT.rel={name:"Relativsätze",badge:"Relativpronomen",tip:"Zwei Fragen: Auf welches Nomen bezieht es sich (Genus, Numerus)? Welche Aufgabe hat es im eigenen Satz (Fall)?",src:["grammis","lingolia","dg20"],
  lg:'<span><b class="wt x lgk">Nomen</b> Bezug</span><span class="nur-spiel"><b class="wt r lgk">was</b> Relativwort</span><span class="lgc nom">Nom</span><span class="lgc akk">Akk</span><span class="lgc dat">Dat</span><span class="lgc gen">Gen</span>',
  cards:[
@@ -48,7 +48,7 @@ GT.rel={name:"Relativsätze",badge:"Relativpronomen",tip:"Zwei Fragen: Auf welch
  th:`<div class="tc df"><h3>1 · Die einfache Regel <small>A2–B1</small></h3><p class="memo">Ein Relativsatz beschreibt ein Nomen. Er beginnt mit der, die oder das. <b>Genus und Numerus</b> kommen vom Nomen, der <b>Fall</b> von der Aufgabe im Relativsatz. Das Verb geht ans Ende.</p><p class="tline">der Mann, der dort wohnt</p></div>
 <div class="tc df"><h3>2 · Schritt für Schritt <small>B1</small></h3><div class="rows"><div><span>1 Das Nomen</span><span>die Frau → feminin</span></div><div><span>2 Die Aufgabe</span><span>ich helfe ihr → Dativ</span></div><div><span>3 Das Pronomen</span><span>feminin + Dativ → der</span></div><div><span>4 Aufschreiben</span><span>die Frau, <b>der</b> ich helfe</span></div></div></div>
 <div class="tc df"><h3>3 · Ausnahmen &amp; mehr <small>B2–C1</small></h3><div class="rows"><div><span>Präposition</span><span>das Haus, in dem ich wohne · die Firma, für die ich arbeite</span></div><div><span>Dativ Plural</span><span>die Kinder, denen ich helfe</span></div><div><span>Genitiv</span><span>der Kollege, dessen Büro … · die Kollegin, deren Entwurf …</span></div><div><span>was</span><span>alles, was ich weiß · nichts, was ich sagen kann</span></div><div><span>Partizip</span><span>die gebaute Brücke = die Brücke, die gebaut wurde</span></div></div></div>
-<div class="tc df"><h3>Alle Relativpronomen</h3>${RELT}<p class="tline">Die hellen Felder sind die einzigen neuen Formen. Alles andere ist der bestimmte Artikel.</p></div>
+<div class="tc df"><h3>Alle Relativpronomen</h3>${RELT}<p class="tline">Neu sind nur <b>denen</b>, <b>dessen</b> &amp; <b>deren</b>. Alles andere ist der bestimmte Artikel.</p></div>
 <div class="tc df"><h3>Zwei Fragen</h3>${D("die Frau~x|,~p|der~d|ich|helfe~v","0-2a:Genus;2-4b:Fall@d")}<div class="rows"><div><span>1 · Genus</span><span>vom Nomen, auf das es sich bezieht: die Frau → feminin</span></div><div><span>2 · Fall</span><span>von seiner Aufgabe im Relativsatz: ich helfe ihr → Dativ der</span></div></div></div>
 <div class="tc df"><h3>Mit Präposition</h3><div class="rows">
 <div><span>Wo?</span><span>das Haus, in dem ich wohne</span></div>

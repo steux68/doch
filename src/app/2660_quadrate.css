@@ -1,0 +1,25 @@
+/* Quadrate (28.12.2026, Steuart): In jeder Fall-Tabelle ist die Einheit ein Quadrat, --eh breit & hoch. Weiße Fuge 2 px wie bei den Kacheln.
+   Ein Feld über zwei Einheiten ist genau so groß wie zwei Quadrate mit Fuge; kleine weiße Kerben zeigen, wo die Einheit endet.
+   56 px zum Lesen (Lernen, Theorie) · 44 px, wo man tippt oder anderes danebensteht (Sehen, Bausteine).
+   Vorher: volle Breite, Felder 82 × 42 px. Zurück: dieses Teil aus teile.json nehmen. */
+html body :is(.box,.adjt){--eh:56px;display:grid;grid-template-columns:36px repeat(4,var(--eh));grid-template-rows:20px repeat(4,var(--eh));gap:2px;justify-content:center;width:100%;max-width:none;margin:0 auto}
+html body .box .bh,html body .adjt .h:nth-child(-n+5){align-self:center;padding:0;text-align:center;letter-spacing:.04em}
+html body .box .bl,html body .adjt .h:not(:nth-child(-n+5)){align-self:center;padding:0 8px 0 0;text-align:right;letter-spacing:.04em}
+html body .box .c{font-size:16px;line-height:18px;align-content:center;text-align:center;border:0;background-image:none}
+html body .box .c small{font-size:12px;line-height:14px}
+html body .adjt b{height:auto;border:0;background-image:none}
+/* b2 = zwei Einheiten breit, h2 = zwei hoch: Kerben 2 × 4 px in der Mitte jeder langen Seite */
+html body .box .c.b2{--k1:linear-gradient(#fff,#fff) 50% 0/2px 4px no-repeat,linear-gradient(#fff,#fff) 50% 100%/2px 4px no-repeat}
+html body .box .c.h2{--k2:linear-gradient(#fff,#fff) 0 50%/4px 2px no-repeat,linear-gradient(#fff,#fff) 100% 50%/4px 2px no-repeat}
+html body .box .c:is(.b2,.h2){position:relative}
+html body .box .c:is(.b2,.h2)::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--k1,linear-gradient(transparent,transparent)),var(--k2,linear-gradient(transparent,transparent))}
+/* Sehen: Rahmenlinien bleiben, nur die Maße */
+html body #sv .snt{--cs:44px;grid-template-columns:48px repeat(4,var(--cs));grid-template-rows:24px repeat(4,var(--cs));justify-content:start}
+html body #sv .snt+.svr{margin-top:12px}
+/* Bausteine, Fälle: Tabelle nach der Lösung */
+html body #bzPop#bzPop#bzPop #p-bau .fztab{--eh:44px;width:auto;margin:8px 0}
+html body #bzPop#bzPop#bzPop #p-bau .fztab :is(th,td){width:var(--eh);box-sizing:border-box;padding:0}
+html body #bzPop#bzPop#bzPop #p-bau .fztab tr:not(:first-child) :is(th,td){height:var(--eh)}
+html body #bzPop#bzPop#bzPop #p-bau .fztab td{line-height:16px}
+html body #bzPop#bzPop#bzPop #p-bau .fztab td small{display:block;font-size:11px;line-height:12px}
+html body .box+.box{margin-top:12px}

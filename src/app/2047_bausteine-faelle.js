@@ -127,7 +127,7 @@
   const pro=r().n.some((x,k)=>isPro(k)),gen=SL.some(s=>s.c==='gen');
   const cs=pro?['nom','akk','dat']:gen?['nom','akk','dat','gen']:['nom','akk','dat'],gs=pro?['ich','du','er','sie','wir','ihr']:['m','f','n','pl'];
   let h='<table class="fztab'+(pro?' pro':'')+'"><tr><th></th>'+gs.map(g=>'<th>'+(pro?g:GK[g])+'</th>').join('')+'</tr>';
-  cs.forEach(c=>{h+='<tr><th class="'+c+'">'+CN[c].slice(0,3)+'</th>';gs.forEach(g=>{const v=pro?PRO[g][c]:ART[c][g]+(c==='dat'&&g==='pl'?' …n':c==='gen'&&(g==='m'||g==='n')?' …s':'');
+  cs.forEach(c=>{h+='<tr><th class="'+c+'">'+CN[c].slice(0,3)+'</th>';gs.forEach(g=>{const v=pro?PRO[g][c]:ART[c][g]+(c==='dat'&&g==='pl'?' <small>+n</small>':c==='gen'&&(g==='m'||g==='n')?' <small>+s</small>':'');
    h+='<td class="'+c+(used[c+g]?' on':'')+'">'+v+'</td>';});h+='</tr>';});
   return h+'</table>';}
  function render(){const n=SL.length;

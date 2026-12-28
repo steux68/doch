@@ -3,16 +3,16 @@ const BOX=`<div class="box" role="img" aria-label="Artikel nach Fall und Genus">
 <span class="bh"></span><span class="bh">mask.</span><span class="bh">neutr.</span><span class="bh">fem.</span><span class="bh">Plural</span>
 <span class="bl" style="grid-row:2">Nom</span><span class="bl" style="grid-row:3">Akk</span><span class="bl" style="grid-row:4">Dat</span><span class="bl" style="grid-row:5">Gen</span>
 <b class="c nom" style="grid-area:2/2/3/3">der</b><b class="c akk" style="grid-area:3/2/4/3">den</b>
-<b class="c same" style="grid-area:2/3/4/4">das</b><b class="c same" style="grid-area:2/4/4/6">die</b>
-<b class="c dat" style="grid-area:4/2/5/4">dem</b><b class="c gen" style="grid-area:5/2/6/4">des</b>
+<b class="c same h2" style="grid-area:2/3/4/4">das</b><b class="c same b2 h2" style="grid-area:2/4/4/6">die</b>
+<b class="c dat b2" style="grid-area:4/2/5/4">dem</b><b class="c gen b2" style="grid-area:5/2/6/4">des</b>
 <b class="c dat" style="grid-area:4/4/5/5">der</b><b class="c dat" style="grid-area:4/5/5/6">den <small>+n</small></b>
-<b class="c gen" style="grid-area:5/4/6/6">der</b></div>`;
+<b class="c gen b2" style="grid-area:5/4/6/6">der</b></div>`;
 const BOXE=`<div class="box" role="img" aria-label="ein und kein nach Fall">
-<span class="bh"></span><span class="bh">mask.</span><span class="bh">neutr.</span><span class="bh">fem.</span><span class="bh">Pl. (kein)</span>
+<span class="bh"></span><span class="bh">mask.</span><span class="bh">neutr.</span><span class="bh">fem.</span><span class="bh">Plural</span>
 <span class="bl" style="grid-row:2">Nom</span><span class="bl" style="grid-row:3">Akk</span><span class="bl" style="grid-row:4">Dat</span><span class="bl" style="grid-row:5">Gen</span>
 <b class="c nom" style="grid-area:2/2/3/3">ein</b><b class="c akk" style="grid-area:3/2/4/3">einen</b>
-<b class="c same" style="grid-area:2/3/4/4">ein</b><b class="c same" style="grid-area:2/4/4/5">eine</b><b class="c same" style="grid-area:2/5/4/6">keine</b>
-<b class="c dat" style="grid-area:4/2/5/4">einem</b><b class="c gen" style="grid-area:5/2/6/4">eines</b>
+<b class="c same h2" style="grid-area:2/3/4/4">ein</b><b class="c same h2" style="grid-area:2/4/4/5">eine</b><b class="c same h2" style="grid-area:2/5/4/6">keine</b>
+<b class="c dat b2" style="grid-area:4/2/5/4">einem</b><b class="c gen b2" style="grid-area:5/2/6/4">eines</b>
 <b class="c dat" style="grid-area:4/4/5/5">einer</b><b class="c dat" style="grid-area:4/5/5/6">keinen</b>
 <b class="c gen" style="grid-area:5/4/6/5">einer</b><b class="c gen" style="grid-area:5/5/6/6">keiner</b></div>`;
 const qcard=(cls,q,name,job,ex)=>'<div class="qc '+cls+'"><span class="qq">'+q+'</span><b>'+name+'</b><span class="job">'+job+'</span><p>'+ex+'</p></div>';
