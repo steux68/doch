@@ -1,0 +1,5 @@
+{"ziel":"fokus-test.html",
+ "ohne":["0860_upd.js"],
+ "nach":{"0661_themen-mehr.js":"fokus.js"},
+ "hinten":[
+  {"tag":"<style id=\"fokus-css\">","datei":"fokus.css","danach":"\n"}]}

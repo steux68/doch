@@ -18,7 +18,8 @@ Danach: Version aus <meta name="app-version"> nach version.txt & common.js?v=…
 
 Testkopie:  python3 src/bauen.py --muster NAME  -> baut aus src/muster/NAME.json eine eigene Seite
   (z. B. muster-tabs.html). NAME.json: {"ziel": "muster-tabs.html", "ohne": [Dateien aus src/app, die
-  wegfallen], "ersetze": {Datei aus src/app: Ersatz aus src/muster, gleiche Stelle}, "vorne": [Einträge gleich nach dem ersten Teil], "hinten": [Einträge am Ende]}.
+  wegfallen], "ersetze": {Datei aus src/app: Ersatz aus src/muster, gleiche Stelle}, "vorne": [Einträge gleich nach dem ersten Teil], "hinten": [Einträge am Ende],
+  "nach": {Datei aus src/app: Datei aus src/muster, die direkt dahinter in denselben Block kommt}}.
   Die Muster-Dateien liegen in src/muster/. index.html & version.txt bleiben unberührt.
 """
 import os, re, sys, json
@@ -68,6 +69,10 @@ def bauen(muster=None):
         for e in teile:  # "ersetze": {"datei.js": "andere.js"} -> gleiche Stelle, Inhalt aus src/muster
             if e.get('datei') in mj.get('ersetze', {}):
                 e['datei'] = mj['ersetze'][e['datei']]; e['ordner'] = MU
+        for alt, neu in mj.get('nach', {}).items():  # neue Datei mitten in einem Block (z. B. ein neues Thema)
+            for e in teile:
+                if alt in (e.get('dateien') or []):
+                    d = e['dateien'] = list(e['dateien']); d.insert(d.index(alt) + 1, 'muster/' + neu)
         for e in mj.get('vorne', []) + mj.get('hinten', []):
             e['ordner'] = MU
         teile = ([e for e in teile[:1]] + mj.get('vorne', []) +
@@ -78,6 +83,8 @@ def bauen(muster=None):
         ordner = e.get('ordner', APP)
         stuecke = []
         for f in dateien:
+            ordner = MU if f.startswith('muster/') else e.get('ordner', APP)
+            f = f[7:] if f.startswith('muster/') else f
             if not os.path.exists(os.path.join(ordner, f)):
                 fehler.append('fehlt: ' + os.path.relpath(os.path.join(ordner, f), ROOT)); continue
             if ordner == APP:
