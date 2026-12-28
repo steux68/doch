@@ -6,7 +6,7 @@ const RELT=`<div class="box" role="img" aria-label="Relativpronomen">
 <b class="c dat" style="grid-area:4/2/5/4">dem</b><b class="c dat" style="grid-area:4/4/5/5">der</b><b class="c dat new" style="grid-area:4/5/5/6">denen</b>
 <b class="c gen new" style="grid-area:5/2/6/4">dessen</b><b class="c gen new" style="grid-area:5/4/6/6">deren</b></div>`;
 GT.rel={name:"Relativsätze",badge:"Relativpronomen",tip:"Zwei Fragen: Auf welches Nomen bezieht es sich (Genus, Numerus)? Welche Aufgabe hat es im eigenen Satz (Fall)?",src:["grammis","lingolia","dg20"],
- lg:'<span><b class="wt x lgk">Nomen</b> → <b class="wt r lgk">der</b> Bezug</span>',
+ lg:'<span><b class="wt x lgk">Nomen</b> Bezug</span><span class="nur-spiel"><b class="wt r lgk">was</b> Relativwort</span><span class="lgc nom">Nom</span><span class="lgc akk">Akk</span><span class="lgc dat">Dat</span><span class="lgc gen">Gen</span>',
  cards:[
  {b:"Bezug",st:D("Das ist|der Architekt~x|,~p|der~r|das Haus|entworfen hat~v|.~p","1-3a:gleiches Genus;3-5b:Verb ans Ende@g"),tx:"Ein Relativsatz beschreibt ein Nomen",gt:"Das Relativpronomen übernimmt Genus und Numerus des Nomens. Das Verb geht ans Ende.",say:"Das ist der Architekt, der das Haus entworfen hat."},
  {b:"Formen",st:RELT,tx:"Fast gleich wie der, die, das",gt:"Neu sind nur <b>denen</b> (Dativ Plural) und <b>dessen / deren</b> (Genitiv)."},
