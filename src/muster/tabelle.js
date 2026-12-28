@@ -24,9 +24,9 @@
    {l:'ein',w:zeilen('ein| ein| ein|e – / ein|en ein| ein|e – / ein|em ein|em ein|er – / ein|es ein|es ein|er –'),leer:ohnePl,leerT:'ein hat keinen Plural',s:satzL,tx:'ein: dieselben Endungen',gt:'An drei Stellen keine Endung: ein Mann, ein Kind, ein Kind (Akk). Sonst endet es wie der, die, das.'},
    {l:'mein',w:zeilen('mein| mein| mein|e mein|e / mein|en mein| mein|e mein|e / mein|em mein|em mein|er mein|en / mein|es mein|es mein|er mein|er'),plusn:0,s:satzL,tx:'mein & kein gehen wie ein',gt:'Dazu dein, sein, ihr, unser, euer. Mit ihnen gibt es auch einen Plural: meine Kinder, keine Kinder.'}]},
   adj:{start:0,feld:[1,0],nurEndung:1,reiter:[
-   {l:'nach der',w:end('best','neu'),s:vor(ART),tx:'Nach der, die, das: nur <span class="ganz">-e</span> oder <span class="ganz">-en</span>',gt:'An fünf Stellen -e: Nominativ Singular & Akkusativ neutral, feminin. Überall sonst -en.'},
-   {l:'nach ein',w:end('unb','neu'),s:vor(EIN),tx:'Nach ein, kein, mein: Das Adjektiv zeigt das Genus',gt:'ein hat an drei Stellen keine Endung. Dort übernimmt sie das Adjektiv: -er, -es. Sonst -e oder -en wie vorher.'},
-   {l:'ohne Artikel',w:end('ohne','frisch'),s:satzE,tx:'Ohne Artikel: Das Adjektiv übernimmt die Aufgabe des Artikels',gt:'Die Endungen kopieren der, das, die, dem: -er, -es, -e, -em. Ausnahme: Genitiv maskulin & Neutrum -en.'}]},
+   {l:'nach der',f:['Was? · Nominativ','Was? · Akkusativ','mit + Dativ','wegen + Genitiv'],w:end('best','neu'),s:vor(ART),tx:'Nach der, die, das: nur <span class="ganz">-e</span> oder <span class="ganz">-en</span>',gt:'An fünf Stellen -e: Nominativ Singular & Akkusativ neutral, feminin. Überall sonst -en.'},
+   {l:'nach ein',f:['Was? · Nominativ','Was? · Akkusativ','mit + Dativ','wegen + Genitiv'],w:end('unb','neu'),s:vor(EIN),tx:'Nach ein, kein, mein: Das Adjektiv zeigt das Genus',gt:'ein hat an drei Stellen keine Endung. Dort übernimmt sie das Adjektiv: -er, -es. Sonst -e oder -en wie vorher.'},
+   {l:'ohne Artikel',f:['Was? · Nominativ','Was? · Akkusativ','mit + Dativ','Wessen? · Genitiv'],w:end('ohne','frisch'),s:satzE,tx:'Ohne Artikel: Das Adjektiv übernimmt die Aufgabe des Artikels',gt:'Die Endungen kopieren der, das, die, dem: -er, -es, -e, -em. Ausnahme: Genitiv maskulin & Neutrum -en.'}]},
   rel:{start:1,feld:[2,3],reiter:[
    {l:'Artikel',w:DER,plusn:1,s:satzL,tx:'Der Artikel, zum Vergleich',gt:'Tippe auf „Relativpronomen“ & schau, welche Felder sich bewegen.'},
    {l:'Relativpronomen',w:zeilen('d|er d|as d|ie d|ie / d|en d|as d|ie d|ie / d|em d|em d|er d|enen / d|essen d|essen d|eren d|eren'),s:satzR,tx:'Fast gleich wie der, die, das',gt:'Neu sind nur <b>denen</b> (Dativ Plural) & <b>dessen / deren</b> (Genitiv).'}]}};
@@ -38,7 +38,7 @@
   if(w==='–')return '<p class="ltS">'+x.leer[z.r]+'</p><p class="ltF">'+x.leerT+'</p>';
   let [a,b]=teil(w);const [v,n]=x.s(z.r,z.c);let vv=v;if(z.r===0&&k!=='rel'){if(v)vv=v[0].toUpperCase()+v.slice(1);else a=a[0].toUpperCase()+a.slice(1);}
   if(k==='rel'&&x.s===satzL&&z.r===0&&!v)a=a[0].toUpperCase()+a.slice(1);
-  return '<p class="ltS">'+vv+'<span class="ltW '+FK[z.r]+'">'+a+(b?'<b>'+b+'</b>':'')+'</span>'+n+'</p><p class="ltF">'+FRAGE[z.r]+' · '+GE[z.c]+'</p>';}
+  return '<p class="ltS">'+vv+'<span class="ltW '+FK[z.r]+'">'+a+(b?'<b>'+b+'</b>':'')+'</span>'+n+'</p><p class="ltF">'+(x.f||FRAGE)[z.r]+' · '+GE[z.c]+'</p>';}
  const leise=(k,r,c)=>T[k].nurEndung&&teil(T[k].reiter[Z[k].t].w[r][c])[1]==='en'||T[k].reiter[Z[k].t].w[r][c]==='–';
  const name=(k,r,c)=>{const w=T[k].reiter[Z[k].t].w[r][c];return FN[r]+' '+GE[c]+': '+(w==='–'?'kein Wort':ganz(w));};
  function html(k){const z=Z[k];return '<div class="lt" data-lt="'+k+'"><div class="svg svtg ltT" role="group" aria-label="Wörter wählen">'+T[k].reiter.map((x,i)=>'<button type="button" class="svb svo'+(i===z.t?' on':'')+'" aria-pressed="'+(i===z.t)+'" data-i="'+i+'">'+x.l+'</button>').join('')+'</div>'+
