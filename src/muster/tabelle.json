@@ -1,0 +1,5 @@
+{"ziel":"tabelle-test.html",
+ "ohne":["0860_upd.js"],
+ "hinten":[
+  {"tag":"<style id=\"tabelle-css\">","datei":"tabelle.css","danach":"\n"},
+  {"tag":"<script id=\"tabelle-js\">","datei":"tabelle.js","danach":"\n"}]}
