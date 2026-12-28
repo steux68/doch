@@ -14,8 +14,10 @@
    const richtig=String(q.s).indexOf('___')<0?'<p><b>✓ '+esc(q.o[q.c])+'</b></p>':'';
    return '<div class="z"><p>'+satz+'</p>'+richtig+'<small><em>✕ '+esc(f.du||'keine Antwort')+'</em>'+esc(q.why||'')+'</small></div>';};
   const st=document.getElementById('stage');
+  if(MC.tipp==null){const g=document.getElementById('gt'),c=g&&g.cloneNode(true);if(c)c.querySelectorAll('button').forEach(b=>b.remove());MC.tipp=c?c.innerHTML.trim():'';}
+  const tipp=MC.tipp?'<div class="tipp"><i>TIPP</i><div>'+MC.tipp+'<button type="button" data-a="r">ansehen →</button></div></div>':'';
   st.innerHTML='<div class="erg"><div class="kopf"><b>'+s+' von '+n+'</b><span>'+F.length+(F.length===1?' Fehler':' Fehler')+(eins?', alle bei einem Wort':'')+'</span></div>'+
-   '<div class="hakt"><i>HIER HAKT ES</i>'+(eins?'<div>'+esc(eins)+'</div>':'')+'</div><div class="liste">'+F.map(zeile).join('')+'</div>'+
+   '<div class="hakt"><i>HIER HAKT ES</i>'+(eins?'<div>'+esc(eins)+'</div>':'')+'</div><div class="liste">'+F.map(zeile).join('')+'</div>'+tipp+
    '<div class="kn"><button type="button" data-a="f"><span>Nur diese '+F.length+' üben</span>'+PF+'</button><button type="button" data-a="n"><span>Neue Runde</span>'+PF+'</button></div></div>';
   app().classList.add('erg-neu');
   const weg=()=>['panel','sxRows'].forEach(id=>{const e=document.getElementById(id);if(e&&app().classList.contains('erg-neu'))e.style.setProperty('display','none','important');});
@@ -23,8 +25,10 @@
   const t=MC.t,list=F.map(f=>f.q);
   st.querySelector('[data-a=f]').onclick=e=>{e.stopPropagation();MC={t,list:list.map(mix),i:0,score:0,done:false,per:{},old:0};mcRender();};
   st.querySelector('[data-a=n]').onclick=e=>{e.stopPropagation();MC=null;render();};
+  const r=st.querySelector('[data-a=r]');if(r)r.onclick=e=>{e.stopPropagation();const b=document.querySelector('#sxRows .sx-reg button');if(b)b.click();else setMode('theo');};
   const sc=document.getElementById('gqpop');if(sc)sc.scrollTop=0;
  }
+ window.ergZeigen=zeigen;
  const n0=mcNext;mcNext=function(){const ende=MC&&MC.done&&MC.i===MC.list.length-1;n0.apply(this,arguments);if(ende)zeigen();};
  const r0=mcRender;mcRender=function(){const a=app();if(a)a.classList.remove('erg-neu');her();return r0.apply(this,arguments);};
  new MutationObserver(()=>{const a=app();if(a&&a.classList.contains('erg-neu')&&!document.querySelector('#stage .erg')){a.classList.remove('erg-neu');her();}})

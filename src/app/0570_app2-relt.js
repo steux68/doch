@@ -94,7 +94,7 @@ GT.pass={name:"Passiv",badge:"Passiv",tip:"Passiv = werden + Partizip II. Im Per
  {s:"Man baut hier ein neues Haus. → Hier ___ ein neues Haus gebaut. (werden)",o:["wird","werden","wurde"],why:"Gleiche Zeit wie das Aktiv (Präsens), Singular: wird.",lv:"B1"},
  {s:"Die Fenster ___ gestern geputzt. (werden)",o:["wurden","wurde","worden"],why:"Plural, Präteritum: wurden.",lv:"B1"},
  {s:"Das Gebäude war damals schon renoviert ___. (werden)",o:["worden","geworden","werden"],why:"Plusquamperfekt Passiv: war … worden.",lv:"C1"},
- {s:"Das Essen ___ gerade gekocht. (werden)",o:["wird","hat","ist"],why:"Passiv Präsens: wird + Partizip II.",lv:"B1"},
+ {s:"Das Essen ___ in diesem Moment gekocht. (werden)",o:["wird","hat","ist"],why:"Passiv Präsens: wird + Partizip II.",lv:"B1"},
  {s:"Gestern ___ viel gearbeitet. (werden)",o:["wurde","wird","worden"],why:"Unpersönliches Passiv im Präteritum: wurde … gearbeitet.",lv:"B2"},
  {s:"Die Tür ist ___. (öffnen)",o:["geöffnet","geöffnen","öffnet"],why:"Zustandspassiv: sein + Partizip II.",lv:"B1"},
  {s:"Die Brücke wird gerade ___. (renovieren)",o:["renoviert","renovieren","renovierte"],why:"Passiv Präsens: wird + Partizip II.",lv:"B1"},

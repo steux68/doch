@@ -10,7 +10,8 @@ html body.erg-neu #artNbar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)
 html body.erg-neu #bd:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15),
 html body.erg-neu #lg:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15){display:none!important}
 html body.erg-neu #stage.stage.res:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15){display:block!important;text-align:left!important;padding:0!important;margin:0!important;border:0!important;min-height:0!important;height:auto!important;background:none!important;box-shadow:none!important}
-.erg{width:100%;box-sizing:border-box;padding-right:0!important;color:#1a1a1a;text-align:left;font-family:Carlito,Lato,sans-serif;padding-bottom:18px}
+.erg{width:100%;box-sizing:border-box;padding-right:0!important;color:#1a1a1a;text-align:left;font-family:Carlito,Lato,sans-serif;padding-bottom:0}
+.erg::after{content:"";display:block;height:72px}
 .erg .kopf{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0 8px 12px}
 .erg .kopf b{font-size:22px;font-weight:700}.erg .kopf span{font-size:14px;color:#6e6e6a}
 .erg .hakt{border-top:1px dotted #b8b8b8;padding:12px 8px}
@@ -29,3 +30,8 @@ html body.erg-neu #stage.stage.res:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):
 .erg .kn button[data-a=n] svg{stroke:#6e6e6a}
 .erg .kn svg{width:24px;height:24px;fill:none;stroke:#1a1a1a;stroke-width:1.6}
 html body.erg-neu #stage .erg div:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){max-width:none!important;margin-left:0!important;margin-right:0!important}
+
+/* Tipp unter den Fehlern (28.12.2026) */
+.erg .tipp{display:flex;gap:12px;margin-top:12px;padding:12px 8px;border-top:1px dotted #b8b8b8;border-bottom:1px dotted #b8b8b8;font-size:14px;line-height:20px}
+.erg .tipp i{flex:none;width:48px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;color:#e30613}
+.erg .tipp button{display:block;min-height:44px;margin:0;padding:0;border:0;background:none;font:700 14px/1 Carlito,Lato,sans-serif;color:#e30613;cursor:pointer}

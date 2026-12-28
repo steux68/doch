@@ -125,7 +125,7 @@ function los(){
   const s=k.length>1&&!gen.length&&!al.length?saetze(q,3):[],kopf=(n,l)=>l.length?'<h4 class="nkh">'+n+'</h4>':"";
   V.innerHTML=kopf("Wörter",w)+w.map(zWort).join("")+kopf("Themen",t)+t.map(x=>zThema(x)).join("")+kopf("Fragen",f.concat(g))+f.map(zFrage).join("")+g.map(zWarum).join("")+
    kopf("Im Satz",s)+s.map(x=>'<p class="nkx">'+fett(x[0],q)+'</p>').join("")+
-   (w.length+t.length+f.length+g.length+s.length?"":'<p class="nkx">Zu „'+esc(q)+'“ steht hier keine Grammatik. Die Bedeutung findest du im Wörterbuch: Hilfsmittel, Duden & DWDS.</p>');
+   (w.length+t.length+f.length+g.length+s.length?"":'<p class="nkx">Zu „'+esc(q)+'“ steht hier keine Grammatik. Die Bedeutung findest du im Wörterbuch: <a class="nkw" target="_blank" rel="noopener" href="https://www.duden.de/suchen/dudenonline/'+encodeURIComponent(q)+'">Duden</a> <a class="nkw" target="_blank" rel="noopener" href="https://www.dwds.de/wb/'+encodeURIComponent(q)+'">DWDS</a></p>');
   if(gen.length||(AL[k]&&al.length===1))eintrag(V.querySelector(".nkW"),true);}
  function zeigen(){const w=I.value.trim();q("nkC").hidden=!w;TA.classList.toggle("nksu",!!w);TA.style.setProperty("--rt",RT);
   TA.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-selected",String(!w&&i===RT));b.tabIndex=i===RT?0:-1;});V.setAttribute("aria-labelledby","nkT"+RT);
