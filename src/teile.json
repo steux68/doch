@@ -211,6 +211,7 @@
    "0620_app2-komp.js",
    "0630_app2-konn-zwei.js",
    "0640_app2-fragen-mehr.js",
+   "0648_zeiten-en.js",
    "0650_app2-tname.js",
    "0655_stil-c1-mehr.js",
    "0658_satzfelder.js",
@@ -1289,5 +1290,6 @@
  {"art": "style", "tag": "<style id=\"kursiv-css\">", "datei": "2694_kursiv.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"kursiv-js\">", "datei": "2694_kursiv.js", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"ltab-css\">", "datei": "2670_lebende-tabelle.css", "danach": "\n"},
- {"art": "script", "tag": "<script id=\"ltab-js\">", "datei": "2670_lebende-tabelle.js", "danach": "\n"}
+ {"art": "script", "tag": "<script id=\"ltab-js\">", "datei": "2670_lebende-tabelle.js", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"zeiten-en-css\">", "datei": "2700_zeiten-en.css", "danach": "\n"}
 ]

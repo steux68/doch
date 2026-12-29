@@ -65,7 +65,7 @@ function build(){
 const seg=(labels,cur,key,fills)=>'<div class="svg" style="--n:'+labels.length+'">'+labels.map((l,i)=>'<span role="button" tabindex="0" class="svb svo fr'+(cur==i?' on':'')+'" data-a="'+key+':'+i+'"'+(cur==i&&fills?' style="background:'+fills[i]+'"':'')+'>'+l+'</span>').join('')+'</div>';
 function hero(sent,off,canL,canR){
  return '<div class="snh"><span role="button" tabindex="0" class="svar l" data-a="st:-1" aria-label="Zurück"'+(canL?'':' data-off')+'>'+ARL+'</span><div class="sns">'+sent.main+'</div>'
-  +(sent.ns?'<div class="snn">'+sent.ns+'</div><div class="snl">Nebensatz · Verb ans Ende</div>':'')
+  +(sent.ns?'<div class="snn">'+sent.ns+'</div><div class="snl">'+(sent.nl||'Nebensatz · Verb ans Ende')+'</div>':'')
   +'<span role="button" tabindex="0" class="svar r" data-a="st:1" aria-label="Weiter"'+(canR?'':' data-off')+'>'+ARR+'</span></div>';}
 function optsH(c){
  if(!st.rat)return"";
@@ -91,7 +91,7 @@ function table(c0,g0,hide){
 /* ----- Seiten ----- */
 const SOL=t=>SVCFG.t.bands[t<3?0:t==3?1:2][2];
 const MK=(x,col)=>'<span class="hl" style="background:'+col+'">'+x+'</span>';
-function bildH(label,html){return '<div class="snbl"><div class="snbh"><span class="snc">Bildung · '+esc(label)+'</span><span role="button" tabindex="0" class="snrat'+(st.rat?' on':'')+'" data-a="rat">Raten</span></div><span class="snf">'+html+'</span></div>';}
+function bildH(label,html){return '<div class="snbl"><div class="snbh"><span class="snc">'+(SV.en&&SV.tab==="t"?'Form':'Bildung')+' · '+esc(label)+'</span><span role="button" tabindex="0" class="snrat'+(st.rat?' on':'')+'" data-a="rat">'+(SV.en&&SV.tab==="t"?'Guess':'Raten')+'</span></div><span class="snf">'+html+'</span></div>';}
 function bildT(t,hide){
  const v=VZ[st.v],p=st.p,f=form(v,t,p),col=SOL(t),x=SVT[t];let fo,lab=x.f;
  if(hide)fo="…";
@@ -113,7 +113,35 @@ const NSEL=NL.map(n=>ART[0][n.g]+" "+n.f[0]);
 function sel1(id,label,opts,cur,flex){return '<div class="snc1" style="flex:'+flex+'"><label class="snl3" for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map((o,i)=>'<option value="'+i+'"'+(i==cur?' selected':'')+'>'+o+'</option>').join("")+'</select></div>';}
 function selV(){const gr=[...new Set(VZ.map(v=>v.gr))];return '<div class="snc1 snvb" style="flex:1.5"><label class="snl3" for="snzv">Verb</label><select id="snzv">'+gr.map(g=>'<optgroup label="'+g+'">'+VZ.map((v,i)=>v.gr===g?'<option value="'+i+'"'+(i==st.v?' selected':'')+'>'+v.inf+'</option>':'').join("")+'</optgroup>').join("")+'</select></div>';}
 function selR(id,label,opts,cur,flex){return '<div class="snc1 rich" style="flex:'+flex+'"><label class="snl3" for="'+id+'">'+label+'</label><div class="disp"><b>'+opts[cur]+'</b></div><select id="'+id+'">'+opts.map((o,i)=>'<option value="'+i+'"'+(i==cur?' selected':'')+'>'+o+'</option>').join("")+'</select></div>';}
+/* [zeiten-en] dieselbe Seite auf Englisch, gleiche Bauteile, gleicher Platz */
+function zE(){
+ const t=SV.cur.t,v=ZEN.VE[st.v];if(!v.ing)st.ec=0;
+ const c=st.ec,p=st.p,L=st.zl,q=L==2,hide=st.rat&&st.ans==null,x=ZEN.parts(v,t,c,p,q),f=FILL(),col=SOL(t),who=ZEN.PR[p],o=v.o?' '+v.o:'',ye=x.r.map(Y).join(' ');
+ const one=w=>{const s=ZEN.split(w,v.b);return s?s[0]+' + '+MK(s[1],col):MK(w,col);},sp=x.one&&!q&&ZEN.split(x.f,v.b);
+ const main=q?(hide?BLANKN:G(CAP(x.f)))+' '+who+(x.r.length?' '+(hide?BLANKN:ye):'')+o+'?':CAP(who)+' '+(hide?BLANKN:(sp?G(sp[0]+'<span class="end">'+sp[1]+'</span>'):G(x.f))+(ye?' '+ye:''))+o+(L==1?'':'.');
+ let fo=hide?'…':x.one?(x.f===v.b?MK(x.f,col):ZEN.split(x.f,v.b)?one(x.f):v.b+' → '+MK(x.f,col)):[MK(x.f,col),...x.r.map(w=>w===v.ing?one(w):MK(w,col))].join(' + ');
+ if(v.n&&!hide&&!c&&!x.sup&&(t==0||t==2||t==5||(t==1&&v.b=="learn")))fo+=' <span class="notiz">'+v.n+'</span>';
+ const lab=x.sup?(t==1?'did':'do / does')+' + base form':v.b=="be"&&x.one?(t==1?'was / were':'am / is / are'):ZEN.RULE[t][c],I=ZEN.INFO[t][c];
+ let h='<div class="svg svbd" style="--n:6">'+[["Past",3],["Now",1],["Future",2]].map((b,i)=>'<span class="svb" style="grid-column:span '+b[1]+';background:'+SVCFG.t.bands[i][2]+'">'+b[0]+'</span>').join("")+'</div>';
+ h+='<div class="svg" style="--n:6">'+ZEN.CHIP.map((k,i)=>'<span role="button" tabindex="0" class="svb svk fr'+(t==i?' on':'')+'" data-a="t:'+i+'"'+(t==i?' style="background:'+f[i]+'"':'')+'>'+k+'</span>').join("")+'</div>';
+ h+='<div class="snhw" style="--hl:'+col+'">'+hero({main,ns:L==1?ZEN.clause(v,t,p):"",nl:'Clause · same word order'},0,t>0,t<5)+'</div>'+optsH(ZEN.words(x,q));
+ h+=bildH(lab,fo);
+ const g=v=>!v.ing?"State verbs · no continuous":ZEN.split(v.p,v.b)?"Regular":"Irregular";
+ const vs='<div class="snc1 snvb" style="flex:1.2"><label class="snl3" for="snzv">Verb</label><select id="snzv">'+["Regular","Irregular","State verbs · no continuous"].map(n=>'<optgroup label="'+n+'">'+ZEN.VE.map((y,i)=>g(y)===n?'<option value="'+i+'"'+(i==st.v?' selected':'')+'>'+y.b+(y.o.startsWith("called")?' called':y.b=="do"||y.b=="be"?' ('+VZ[i].inf+')':'')+'</option>':'').join("")+'</optgroup>').join("")+'</select></div>';
+ h+='<div class="snctl">'+sel1("snzp","Person",ZEN.PO.map((x,i)=>i==p?ZEN.PR[i]:x),p,.8)+vs+sel1("snec","Form",["Simple","Continuous"],c,1.75).replace('<option value="1"','<option value="1"'+(v.ing?'':' disabled'))+sel1("snzl","Sentence",["Short","+ Clause","Question"],L,1.4)+'</div>';
+ h+='<div class="snc snant">All tenses · '+(c?'continuous':'simple')+'</div><div class="zall">'+ZEN.NAME.map((nm,k)=>{const on=k==t&&!hide;
+  return '<div role="button" tabindex="0" class="zr'+(on?' on':'')+'" data-a="t:'+k+'"'+(on?' style="background-color:'+SOL(k)+'"':'')+'><span class="zl">'+nm+'</span><span class="zf">'+(hide?'…':who+' '+ZEN.words(ZEN.parts(v,k,c,p,false)))+'</span></div>';}).join("")+'</div>';
+ return h+[["Use",I[0]],["Signals",I[1]],["Watch out",!v.ing&&t==3?CAP(v.b)+': a state verb, no continuous form.':I[2]],["Deutsch",I[3]]].map(r=>'<div class="svr"><span>'+r[0]+'</span><span>'+esc(r[1])+'</span></div>').join('');}
+/* Schalter DE | EN im Kopf, nur auf Sehen · Zeiten */
+function lang(){
+ const tb=document.querySelector("#topic .titlebar");if(!tb)return;let d=$("zlang");
+ if(!d){d=document.createElement("div");d.id="zlang";d.setAttribute("role","group");d.setAttribute("aria-label","Sprache · language");
+  d.innerHTML='<button type="button" data-l="" aria-label="DE – Deutsch">DE</button><i></i><button type="button" data-l="1" aria-label="EN – English">EN</button>';tb.appendChild(d);
+  d.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!!b.dataset.l==!!SV.en)return;e.stopPropagation();SV.en=!!b.dataset.l;newOpts();render();});}
+ d.classList.toggle("an",SV.tab==="t");
+ d.querySelectorAll("button").forEach(b=>{const on=!!b.dataset.l==!!SV.en;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
 function zH(){
+ if(SV.en)return zE();
  const t=SV.cur.t,hide=st.rat&&st.ans==null,s=zSent(t,st.p,hide),x=SVT[t],f=FILL();
  let h='<div class="svg svbd" style="--n:6">'+SVCFG.t.bands.map(b=>'<span class="svb" style="grid-column:span '+b[1]+';background:'+b[2]+'">'+b[0]+'</span>').join("")+'</div>';
  h+='<div class="svg" style="--n:6">'+SVCFG.t.chips.map((c,i)=>'<span role="button" tabindex="0" class="svb svk fr'+(t==i?' on':'')+'" data-a="t:'+i+'"'+(t==i?' style="background:'+f[i]+'"':'')+'>'+c+'</span>').join("")+'</div>';
@@ -152,7 +180,8 @@ function step(d){
 function render(){
  const th=$("theo");
  const top='<div class="svg svtg" style="--n:2"><span role="button" tabindex="0" class="svb svo fr'+(SV.tab==="t"?' on':'')+'" data-tab="t">Zeiten</span><span role="button" tabindex="0" class="svb svo fr'+(SV.tab==="k"?' on':'')+'" data-tab="k">Fälle</span></div>';
- th.innerHTML='<div class="sv sn" id="sv">'+top+(SV.tab==="t"?zH():fH())+'<svg class="svln" aria-hidden="true"><path id="svpath" fill="none" stroke="#b8b8b8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0.5 2.5"/></svg></div>';
+ lang();
+ th.innerHTML='<div class="sv sn'+(SV.en&&SV.tab==="t"?' sven" lang="en':'')+'" id="sv">'+top+(SV.tab==="t"?zH():fH())+'<svg class="svln" aria-hidden="true"><path id="svpath" fill="none" stroke="#b8b8b8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0.5 2.5"/></svg></div>';
  const root=$("sv");svGlue();requestAnimationFrame(svGlue);sehLine();requestAnimationFrame(sehLine);setTimeout(sehLine,250);
  let x0=null;
  root.addEventListener("click",e=>{const b=e.target.closest("[role=button]");if(!b||!root.contains(b))return;
@@ -180,7 +209,8 @@ function render(){
  root.addEventListener("change",e=>{const t=e.target;
   if(t.id=="snzp"){st.p=+t.value;newOpts();render();}
   else if(t.id=="snzv"){st.v=+t.value;newOpts();render();}
-  else if(t.id=="snzl"){st.zl=+t.value;render();}
+  else if(t.id=="snec"){st.ec=+t.value;newOpts();render();}
+  else if(t.id=="snzl"){st.zl=+t.value;if(SV.en)newOpts();render();}
   else if(t.id=="snfn"){st.nn=+t.value;st.g=NL[st.nn].g;newOpts();render();}
   else if(t.id=="snfv"){st.fv=+t.value;render();}
   else if(t.id=="snff"){st.fl=+t.value;render();}

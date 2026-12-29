@@ -1,0 +1,13 @@
+/* 29.12. (Steuart): Schalter DE | EN im Kopf von Sehen · Zeiten, wie in PASSAGE & der dasein-App. Kopf & Linien bleiben. */
+#zlang{display:none}
+html body .app[data-topic=sehen] .titlebar #zlang.an{display:flex;align-items:center;position:absolute;right:8px;top:4px;height:32px;z-index:3;font:12px/1 Carlito,Calibri,sans-serif;letter-spacing:.06em}
+#zlang button{position:relative;height:32px;min-width:30px;padding:0 8px;margin:0;border:0;background:none;font:inherit;color:#6e6e6a;cursor:pointer}
+#zlang button.on{color:#e30613;font-weight:700}
+#zlang i{width:1px;height:10px;background:#b8b8b8}
+#zlang button::after{content:"";position:absolute;top:-6px;bottom:-6px;left:-14px;right:0}
+#zlang button[data-l="1"]::after{left:0;right:-8px}
+/* vier statt drei Kästen: gleiche Höhe, die Namen der Zeiten passen in eine Zeile */
+#sv.sven .svk{letter-spacing:0!important}
+/* lange Sätze: ausgewogen umbrechen, die Punktlinie läuft hinter dem Nebensatz */
+#sv.sven .sns{text-wrap:balance;position:relative;z-index:3}
+#sv.sven :is(.snn,.snl){position:relative;z-index:3;background:#fff;padding:0 4px}

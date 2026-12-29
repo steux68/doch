@@ -133,7 +133,7 @@ function renderSehenOld(){if(SV.tab==="k"&&SV.kp&&SV.kp!=="s")return renderSehen
 
 /* ---------- Sehen neu (2026-11-21): der Satz ist der Regler [sehen-neu] ---------- */
 const SNEW=(function(){
-const st={nn:0,fv:0,fvc:-1,p:0,zl:0,v:0,fl:0,fm:"bsp",rat:false,ans:null,r:"B",vb:0,g:0,pk:[{i:0,pl:0},{i:0,pl:0},{i:0,pl:0}],opts:[]};
+const st={ec:0,nn:0,fv:0,fvc:-1,p:0,zl:0,v:0,fl:0,fm:"bsp",rat:false,ans:null,r:"B",vb:0,g:0,pk:[{i:0,pl:0},{i:0,pl:0},{i:0,pl:0}],opts:[]};
 const PR=["ich","du","er","wir","ihr","sie"],CAP=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const HAB=["habe","hast","hat","haben","habt","haben"],HATT=["hatte","hattest","hatte","hatten","hattet","hatten"],WERD=["werde","wirst","wird","werden","werdet","werden"],WILL=["will","willst","will","wollen","wollt","wollen"],SEIN=["bin","bist","ist","sind","seid","sind"],WAR=["war","warst","war","waren","wart","waren"];
 const PE=["e","st","t","en","t","en"];
@@ -171,6 +171,8 @@ const VZ=[
  {gr:"Hilfsverben",inf:"sein",s:"",ps:"war",pte:["","st","","en","t","en"],pp:"gewesen",a:SEIN,a0:WAR,fi:"sein",ns:"lange gearbeitet",nv:HAB,o:"müde",pr:["bin","bist","ist","sind","seid","sind"]},
  {gr:"Hilfsverben",inf:"haben",s:"hab",ps:"hat",pte:["te","test","te","ten","tet","ten"],pp:"gehabt",a:HAB,a0:HATT,fi:"haben",ns:"frei",nv:SEIN,o:"Zeit",pr:[null,"hast","hat",null,null,null]},
  {gr:"Hilfsverben",inf:"werden",s:"werd",ps:"wurd",pte:["e","est","e","en","et","en"],pp:"geworden",a:SEIN,a0:WAR,fi:"sein",ns:"lange gearbeitet",nv:HAB,o:"müde",pr:[null,"wirst","wird",null,["werd","et"],null]}];
+/* 29.12. (Steuart): Im Plusquamperfekt & Präteritum steht auch der Grund in der Vergangenheit: Ich ging, weil ich müde war. */
+const NVP=new Map([[SEIN,WAR],[HAB,HATT],[WILL,["wollte","wolltest","wollte","wollten","wolltet","wollten"]]]);
 const G=x=>'<span class="g">'+x+'</span>',Y=x=>'<span class="y">'+x+'</span>';
 const BLANKN='<span class="g bk">&nbsp;</span>';
 const BLANK='<span class="g" style="padding:0 22px">&nbsp;</span>';
@@ -189,12 +191,13 @@ function zSent(t,p,hide){
  const v=VZ[st.v],f=form(v,t,p),L=st.zl,o=v.o?' '+v.o:'',yr=(f.rest&&f.st===undefined)?' '+Y(f.rest):'';let main,ns="";
  if(L==2){main=(hide?BLANKN:G(finH(f,true)))+' '+PR[p]+o+(hide?'':yr)+'?';}
  else{const vg=hide?BLANKN+o:(f.st!==undefined?G(finH(f,false))+o:G(f.fin)+o+yr);main=CAP(PR[p])+' '+vg+(L==1?',':'.');}
- if(L==1)ns='weil '+PR[p]+' '+v.ns+' <span class="vf">'+v.nv[p]+'</span>.';
+ if(L==1)ns='weil '+PR[p]+' '+v.ns+' <span class="vf">'+(t<2?NVP.get(v.nv):v.nv)[p]+'</span>.';
  return{main,ns};}
 const FILL=()=>SVCFG.t.fills;
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function newOpts(){
- if(SV.tab==="t"){const v=VZ[st.v],t=SV.cur.t,c=plain(form(v,t,st.p));const o=[0,1,2,3,4,5].filter(k=>k!=t).map(k=>plain(form(v,k,st.p))).filter(x=>x!=c);st.opts=mix([c,...mix([...new Set(o)]).slice(0,2)]);}
+ if(SV.tab==="t"&&SV.en){const v=ZEN.VE[st.v],t=SV.cur.t,q=st.zl==2,W=(k,p)=>ZEN.words(ZEN.parts(v,k,st.ec,p,q),q),c=W(t,st.p),o=[W(t,st.p==2?5:2),...mix([0,1,2,3,4,5]).map(k=>W(k,st.p))].filter((x,i,a)=>x!=c&&a.indexOf(x)==i);st.opts=mix([c,...o.slice(0,2)]);}
+ else if(SV.tab==="t"){const v=VZ[st.v],t=SV.cur.t,c=plain(form(v,t,st.p));const o=[0,1,2,3,4,5].filter(k=>k!=t).map(k=>plain(form(v,k,st.p))).filter(x=>x!=c);st.opts=mix([c,...mix([...new Set(o)]).slice(0,2)]);}
  else{const c=SVA[0][SV.cur.k][st.g],o=[...new Set(SVA[0].map(r=>r[st.g]))].filter(x=>x!=c);st.opts=mix([c,...mix(o).slice(0,2)]);}
  st.ans=null;st.cw=null;}
 /* ----- Fälle ----- */
