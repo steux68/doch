@@ -220,6 +220,7 @@
    "0660_app2-nl.js",
    "0670_app2-mount.js",
    "0680_app2-zu-infinitiv-30-oct.js",
+   "0681_fehler.js",
    "0690_app2-ls.js",
    "0700_app2-rwt.js",
    "0710_app2-rs.js",
@@ -1279,6 +1280,7 @@
  {"art": "style", "tag": "<style id=\"kasten-farbe-css\">", "datei": "2650_kasten-farbe.css", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"quadrate-css\">", "datei": "2660_quadrate.css", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"fokus-css\">", "datei": "2680_fokus.css", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"fehler-css\">", "datei": "2690_fehler.css", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"ltab-css\">", "datei": "2670_lebende-tabelle.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"ltab-js\">", "datei": "2670_lebende-tabelle.js", "danach": "\n"}
 ]

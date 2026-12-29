@@ -1,5 +1,5 @@
-/* Muster „Typische Fehler“ (29.12.2026): ein Satz, korrigiert wie mit dem Rotstift. ~f falsch (rot, durchgestrichen), ~k ~d ~a richtig (Kasten, im Thema Fälle in der Farbe des Falls), ~x Grund.
-   Der Bogen führt vom Grund zum richtigen Wort, sein Name ist die Regel. In Fälle ersetzt der Abschnitt die alten „Fallen“. Eigene Sätze, vom Experten zu prüfen. */
+/* Typische Fehler (seit 29.12.2026): ein Satz, korrigiert wie mit dem Rotstift. ~f falsch (rot, durchgestrichen), ~k ~d ~a richtig (Kasten, im Thema Fälle in der Farbe des Falls), ~x Grund.
+   Der Bogen führt vom Grund zum richtigen Wort, sein Name ist die Regel. Eigene Sätze. */
 (function(){
 const F={
  fall:["A2–B1",[
@@ -26,8 +26,7 @@ const F={
 const S=(s)=>s.split("|").map(t=>t.split("~")).map(([w,k])=>k==="f"?'<s>'+w+'</s>':w).join(" ").replace(/ ([.,])/g,"$1");
 const satz=(s,w)=>s.split("|").map(t=>t.split("~")).filter(([,k])=>w?!/^[kda]$/.test(k||""):k!=="f").map(x=>x[0]).join(" ").replace(/ ([.,])/g,"$1");
 const block=t=>{const [st,L]=F[t];return '<div class="tc df" data-fehl="'+esc(S(L[0][2]))+'"><h3>Typische Fehler <small>'+st+'</small></h3><svg class="fehlp" width="0" height="0" aria-hidden="true"><marker id="fehlm" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1.5 1L4.5 4L1.5 7" fill="none" stroke="#6e6e6a"/></marker></svg><div class="fehl">'+L.map(([n,l,s,b,r])=>'<div class="fehlz"><small>'+l+'</small>'+D(s,b).replace('<div class="toks">','<div class="toks" role="img" aria-label="'+esc("Falsch: "+satz(s,1)+" Richtig: "+satz(s,0))+'">')+'<p><b>'+n+'</b>'+(r?'<span>'+r+'</span>':'')+'</p></div>').join("")+'</div></div>';};
-Object.keys(F).forEach(t=>{const o=TH[t];TH[t]=()=>{let h=o();if(t==="fall")h=h.replace(/<div class="tc df"><h3>Fallen[\s\S]*?(?=<div class="tc df"><h3>)/,"");
-  const i=h.indexOf('<div class="tc df"',h.indexOf("3 · Ausnahmen"));return h.slice(0,i)+block(t)+h.slice(i);};});
+Object.keys(F).forEach(t=>{const o=TH[t];TH[t]=()=>{let h=o();const i=h.indexOf('<div class="tc df"',h.indexOf("3 · Ausnahmen"));return h.slice(0,i)+block(t)+h.slice(i);};});
 /* Vorschau in der Liste: der erste Fehler, gleich korrigiert; im Text für Vorlesen „falsch / richtig“ */
 const g=theoGallery;window.theoGallery=function(){g();GP.items.forEach((el,i)=>{if(el.dataset.fehl){const b=document.querySelector("#gt"+i+" .pv");if(b)b.innerHTML=el.dataset.fehl;}});};
 })();

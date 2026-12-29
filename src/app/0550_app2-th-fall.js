@@ -32,11 +32,6 @@ const TH_FALL=`
 <div><span>2 Nomen</span><span>DAT zuerst: Ich gebe <mark class="d">dem Kind</mark> <mark class="a">den Ball</mark>.</span></div>
 <div><span>1 Pronomen</span><span>Pronomen zuerst: Ich gebe <mark class="a">ihn</mark> <mark class="d">dem Kind</mark>.</span></div>
 <div><span>2 Pronomen</span><span>AKK zuerst: Ich gebe <mark class="a">es</mark> <mark class="d">ihm</mark>.</span></div></div><p class="tline">Person im Dativ, Sache im Akkusativ: geben, schenken, schicken, bringen, zeigen, erklären, erzählen, leihen, empfehlen.</p></div>
-<div class="tc df"><h3>Fallen <small>A2–B1</small></h3><div class="rows">
-<div><span>Wortstellung</span><span>Den Plan zeichnet <b>der Architekt</b>. Der Artikel zeigt das Subjekt, nicht die Stellung.</span></div>
-<div><span>sein / werden</span><span>Er ist <b>ein</b> guter Lehrer. Nie einen.</span></div>
-<div><span>n-Deklination</span><span>der Kollege → den / dem / des Kollegen. Also Kunde, Nachbar, Architekt, Bauherr.</span></div>
-<div><span>Dativ Plural</span><span>mit den Kinder<b>n</b>, den Pferde<b>n</b> (nicht nach -s oder -n: den Autos, den Frauen)</span></div></div><p class="tline">Vier Fallen: Wortstellung, sein, n-Deklination, Dativ Plural -n.</p></div>
 <div class="tc df"><h3>Warum? der → den <small>A1</small></h3><p class="memo">Im Deutschen zeigt der <b>Artikel</b> den Fall an, denn am Nomen selbst sieht man ihn kaum noch. Nur beim <b>Maskulinum</b> ändert sich der Artikel im Akkusativ: <b>der</b> Mann → <b>den</b> Mann. Bei die, das und der Mehrzahl (die) bleibt der Akkusativ gleich.</p><p class="tline">Ich sehe den Mann · die Frau · das Kind · die Kinder.</p></div>`;
 const TH_ADJ=`
 <div class="tc df"><h3>1 · Die einfache Regel <small>A2</small></h3><p class="memo">Schau auf das Wort vor dem Adjektiv. Zeigt es den Fall schon (der, den, dem, diesem …), endet das Adjektiv auf <b>-e</b> oder <b>-en</b>. Zeigt nichts den Fall, zeigt ihn das Adjektiv.</p><p class="tline">Die meisten Endungen sind -en. der neu<b>e</b> Plan · mit dem neu<b>en</b> Plan · mit frisch<b>em</b> Brot</p></div>
