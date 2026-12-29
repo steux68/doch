@@ -2,6 +2,8 @@
 html body #p-test .tests.rows2.eins{margin:0!important}
 html body #p-test .tests.rows2 #goTestRow{height:62px!important;margin:0!important;background:#f4f4f2!important;border:0!important}
 html body #p-test .tests.rows2 #goTestRow .no{background:#6e6e6a;color:#fff;border-radius:50%}
+html body #p-test .tests.rows2 #goDay{height:62px!important;background:#fff!important}
+html body #p-test .tests.rows2 #goDay .no{border-radius:50%}
 html body #p-test .bk{background:#f4f4f2;padding:0 0 12px!important}
 html body #p-test .tests.rows2 #goLueck{background:#fff!important}
 html body #p-test .tests.rows2 #goWrite{background:#f4f4f2!important}

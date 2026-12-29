@@ -1,4 +1,4 @@
-/* Gemerkt üben (29.12.): was mit ♡ gemerkt ist, wird zu einer Runde im Spiel. Zeile 04 im Kapitel Tests.
+/* Gemerkt üben (29.12.): was mit ♡ gemerkt ist, wird zu einer Runde im Spiel. Zeile 05 im Kapitel Tests.
    Das Thema „merk“ gibt es nur, solange man darin ist: so landet nichts davon in Tests, Suche oder Fehlerliste. */
 (function(){
  if(typeof store==="undefined"||typeof GT==="undefined")return;

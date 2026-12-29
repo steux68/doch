@@ -18,10 +18,15 @@ function decorate(){var pt=document.getElementById("p-test"),tpg=pt&&pt.querySel
  var bb=document.createElement("button");bb.type="button";bb.className="bkb";bb.innerHTML="<span></span><span>▾</span>";bb.firstChild.textContent=ar?nameOf(ar):"Alle Bereiche";bb.onclick=openArea;bk.appendChild(bb);
  var st=document.createElement("button");st.type="button";st.className="bks";st.textContent="Start";st.setAttribute("aria-label","Test starten");st.onclick=function(){gt.click();};bk.appendChild(st);
  tpg.insertBefore(bk,tpg.firstChild);
- /* 10.12.2026: Test ist 01, wie Lückentext & Text prüfen */
- var hd=mk("tests rows2 eins",'<button type="button" class="tst wide" id="goTestRow"><span class="tl"><span class="no">01</span><b>Test</b></span><small>Fragen · A1–C1</small></button>');
+ /* 10.12.2026: Test ist eine Zeile wie Lückentext & Text prüfen; seit 29.12. davor 01 Heute üben */
+ var hd=mk("tests rows2 eins",'<button type="button" class="tst wide" id="goTestRow"><span class="tl"><span class="no">02</span><b>Test</b></span><small>Fragen · A1–C1</small></button>');
  hd.firstChild.onclick=function(){gt.click();};tpg.insertBefore(hd,bk);
+ var dy=mk("tests rows2",'<button type="button" class="tst wide" id="goDay"><span class="tl"><span class="no">01</span><b>Heute üben</b></span><small></small></button>');
+ dy.firstChild.querySelector("small").textContent=tagZeile();
+ dy.firstChild.onclick=function(){window.__dArm=1;ERRMODE=false;openTopic("test");$("ttl").textContent="Heute üben";setMode("game");};tpg.insertBefore(dy,hd);
  gt.onclick=function(){TESTLV=(store.level&&store.level!=="all")?store.level:"all";store.artn=TLEN();if(ar){openTopic(ar);setMode("game");}else openTopic("test");};}
+/* die Tagesrunde nimmt höchstens 5 fällige Fehler (1420) */
+window.tagZeile=function(){var n=Math.min(dueCount(),5);return "15 Fragen"+(n?" · "+n+" Fehler":"");};
 var r=window.renderTest;if(typeof r==="function")window.renderTest=function(){var x=r.apply(this,arguments);try{decorate()}catch(e){}return x;};
 try{if(document.getElementById("p-test").firstChild)renderTest();}catch(e){}
 })();

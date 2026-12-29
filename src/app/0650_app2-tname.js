@@ -23,6 +23,7 @@ function renderHome(){renderBars();
   document.querySelectorAll(".tt").forEach(b=>b.onclick=()=>openTopic(b.dataset.t));
   const r=$("resume"),L=store.last;
   if(L&&tInfo(L.t)){const s=score(L.t);r.hidden=false;r.innerHTML='<span><small>Weiter geht’s</small><b>'+esc(tInfo(L.t).n)+' · '+MNAME[L.m]+'</b></span><b>'+'→</b>';r.onclick=()=>{openTopic(L.t);if(L.m!=="learn")setMode(L.m);};}else r.hidden=true;
+  {const d=document.querySelector("#goDay small");if(d&&window.tagZeile)d.textContent=tagZeile();}
   {const n=dueCount(),e=$("errc");e.hidden=!n;if(n){e.innerHTML='<span><small>Nochmal</small><b>'+n+' Fehler</b></span><b>→</b>';
     e.onclick=()=>{ERRMODE=true;openTopic("test");$("ttl").textContent="Fehler wiederholen";setMode("game");};}}
   const tb=$("tmr");tb.setAttribute("aria-pressed",!!store.timer);tb.textContent=store.timer?"an · 15 s":"aus";
