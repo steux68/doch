@@ -129,7 +129,7 @@
  }
  function thema(m){
   let box=$('sxThema'),text='';
-  if(m==='learn'){const bd=$('bd');text=bd?bd.textContent.trim():'';const sk=document.querySelector('#stage .story .sk');if(!text&&sk)text=sk.textContent.trim();}
+  if(m==='learn'){const bd=$('bd');text=bd?bd.textContent.trim():'';const sk=document.querySelector('#stage .story .sk');if(T==='satz'&&SB[idx])text=SB[idx].topic;/* 29.12.: Name der Karte statt Niveau */if(!text&&sk)text=sk.textContent.trim();}
   else{const t=document.querySelector('#stage .sbtag');if(t)text=[...t.children].map(x=>x.textContent.trim()).join(' · ');}
   if(!text&&$('ttl'))text=$('ttl').textContent.trim();
   if(!box){box=document.createElement('div');box.id='sxThema';box.innerHTML='<div><span></span><b></b></div>';$('seg').after(box);}

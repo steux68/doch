@@ -1,0 +1,16 @@
+/* 29.12.2026 (Steuart): „Alle Karten“ in Lernen. Antippen des Kastens „Thema“ (oder „Karte 1 / 20“) öffnet die Liste. Zeilen abwechselnd, ohne Linien; aktuelle Karte = L4. */
+html body .klTuer{cursor:pointer}
+html body #sxThema.klTuer>div{padding-right:24px}
+html body .klW{position:absolute;right:16px;top:20px;width:8px;height:8px;border-right:2px solid #1a1a1a;border-bottom:2px solid #1a1a1a;transform:rotate(45deg);pointer-events:none}
+html body [aria-expanded="true"]>.klW,html body .klKarte[aria-expanded="true"]>.klW{top:24px;transform:rotate(-135deg)}
+html body .klKarte{position:absolute;left:calc(50% - 72px);width:144px;height:44px;cursor:pointer;z-index:1}
+html body .klKarte>.klW{right:8px}
+html body #klL{position:fixed;background:#fff;z-index:60;overflow-y:auto;overscroll-behavior:contain;bottom:0;padding:0 0 env(safe-area-inset-bottom)}
+html body #klL .r{display:grid;grid-template-columns:28px minmax(0,1fr);height:44px;align-items:center;padding:0 8px;background:#fff;cursor:pointer;text-align:left}
+html body #klL .r:nth-child(odd){background:#f4f4f2}
+html body #klL .n{font:400 12px/16px Carlito,Lato,sans-serif;color:#6e6e6a}
+html body #klL .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 14px/22px Carlito,Lato,sans-serif;color:#6e6e6a}
+html body #klL .t b{font:700 16px/22px Carlito,Lato,sans-serif;color:#1a1a1a;margin-right:8px}
+html body #klL .r.an{background:#cdff3e;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);position:relative;z-index:1}
+html body #klL .an .n,html body #klL .an .t{color:#1a1a1a}
+html.klOffen #bmG{visibility:hidden!important}
