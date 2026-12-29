@@ -50,3 +50,16 @@ html body #mzPop .x:not(#z0)::after{content:"";position:absolute;inset:-8px}
 /* 28.12.2026: mit #bmP, sonst gewinnt der Winkel (#bmP .nkw in 2560) & Duden, DWDS stehen oben rechts übereinander */
 #bmP .nkx .nkw{position:static;display:inline-flex;align-items:center;width:auto;height:auto;min-height:44px;margin-right:18px;color:#e30613;font-weight:700;text-decoration:underline}
 .nkx .nkw:first-of-type{margin-left:0}
+
+/* 29.12.2026: Zuletzt gesucht. Zeilen abwechselnd (§ 5), „Mehr …“ wie überall (§ 11) */
+#bmP .nkzk{display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+#bmP .nkzk h4{margin:0;padding:0;line-height:32px}
+#bmP .nkzk button{position:relative;height:32px;padding:0;font-size:12px;color:#6e6e6a}
+#bmP .nkzk button::after{content:"";position:absolute;inset:-6px -8px}
+#bmP .nkzl button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 8px;font-size:16px;line-height:21px;text-align:left;background:#fff;overflow-wrap:anywhere}
+#bmP .nkzl button:nth-child(odd){background:#f4f4f2}
+#bmP .nkzl svg{flex:none;width:16px;height:16px;fill:none;stroke:#8a8a86;stroke-width:2}
+#bmP .nkzm{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:8px;padding:0 8px}
+#bmP .nkzm i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;box-sizing:border-box;border:1px solid #e30613;border-radius:50%;background:#cdff3e;color:#e30613;font-style:normal;font-size:16px;line-height:1}
+#bmP .nkzm b{font-size:12px;text-transform:uppercase}
+#bmP .nkzm small{font-size:12px;color:#6e6e6a}

@@ -158,9 +158,17 @@ function los(){
   V.innerHTML=dazu+kopf("Dies oder das?",paar)+paar.map(zFrage).join("")+kopf("Wörter",w)+w.map(zWort).join("")+kopf("Themen",t)+t.map(x=>zThema(x)).join("")+kopf("Fragen",f.concat(g))+f.map(zFrage).join("")+g.map(zWarum).join("")+
    kopf("Im Satz",s)+s.map(x=>'<p class="nkx">'+fett(x[0],q)+'</p>').join("")+(leer?aus(q):statt?aus(statt):"");
   if(paar.length||gen.length||(AL[k]&&al.length===1))eintrag(V.querySelector(".nkW"),true);}
- function zeigen(){const w=I.value.trim();q("nkC").hidden=!w;TA.classList.toggle("nksu",!!w);TA.style.setProperty("--rt",RT);
+ /* Zuletzt gesucht (29.12.): leeres Suchfeld antippen = die letzten 5, „Mehr …“ = alle (höchstens 50). Nur auf diesem Gerät. Gemerkt wird erst bei Suchtaste oder Tipp auf ein Ergebnis. */
+ let ZG=[],zAlle=false;try{const a=JSON.parse(localStorage.getItem("doch_gesucht"));if(Array.isArray(a))ZG=a.filter(x=>typeof x==="string"&&x).slice(0,50);}catch(e){}
+ const zSichern=()=>{try{localStorage.setItem("doch_gesucht",JSON.stringify(ZG));}catch(e){}};
+ function merkeSuche(w){w=(w||"").trim();if(w.length<2)return;ZG=[w,...ZG.filter(x=>x.toLowerCase()!==w.toLowerCase())].slice(0,50);zSichern();}
+ const LUPE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg>';
+ function vZuletzt(){const n=ZG.length-5;
+  V.innerHTML='<div class="nkzk"><h4 class="nkh">Zuletzt gesucht</h4><button type="button" data-x="weg">Löschen</button></div><div class="nkzl">'+(zAlle?ZG:ZG.slice(0,5)).map(w=>'<button type="button" data-z="'+esc(w).replace(/"/g,"&quot;")+'">'+LUPE+'<span>'+esc(w)+'</span></button>').join("")+'</div>'+
+   (n>0?'<button type="button" class="nkzm" data-x="mehr" aria-expanded="'+zAlle+'"><i aria-hidden="true">'+(zAlle?"⌃":"⌄")+'</i><b>'+(zAlle?"Weniger …":"Mehr …")+'</b>'+(zAlle?"":' <small>noch '+n+'</small>')+'</button>':"");}
+ function zeigen(z){const w=I.value.trim();q("nkC").hidden=!w;TA.classList.toggle("nksu",!!w);TA.style.setProperty("--rt",RT);
   TA.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-selected",String(!w&&i===RT));b.tabIndex=i===RT?0:-1;});V.setAttribute("aria-labelledby","nkT"+RT);
-  AZ.hidden=true;Object.keys(TUN).forEach(k=>delete TUN[k]);stand=null;if(w)vSuche(w);else{[vInhalt,vAZ,vFragen][RT]();if(!RT)stand=thema();}}
+  AZ.hidden=true;Object.keys(TUN).forEach(k=>delete TUN[k]);stand=null;if(w)vSuche(w);else if(z===true&&ZG.length)vZuletzt();else{[vInhalt,vAZ,vFragen][RT]();if(!RT)stand=thema();}}
  const anfang=()=>{const h=B.querySelector(".bmw").offsetHeight;if(B.scrollTop>h)B.scrollTop=h;azNeu();};
  /* ---------- Aufklappen: immer nur eines, das Angetippte bleibt an seinem Platz ---------- */
  const fest=(b,f)=>{const y=b.getBoundingClientRect().top;f();B.scrollTop+=b.getBoundingClientRect().top-y;};
@@ -182,13 +190,17 @@ function los(){
  const suche=w=>{I.value=w;zeigen();anfang();};
  function gehe(f){schliesse();if(thema())$("back").click();setTimeout(f,80);}
  V.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+  if(D.z!==undefined){merkeSuche(D.z);return suche(D.z);}
+  if(D.x==="weg"){ZG=[];zSichern();return zeigen();}
+  if(D.x==="mehr"){zAlle=!zAlle;return vZuletzt();}
   if(D.g!==undefined)return gehe(GG[+D.g][1]);
   if(b.classList.contains("nkP")){const g=KAP[+b.parentNode.dataset.k],n=e.target.closest("[data-n]");if(n&&b.getAttribute("aria-expanded")!=="true")return oeffneThema(n.dataset.n);return g.z&&g.z.length===1?gehe(g.z[0][2]):gruppe(b,b.getAttribute("aria-expanded")!=="true");}
   if(D.f!==undefined){filt=filt===D.f?"":D.f;zeigen();const n=V.querySelector('[data-f="'+filt+'"]');n&&n.focus({preventScroll:true});return;}
   if(D.v)return verweis(D.v);if(D.w)return suche(D.w);if(D.t)return gehe(seite(D.t,D.m||"learn"));
   const o=TUN[D.r];if(!o)return;if(o.go)return gehe(o.go);eintrag(b,b.getAttribute("aria-expanded")!=="true");});
- I.addEventListener("input",()=>{zeigen();anfang();});I.addEventListener("focus",()=>B.classList.add("tippt"));I.addEventListener("blur",()=>setTimeout(()=>B.classList.remove("tippt"),250));
- I.addEventListener("keydown",e=>{if(e.key==="Enter")I.blur();});
+ I.addEventListener("input",()=>{zeigen(true);anfang();});I.addEventListener("focus",()=>{B.classList.add("tippt");if(!I.value.trim()&&ZG.length){zAlle=false;zeigen(true);anfang();}});I.addEventListener("blur",()=>setTimeout(()=>B.classList.remove("tippt"),250));
+ I.addEventListener("keydown",e=>{if(e.key==="Enter"){merkeSuche(I.value);I.blur();}});
+ V.addEventListener("click",e=>{if(I.value.trim()&&e.target.closest("button,a"))merkeSuche(I.value);},true);
  q("nkC").addEventListener("click",()=>{I.value="";zeigen();anfang();I.focus({preventScroll:true});});
  let taz=0;TA.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||Date.now()-taz<350)return;I.value="";RT=+b.dataset.tab;zeigen();anfang();});
  TA.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();RT=(RT+d+3)%3;I.value="";zeigen();q("nkT"+RT).focus();});
@@ -225,7 +237,7 @@ function los(){
  const merken=()=>{try{localStorage.setItem("doch_baum_ort",JSON.stringify(ort));}catch(e){}};
  const lage=(x,sanft)=>{P.classList.toggle("sanft",!!sanft);S.classList.toggle("sanft",!!sanft);P.style.transform="translateX("+VZ_()*x+"px)";S.style.opacity=String(Math.max(0,1-x/WB()));};
  let gemerkt=false;/* beim Öffnen steht immer der Inhalt da; neu gezeichnet wird nur, wenn sich etwas geändert hat */
- const frisch=()=>{if(RT||filt||I.value||stand===null&&!V.firstChild||stand!==thema()||V.querySelector('[aria-expanded="true"]')){I.value="";RT=0;filt="";zeigen();}};
+ const frisch=()=>{if(V.querySelector(".nkzk")||RT||filt||I.value||stand===null&&!V.firstChild||stand!==thema()||V.querySelector('[aria-expanded="true"]')){I.value="";RT=0;filt="";zeigen();}};
  const hierEinmal=()=>{if(!gemerkt){gemerkt=true;frisch();B.scrollTop=0;const on=V.querySelector(".nkW.nkon");if(on){const o=on.getBoundingClientRect(),u=B.getBoundingClientRect();if(o.bottom>u.bottom-60)B.scrollTop=on.closest(".nkG").getBoundingClientRect().top-u.top-KO.offsetHeight;}}};
  function oeffne(){if(!auf)hierEinmal();auf=true;P.classList.add("an");S.classList.add("an");P.offsetWidth;lage(0,true);G.classList.add("weg");APP.inert=true;NAV.inert=true;q("bmX").focus({preventScroll:true});if(window.AppBack)AppBack.sync();}
  function schliesse(){auf=false;gemerkt=false;lage(WB()*1.05,true);P.classList.remove("an");S.classList.remove("an");APP.inert=false;NAV.inert=false;if(R0.activeElement)R0.activeElement.blur();griff();if(window.AppBack)AppBack.sync();}
