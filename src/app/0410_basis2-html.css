@@ -77,14 +77,14 @@ h1.logo b{font-weight:700}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 mark{background:none;font-weight:700;color:inherit;border-bottom:2px solid currentColor;padding:0 1px}
 /* Satz korrigieren (13 Nov): kompakte Zeilen, Lösung per Antippen */
-.kzk details{padding:8px 0;background:var(--df) left bottom/100% 1px no-repeat}
-.kzk summary{cursor:pointer;list-style:none;font-size:16px;line-height:1.35}
-.kzk summary::-webkit-details-marker{display:none}
-.kzk summary s{color:var(--akk);text-decoration-thickness:2px}
-.kzk summary:after{content:"  ▸";color:var(--muted);font-size:14px}
-.kzk details[open] summary:after{content:"  ▾"}
-.kzk .lsg{margin:4px 0 2px;font-size:16px}
-.kzk .lsg small{display:block;color:var(--muted);font-size:14px}
+.kzk details,#pb details:has(>.lsg){padding:8px 0;background:var(--df) left bottom/100% 1px no-repeat}
+.kzk summary,#pb details:has(>.lsg)>summary{cursor:pointer;list-style:none;font-size:16px;line-height:1.35}
+.kzk summary::-webkit-details-marker,#pb details:has(>.lsg)>summary::-webkit-details-marker{display:none}
+.kzk summary s,#pb details:has(>.lsg)>summary s{color:var(--red);text-decoration-thickness:2px}
+.kzk summary:after,#pb details:has(>.lsg)>summary:after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 4px 8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.kzk details[open] summary:after,#pb details[open]:has(>.lsg)>summary:after{margin-bottom:0;transform:rotate(-135deg)}
+.kzk .lsg,#pb .lsg{margin:4px 0 2px;font-size:16px}
+.kzk .lsg small,#pb .lsg small{display:block;color:var(--muted);font-size:14px}
 
 mark.d{color:var(--dat)} mark.a{color:var(--akk)}
 .copy{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;height:22px;padding-top:5px;box-sizing:border-box;margin:0;background:var(--df) left top/100% 1px no-repeat}
