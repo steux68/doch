@@ -9,3 +9,6 @@ html body #theo .akK>#pb:not(#z0):not(#z1):not(#z2):not(#z3){flex:none!important
 @media (prefers-reduced-motion:no-preference){html body #theo .akK>#pb{animation:akAuf .18s ease-out}@keyframes akAuf{from{opacity:0;transform:translateY(-4px)}}}
 /* wie unter dem Pop-up: solange etwas offen ist, kein Menü-Knopf über dem Text */
 html:has(#theo .akK) #bmG{visibility:hidden!important}
+/* nach rechts wischen = vorige Zeile, nicht „Seite zurück“ des Browsers */
+html:has(#theo .akK),html:has(#theo .akK) body,html body #theo:has(.akK){overscroll-behavior-x:none!important}
+html body #theo .akK>#pb{touch-action:pan-y pinch-zoom}
