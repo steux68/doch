@@ -85,9 +85,9 @@ C("korrelat",[
 ["Welcher Satz ist richtig? (Nebensatz zuerst)",["Dass er kommt, freut mich.","Dass er kommt, es freut mich.","Dass er kommt, mich freut es."],"Steht der Nebensatz vorn, fällt es weg. Danach kommt sofort das Verb."]]);
 C("register",[
 ["Eine Gebühr ___: Welches Verb ist am förmlichsten?",["entrichten","bezahlen","blechen"],"entrichten ist Amtssprache, bezahlen ist neutral, blechen ist sehr locker."],
-["Welcher Anfang passt in einen Geschäftsbrief?",["Wir bedauern, Ihnen mitteilen zu müssen, dass …","Leider müssen wir dir sagen, dass …","Dumm gelaufen, aber …"],"bedauern + Infinitivgruppe und Ihnen: höflich und förmlich."],
-["Wie heißt „Wir prüfen den Antrag“ mit einem Nomen-Verb-Gefüge?",["Wir unterziehen den Antrag einer Prüfung.","Den Antrag prüfen wir.","Wir wollen den Antrag prüfen."],"einer Prüfung unterziehen: Das Nomen trägt die Bedeutung, der Ton wird förmlich."],
-["Welcher Satz ist sachlich und höflich?",["Ihre Unterlagen sind leider noch unvollständig.","Sie haben schon wieder etwas vergessen!","Da fehlt ja die Hälfte!"],"Die Sache steht im Mittelpunkt, nicht der Fehler der Person."],
+["Welcher Anfang passt in einen Geschäftsbrief?",["Wir bedauern, Ihnen mitteilen zu müssen, dass …","Leider müssen wir dir heute schreiben, dass …","Das ist jetzt echt dumm gelaufen, aber leider …"],"bedauern + Infinitivgruppe und Ihnen: höflich und förmlich."],
+["Wie heißt „Wir prüfen den Antrag“ mit einem Nomen-Verb-Gefüge?",["Wir unterziehen den Antrag einer Prüfung.","Wir werden den Antrag bald genau prüfen.","Der Antrag wird von uns gerade geprüft."],"einer Prüfung unterziehen: Das Nomen trägt die Bedeutung, der Ton wird förmlich."],
+["Welcher Satz ist sachlich und höflich?",["Ihre Unterlagen sind leider noch unvollständig.","Sie haben schon wieder die Hälfte vergessen!","So geht das wirklich nicht, da fehlt ja alles!"],"Die Sache steht im Mittelpunkt, nicht der Fehler der Person."],
 ["Welche Fassung ist am förmlichsten?",["aufgrund einer Erkrankung","weil er krank war","weil's ihm mies ging"],"Präposition + Nomen statt Nebensatz: typisch für formelle Texte."],
 ["Welcher Satz passt in eine Nachricht an Freunde?",["Meld dich, wenn du Zeit hast!","Ich ersuche um Rückmeldung.","Um Antwort wird gebeten."],"Imperativ und du sind locker. Die anderen Sätze wären hier steif."]]);
 C("wortb",[
@@ -107,7 +107,7 @@ C("fehler",[
 ["Aufgrund des starken Regen wurde das Konzert abgesagt.",["des starken Regen","wurde das Konzert","abgesagt"],"Genitiv maskulin mit -s: aufgrund des starken Regens."],
 ["Die Zahl der Anträge sind deutlich gestiegen.",["sind","Die Zahl der Anträge","deutlich gestiegen"],"Das Subjekt ist die Zahl (Singular): Die Zahl der Anträge ist gestiegen."],
 ["Er hat den Vertrag unterschrieben, ohne das er ihn gelesen hat.",["ohne das","den Vertrag unterschrieben","gelesen hat"],"Die Konjunktion heißt ohne dass, mit Doppel-s."],
-["Das ist eines der Häuser, das unter Denkmalschutz stehen.",["das unter Denkmalschutz","Das ist eines","der Häuser"],"Das Relativpronomen bezieht sich auf die Häuser (Plural): die unter Denkmalschutz stehen."],
+["Das ist eines der alten Häuser, das seit Jahren unter Denkmalschutz stehen.",["das seit Jahren","Das ist eines","der alten Häuser"],"Das Relativpronomen bezieht sich auf die Häuser (Plural): die seit Jahren unter Denkmalschutz stehen."],
 ["Meines Wissens nach ist die Frist schon abgelaufen.",["Meines Wissens nach","ist die Frist","schon abgelaufen"],"Zwei Wendungen sind vermischt: meines Wissens (Genitiv, ohne nach) oder meiner Meinung nach."]]);
 /* Wo oder wohin?: feste Verben, deren Fall man nicht mit Wo/Wohin erklären kann */
 PQ.push(...[

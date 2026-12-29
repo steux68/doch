@@ -62,7 +62,7 @@ GT.konn2={name:"Konnektoren formell",badge:"Konnektor",tip:"Frage: Vorfeld (Verb
  {s:"Das ist richtig. Allerdings ___.",o:["kostet es mehr","es kostet mehr","es mehr kostet"],why:"allerdings im Vorfeld: Das Verb folgt sofort.",lv:"B2"},
  {s:"Er ist jung, ___ sehr erfahren.",o:["jedoch","sodass","indem"],why:"Ein Gegensatz: jedoch.",lv:"B2"},
  {s:"Der Chef ist streng, seine Mitarbeiter ___ sind freundlich.",o:["hingegen","wohingegen","sodass"],why:"hingegen steht im Hauptsatz. wohingegen würde das Verb ans Ende schicken.",lv:"C1"},
- {s:"Der Zug fällt aus. ___ nehmen wir ein Taxi.",o:["Infolgedessen","Indem","Sodass"],why:"Folge im Vorfeld: infolgedessen.",lv:"C1"},
+ {s:"Der Zug fällt aus. ___ nehmen wir ein Taxi.",o:["Infolgedessen","Nichtsdestotrotz","Andernfalls"],why:"Folge im Vorfeld: infolgedessen.",lv:"C1"},
  {s:"Sie ist freundlich. Außerdem ___ sie sehr klug.",o:["ist","sie","sind"],why:"außerdem steht im Vorfeld, also ist das Verb an zweiter Stelle.",lv:"B1"},
  {s:"Der Antrag wurde abgelehnt, ___ er unvollständig war.",o:["da","damit","sodass"],why:"da gibt einen Grund an: Der Antrag war unvollständig.",lv:"B2"},
  {s:"___ der Verkehr dicht war, kamen wir pünktlich an.",o:["Obwohl","Weil","Sodass"],why:"Gegensatz: Trotz dichten Verkehrs kamen wir pünktlich an.",lv:"B2"},
