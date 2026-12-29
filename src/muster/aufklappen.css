@@ -1,0 +1,11 @@
+/* 30.12.2026 Probe: Theorie klappt in der Liste auf. Nur eine Zeile offen, nur das Offene ist eine Karte (weicher Schatten). */
+html body #theo .tli:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){position:relative;padding-right:36px!important}
+html body #theo .tli::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;margin-top:-7px;border-right:2px solid #1a1a1a;border-bottom:2px solid #1a1a1a;transform:rotate(45deg)}
+html body #theo .tli[aria-expanded="true"]::after{margin-top:-3px;transform:rotate(-135deg)}
+html body #theo .akK{position:relative;z-index:1;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+html body #theo .akK>.tli:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){position:sticky;top:0;z-index:2;min-height:44px;padding-top:8px!important;background-color:#fff}
+html body #theo .akK>.tli .pv,html body #theo .akK>.tli .tmini{display:none!important}
+html body #theo .akK>#pb:not(#z0):not(#z1):not(#z2):not(#z3){flex:none!important;overflow:visible!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px 8px!important}
+@media (prefers-reduced-motion:no-preference){html body #theo .akK>#pb{animation:akAuf .18s ease-out}@keyframes akAuf{from{opacity:0;transform:translateY(-4px)}}}
+/* wie unter dem Pop-up: solange etwas offen ist, kein Menü-Knopf über dem Text */
+html:has(#theo .akK) #bmG{visibility:hidden!important}

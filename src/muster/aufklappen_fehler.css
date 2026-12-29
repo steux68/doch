@@ -1,0 +1,14 @@
+/* Typische Fehler (seit 29.12.2026): Zeilen grau & weiß wie alle Listen, Satz 22 px, Rotstift & Bogen 1 px */
+html body :is(#pop,.akK) .fehlp{position:absolute}
+html body :is(#pop,.akK) .fehlz{position:relative;padding:8px 8px 12px;background:#fff}html body :is(#pop,.akK) .fehlz:nth-child(odd){background:#f4f4f2}
+html body :is(#pop,.akK) .fehlz>small{position:absolute;right:8px;top:12px;font-size:12px;line-height:16px;color:#6e6e6a}
+html body :is(#pop,.akK) .fehlz>p{display:flex;flex-wrap:wrap;gap:0 8px;margin:4px 0 0;font-size:14px;line-height:18px}
+html body :is(#pop,.akK) .fehlz>p span{color:#6e6e6a}
+html body :is(#pop,.akK) .fehl .toks{justify-content:flex-start;font-size:22px;line-height:28px}
+html body :is(#pop,.akK) .fehl .wt{padding:0;font-size:inherit;line-height:28px}
+html body :is(#pop,.akK) .fehl .wt:is(.k,.d,.a){padding:0 4px;font-weight:700}
+html body :is(#pop,.akK) .fehl .wt.k:not(#f1):not(#f2):not(#f3){background:#ebebeb!important}html body :is(#pop,.akK) .fehlz:nth-child(odd) .wt.k:not(#f1):not(#f2):not(#f3){background:#fff!important}
+html body :is(#pop,.akK) .fehl .wt.f{color:#e30613;text-decoration:line-through 1px}
+html body :is(#pop,.akK) .fehl .al{stroke:#6e6e6a;stroke-width:1px;marker-end:url(#fehlm)}
+html body :is(#pop,.akK) .fehl text.alt{fill:#3a3c37;font-weight:400}
+html body .tli .pv s{color:#e30613;text-decoration:line-through 1px}
