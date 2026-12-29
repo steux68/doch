@@ -117,7 +117,7 @@ $("tmr").onclick=()=>{store.timer=!store.timer;save();renderHome();};
 $("ahp").onclick=()=>{store.arthelp=!store.arthelp;save();renderHome();};
 function setMode(m){closePop();mode=m;if(m!=="game")document.querySelector(".app").classList.remove("typ");document.querySelector(".app").dataset.mode=m;$("mLearn").setAttribute("aria-pressed",m==="learn");$("mGame").setAttribute("aria-pressed",m==="game");$("mTheo").setAttribute("aria-pressed",m==="theo");
   const th=m==="theo";$("theo").hidden=!th;$("lg").hidden=th;$("stage").hidden=th;$("panel").hidden=th;
-  if(m==="game"){gi=0;MC=null;}if(T&&T!=="test"&&T!=="links"&&T!=="write"&&T!=="lueck"&&T!=="sehen"){store.last={t:T,m};save();}tabarUpd();render();}
+  if(m==="game"){gi=0;MC=null;}if(T&&T!=="test"&&T!=="links"&&T!=="write"&&T!=="lueck"&&T!=="sehen"&&T!=="merk"){store.last={t:T,m};save();}tabarUpd();render();}
 /* arrow bar at the foot of a topic page: on to the next mode; after the last one (or where there is only one) back to the title page */
 function tabarUpd(){const b=$("tNext");if(!b)return;const nx=$("seg").hidden?null:mode==="learn"?"Spiel":mode==="game"?"Theorie":null;
   $("tnw").textContent=nx||(window.chName?chName():"Start");b.classList.toggle("zur",!nx&&T==="sehen");b.setAttribute("aria-label",nx?"weiter zu "+nx:"zurück zu "+(window.chName?chName():"Start"));}

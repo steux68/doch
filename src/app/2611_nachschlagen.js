@@ -43,7 +43,7 @@ function los(){
  const seite=(t,m)=>()=>{openTopic(t);if(m!=="learn")setMode(m);};
  const GG=[["Zeiten",()=>seh("Zeiten").click()],["Fälle",()=>seh("Fälle").click()],["Bausteine",()=>$("bzTile").click()],["Artikel",()=>$("goArtH").click()]];
  const KAP=GROUPS.map(g=>({n:g.n,t:g.t})).concat([
-  {n:"Tests",z:[["Test","gemischt, aus allen Themen",()=>tab("t")],["Lückentext","ganze Texte, A1–C1",()=>$("goLueck").click()],["Text prüfen","selbst schreiben",()=>$("goWrite").click()],["Mein Ziel","Stufe & Themen wählen",()=>document.querySelector("#szC .szgo").click()],["Lernstand","was schon geübt ist",()=>tab("g")]]},
+  {n:"Tests",z:[["Test","gemischt, aus allen Themen",()=>tab("t")],["Lückentext","ganze Texte, A1–C1",()=>$("goLueck").click()],["Gemerkt üben","was ein Herz hat",()=>window.merkStart&&merkStart()],["Text prüfen","selbst schreiben",()=>$("goWrite").click()],["Mein Ziel","Stufe & Themen wählen",()=>document.querySelector("#szC .szgo").click()],["Lernstand","was schon geübt ist",()=>tab("g")]]},
   {n:"Wörter",z:[["Grammatikwörter","woher Dativ & Co. kommen",()=>tab("w")],["Redewendungen","mit Bedeutung & Beispiel",()=>rolle(band("p-rede"))]]},
   {n:"Geschichte",z:[["Zeitleiste","vom Germanischen bis heute",()=>tab("z")],["Wusstest du …?","Zahlen & Überraschungen",dann("z",()=>rolle([...document.querySelectorAll("#p-hist h3")].find(e=>/^Wusstest/.test(e.textContent.trim()))))]]},
   {n:"Hilfsmittel",z:[...document.querySelectorAll("#p-links h3")].map(h=>h.textContent.trim()).filter(x=>x!=="Meine Favoriten").map(x=>[x,"",hilf(x)])},

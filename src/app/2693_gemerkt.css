@@ -1,0 +1,10 @@
+/* Zeile 04 wie 02 & 03; danach wechselt Einstellungen auf Grau */
+html body #p-test .tests.rows2 #goMerk{background:#fff!important}
+html body #p-test .tests.rows2 #goMerk .no{background:#6e6e6a;color:#fff;border-radius:50%}
+html body #p-test .tests.rows2 #goMerk~#goSet{background:#f4f4f2!important}
+/* in der Runde: keine Regel-Seite, unter der Antwort steht ein Beispiel */
+html.merk body #topic #nf:not(#z0):not(#z1),html.merk body #topic .sx-reg:not(#z0):not(#z1){display:none!important}
+html.merk body #topic #gt:not(#z0):not(#z1):not(#z2)::before{content:"BEISPIEL"!important}
+html.merk body #stage .erg [data-a="r"]:not(#z0):not(#z1){display:none!important}
+/* Zitate haben kein Beispiel: der Name steht schon als richtige Antwort da */
+html.merk body #topic #gt:empty:not(#z0):not(#z1){display:none!important}

@@ -115,7 +115,7 @@ function judge(inp,ans,wrong){const a=inp.trim().replace(/\s+/g," "),b=ans;if(!a
 function markDiff(a,b){let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;let j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;
   return esc(a.slice(0,i))+'<u>'+esc(a.slice(i,a.length-j)||"·")+'</u>'+esc(a.slice(a.length-j));}
 function mcTyped(){if(!MC||MC.done)return;const q=MC.list[MC.i],inp=$("ans").value,[r,why]=judge(inp,q.o[q.c],q.o.filter((x,k)=>k!==q.c));MC.done=true;(MC.hist||(MC.hist={}))[MC.i]={ty:inp};
-  const ok=r==="ok";if(!MC.rp){if(ok)MC.score++;const p=MC.per[q.t]||(MC.per[q.t]=[0,0]);p[1]++;if(ok)p[0]++;noteResult(q,ok);}
+  const ok=r==="ok";if(!MC.rp){if(ok)MC.score++;const p=MC.per[q.t]||(MC.per[q.t]=[0,0]);p[1]++;if(ok)p[0]++;if(q.t!=="merk")noteResult(q,ok);}
   {const g=$("gap");if(g)g.textContent=q.o[q.c];}{const u=document.querySelector(".uml");if(u)u.hidden=true;}$("ans").disabled=true;$("ans").classList.add(ok?"ok":r==="near"?"near":"bad");
   $("res").innerHTML=ok?"":r==="near"?'<p class="nr"><b>Fast richtig.</b> Du: '+markDiff(inp.trim(),q.o[q.c])+' · richtig: <b>'+esc(q.o[q.c])+'</b>. '+why+'</p>':'<p class="nr bad">Richtig: <b>'+esc(q.o[q.c])+'</b></p>';
   $("gt").textContent=q.why;mcCount();(STAGE[q.t]||gStage)(q,true);$("bW").className="primary";if(MC.i===MC.list.length-1)$("bW").textContent="Ergebnis →";}
@@ -138,15 +138,15 @@ function mcRender(){if(!MC||MC.t!==T)mcStart(T);clearTimeout(MC.tm);$("stage").c
   if(store.timer&&!typed){const el=$("tbi");el.style.width="100%";setTimeout(()=>{el.style.transition="width 15s linear";el.style.width="0%";},30);MC.tm=setTimeout(()=>mcAnswer(-1),15000);}}
 function mcAnswer(i){if(!MC||MC.done)return;MC.done=true;clearTimeout(MC.tm);const q=MC.list[MC.i];const tb=$("tbi");if(tb){tb.style.transition="none";tb.style.width=getComputedStyle(tb).width;}
   document.querySelectorAll(".opt").forEach((b,k)=>{if(k===q.c)b.classList.add("ok");else if(k===i)b.classList.add("bad");});
-  {const g=$("gap");if(g)g.textContent=q.o[q.c];}const ok=i===q.c;(MC.hist||(MC.hist={}))[MC.i]={c:i};if(!MC.rp){if(ok)MC.score++;const p=MC.per[q.t]||(MC.per[q.t]=[0,0]);p[1]++;if(ok)p[0]++;noteResult(q,ok);}
+  {const g=$("gap");if(g)g.textContent=q.o[q.c];}const ok=i===q.c;(MC.hist||(MC.hist={}))[MC.i]={c:i};if(!MC.rp){if(ok)MC.score++;const p=MC.per[q.t]||(MC.per[q.t]=[0,0]);p[1]++;if(ok)p[0]++;if(q.t!=="merk")noteResult(q,ok);}
   $("gt").textContent=(i<0?"Zeit ist um. ":"")+q.why;mcCount();if(baseOf(q)&&q.t!=="art")$("nf").innerHTML="Grundform: <b>"+esc(baseOf(q))+"</b>";
   (STAGE[q.t]||gStage)(q,true);$("bW").className="primary";if(MC.i===MC.list.length-1)$("bW").textContent="Ergebnis →";}
 function mcNext(){if(!MC.done){if($("ans")&&!$("ans").disabled){mcTyped();return;}mcAnswer(-1);return;}if(MC.i<MC.list.length-1){MC.i++;mcRender();return;}
-  const n=MC.list.length,s=MC.score,b=store.best||(store.best={});if(!ERRMODE&&(b[MC.t]==null||s/n>b[MC.t]))b[MC.t]=s/n;save();
+  const n=MC.list.length,s=MC.score,b=store.best||(store.best={});if(!ERRMODE&&MC.t!=="merk"&&(b[MC.t]==null||s/n>b[MC.t]))b[MC.t]=s/n;save();
   const per=Object.entries(MC.per).map(([t,[a,m]])=>'<div><span>'+(TNAME[t]||GT[t].name)+'</span><span>'+a+' / '+m+'</span></div>').join("");
   $("lg").innerHTML="";$("stage").classList.add("res");$("stage").innerHTML='<p class="en big">'+s+' von '+n+' richtig</p><p class="en">'+(s/n>=.85?"Sehr gut!":s/n>=.6?"Gut. Noch eine Runde?":"Schau dir Lernen und Theorie noch einmal an.")+'</p>'+(MC.t==="test"?'<div class="rows" style="max-width:320px;margin:0 auto;width:100%">'+per+'</div>':'')+(Object.keys(mistakes()).length?'<p class="en">Deine Fehler: '+Object.keys(mistakes()).length+'. Sie kommen in den nächsten Runden wieder.</p>':'');
   $("bd").textContent="Ergebnis"+((TESTLV||store.level)&&(TESTLV||store.level)!=="all"?" · "+(TESTLV||store.level):"");$("cardbody").innerHTML='<p id="tx">Runde fertig</p><p id="gt">'+esc(TIP[MC.t]||(GT[MC.t]&&GT[MC.t].tip)||"")+'</p>';{const w=document.createElement("button");w.type="button";w.id="wNew";w.className="wbig";w.innerHTML='<span>Noch eine Runde</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M17 7l5 5-5 5"/></svg>';w.onclick=()=>{const r=$("bR");if(r)r.click()};const alt=$("wNew");if(alt)alt.remove();$("cardbody").after(w)}
-  setBtns("btns1",[btn("bR","Noch eine Runde","primary",()=>{MC=null;render()}),btn("bL",MC.t==="test"?"Start":"Zu Lernen","",()=>MC.t==="test"?goHome():setMode("learn"))]);}
+  setBtns("btns1",[btn("bR","Noch eine Runde","primary",()=>{MC=null;render()}),btn("bL",MC.t==="test"||MC.t==="merk"?"Start":"Zu Lernen","",()=>MC.t==="test"||MC.t==="merk"?goHome():setMode("learn"))]);}
 
 /* ---------- Satzbau ---------- */
 function sbTokens(it){const t=[];it.clauses.forEach(c=>c.seg.forEach(([ty,tx])=>{if(!tx)return;tx.split(" ").forEach(w=>t.push({w,n:norm1(w),type:ty,clause:c}))}));return t;}

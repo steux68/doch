@@ -1284,6 +1284,8 @@
  {"art": "style", "tag": "<style id=\"liste-lernen-css\">", "datei": "2691_liste-lernen.css", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"kartenliste-css\">", "datei": "2692_kartenliste.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"kartenliste-js\">", "datei": "2692_kartenliste.js", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"gemerkt-css\">", "datei": "2693_gemerkt.css", "danach": "\n"},
+ {"art": "script", "tag": "<script id=\"gemerkt-js\">", "datei": "2693_gemerkt.js", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"ltab-css\">", "datei": "2670_lebende-tabelle.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"ltab-js\">", "datei": "2670_lebende-tabelle.js", "danach": "\n"}
 ]
