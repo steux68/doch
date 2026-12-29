@@ -1,0 +1,4 @@
+/* 29.12.2026 (Steuart): Beispiele in „Lernen“ sind eine Liste, keine grauen Kästchen, die wie Knöpfe aussehen. Zeilen abwechselnd, ohne Linien (§ 5). */
+html body .rcard .pcs.big{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0}
+html body .rcard .pcs.big .pc{max-width:none;background:#fff;box-shadow:none;border-radius:0;text-align:center}
+html body .rcard .pcs.big .pc:nth-child(odd){background:#f4f4f2}

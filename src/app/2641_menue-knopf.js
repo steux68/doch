@@ -7,8 +7,10 @@
  k2.setAttribute('class','kn');k2.setAttribute('viewBox','0 0 44 44');k2.setAttribute('aria-hidden','true');p.setAttribute('d','M26 13L17 22L26 31');k2.appendChild(p);G.appendChild(k2);
  const TIPP='button,a,input,select,textarea,label,summary,[role=button],[role=tab],[data-t],[onclick]';
  function last(x,y){let n=0;const seen=new Set();
-  for(const [dx,dy] of [[22,22],[6,22],[38,22],[22,6],[22,38],[9,9],[35,9],[9,35],[35,35]]){
-   const e=document.elementsFromPoint(x+dx,y+dy).find(e=>e!==G&&!G.contains(e));if(!e||seen.has(e))continue;seen.add(e);
+  for(const dy of [22,12,32,3,41])for(const dx of [22,12,32,3,41]){
+   const e=document.elementsFromPoint(x+dx,y+dy).find(e=>e!==G&&!G.contains(e));if(!e)continue;const k=e.closest(TIPP)||e;if(seen.has(k))continue;seen.add(k);
+   /* 29.12.: Reiter & „Zuerst“-Zeile nie verdecken */
+   if(e.closest('#seg,#pre')){n+=1000;continue;}
    if(e.closest(TIPP)||getComputedStyle(e).cursor==='pointer'){n+=100;continue;}
    for(const t of e.childNodes){if(t.nodeType!==3||!t.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(t);
     if([...r.getClientRects()].some(c=>c.right>x&&c.left<x+44&&c.bottom>y&&c.top<y+44)){n+=1;break;}}}
