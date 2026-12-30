@@ -1,0 +1,6 @@
+{"ziel":"hilfsmittel-test.html",
+ "ohne":["0860_upd.js"],
+ "ersetze":{"2411_hier-anfangen.js":"hilfsmittel_2411.js","2611_nachschlagen.js":"hilfsmittel_2611.js"},
+ "hinten":[
+  {"tag":"<style id=\"hm-css\">","datei":"hilfsmittel.css","danach":"\n"},
+  {"tag":"<script id=\"hm-js\">","datei":"hilfsmittel.js","danach":"\n"}]}
