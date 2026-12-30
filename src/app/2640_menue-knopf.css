@@ -7,6 +7,10 @@
 #bmG svg:not(.kn){display:none}
 #bmG .bmn{left:48px}
 #bmG:not(.titel) .bmn{display:none}
-#bmG.voll{opacity:.5}
+/* 30.12. (Steuart): kein freier Platz = halb in den Rand, statt blasser; der Pfeil rückt in den sichtbaren Teil */
+#bmG.voll:not(.hoch){translate:-33px 0}
+#bmG.voll:not(.hoch) svg.kn{translate:14px 0}
+#bmG.voll.rechts:not(.hoch){translate:33px 0}
+#bmG.voll.rechts:not(.hoch) svg.kn{translate:-14px 0}
 #bmG.hoch{background:#cdff3e!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){#bmG{transition:none!important}}
