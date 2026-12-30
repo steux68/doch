@@ -1,7 +1,7 @@
-/* 30.12.2026 Probe: Theorie klappt in der Liste auf statt als Pop-up darüber.
+/* Seit 30.12.2026: Theorie klappt in der Liste auf statt als Pop-up darüber.
    Der echte Inhaltskasten #pb zieht in die Zeile um & danach zurück ins Pop-up. So gelten alle Stile, Bögen & Tabellen weiter;
    auch das Wischen auf #pb (0690) blättert weiter, jetzt zur nächsten Zeile. Andere Pop-ups (Grammatikwörter) bleiben, wie sie sind.
-   Zurück-Taste: Anmeldung in aufklappen_ebenen.js (akOffen / akZu). */
+   Zurück-Taste: Anmeldung in 1835 (akOffen / akZu). */
 (function(){
  const $$=id=>document.getElementById(id),pb=$$('pb'),pop=$$('pop'),theo=$$('theo');if(!pb||!pop||!theo)return;
  const danach=pb.nextSibling,altOpen=openPop,altClose=closePop,altGal=theoGallery;

@@ -1,6 +1,0 @@
-{"ziel":"aufklappen-test.html",
- "ohne":["0860_upd.js"],
- "ersetze":{"2690_fehler.css":"aufklappen_fehler.css","1835_mein-ziel-ebenen.js":"aufklappen_ebenen.js"},
- "hinten":[
-  {"tag":"<style id=\"auf-css\">","datei":"aufklappen.css","danach":"\n"},
-  {"tag":"<script id=\"auf-js\">","datei":"aufklappen.js","danach":"\n"}]}
