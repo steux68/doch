@@ -979,12 +979,12 @@
   "danach": "\n"
  },
  {
-  "tag": "<style id=\"modalverben-css\">",
+  "tag": "<style id=\"modalverben-css-2\">",
   "datei": "2346_wischen.css",
   "danach": "\n"
  },
  {
-  "tag": "<style id=\"modalverben-css\">",
+  "tag": "<style id=\"modalverben-css-3\">",
   "datei": "2347_schieber.css",
   "danach": "\n"
  },
@@ -994,12 +994,12 @@
   "danach": "\n"
  },
  {
-  "tag": "<script id=\"modalverben-js\">",
+  "tag": "<script id=\"modalverben-js-2\">",
   "datei": "2346_wischen.js",
   "danach": "\n"
  },
  {
-  "tag": "<script id=\"modalverben-js\">",
+  "tag": "<script id=\"modalverben-js-3\">",
   "datei": "2347_schieber.js",
   "danach": "\n"
  },
@@ -1164,7 +1164,7 @@
   "danach": "\n"
  },
  {
-  "tag": "<style id=\"ruhe-css\">",
+  "tag": "<style id=\"ruhe-css-2\">",
   "datei": "2480_ruhe.css",
   "danach": "\n"
  },
@@ -1293,5 +1293,6 @@
  {"art": "script", "tag": "<script id=\"ltab-js\">", "datei": "2670_lebende-tabelle.js", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"zeiten-en-css\">", "datei": "2700_zeiten-en.css", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"aufklappen-css\">", "datei": "2695_aufklappen.css", "danach": "\n"},
- {"art": "script", "tag": "<script id=\"aufklappen-js\">", "datei": "2695_aufklappen.js", "danach": "\n"}
+ {"art": "script", "tag": "<script id=\"aufklappen-js\">", "datei": "2695_aufklappen.js", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"feinschliff-css\">", "datei": "2710_feinschliff.css", "danach": "\n"}
 ]

@@ -2,13 +2,15 @@ const LS={lv:null,id:null};
 function ltParse(x){const P=[],re=/\{([^}]*)\}/g;let m,i=0,n=0;while((m=re.exec(x))){P.push({s:x.slice(i,m.index)});const f=m[1].split("|");P.push({g:n++,a:f[0].split("/"),h:f[1]||"",d:+f[2]||2,w:f[3]||""});i=re.lastIndex;}P.push({s:x.slice(i)});return P;}
 const ltW=a=>{const L=Math.max(...a.map(s=>s.length));return L<=4?"6ch":L<=8?"9.5ch":"13ch";};
 const escA=s=>esc(s).replace(/"/g,"&quot;");
+/* 30.12.2026: nur #theo scrollen (scrollIntoView verschob die ganze App um 8 px); das Ergebnis beginnt unter dem Kopf */
+const zumErgebnis=e=>{const t=$("theo");t.scrollTo({top:t.scrollTop+e.getBoundingClientRect().top-t.getBoundingClientRect().top-36,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});};
 function renderLueck(){if(!LS.lv)LS.lv=store.ltlv||(LVLS.slice(0,5).includes(store.level)?store.level:"B1");
   const list=LT.filter(x=>x.lv===LS.lv);if(!list.find(x=>x.id===LS.id))LS.id=list[0].id;const T0=LT.find(x=>x.id===LS.id),P=ltParse(T0.x),G=P.filter(p=>p.a),sv=(store.lt||{})[T0.id]||{};
   $("theo").innerHTML='<div class="tc"><div class="wchips" id="llv">'+LVLS.slice(0,5).map(l=>'<button data-l="'+l+'" aria-pressed="'+(LS.lv===l)+'">'+l+'</button>').join("")+'</div>'+
    '<select id="ltask" class="fld" aria-label="Text">'+list.map(x=>{const o=(store.lt||{})[x.id];return '<option value="'+x.id+'"'+(x.id===T0.id?' selected':'')+'>'+esc(x.t)+(o&&o.done?'  ·  '+o.ok+' / '+ltParse(x.x).filter(p=>p.a).length:'')+'</option>';}).join("")+'</select>'+
    '<p class="tline">'+G.length+' Lücken, je ein Wort (selten zwei). In Klammern steht die Grundform. Etwa die Hälfte ist schwer, ein Fünftel mittel, der Rest leicht. Die Texte sind für diese App geschrieben.</p></div>'+
    '<div class="tc"><h3>'+esc(T0.t)+'</h3><div class="ltx" id="ltx" lang="de">'+P.map(p=>p.a?'<span class="lgap"><input class="lg fld" data-g="'+p.g+'" style="width:'+ltW(p.a)+'" placeholder="'+(p.g+1)+'" value="'+escA(sv.v&&sv.v[p.g]||"")+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="Lücke '+(p.g+1)+(p.h?', Grundform '+escA(p.h):'')+'">'+(p.h?'<span class="lh">('+esc(p.h)+')</span>':'')+'<span class="lc" id="lc'+p.g+'"></span></span>':esc(p.s)).join("")+'</div>'+
-   '<div class="lbtn"><button class="primary" id="lchk">Prüfen</button><button id="lnew">Leeren</button></div></div><div id="lres"></div>';
+   '<div class="lbtn"><button class="primary" id="lchk">Prüfen</button><button id="lnew">Leeren</button></div></div><div id="lres" role="status"></div>';
   $("theo").querySelectorAll("#llv button").forEach(b=>b.onclick=()=>{LS.lv=b.dataset.l;LS.id=null;store.ltlv=LS.lv;save();renderLueck();});
   $("ltask").onchange=e=>{LS.id=e.target.value;renderLueck();$("theo").scrollTop=0;};
   const ins=[...$("theo").querySelectorAll("input.lg")];
@@ -25,7 +27,7 @@ function ltCheck(T0,G,quiet){const ins=[...$("theo").querySelectorAll("input.lg"
   const s=store.lt||(store.lt={}),o=s[T0.id]||(s[T0.id]={v:[]});o.done=true;o.ok=ok;save();
   $("lres").innerHTML='<div class="tc"><h3>Ergebnis <small>'+ok+' / '+G.length+' richtig</small></h3><p class="tline">'+[3,2,1].filter(d=>by[d][1]).map(d=>lab[d]+' '+by[d][0]+' / '+by[d][1]).join(' · ')+'</p>'+
    (bad.length?'<div class="lerr">'+bad.map(({p,v,near})=>'<div><b>'+(p.g+1)+'</b><span><span class="lans">'+esc(p.a.join(" / "))+'</span>'+(v?' <s>'+esc(v)+'</s>':' <i>(leer)</i>')+(near?'<small>Fast: nur Groß- und Kleinschreibung.</small>':'')+'<small>'+lab[p.d]+(p.w?' · '+esc(p.w):'')+'</small></span></div>').join("")+'</div><p class="tline">Du kannst die roten Lücken ändern und noch einmal prüfen.</p>':'<p>Alles richtig – sehr gut!</p>')+'</div>';
-  if(!quiet)$("lres").scrollIntoView({behavior:"smooth",block:"start"});}
+  if(!quiet)zumErgebnis($("lres"));}
 function renderWrite(){const T0=WTASKS.find(x=>x.id===WS.id)||WTASKS[0];
   $("theo").innerHTML='<div class="tc"><h3>Aufgabe</h3><div class="wchips" id="wlv">'+["A1","A2","B1","B2","C1","Frei"].map(l=>'<button data-l="'+l+'" aria-pressed="'+(WS.lv===l)+'">'+l+'</button>').join("")+'</div>'+
    '<select id="wtask" aria-label="Aufgabe">'+WTASKS.filter(x=>x.lv===WS.lv).map(x=>'<option value="'+x.id+'"'+(x.id===T0.id?' selected':'')+'>'+esc(x.t)+'</option>').join("")+'</select>'+
@@ -33,7 +35,7 @@ function renderWrite(){const T0=WTASKS.find(x=>x.id===WS.id)||WTASKS[0];
    '<div class="tc"><h3>Dein Text</h3><textarea id="wtx" lang="de" rows="16" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Schreibe hier, ohne Hilfe …" aria-label="Dein Text"></textarea>'+
    '<div class="wrow"><span class="tline" id="wcnt">0 Wörter</span><label class="wfile">Textdatei laden (.txt)<input type="file" id="wfile" accept=".txt,text/plain" hidden></label></div>'+
    '<div class="wrow"><select id="wlang" aria-label="Sprachvariante"><option value="de-AT">Deutsch (Österreich)</option><option value="de-DE">Deutsch (Deutschland)</option><option value="de-CH">Deutsch (Schweiz)</option></select><button id="wgo" class="primary">Prüfen</button></div>'+
-   '<p class="tline">Schreibe erst selbst, prüfe danach. Beim Prüfen wird der Text über das Internet an den freien Dienst <a href="https://languagetool.org/" target="_blank" rel="noopener">LanguageTool</a> gesendet und dort ausgewertet; wie LanguageTool mit Texten umgeht, steht in der <a href="https://languagetool.org/privacy" target="_blank" rel="noopener">Datenschutzerklärung</a>. Höchstens 20 Prüfungen pro Minute, etwa 19 000 Zeichen je Text.</p></div><div id="wres"></div>';
+   '<p class="tline">Schreibe erst selbst, prüfe danach. Beim Prüfen wird der Text über das Internet an den freien Dienst <a href="https://languagetool.org/" target="_blank" rel="noopener">LanguageTool</a> gesendet und dort ausgewertet; wie LanguageTool mit Texten umgeht, steht in der <a href="https://languagetool.org/privacy" target="_blank" rel="noopener">Datenschutzerklärung</a>. Höchstens 20 Prüfungen pro Minute, etwa 19 000 Zeichen je Text.</p></div><div id="wres" role="status"></div>';
   const tx=$("wtx"),cnt=()=>{const n=wWords(tx.value);$("wcnt").textContent=n+(n===1?" Wort":" Wörter")+(T0.min?" · Ziel "+T0.min:"");};
   try{tx.value=store.wtext||"";$("wlang").value=store.wlang||"de-AT";}catch(e){}cnt();
   let tm=null;tx.oninput=()=>{cnt();clearTimeout(tm);tm=setTimeout(()=>{store.wtext=tx.value;save();},700);};
@@ -46,13 +48,13 @@ function renderWrite(){const T0=WTASKS.find(x=>x.id===WS.id)||WTASKS[0];
 const W_IGN=["style","typographical","whitespace","locale-violation"];
 const W_BANDS=[[90,"sehr gut"],[75,"gut"],[60,"befriedigend"],[50,"genügend"],[0,"noch nicht genügend"]];
 async function wCheck(){const txt=$("wtx").value;store.wtext=txt;save();const T0=WTASKS.find(x=>x.id===WS.id)||WTASKS[0],res=$("wres");
-  if(wWords(txt)<15){res.innerHTML='<div class="tc"><p class="tline">Schreibe zuerst mindestens 15 Wörter.</p></div>';return;}
-  if(txt.length>19000){res.innerHTML='<div class="tc"><p class="tline">Der Text ist zu lang für den kostenlosen Dienst (höchstens etwa 19 000 Zeichen).</p></div>';return;}
+  if(wWords(txt)<15){res.innerHTML='<div class="tc"><p class="tline">Schreibe zuerst mindestens 15 Wörter.</p></div>';zumErgebnis(res);return;}
+  if(txt.length>19000){res.innerHTML='<div class="tc"><p class="tline">Der Text ist zu lang für den kostenlosen Dienst (höchstens etwa 19 000 Zeichen).</p></div>';zumErgebnis(res);return;}
   $("wgo").disabled=true;res.innerHTML='<div class="tc"><p class="tline">Prüfe …</p></div>';
   try{const r=await fetch("https://api.languagetool.org/v2/check",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Accept:"application/json"},body:new URLSearchParams({text:txt,language:$("wlang").value,level:"default"})});
     if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();showWrite(txt,d.matches||[],T0);}
-  catch(e){res.innerHTML='<div class="tc"><h3>Keine Verbindung</h3><p class="tline">LanguageTool ist gerade nicht erreichbar'+(e&&e.message?' ('+esc(e.message)+')':'')+'. Du kannst deinen Text dort selbst prüfen:</p><div class="wrow"><button id="wopen" class="primary">Text kopieren &amp; LanguageTool öffnen</button></div></div>';
-    $("wopen").onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(txt);}catch(e){}window.open("https://languagetool.org/","_blank","noopener");};}
+  catch(e){res.innerHTML='<div class="tc"><h3>Keine Verbindung</h3><p class="tline">LanguageTool ist gerade nicht erreichbar'+(e&&/^HTTP/.test(e.message)?' ('+esc(e.message)+')':'')+'. Du kannst deinen Text dort selbst prüfen:</p><div class="wrow"><button id="wopen" class="primary">Text kopieren &amp; LanguageTool öffnen</button></div></div>';
+    zumErgebnis(res);$("wopen").onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(txt);}catch(e){}window.open("https://languagetool.org/","_blank","noopener");};}
   finally{$("wgo").disabled=false;}}
 function showWrite(txt,all,T0){const words=wWords(txt);
   const err=all.filter(m=>!W_IGN.includes((m.rule||{}).issueType)&&!/^(STYLE|TYPOGRAPHY|REDUNDANCY|COLLOQUIALISMS|WIKIPEDIA)$/.test(((m.rule||{}).category||{}).id||"")),sty=all.filter(m=>!err.includes(m));
@@ -71,7 +73,7 @@ function showWrite(txt,all,T0){const words=wWords(txt);
    '<div class="tc"><h3>Satz für Satz <small>'+nG+' ✓ · '+nR+' ✗</small></h3><p class="tline">✓ = keine Auffälligkeit, ✗ = mindestens ein Fehler (rot unterstrichen, darunter die Erklärung). Gepunktet unterstrichen sind Stilhinweise, die nicht zählen.</p><div class="wsl">'+(rows||'<p class="tline">Kein Satz erkannt.</p>')+'</div></div>'+
    '<div class="tc"><p class="tline">Geprüft mit <a href="https://languagetool.org/" target="_blank" rel="noopener">LanguageTool</a> (<a href="https://languagetool.org/privacy" target="_blank" rel="noopener">Datenschutz</a>).</p></div>';
   document.querySelectorAll("#wres .wup").forEach(b=>b.onclick=()=>{store.wtext=$("wtx").value;save();openTopic(b.dataset.t);});
-  $("wres").scrollIntoView&&$("wres").scrollIntoView({behavior:"smooth",block:"start"});}
+  zumErgebnis($("wres"));}
 /* ---------- Theorie as a gallery with pop-up (like the dasein-design projects) ---------- */
 const GP={items:[],i:0,open:false};
 const tiTitel=h=>h?h.childNodes[0].textContent.trim().replace(/^\d · /,"").replace(/^Warum\? (?=[a-zäöü])/,"Warum "):"";
