@@ -38,8 +38,7 @@ function los(){
  const dann=(k,f)=>()=>{tab(k);setTimeout(f,1250);},sicht=e=>!!e&&e.getClientRects().length>0;
  const band=id=>[...SC.querySelectorAll(":scope>.secH")].find(h=>h.nextElementSibling===$(id));
  const seh=w=>[...document.querySelectorAll("#sehb .sehk")].find(e=>e.textContent.trim().startsWith(w));
- const hilf=x=>dann("h",()=>{const h=[...document.querySelectorAll("#p-links h3")].find(e=>e.textContent.trim()===x),m=document.querySelector("#p-links .szmehr");
-   if(!sicht(h)&&m&&m.getAttribute("aria-expanded")!=="true")m.click();setTimeout(()=>rolle(h),60);});
+ const hilf=x=>dann("h",()=>{if(window.hmAuf)hmAuf(x);});
  const seite=(t,m)=>()=>{openTopic(t);if(m!=="learn")setMode(m);};
  const GG=[["Zeiten",()=>seh("Zeiten").click()],["Fälle",()=>seh("Fälle").click()],["Bausteine",()=>$("bzTile").click()],["Artikel",()=>$("goArtH").click()]];
  const KAP=GROUPS.map(g=>({n:g.n,t:g.t})).concat([

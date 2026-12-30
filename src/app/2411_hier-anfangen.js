@@ -1,4 +1,4 @@
-/* 2411 Kurz statt endlos (15.12.2026): Zitate 5, Geschichte 5, Hilfsmittel 6, dann „Mehr …“ (Redewendungen: 2060_tabs.js).
+/* 2411 Kurz statt endlos (15.12.2026): Zitate 5, Geschichte 5, dann „Mehr …“ (Redewendungen: 2060_tabs.js).
    Bis 18.12. stand hier auch „Hier anfangen · Was DOCH bietet“ (Sprachbaum & Ein Satz): jetzt „Mein Ziel“ (2471). Alter Stand: Branch vor-ziel. */
 (function(){
 "use strict";
@@ -35,10 +35,7 @@ function los(){
  /* Wusstest du …?: 5, dann „Mehr Überraschungen“ */
  const W=$("p-hist");
  if(W){const hl=W.querySelector(".hlist");if(hl)kuerzen(W,"Geschichte",()=>[...hl.querySelectorAll(".hi")],5,()=>hl);}
- /* Hilfsmittel: Favoriten bleiben, dann Wörterbücher mit 6 Links; alles andere unter „Mehr …“ */
- const L=$("p-links");
- if(L){const gr=[...L.children].filter(k=>k.id!=="favL");const erste=gr[0];
-  kuerzen(L,"Hilfsmittel",()=>{const r=erste?[...erste.querySelectorAll(".rows.links>*")]:[];return r.concat(erste?[...erste.querySelectorAll(".tline")]:[]).concat(gr.slice(1));},6,()=>erste&&erste.querySelector(".rows.links"),()=>Math.max(0,L.querySelectorAll(".rows.links>*").length-(L.querySelector("#favL")?L.querySelectorAll("#favL .rows.links>*").length:0)-6));}
+ /* Hilfsmittel klappt je Gruppe auf (2696), kein „Mehr …“ mehr */
 }
 if(document.readyState==="loading")addEventListener("DOMContentLoaded",()=>setTimeout(los,300));else setTimeout(los,300);
 })();

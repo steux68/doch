@@ -1294,5 +1294,7 @@
  {"art": "style", "tag": "<style id=\"zeiten-en-css\">", "datei": "2700_zeiten-en.css", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"aufklappen-css\">", "datei": "2695_aufklappen.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"aufklappen-js\">", "datei": "2695_aufklappen.js", "danach": "\n"},
- {"art": "style", "tag": "<style id=\"feinschliff-css\">", "datei": "2710_feinschliff.css", "danach": "\n"}
+ {"art": "style", "tag": "<style id=\"feinschliff-css\">", "datei": "2710_feinschliff.css", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"hilfsmittel-css\">", "datei": "2696_hilfsmittel.css", "danach": "\n"},
+ {"art": "script", "tag": "<script id=\"hilfsmittel-js\">", "datei": "2696_hilfsmittel.js", "danach": "\n"}
 ]

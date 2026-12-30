@@ -1,4 +1,4 @@
-/* 30.12.2026 Probe: Hilfsmittel, eine Zeile je Gruppe statt „Mehr Hilfsmittel“. Die Links & Tipps ziehen unverändert in die Zeile um.
+/* Seit 30.12.2026: Hilfsmittel, eine Zeile je Gruppe statt „Mehr Hilfsmittel“. Die Links & Tipps ziehen unverändert in die Zeile um.
    Nur eine Gruppe offen. „Meine Favoriten“ (#favL) bleibt ausgeblendet (13.12.) & unberührt. hmAuf(Name) öffnet eine Gruppe (Seitenmenü). */
 (function(){
  const P=document.getElementById('p-links'),SC=document.getElementById('hscroll');if(!P||!SC)return;

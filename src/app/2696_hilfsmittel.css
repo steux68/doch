@@ -1,4 +1,4 @@
-/* 30.12.2026 Probe: Hilfsmittel, eine Zeile je Gruppe. Zeilen abwechselnd #f4f4f2 / weiß, nur das Offene ist eine Karte (weicher Schatten). */
+/* Seit 30.12.2026: Hilfsmittel, eine Zeile je Gruppe. Zeilen abwechselnd #f4f4f2 / weiß, nur das Offene ist eine Karte (weicher Schatten). */
 #p-links .hmz{position:relative;background:#fff}
 #p-links .hmz:nth-child(odd){background:#f4f4f2}
 #p-links .hmz.auf{z-index:1;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
