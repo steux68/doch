@@ -70,30 +70,7 @@
  setInterval(()=>{const h=offen();if(nav.hidden!==h)nav.hidden=h;},400);
  addEventListener('resize',()=>{tph();sp();});setTimeout(()=>{tph();sp();},300);setTimeout(sp,1500);tph();mark();
 })();
-/* 15.12.: 5 statt 10 (Steuart: je 5, dann „Mehr …“).
-   Redewendungen: nur die ersten 10 zeigen, dann „mehr“ (Steuart 29.11.: sonst zu lang beim Durchscrollen) */
-(function(){
- const N=5,P=document.getElementById('p-rede');if(!P)return;let auf=false,btn=null,busy=false,mo=null;
- function cap(){const qs=P.querySelector('.qbs');if(!qs||busy)return;busy=true;
-  const alle=[...qs.querySelectorAll('.rwi')];alle.forEach(r=>r.classList.remove('rwcut'));
-  const sicht=alle.filter(r=>r.offsetParent!==null||getComputedStyle(r).display!=='none');
-  if(!auf)sicht.slice(N).forEach(r=>r.classList.add('rwcut'));
-  qs.querySelectorAll('.qsec').forEach(h=>{const l=h.nextElementSibling;const leer=l&&l.classList.contains('rwlist')&&![...l.querySelectorAll('.rwi')].some(r=>!r.classList.contains('rwcut'));h.classList.toggle('rwcut',!!leer);if(l)l.classList.toggle('rwcut',!!leer);});
-  if(!btn){btn=document.createElement('button');btn.type='button';btn.className='mrow capm rwmehr';
-   btn.innerHTML='<svg class="pl" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="r1" r="8"></circle><circle class="r2" r="8"></circle><circle class="c" r="8"></circle><path d="M-3.8 -1.6L0 2.4L3.8 -1.6"></path></svg><span class="mt"><span class="l1"><span class="cvt"></span> <b>Redewendungen</b></span></span><small></small>';
-   btn.addEventListener('click',()=>{auf=!auf;busy=false;cap();if(!auf){const h=[...document.querySelectorAll('#hscroll>.secH')].find(x=>x.nextElementSibling===P);if(h)h.scrollIntoView({block:'start'});}});
-  }
-  if(!btn.isConnected){const w=P.querySelector('.qbw');if(w)w.after(btn);else P.appendChild(btn);}
-  const rest=sicht.length-N;btn.hidden=rest<=0;btn.classList.toggle('auf',auf);
-  btn.querySelector('.cvt').textContent=auf?'weniger':'mehr';btn.querySelector('small').textContent=auf?'':'noch '+rest;
-  btn.setAttribute('aria-expanded',String(auf));busy=false;
-  /* 18.12.: eigene Änderungen verwerfen, sonst löst cap() sich über den Beobachter endlos selbst aus */
-  if(mo)mo.takeRecords();}
- /* Filter wechselt die Liste: neu kürzen, wieder zu */
- P.addEventListener('click',e=>{if(e.target.closest('#rchips button')){auf=false;setTimeout(cap,30);}},true);
- let mt=0;mo=new MutationObserver(()=>{if(busy)return;clearTimeout(mt);mt=setTimeout(cap,0);});mo.observe(P,{childList:true,subtree:true});
- cap();setTimeout(cap,500);
-})();
+/* Redewendungen klappen je Thema auf (2696), kein „Mehr …“ mehr (30.12.) */
 
 /* Grammatikwörter als Schachbrett (2 Spalten, grau/weiß); Antippen öffnet die ganze Karte im Pop-up (Steuart 29.11.) */
 (function(){

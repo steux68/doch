@@ -1,4 +1,0 @@
-{"ziel":"redewendungen-test.html",
- "ohne":["0860_upd.js"],
- "ersetze":{"2060_tabs.js":"redewendungen_2060.js","2696_hilfsmittel.css":"redewendungen.css","2696_hilfsmittel.js":"redewendungen.js"},
- "hinten":[]}
