@@ -1,0 +1,6 @@
+{"ziel":"wortkarte-test.html",
+ "ohne":["0860_upd.js"],
+ "ersetze":{"2611_nachschlagen.js":"wortkarte_2611.js","1835_mein-ziel-ebenen.js":"wortkarte_ebenen.js"},
+ "hinten":[
+  {"tag":"<style id=\"wk-css\">","datei":"wortkarte.css","danach":"\n"},
+  {"tag":"<script id=\"wk-js\">","datei":"wortkarte.js","danach":"\n"}]}
