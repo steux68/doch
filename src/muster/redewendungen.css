@@ -1,0 +1,24 @@
+/* Seit 30.12.2026: Hilfsmittel & Redewendungen, eine Zeile je Gruppe. Zeilen abwechselnd #f4f4f2 / weiß, nur das Offene ist eine Karte (weicher Schatten). */
+:is(#p-links,#p-rede) .hmz{position:relative;background:#fff}
+:is(#p-links,#p-rede) .hmz:nth-child(odd){background:#f4f4f2}
+:is(#p-links,#p-rede) .hmz.auf{z-index:1;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+:is(#p-links,#p-rede) .hmk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 18px;column-gap:12px;align-items:center;min-height:52px;padding:4px 8px;box-sizing:border-box}
+:is(#p-links,#p-rede) .hmk h3{margin:0;padding:0;font-size:16px;line-height:20px;font-weight:700}
+:is(#p-links,#p-rede) .hmk button{display:block;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;color:#1a1a1a;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#p-links,#p-rede) .hmk button::after{content:"";position:absolute;inset:0}
+:is(#p-links,#p-rede) .hmk button:focus-visible{outline:none}
+:is(#p-links,#p-rede) .hmk:has(button:focus-visible){outline:2px solid #1a1a1a;outline-offset:-2px}
+:is(#p-links,#p-rede) .hmv{display:block;font-size:14px;line-height:18px;color:#6e6e6a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#p-links,#p-rede) .hmz.auf .hmv{display:none}
+:is(#p-links,#p-rede) .hmn{font-size:12px;line-height:16px;color:#6e6e6a}
+:is(#p-links,#p-rede) .hmw{justify-self:center;width:8px;height:8px;border-right:2px solid #1a1a1a;border-bottom:2px solid #1a1a1a;transform:translateY(-25%) rotate(45deg)}
+:is(#p-links,#p-rede) .hmz.auf .hmw{transform:translateY(25%) rotate(-135deg)}
+:is(#p-links,#p-rede) .hmi{padding:0 0 12px}
+:is(#p-links,#p-rede) .hmi[hidden]{display:none}
+:is(#p-links,#p-rede) .hmi>.tline{margin:12px 8px 0!important;padding:0!important}
+@media (prefers-reduced-motion:no-preference){:is(#p-links,#p-rede) .hmi{animation:hmAuf .18s ease-out}@keyframes hmAuf{from{opacity:0;transform:translateY(-4px)}}}
+#p-rede .hmi{padding-bottom:0}
+/* offene Zeilen bleiben in ihrer Karte (sonst laufen sie bis zum Bildschirmrand, 2420), Textkante weiter 16 px */
+html body #hscroll #p-rede .hmi .rwi.rwi:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13){margin-left:0!important;margin-right:0!important;padding-left:8px!important;padding-right:8px!important}
+/* lange Gruppen: der Titel bleibt beim Scrollen oben, wie in der Theorie */
+:is(#p-links,#p-rede) .hmz.auf .hmk{position:sticky;top:0;z-index:2;background:#fff}
