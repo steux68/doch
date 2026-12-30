@@ -1,4 +1,6 @@
 /* 29.12. Kartenliste in Lernen (2692) */
+/* Wortkarte (2697) liegt über allem: Zurück schließt sie zuerst */
+if(window.AppBack)AppBack.add({open:function(){return !!window.wkOffen&&wkOffen();},close:function(){wkZu();}});
 if(window.AppBack)AppBack.add({open:function(){return !!window.klOffen&&klOffen();},close:function(){klZu();}});
 /* 23.12. Seitenmenü (2561): oberste Ebene, vor Mein Ziel */
 if(window.AppBack)AppBack.add({open:function(){return !!window.bmAuf&&bmAuf();},close:function(){bmZu();}});

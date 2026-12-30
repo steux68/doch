@@ -270,6 +270,8 @@ function los(){
  /* In einer ruhigen Sekunde vorbereiten: Inhalt zeichnen, Satzsammlung ordnen */
  const ruhe=window.requestIdleCallback||(f=>setTimeout(f,1500));ruhe(()=>{if(!auf)zeigen();ruhe(index);},{timeout:4000});
  window.nkHaus=R0;
+ /* Wortkarte (2697): derselbe Eintrag wie in A–Z, für ein Wort im Text */
+ window.wkQuelle={da:w=>W.find(x=>x.w===w)||W.find(x=>x.w===w.toLowerCase()),html:eWort,stil:ST.textContent,gehe:t=>{if(thema())$("back").click();setTimeout(seite(t,"learn"),80);}};
  platz();addEventListener("resize",platz);griff();setInterval(griff,300);SC.addEventListener("scroll",()=>requestAnimationFrame(griff),{passive:true});
 }
 los();

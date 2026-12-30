@@ -1,4 +1,4 @@
-/* 30.12.2026 Probe: Wortkarte. Kursive Wörter (2694), die in A–Z einen eigenen Eintrag haben, sind antippbar; je Text nur beim ersten Mal.
+/* Seit 30.12.2026: Wortkarte. Kursive Wörter (2694), die in A–Z einen eigenen Eintrag haben, sind antippbar; je Text nur beim ersten Mal.
    Die Karte ist derselbe Eintrag wie in A–Z (wkQuelle aus 2611), mit denselben Stilen, in einem eigenen Haus (Shadow DOM).
    NICHT: Stellen, an denen das Wort dort etwas anderes meint als seine Karte: [Stück des Textes, Wort]. */
 (function(){
