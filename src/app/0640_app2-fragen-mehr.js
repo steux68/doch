@@ -72,7 +72,7 @@ GT.neg={name:"Verneinung",badge:"nicht · kein",tip:"Erst fragen: Ist es ein Nom
 <div><span class="k">kein …, sondern</span><span>Das ist <b>kein</b> Fehler, <b>sondern</b> Absicht.</span></div>
 <div><span class="k">weder … noch</span><span>Er kommt <b>weder</b> heute <b>noch</b> morgen.</span></div>
 <div><span class="k">gar nicht · gar kein</span><span>Das stimmt <b>gar nicht</b>. Ich habe <b>gar keine</b> Ahnung.</span></div></div>
-<p class="tline">sondern corrects after a negation; aber only adds a contrast.</p></div>
+<p class="tline">sondern berichtigt nach einer Verneinung; aber fügt nur einen Gegensatz hinzu.</p></div>
 <div class="tc df"><h3>Warum? kein statt nicht <small>A1</small></h3><p class="memo"><b>kein</b> ist die Verneinung von <b>ein</b>. Wo man „ein“ sagen könnte oder gar keinen Artikel hat, sagt man „kein“. Alles andere (Verben, Adjektive, bestimmte Artikel) verneint man mit <b>nicht</b>.</p><p class="tline">ein Auto → kein Auto · das Auto → nicht das Auto</p></div>`};
 
 const TK=a=>'<div class="tkm">'+a.map(([c,l,w])=>'<div class="'+c+'">'+(l?'<small>'+l+'</small>':'')+'<span>'+w+'</span></div>').join("")+'</div>';
