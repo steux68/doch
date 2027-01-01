@@ -19,3 +19,8 @@ html body #hscroll #szC .szgo:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#
 #szC .szt small{display:block;font-size:14px;line-height:1.2;color:#3a3c37}
 #szC .mzstr{max-width:180px;margin-top:0}
 html body #hscroll #szC .szgo:active{opacity:.7}
+/* 01.01.2027 (Steuart, wie PASSAGE 1710): Auf der Startseite liegt das Banner auf einer eigenen kleinen Karte (96 px = 18 + 60 + 18), ohne Punktlinie; alle Maße bleiben. */
+html.kheim body #hscroll>#szC:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20):not(#y1#y2#y3#y4#y5#y6#y7#y8){margin-top:28.5px!important;isolation:isolate}
+html.kheim body #hscroll>#szC:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20):not(#y1#y2#y3#y4#y5#y6#y7#y8)::before{background:none!important}
+html.kheim body #hscroll>#szC:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20):not(#y1#y2#y3#y4#y5#y6#y7#y8)::after{content:"";position:absolute;left:8px;right:8px;top:-18px;height:96px;z-index:-1;border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+html.kheim body #hscroll>#szC+h2.secH:not(.zq):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20):not(#y1#y2#y3#y4#y5#y6#y7#y8)::before{top:-24px!important}
