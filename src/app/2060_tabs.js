@@ -37,7 +37,8 @@
  function mark(){nav.querySelectorAll('button').forEach(b=>{const on=!frei&&!zit&&tab===b.dataset.k;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});nav.hidden=offen();}
  function sp(){const last=START.h;if(!last)return;const tb=document.querySelector('.tk.b');if(!tb)return;
   /* 16.12.: Ende der Seite = Oberkante der Abschlusskante auf Höhe des unteren Ticks, danach nichts mehr */
-  const z=SC.getBoundingClientRect().bottom-tb.getBoundingClientRect().top;SC.style.setProperty('--sp',Math.max(0,Math.round(z-28))+'px');}
+  const z=SC.getBoundingClientRect().bottom-tb.getBoundingClientRect().top;SC.style.setProperty('--sp',Math.max(0,Math.round(z-28))+'px');
+  SC.style.setProperty('--spk',Math.max(0,SC.getBoundingClientRect().bottom-nav.getBoundingClientRect().top+4)+'px');/* mit Karten: die letzte endet an der Kante über der Leiste (2720) */}
  function tph(){sp();const pt=$('p-title');if(!pt)return;SC.style.setProperty('--tph',Math.max(0,Math.ceil(nav.getBoundingClientRect().top-pt.getBoundingClientRect().top-SC.scrollTop))/* 22.12. aufrunden: sonst schaut auf Handys mit krummen Pixelwerten die Punktlinie des Banners über der Leiste heraus */+'px');}
  if(window.ResizeObserver){const ro=new ResizeObserver(()=>tph());ro.observe(SC);ro.observe(nav);const h=document.querySelector('header');if(h)ro.observe(h);}
  addEventListener('load',()=>tph());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>tph());
