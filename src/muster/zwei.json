@@ -1,0 +1,8 @@
+{"ziel":"zwei-test.html",
+ "ohne":["0860_upd.js"],
+ "nach":{"0662_fokus.js":"zwei_gruppen.js"},
+ "ersetze":{"1835_mein-ziel-ebenen.js":"zwei_ebenen.js","2060_tabs.js":"zwei_tabs.js","2611_nachschlagen.js":"zwei_nachschlagen.js","2613_kennwort.js":"zwei_kennwort.js","2641_menue-knopf.js":"zwei_knopf.js"},
+ "vorne":[{"datei":"zwei_kopf.html","danach":"\n"},
+  {"tag":"<style id=\"zwei-menue-css\">","datei":"zwei_menue.css","danach":"\n"}],
+ "hinten":[
+  {"tag":"<style id=\"zwei-css\">","datei":"zwei_seite.css","danach":"\n"}]}
