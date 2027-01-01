@@ -1,5 +1,5 @@
 (function(){
-var PRE={adj:["art","fall"],nebs:["satz","konn"],rel:["fall","nebs"],gen:["art","fall"],prep:["art","fall"],pfall:["fall"],vkas:["fall","pron"],komp:["adj"],zuinf:["modal","satz"],perf:["praes"],praet:["perf"],pron:["fall"],fall:["art"],konn:["satz"],mpart:["satz"],fokus:["satz"],dopp:["konn"],konn2:["konn"],tekamolo:["satz"]};
+var PRE={adj:["art","fall"],nebs:["satz","konn"],rel:["fall","nebs"],gen:["art","fall"],prep:["art","fall"],pfall:["fall"],vkas:["fall","pron"],komp:["adj"],zuinf:["modal","satz"],perf:["praes"],praet:["perf"],pron:["fall"],fall:["art"],konn:["satz"],mpart:["satz"],fokus:["satz"],anprep:["vprep"],dopp:["konn"],konn2:["konn"],tekamolo:["satz"]};
 var tb=document.querySelector("#topic .seg");if(!tb||typeof openTopic!=="function")return;
 var el=document.createElement("div");el.id="pre";el.hidden=true;document.getElementById("seg").after(el);
 function nm(t){var x=TOPICS.find(function(y){return y.t===t});return x?x.n:null}

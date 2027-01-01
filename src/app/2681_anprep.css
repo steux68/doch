@@ -1,0 +1,29 @@
+/* Adjektiv & Nomen + Präposition: Quadrate 56 px, Fuge 2 px, gleiche Präposition = ein Feld mit Kerben (RAHMEN § 12) */
+html body .anp{width:100%;text-align:center}
+html body .anp .anp-r:not(#_):not(#__):not(#___){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;margin:0 0 12px!important}
+html body .anp .anp-r button:not(#a1):not(#a2):not(#a3):not(#a4){font:400 14px/16px Carlito,Lato,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#1a1a1a!important;box-shadow:none!important;white-space:nowrap;padding:0!important}
+html body .anp .anp-r button.on:not(#a1):not(#a2):not(#a3):not(#a4){font-weight:700!important}
+html body .anp .anp-t{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);grid-template-rows:repeat(3,56px);row-gap:2px}
+html body .anp .anp-z:not(#a1):not(#a2):not(#a3){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:center;width:auto!important;height:56px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#1a1a1a!important;touch-action:manipulation}
+html body .anp .anp-z.an:not(#a1):not(#a2):not(#a3){background:#f4f4f2!important}
+html body .anp .anp-z span{display:block;padding:0 12px;text-align:left}html body .anp .anp-z span:first-child{text-align:right}
+html body .anp .anp-z b{display:block;font:400 16px/20px CarlitoLeicht,Carlito,sans-serif}html body .anp .anp-z.an b{font-family:Carlito,sans-serif;font-weight:700}
+html body .anp .anp-z i{display:block;font:400 12px/16px Carlito,sans-serif;color:#6e6e6a}
+html body .anp .anp-q{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a1a1a}
+html body .anp .anp-t .anp-q{grid-column:2;pointer-events:none;animation:anp .3s ease-out}
+html body .anp .anp-q.akk{background:var(--makk,#f0be83)}html body .anp .anp-q.dat{background:var(--mdat,#c3ccfc)}
+html body .anp .anp-q b{font:700 16px/20px Carlito,sans-serif}html body .anp .anp-q i{font:400 12px/16px Carlito,sans-serif}
+@keyframes anp{from{transform:translateX(8px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){html body .anp .anp-q{animation:none!important}}
+html body .anp .anp-m{height:24px;margin:8px 0 0!important;font-size:16px!important;line-height:24px!important}
+html body .anp .anp-s{display:grid;place-content:center;height:72px;margin:0!important;font-size:22px!important;line-height:32px!important;text-wrap:balance}
+html body .anp .anp-p{display:inline-block;padding:0 4px;background:#ebebeb;font-weight:700;line-height:28px}
+html body .anp .anp-f{box-shadow:inset 0 -3px 0 var(--makk,#f0be83)}html body .anp .anp-f.dat{box-shadow:inset 0 -3px 0 var(--mdat,#c3ccfc)}
+/* gleiche Präposition wie darüber: Die Fuge schließt sich, zwei weiße Kerben zeigen die Einheit */
+html body .anp .anp-q.zu::before{content:"";position:absolute;left:4px;right:4px;top:-2px;height:2px;background:inherit}
+html body .anp .anp-wg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:232px}
+html body .anp .anp-sp{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+html body .anp .anp-w:not(#a1):not(#a2):not(#a3){display:block;width:100%!important;height:44px!important;min-height:0!important;margin:0!important;padding:0 8px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#1a1a1a!important;font:400 16px/44px CarlitoLeicht,Carlito,sans-serif!important;text-align:center;touch-action:manipulation}
+html body .anp .anp-w.an:not(#a1):not(#a2):not(#a3){background:#f4f4f2!important;font-family:Carlito,sans-serif!important;font-weight:700!important}
+html body .anp .anp-sp .anp-q{width:56px;height:56px}
+html body .anp .anp-q.leer{background:#fff;outline:1px dotted #8a8a86;outline-offset:-1px;color:#6e6e6a}

@@ -166,6 +166,32 @@ ausgerechnet|Fokuspartikel|Ausgerechnet heute regnet es.|das passt am schlechtes
 gerade|Fokuspartikel|Gerade deshalb bin ich hier.|genau|fokus
 vor allem|Fokuspartikel|Ich mag Obst, *vor allem* Äpfel.|am meisten|fokus
 besonders|Fokuspartikel|Ich mag Obst, besonders Äpfel.|am meisten|fokus
+stolz|auf + A|Ich bin *stolz auf* das Haus.|mit Akkusativ|anprep
+interessiert|an + D|Ich bin an dem Haus interessiert.|Das Verb hat für: sich interessieren für|anprep
+Interesse|an + D|Mein *Interesse an* dem Projekt ist groß.|Das Verb hat für: sich interessieren für|anprep
+begeistert|von + D|Sie ist von dem Plan begeistert.|Verb & Nomen haben für|anprep
+Begeisterung|für + A|Die *Begeisterung für* den Plan ist groß.|Das Adjektiv hat von: begeistert von|anprep
+neidisch|auf + A|Er ist neidisch auf den Garten.|Das Verb hat um: beneiden um|anprep
+abhängig|von + D|Alles ist von der Bank abhängig.|gleich wie abhängen von|anprep
+angewiesen|auf + A|Wir sind auf den Kran angewiesen.|Ohne ihn geht es nicht|anprep
+gewöhnt|an + A|Ich bin an den Lärm gewöhnt.|eine Ausnahme: an mit Akkusativ|anprep
+zufrieden|mit + D|Ich bin mit dem Ergebnis zufrieden.|mit Dativ|anprep
+einverstanden|mit + D|Ich bin mit dem Vorschlag einverstanden.|mit Dativ|anprep
+verantwortlich|für + A|Wer ist für die Statik verantwortlich?|gegenüber einer Person: gegenüber + Dativ|anprep
+geeignet|für + A|Das Grundstück ist für einen Holzbau geeignet.|mit Akkusativ|anprep
+bekannt|für, mit, durch|Das Hotel ist bekannt für die gute Küche.|drei Präpositionen, drei Bedeutungen|anprep
+verliebt|in + A|Er ist in die Stadt verliebt.|mit Akkusativ|anprep
+Kritik|an + D|Die *Kritik an* dem Plan war hart.|Das Verb hat keine Präposition: kritisieren|anprep
+Bedarf|an + D|Der *Bedarf an* Wohnraum steigt.|mit Dativ|anprep
+Mangel|an + D|Der *Mangel an* Holz ist groß.|mit Dativ|anprep
+Nachfrage|nach + D|Die *Nachfrage nach* kleinen Wohnungen ist groß.|mit Dativ|anprep
+Forderung|nach + D|die *Forderung nach* einer Schule|an + Akkusativ: wer es tun soll|anprep
+Einfluss|auf + A|Das Wetter hat *Einfluss auf* den Bau.|Das Verb hat keine Präposition: beeinflussen|anprep
+Anspruch|auf + A|Sie hat *Anspruch auf* Urlaub.|ein Recht. Ansprüche an: was man verlangt|anprep
+Verzicht|auf + A|der *Verzicht auf* einen Keller|gleich wie verzichten auf|anprep
+Hoffnung|auf + A|die *Hoffnung auf* einen Auftrag|gleich wie hoffen auf|anprep
+Erinnerung|an + A|die *Erinnerung an* den Sommer|eine Ausnahme: an mit Akkusativ|anprep
+Vertrauen|in + A|das *Vertrauen in* die Firma|mit Akkusativ|anprep
 sei|Konjunktiv I|Er sagt, er sei krank.|gibt wieder, was andere sagen|k1
 sei|Imperativ|Sei still!|du-Form von sein|imperativ
 sein|Perfekt|Ich *bin* gegangen.|bei Bewegung oder Veränderung|perf
@@ -371,6 +397,9 @@ sondern|Er ist nicht müde, sondern hungrig.|Das erste ist falsch, das zweite ri
 warten auf oder für?|vprep
 auf|Wir warten auf den Bus.|warten + auf + Akkusativ, als Block lernen
 ✕ für|Wir warten für den Bus.|aus dem Englischen: to wait for
+Interesse an oder für?|anprep
+an|Mein Interesse an dem Projekt ist groß.|Nomen & Adjektiv: an + Dativ
+für|Ich interessiere mich für das Projekt.|nur das Verb: für + Akkusativ
 darauf oder auf ihn?|vprep
 darauf|Das Ergebnis kommt morgen. Ich warte darauf.|eine Sache
 auf ihn|Mein Bruder kommt morgen. Ich warte auf ihn.|eine Person
@@ -428,7 +457,7 @@ oest:{ex:"der Paradeiser = die Tomate"},
 konn:{ex:"Ich bleibe zu Hause, weil ich krank bin."}
 };
 /* Was zuerst? (wie 1290, dazu die neueren Themen) */
-window.REG_PRE={adj:["art","fall"],nebs:["satz","konn"],rel:["fall","nebs"],gen:["art","fall"],prep:["art","fall"],pfall:["fall"],vkas:["fall"],komp:["adj"],zuinf:["modal","satz"],perf:["praes"],praet:["perf"],fall:["art"],konn:["satz"],mpart:["satz"],fokus:["satz"],dopp:["konn"],konn2:["konn"],tekamolo:["satz"],vprep:["pfall"],konn3:["konn2"],pers:["pass"],modsub:["modal"],k1:["k2"],felder:["tekamolo"],korrelat:["vprep"],apposition:["fall","komma"],komma:["nebs"],refl:["fall"],pass:["perf"],fremdprep:["pfall"],wimmer:["nebs"],nom:["pass"],lang:["wortb"]};
+window.REG_PRE={adj:["art","fall"],nebs:["satz","konn"],rel:["fall","nebs"],gen:["art","fall"],prep:["art","fall"],pfall:["fall"],vkas:["fall"],komp:["adj"],zuinf:["modal","satz"],perf:["praes"],praet:["perf"],fall:["art"],konn:["satz"],mpart:["satz"],fokus:["satz"],anprep:["vprep"],dopp:["konn"],konn2:["konn"],tekamolo:["satz"],vprep:["pfall"],konn3:["konn2"],pers:["pass"],modsub:["modal"],k1:["k2"],felder:["tekamolo"],korrelat:["vprep"],apposition:["fall","komma"],komma:["nebs"],refl:["fall"],pass:["perf"],fremdprep:["pfall"],wimmer:["nebs"],nom:["pass"],lang:["wortb"]};
 /* Andere Formen & andere Namen: führen beim Suchen zum Eintrag */
 window.REG_A=`
 dein deine unser unsere euer eure meine meinen meinem=mein

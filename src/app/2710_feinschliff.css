@@ -37,3 +37,12 @@ html body #p-bau #bzEin .esg:not(#z0):not(#z1):not(#z2){grid-template-columns:60
 html body #p-bau #bzEin .esg:not(#z0):not(#z1):not(#z2) .esf>i{letter-spacing:0!important;padding:4px!important}
 html body #p-bau #bzEin .esg:not(#z0):not(#z1):not(#z2) .esb{padding:0 4px!important}
 }
+
+/* Verrutschtes (01.01.2027): „Regel“ auf derselben Kante wie „Stand“ (nur vor der Antwort; danach ist das Etikett versteckt & „ansehen“ hat seinen eigenen Platz), Auswahl 20 & Wählen unter ihrem Etikett, Linie unter dem Kasten nur bis zum Rahmen, 12 px zwischen Linie & Erklärtext */
+html body .app[data-mode="game"]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19) #panel:not(:has(#gt:not(:empty))) #sxRows>.sx-reg{padding-left:8px!important;padding-right:8px!important}
+html body .app[data-mode="game"]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19) #panel:not(:has(#gt:not(:empty))) #sxRows>.sx-reg>.sx-k{flex:0 0 68px!important;padding:0!important;margin:0!important}
+html body .app[data-mode="game"]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19) #sxTop select{margin-left:-4px!important;width:calc(100% + 4px)!important}
+html body .app[data-mode="game"]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19) #gqpop{background-size:calc(100% - 8px) 1px!important;background-position:4px 0!important}
+html body .app[data-mode="learn"]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19) #panel .card{padding-top:12px!important}
+/* Tippen: 8 px zwischen der Nummer & „Ergänze“ */
+html body .app[data-mode="game"]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19) #panel #task{padding-top:8px!important}
