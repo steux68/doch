@@ -29,7 +29,9 @@
  TABS.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML=ICON[k]+'<span>'+n+'</span>';nav.appendChild(b);});
  document.body.appendChild(nav);
  let tab=null,frei=true,lock=0,tg=0,zit=false;
- const topOf=el=>el.getBoundingClientRect().top-SC.getBoundingClientRect().top+SC.scrollTop;
+ const KL=()=>document.documentElement.classList.contains('kheim')?12:0;/* 12 px Lücke zwischen Kopf & Karte (01.01.2027) */
+ const oben=el=>el.getBoundingClientRect().top-SC.getBoundingClientRect().top-KL();
+ const topOf=el=>oben(el)+SC.scrollTop;
  function offen(){const tp=$('topic');if(tp&&getComputedStyle(tp).display!=='none')return true;
   return !!document.querySelector('.pop:not([hidden]):not([style*="none"]),.tlpop:not([hidden])')&&[...document.querySelectorAll('.pop,.tlpop')].some(e=>getComputedStyle(e).display!=='none');}
  function mark(){nav.querySelectorAll('button').forEach(b=>{const on=!frei&&!zit&&tab===b.dataset.k;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});nav.hidden=offen();}
@@ -42,7 +44,7 @@
  function jump(k,sm){const el=START[k];if(!el)return;if(tab!==k){frei=false;tab=k;mark();}sp();lock=Date.now()+1200;setTimeout(()=>{if(!spyR)spyR=requestAnimationFrame(spy);},1260);/* auf langsamen Geräten: ein spätes Scroll-Ereignis darf die alte Stelle nicht stehen lassen */
   SC.scrollTo({top:Math.max(0,topOf(el)),behavior:sm&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
   /* Bilder, die noch nachladen, verschieben das Ziel: nachrücken */
-  const fix=()=>{if(Math.abs(el.getBoundingClientRect().top-SC.getBoundingClientRect().top)>3)SC.scrollTo({top:Math.max(0,topOf(el))});};setTimeout(fix,700);setTimeout(fix,1150);}
+  const fix=()=>{if(Math.abs(oben(el))>3)SC.scrollTo({top:Math.max(0,topOf(el))});};setTimeout(fix,700);setTimeout(fix,1150);}
  function zurueckMerken(){if(!tg){try{history.pushState({tabs:1},'');tg=1;}catch(e){}}}
  function setZit(on){zit=on;document.documentElement.classList.toggle('zit',on);const sw=$('dsw4');if(sw){sw.dataset.m=on?'s':'d';sw.setAttribute('aria-checked',String(on));}
   SC.scrollTop=0;if(on){try{loadPics(T)}catch(e){}zurueckMerken();requestAnimationFrame(()=>dispatchEvent(new Event('resize')));}mark();}
@@ -60,7 +62,7 @@
   if(!e)return[x,Infinity,Infinity];let y=topOf(e)-90,o=topOf(START[x]);/* o = Titel ganz oben: dort beginnt die Füllung bei 0 */
   if(x==='h'){y=Math.min(y,max-160);o=Math.min(o,max-160);}return[x,y,o];});}
  window.KAP={starts:kapStarts,tab:()=>(frei||zit)?null:tab,springt:()=>Date.now()<lock,titel:()=>START[tab]||null,
-  da:()=>{const e=START[tab];return !e||Math.abs(e.getBoundingClientRect().top-SC.getBoundingClientRect().top)<6||SC.scrollTop>=SC.scrollHeight-SC.clientHeight-2;}};
+  da:()=>{const e=START[tab];return !e||Math.abs(oben(e))<6||SC.scrollTop>=SC.scrollHeight-SC.clientHeight-2;}};
  let spyR=0;function spy(){spyR=0;if(Date.now()<lock||zit)return;const y=SC.scrollTop,S=kapStarts(),alt=TABS.findIndex(t=>t[0]===tab);let k=null;
   /* zurück erst 40 px hinter der Grenze: kein Flackern */
   S.forEach(([x,a],i)=>{if(y>=a-(i<=alt?40:0))k=x;});
