@@ -11,8 +11,11 @@
   h:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5v14c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5zM12 6v14"/></svg>'};
  const TABS=[['g','Grammatik'],['t','Tests'],['w','Wörter'],['z','Geschichte'],['h','Hilfsmittel']];
  /* Reihenfolge im Durchlauf & Seitentitel (als eigenes Element vor dem Abschnitt, damit Neuzeichnen ihn nicht löscht) */
- const ORDER=[['p-title'],['p-home','Grammatik','g'],['p-test','Tests','t'],['p-gram','Grammatikwörter','w'],['p-rede','Redewendungen'],['p-hist','Geschichte','z'],['p-links','Hilfsmittel','h']];
+ const ORDER=[['p-title'],['p-home','Grammatik','g'],['p-test','Tests','t'],['p-gram','Grammatikwörter','w'],['p-rede','Redewendungen'],['p-kur','Kurioses'],['p-hist','Geschichte','z'],['p-links','Hilfsmittel','h']];
  const START={};
+ /* Kurioses (01.01.2027): drei Themen, die man eher bestaunt als lernt; Zeilen wie in Redewendungen, der lange Pfeil öffnet die Seite */
+ {const k=document.createElement('section');k.className='hp';k.id='p-kur';k.innerHTML='<div class="hm">'+[['oest','Österreichisch','Paradeiser · heuer · Sackerl'],['lang','Lange Wörter','Mindesthaltbarkeitsdatum'],['zungen','Zungenbrecher','Fischers Fritz']].map(x=>'<div class="hmz"><div class="hmk"><div><h3><button type="button" data-kur="'+x[0]+'">'+x[1]+'</button></h3><span class="hmv">'+x[2]+'</span></div><span class="kupf" aria-hidden="true">→</span></div></div>').join('')+'</div>';
+  k.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openTopic(b.dataset.kur);});SC.appendChild(k);}
  ORDER.forEach(([id,t,k])=>{const s=$(id);if(!s)return;let h=null;
   if(t){h=document.createElement('h2');h.className='secH';h.dataset.k=k||'w';h.textContent=t;SC.appendChild(h);if(k&&!START[k])START[k]=h;}
   SC.appendChild(s);
@@ -36,7 +39,7 @@
  function tph(){sp();const pt=$('p-title');if(!pt)return;SC.style.setProperty('--tph',Math.max(0,Math.ceil(nav.getBoundingClientRect().top-pt.getBoundingClientRect().top-SC.scrollTop))/* 22.12. aufrunden: sonst schaut auf Handys mit krummen Pixelwerten die Punktlinie des Banners über der Leiste heraus */+'px');}
  if(window.ResizeObserver){const ro=new ResizeObserver(()=>tph());ro.observe(SC);ro.observe(nav);const h=document.querySelector('header');if(h)ro.observe(h);}
  addEventListener('load',()=>tph());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>tph());
- function jump(k,sm){const el=START[k];if(!el)return;sp();lock=Date.now()+1200;
+ function jump(k,sm){const el=START[k];if(!el)return;if(tab!==k){frei=false;tab=k;mark();}sp();lock=Date.now()+1200;setTimeout(()=>{if(!spyR)spyR=requestAnimationFrame(spy);},1260);/* auf langsamen Geräten: ein spätes Scroll-Ereignis darf die alte Stelle nicht stehen lassen */
   SC.scrollTo({top:Math.max(0,topOf(el)),behavior:sm&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
   /* Bilder, die noch nachladen, verschieben das Ziel: nachrücken */
   const fix=()=>{if(Math.abs(el.getBoundingClientRect().top-SC.getBoundingClientRect().top)>3)SC.scrollTo({top:Math.max(0,topOf(el))});};setTimeout(fix,700);setTimeout(fix,1150);}

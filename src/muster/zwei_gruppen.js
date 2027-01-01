@@ -1,4 +1,0 @@
-
-/* Testseite „zwei“: acht Gruppen mit höchstens neun Themen, „Kurioses“ gehört zu Staunen. Was hier fehlt, kommt in die letzte Gruppe vor Kurioses */
-{const neu=[["Satz","satz tekamolo neg felder mpart fokus"],["Verbinden","konn dopp konn2 konn3 nebs rel zuinf wimmer"],["Nomen & Fälle","art fall vkas plural gen apposition"],["Adjektiv","adj komp"],["Präpositionen","prep pfall zeit vprep fremdprep"],["Verb","praes refl modal perf praet pass k2 k1 imperativ"],["Stil · C1","nvv nom indef pers modsub verweis korrelat"],["Wort & Schrift","wortb komma register fehler"],["Kurioses","oest lang zungen"]].map(([n,t])=>({n,t:t.split(" ")}));
- const alle=GROUPS.flatMap(g=>g.t),da=neu.flatMap(g=>g.t);neu[7].t.push(...alle.filter(t=>!da.includes(t)));neu.forEach(g=>{g.t=g.t.filter(t=>alle.includes(t));});GROUPS.splice(0,GROUPS.length,...neu);}

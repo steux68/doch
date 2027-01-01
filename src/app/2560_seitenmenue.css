@@ -56,33 +56,25 @@
 #bmP .nkT button{position:relative;height:24px;font-size:14px;text-align:center}
 #bmP .nkT button::after{content:"";position:absolute;inset:-10px 0}
 #bmP .nkT:not(.nksu) button[aria-selected="true"]{font-weight:700}
-/* Grundgerüst: vier kleine Farbstreifen, wie auf der Grammatik-Seite */
-#bmP .nkL{display:grid;grid-template-columns:repeat(4,1fr)}
-#bmP .nkL button{position:relative;height:40px;padding:0 8px 12px}
-#bmP .nkL button::after{content:"";position:absolute;inset:-4px 0 0}
-#bmP .nkL b{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:16px;text-transform:uppercase;color:#e30613}
-#bmP .nkL i{display:flex;height:12px}
-#bmP .nkL s{flex:1;min-width:0;text-decoration:none}
-#bmP .nkL s+s{border-left:1px solid #fff}
-#bmP .nkL s.ver{flex:1.5;background:#fff;box-shadow:inset 0 0 0 1px #e30613}
-/* Inhalt: eine Seite wie im Wörterbuch */
-#bmP .nkG{background:var(--pl) 0 0/100% 1px no-repeat}
-#bmP .nkG:last-child{background:var(--pl) 0 0/100% 1px no-repeat,var(--pl) 0 100%/100% 1px no-repeat}
-#bmP .nkP{position:relative;display:block;width:100%;min-height:44px;padding:8px calc(24px + 12px) 8px 8px;font-size:14px;line-height:19px;color:#6e6e6a}
-#bmP .nkP b{font-size:16px;color:#1a1a1a;margin-right:4px}
-#bmP .nkP i{font-style:normal;color:#8a8a86}
-#bmP .nkP mark{background:#cdff3e;color:#1a1a1a;font-weight:700;box-shadow:-4px 0 #cdff3e,4px 0 #cdff3e}
+/* Inhalt: Wurzelwerk (01.01.2027, Steuart). Name & Bild, sonst nichts; die Linien zeichnet vInhalt (2611) */
+#bmP .nkB0{position:relative}
+#bmP .nkBl{position:absolute;left:0;top:0;fill:none;stroke:#8a8a86;stroke-width:1;pointer-events:none}
+#bmP .nkBl .an{stroke:#1a1a1a;stroke-width:2}
+#bmP .nkB0 h4.nkh{position:absolute;left:8px;padding:0 4px 0 0;line-height:16px;background:#fff}
+#bmP .nkY{position:absolute;height:60px}
+#bmP .nkY::after{content:"";position:absolute;inset:-4px -12px -8px -8px}
+#bmP .nkY b{display:inline-block;height:18px;margin-bottom:4px;font-size:16px;line-height:18px;white-space:nowrap}
+#bmP .nkY .grbild{display:block;width:100%;height:auto;aspect-ratio:128/28}
+#bmP .nkY[aria-current] b,#bmP .nkY:active b{background:#cdff3e;box-shadow:-4px 0 #cdff3e,4px 0 #cdff3e}
+#bmP .nkBi{position:absolute;left:8px;height:44px;font-size:12px;color:#6e6e6a}
 #bmP .nkw{position:absolute;right:2px;top:8px;width:24px;height:24px;fill:none;stroke:#6e6e6a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 #bmP [aria-expanded="true"]>.nkw{transform:rotate(180deg)}
-#bmP .nkP .nkgo{position:absolute;right:8px;top:0;font-size:22px;line-height:40px;color:#1a1a1a}
-#bmP .nkP[aria-expanded="true"] .nkl{display:none}
-#bmP .nkU{padding-bottom:8px}
 #bmP .nkW .nkw{position:relative;right:-2px;top:0;flex:none;margin:0 0 0 8px}
 #bmP .nkO .nkW{padding-right:4px}
 #bmP .nkO .nkku :is(small,.nkz){display:none}
 /* Zeile, überall dieselbe: Name, darunter das Kennwort, rechts ein Zeichen */
 #bmP .nkW{display:flex;align-items:center;width:100%;min-height:44px;padding:4px 8px}
-#bmP .nkW:active,#bmP .nkP:active,#bmP .nkH button:active{background-color:#f4f4f2}
+#bmP .nkW:active,#bmP .nkH button:active{background-color:#f4f4f2}
 #bmP .nkn{flex:1;min-width:0}
 #bmP .nkn b{display:block;font-size:16px;font-weight:400;line-height:19px}
 #bmP .nkn small{display:block;font-size:12px;line-height:15px;color:#6e6e6a}
@@ -90,9 +82,6 @@
 #bmP .nkfz+span:not(.nkfz){margin-left:4px}
 #bmP .nkz.nkpf{font-size:22px;color:#1a1a1a}
 #bmP .nkW[aria-expanded="true"] .nkn b{font-weight:700}
-#bmP .nkW.nkon{background:#cdff3e;box-shadow:var(--sch)}
-#bmP .nkW.nkon .nkn b{font-weight:700}
-#bmP .nkW.nkon .nkn small,#bmP .nkW.nkon .nkz{color:#3a3c37}
 /* Fallzeichen & Satzbild (schwarz = das Verb) */
 #bmP .nkfz{display:block;min-width:32px;padding:4px;font-size:11px;font-weight:700;line-height:12px;letter-spacing:.04em;text-align:center;color:#1a1a1a}
 #bmP .nkfn{background:#ededeb}#bmP .nkfa{background:#f0be83}#bmP .nkfd{background:#c3ccfc}#bmP .nkfg{background:#a98ae0}
@@ -119,5 +108,5 @@
 #bmP .nkB button{height:44px;background:#ebebeb;font-size:14px;font-weight:700;text-align:center}
 #bmP .nkB button:active{background:#cdff3e}
 @keyframes nkauf{from{opacity:0}}
-#bmP .nkE,#bmP .nkU{animation:nkauf .18s ease-out}
-@media (prefers-reduced-motion:reduce){#bmG,#bmP.sanft,#bmS.sanft,#bmP .nkw,#bmP .nkT::before{transition:none}#bmP .nkE,#bmP .nkU{animation:none}}
+#bmP .nkE{animation:nkauf .18s ease-out}
+@media (prefers-reduced-motion:reduce){#bmG,#bmP.sanft,#bmS.sanft,#bmP .nkw,#bmP .nkT::before{transition:none}#bmP .nkE{animation:none}}

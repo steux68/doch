@@ -1,6 +1,6 @@
 /* 2611 Register (live seit 24.12.2026; ersetzt das Seitenmenü vom 23.12. & „Wort nachschlagen“, alter Stand: Branch vor-register). Drei Wege hinein, wie in jedem Nachschlagewerk:
-   Inhalt (nach Themen) · A–Z (nach Wörtern) · Fragen (nach Zweifeln). Eine Regel: Der erste Tipp klappt auf.
-   Verweise bleiben im Register, Knöpfe & lange Pfeile führen auf die Seite.
+   Inhalt (Wurzelwerk, seit 01.01.2027) · A–Z (nach Wörtern) · Fragen (nach Zweifeln). In A–Z & Fragen klappt der erste Tipp auf; im Inhalt führt er auf die Seite.
+   Keine zweite App im Menü (Steuart): Der Inhalt zeigt nur Überschriften & Bilder, die Grammatik steht auf der Seite. Alter Stand: Branch vor-baum.
    Texte: Kennwort = TOPICS.tag, Regel = GT.tip / TIP, Beispiel = Theorie, Warum = WHY, Sätze = Fragen der App; der Rest in 2561 (Daten). */
 (function(){
 "use strict";
@@ -34,23 +34,14 @@ function los(){
  const zeichen=z=>fall(z)?[...z].map(c=>'<span class="nkfz nkf'+FN[c][0]+'" aria-label="'+FN[c][1]+", "+FN[c][2]+'">'+FN[c][1]+'</span>').join(""):BILD[z]?bild(z):'<span>'+esc(BT[z]||z)+'</span>';
  /* ---------- Ziele auf den Seiten (benutzen die vorhandenen Knöpfe) ---------- */
  const tab=k=>NAV.querySelector('button[data-k="'+k+'"]').click();
- const rolle=e=>{if(e)SC.scrollTo({top:e.getBoundingClientRect().top-SC.getBoundingClientRect().top+SC.scrollTop-4});};
- const dann=(k,f)=>()=>{tab(k);setTimeout(f,1250);},sicht=e=>!!e&&e.getClientRects().length>0;
- const band=id=>[...SC.querySelectorAll(":scope>.secH")].find(h=>h.nextElementSibling===$(id));
- const seh=w=>[...document.querySelectorAll("#sehb .sehk")].find(e=>e.textContent.trim().startsWith(w));
- const hilf=x=>dann("h",()=>{if(window.hmAuf)hmAuf(x);});
+ const sicht=e=>!!e&&e.getClientRects().length>0;
  const seite=(t,m)=>()=>{openTopic(t);if(m!=="learn")setMode(m);};
- const GG=[["Zeiten",()=>seh("Zeiten").click()],["Fälle",()=>seh("Fälle").click()],["Bausteine",()=>$("bzTile").click()],["Artikel",()=>$("goArtH").click()]];
- const KAP=GROUPS.map(g=>({n:g.n,t:g.t})).concat([
-  {n:"Tests",z:[["Heute üben","15 Fragen, Fehler zuerst wiederholt",()=>{const b=document.getElementById("goDay");if(b)b.click()}],["Test","gemischt, aus allen Themen",()=>tab("t")],["Lückentext","ganze Texte, A1–C1",()=>$("goLueck").click()],["Gemerkt üben","was ein Herz hat",()=>window.merkStart&&merkStart()],["Text prüfen","selbst schreiben",()=>$("goWrite").click()],["Mein Ziel","Stufe & Themen wählen",()=>document.querySelector("#szC .szgo").click()],["Lernstand","was schon geübt ist",()=>tab("g")]]},
-  {n:"Wörter",z:[["Grammatikwörter","woher Dativ & Co. kommen",()=>tab("w")],["Redewendungen","mit Bedeutung & Beispiel",()=>rolle(band("p-rede"))]]},
-  {n:"Geschichte",z:[["Zeitleiste","vom Germanischen bis heute",()=>tab("z")],["Wusstest du …?","Zahlen & Überraschungen",dann("z",()=>rolle([...document.querySelectorAll("#p-hist h3")].find(e=>/^Wusstest/.test(e.textContent.trim()))))]]},
-  {n:"Hilfsmittel",z:[...document.querySelectorAll("#p-links h3")].map(h=>h.textContent.trim()).filter(x=>x!=="Meine Favoriten").map(x=>[x,"",hilf(x)])},
-  {n:"Staunen",z:[["Zitate","über die deutsche Sprache",()=>{if(!DOC.classList.contains("zit"))$("dsw4").click();}]]},
-  {n:"Info",z:[["Info & Einstellungen","Anleitung, Timer",()=>{tab("t");$("goSet").click();}],["Impressum","Datenschutz, Bildnachweise",()=>$("cogb").click()]]}]);
+ /* Wurzelwerk: erst die Gruppen der Grammatik-Seite, dann die anderen Seiten. [Name, Ziel, Kapitel der Leiste] */
+ const WURZEL=GROUPS.slice(0,GROUPS.seite).map((g,i)=>[g.n,aus=>{const z=DOC.classList.contains("zit");if(z)$("dsw4").click();grZeig(i,z||aus);}]).concat([
+  ["Tests",()=>tab("t"),"t"],["Mein Ziel",()=>document.querySelector("#szC .szgo").click()],["Wörter",()=>tab("w"),"w"],["Geschichte",()=>tab("z"),"z"],["Hilfsmittel",()=>tab("h"),"h"],["Zitate",()=>{if(!DOC.classList.contains("zit"))$("dsw4").click();},"q"]]);
  /* ---------- Die Zeile, überall dieselbe ---------- */
  let nr=0;const TUN={};
- const zeile=o=>{const i="r"+(++nr);TUN[i]=o;return '<button type="button" class="nkW'+(o.on?" nkon":"")+(o.fu?" nkfu":"")+(o.k?" nkku":"")+'" data-r="'+i+'"'+(o.t?' data-th="'+o.t+'"':"")+(o.e?' aria-expanded="false"':"")+(o.on?' aria-current="page"':"")+'><span class="nkn"><b>'+(o.h||esc(o.n))+'</b>'+(o.s?'<small>'+esc(o.s)+'</small>':"")+'</span>'+(o.z?'<span class="nkz'+(o.go?" nkpf":"")+'">'+o.z+'</span>':"")+'</button>';};
+ const zeile=o=>{const i="r"+(++nr);TUN[i]=o;return '<button type="button" class="nkW'+(o.fu?" nkfu":"")+(o.k?" nkku":"")+'" data-r="'+i+'"'+(o.t?' data-th="'+o.t+'"':"")+(o.e?' aria-expanded="false"':"")+'><span class="nkn"><b>'+(o.h||esc(o.n))+'</b>'+(o.s?'<small>'+esc(o.s)+'</small>':"")+'</span>'+(o.z?'<span class="nkz'+(o.go?" nkpf":"")+'">'+o.z+'</span>':"")+'</button>';};
  const reihe=(l,x)=>x?'<div class="nkR"><dt>'+l+'</dt><dd>'+x+'</dd></div>':"";
  const kette=(L,mehr)=>L.map((x,i)=>'<span class="nkv">'+x+(i<L.length-1||mehr?DOT:"")+'</span>').join("")+(mehr?"…":"");
  const vT=t=>'<button type="button" data-v="'+t+'">'+esc(name(t))+'</button>',vW=w=>'<button type="button" data-w="'+esc(w)+'">'+esc(w)+'</button>';
@@ -59,7 +50,7 @@ function los(){
  const eThema=t=>{const w=W.filter(x=>!x.f&&x.s.some(s=>s.t.includes(t))).map(x=>x.w),n=12;
   return '<p>'+esc(regel(t))+'</p><dl>'+reihe("Beispiel",beispiel(t).split(" · ").map(x=>'<span class="nks">'+esc(x)+'</span>').join(""))+reihe("Zuerst",kette((PRE[t]||[]).map(vT)))+reihe("Danach",kette(danach(t).map(vT)))+reihe("Wörter",kette(w.slice(0,n).map(vW),w.length>n))+'</dl>'+
    '<div class="nkB">'+[["learn","Lernen"],["game","Spiel"],["theo","Theorie"]].map(m=>'<button type="button" data-t="'+t+'" data-m="'+m[0]+'">'+m[1]+'</button>').join("")+'</div>';};
- const zThema=(t,on)=>zeile({n:name(t),s:kenn(t),z:stufe(t),e:()=>eThema(t),on,t});
+ const zThema=t=>zeile({n:name(t),s:kenn(t),z:stufe(t),e:()=>eThema(t),t});
  /* Eintrag Wort: Bedeutungen, zwei Sätze aus der App, Themen */
  function index(){if(window.FIND)return;const s=[],da={},auf=(L,t)=>L.forEach(x=>{if(!x.o||!x.s.includes("___"))return;const a=x.o[x.c||0],z=x.s.replace("___",a).replace(/\s*\([^)]*\)/g,"").replace(/<[^>]+>/g,"").trim();if(z.includes("___")||z.length>110||da[z])return;da[z]=1;s.push([z,t,x.lv||"",a,x.p,x.m]);});
   Object.keys(GT).forEach(t=>{if(!["fehler","zungen","oest"].includes(t))auf(GT[t].q,t);});auf(PQ,"prep");auf(GEN_Q,"gen");auf(ADJ_Q,"adj");auf(FALL_Q,"fall");window.FIND={s};}
@@ -102,12 +93,17 @@ function los(){
  const q=i=>R0.getElementById(i),B=P.querySelector(".bmb"),V=q("nkV"),I=q("nkI"),TA=P.querySelector(".nkT"),AZ=P.querySelector(".nkA"),KO=P.querySelector(".nkK");
  const thema=()=>{const t=$("topic");return t&&getComputedStyle(t).display!=="none"?APP.dataset.topic||"?":null;};
  let RT=0,filt="",stand=null;
- const streifen=w=>{const e=seh(w)||(w==="Bausteine"?$("bzTile"):w==="Artikel"?$("goArtH"):null);return e?[...e.querySelectorAll("i s")].map(s=>{const c=getComputedStyle(s);return c.boxShadow!=="none"?'<s class="ver"></s>':'<s style="background:'+(c.backgroundImage!=="none"?c.backgroundImage:c.backgroundColor)+'"></s>';}).join(""):"";};
- function vInhalt(){const h=thema(),da=h?GROUPS.findIndex(g=>g.t.includes(h)):-1;
-  V.innerHTML='<div class="nkL">'+GG.map((g,i)=>'<button type="button" data-g="'+i+'"><b>'+g[0]+'</b><i aria-hidden="true">'+streifen(g[0])+'</i></button>').join("")+'</div><div>'+
-   KAP.map((g,i)=>{const L=g.t||g.z.map(z=>z[0]),ein=g.z&&g.z.length===1;
-    return '<div class="nkG" data-k="'+i+'"><button type="button" class="nkP"'+(ein?"":' aria-expanded="false"')+'><b>'+esc(g.n)+'</b> <span class="nkl">'+L.map(x=>{const m=x===h?"mark":"span";return g.t?"<"+m+' data-n="'+x+'">'+esc(name(x))+"</"+m+">":esc(x);}).join(DOT)+'</span>'+(ein?'<span class="nkgo" aria-hidden="true">→</span>':PF)+'</button><div class="nkU" hidden></div></div>';}).join("")+'</div>';
-  if(da>=0)gruppe(V.querySelector('.nkG[data-k="'+da+'"] .nkP'),true,true);}
+ /* Wo bin ich? Thema → seine Gruppe; sonst das Kapitel, das in der Leiste markiert ist, oder die offene Gruppe */
+ const hier=()=>{const h=thema(),g=h?GROUPS.findIndex(x=>x.t.includes(h)):-1;if(h)return g<GROUPS.seite?g:WURZEL.findIndex(w=>w[2]==="w");
+  if(DOC.classList.contains("zit"))return WURZEL.findIndex(w=>w[2]==="q");const k=window.KAP&&KAP.tab();return k==="g"?(store.grp>=0?store.grp:-1):k?WURZEL.findIndex(w=>w[2]===k):-1;};
+ /* Der Stamm: je Überschrift eine Linie, außen die oberen, innen die unteren. So wird er nach unten dünner. Kurze Wurzeln = Anzahl der Themen */
+ function vInhalt(){const da=stand=hier(),B_=V.clientWidth-16,br=Math.min(112,Math.floor((B_-72)/2)),P_=72,ST_=24,LA=26,oben=GROUPS.seite/2,n=Math.ceil(WURZEL.length/2),F_=B_<290?2:3,Y=z=>LA+z*P_+(z>=oben?LA+ST_-6:0),H_=Y(n-1)+P_+ST_;let linien="",wurzeln="",k="";
+  WURZEL.forEach((w,i)=>{const z=i>>1,re=i%2,y=Y(z)+(re?ST_:0),x=re?B_-8-br:8,lx=re?B_/2+F_/2+(n-1-z)*F_:B_/2-F_/2-(n-1-z)*F_,an=i===da?' class="an"':"";
+   const l='<path'+an+' d="M'+lx+" 0V"+(y+35)+"H"+(re?x-6:x+br+6)+'"/>';if(an)linien+=l;else linien=l+linien;
+   if(i<GROUPS.seite)GROUPS[i].t.forEach((t,r)=>{wurzeln+='<path'+an+' d="M'+(x+4+r*12)+" "+(y+54)+"v"+[7,11,5,9,6,10,7,11,5][r%9]+'"/>';});
+   if(!i||i===GROUPS.seite)k+='<h4 class="nkh" style="top:'+(y-LA)+'px">'+(i?"Weitere Seiten":"Grammatik")+'</h4>';
+   k+='<button type="button" class="nkY"'+(an?' aria-current="page"':"")+' data-y="'+i+'" style="left:'+x+"px;top:"+y+"px;width:"+br+'px"><b>'+esc(w[0])+'</b>'+KBILD[w[0]]+'</button>';});
+  V.innerHTML='<div class="nkB0" style="height:'+H_+'px"><svg class="nkBl" width="'+B_+'" height="'+H_+'" aria-hidden="true">'+linien+wurzeln+'</svg>'+k+'<button type="button" class="nkBi" data-i="1" style="top:'+(H_-44)+'px">Info & Impressum</button></div>';}
  const FIL=["","N","A","D","G","E","V"];
  function vAZ(){const L=filt?W.filter(x=>x.s.some(s=>fall(filt)?fall(s.z)&&s.z.includes(filt):s.z===filt)):W;let c="";const bu=[];
   V.innerHTML='<div class="nkF" role="group" aria-label="Zeigen">'+FIL.map(f=>'<button type="button" data-f="'+f+'" aria-pressed="'+(filt===f)+'" aria-label="'+(f?(fall(f)?FN[f][1]+", ":"")+klar(f):"Alle")+'"'+(fall(f)?' class="nkf'+FN[f][0]+'"':"")+'>'+(f?(fall(f)?FN[f][1]:bild(f)):"Alle")+'</button>').join("")+'</div>'+
@@ -167,7 +163,7 @@ function los(){
    (n>0?'<button type="button" class="nkzm" data-x="mehr" aria-expanded="'+zAlle+'"><i aria-hidden="true">'+(zAlle?"⌃":"⌄")+'</i><b>'+(zAlle?"Weniger …":"Mehr …")+'</b>'+(zAlle?"":' <small>noch '+n+'</small>')+'</button>':"");}
  function zeigen(z){const w=I.value.trim();q("nkC").hidden=!w;TA.classList.toggle("nksu",!!w);TA.style.setProperty("--rt",RT);
   TA.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-selected",String(!w&&i===RT));b.tabIndex=i===RT?0:-1;});V.setAttribute("aria-labelledby","nkT"+RT);
-  AZ.hidden=true;Object.keys(TUN).forEach(k=>delete TUN[k]);stand=null;if(w)vSuche(w);else if(z===true&&ZG.length)vZuletzt();else{[vInhalt,vAZ,vFragen][RT]();if(!RT)stand=thema();}}
+  AZ.hidden=true;Object.keys(TUN).forEach(k=>delete TUN[k]);stand=null;if(w)vSuche(w);else if(z===true&&ZG.length)vZuletzt();else[vInhalt,vAZ,vFragen][RT]();}
  const anfang=()=>{const h=B.querySelector(".bmw").offsetHeight;if(B.scrollTop>h)B.scrollTop=h;azNeu();};
  /* ---------- Aufklappen: immer nur eines, das Angetippte bleibt an seinem Platz ---------- */
  const fest=(b,f)=>{const y=b.getBoundingClientRect().top;f();B.scrollTop+=b.getBoundingClientRect().top-y;};
@@ -175,25 +171,20 @@ function los(){
  function holen1(el){const o=el.getBoundingClientRect(),k=KO.getBoundingClientRect().bottom,u=B.getBoundingClientRect().bottom-12;let d=0;
   if(o.bottom>u)d=Math.min(o.bottom-u,o.top-k-4);if(o.top<k+4)d=o.top-k-4;
   if(Math.abs(d)<3)return;const h=B.querySelector(".bmw").offsetHeight,z=B.scrollTop+d;B.scrollTo({top:z>0&&z<h?h:z,behavior:ruhig()?"auto":"smooth"});}
- function gruppe(b,an,still){const g=KAP[+b.parentNode.dataset.k],u=b.nextElementSibling,h=thema();
-  fest(b,()=>{V.querySelectorAll('.nkP[aria-expanded="true"]').forEach(x=>{x.setAttribute("aria-expanded","false");x.nextElementSibling.hidden=true;x.nextElementSibling.innerHTML="";});
-   if(an){b.setAttribute("aria-expanded","true");u.hidden=false;u.innerHTML=g.t?g.t.map(t=>zThema(t,t===h)).join(""):g.z.map(z=>zeile({n:z[0],s:z[1],z:PFEIL,go:z[2]})).join("");}});
-  if(an&&!still)holen(b.parentNode);}
  function eintrag(b,an,still){const o=b.closest(".nkO");if(an===!!o)return;
   fest(b,()=>{V.querySelectorAll(".nkO").forEach(x=>{const k=x.querySelector(".nkW");k.setAttribute("aria-expanded","false");k.querySelector(".nkw").remove();x.replaceWith(k);});
    if(an){const d=document.createElement("div"),e=document.createElement("div");d.className="nkO";e.className="nkE";b.replaceWith(d);d.append(b,e);e.innerHTML=TUN[b.dataset.r].e();b.setAttribute("aria-expanded","true");b.insertAdjacentHTML("beforeend",PF);}});
   mit();if(an&&!still)holen(b.closest(".nkO"));}
- /* Verweis auf ein Thema: im Register bleiben */
- function verweis(t){I.value="";RT=0;zeigen();oeffneThema(t);}
- function oeffneThema(t){const i=GROUPS.findIndex(g=>g.t.includes(t));if(i<0)return;gruppe(V.querySelector('.nkG[data-k="'+i+'"] .nkP'),true,true);const b=V.querySelector('.nkW[data-th="'+t+'"]');eintrag(b,true,true);holen(b.closest(".nkO"));b.focus({preventScroll:true});}
+ /* Verweis auf ein Thema: im Nachschlagen bleiben, das Thema steht offen da. Findet die Suche es nicht, gleich auf die Seite */
+ function verweis(t){I.value=name(t);zeigen();anfang();const b=V.querySelector('.nkW[data-th="'+t+'"]');if(!b)return gehe(seite(t,"learn"));eintrag(b,true,true);holen(b.closest(".nkO"));b.focus({preventScroll:true});}
  const suche=w=>{I.value=w;zeigen();anfang();};
- function gehe(f){schliesse();if(thema())$("back").click();setTimeout(f,80);}
+ /* Aus einem Thema heraus: goHome statt „Zurück“, denn das stellt die alte Stelle der Seite wieder her (chBack, bis 0,5 s) & zöge den Sprung zurück */
+ function gehe(f){schliesse();const aus=!!thema();if(aus)goHome();setTimeout(()=>f(aus),80);}
  V.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
   if(D.z!==undefined){merkeSuche(D.z);return suche(D.z);}
   if(D.x==="weg"){ZG=[];zSichern();return zeigen();}
   if(D.x==="mehr"){zAlle=!zAlle;return vZuletzt();}
-  if(D.g!==undefined)return gehe(GG[+D.g][1]);
-  if(b.classList.contains("nkP")){const g=KAP[+b.parentNode.dataset.k],n=e.target.closest("[data-n]");if(n&&b.getAttribute("aria-expanded")!=="true")return oeffneThema(n.dataset.n);return g.z&&g.z.length===1?gehe(g.z[0][2]):gruppe(b,b.getAttribute("aria-expanded")!=="true");}
+  if(D.y!==undefined)return gehe(WURZEL[+D.y][1]);if(D.i)return gehe(()=>$("cogb").click());
   if(D.f!==undefined){filt=filt===D.f?"":D.f;zeigen();const n=V.querySelector('[data-f="'+filt+'"]');n&&n.focus({preventScroll:true});return;}
   if(D.v)return verweis(D.v);if(D.w)return suche(D.w);if(D.t)return gehe(seite(D.t,D.m||"learn"));
   const o=TUN[D.r];if(!o)return;if(o.go)return gehe(o.go);eintrag(b,b.getAttribute("aria-expanded")!=="true");});
@@ -236,8 +227,8 @@ function los(){
  const merken=()=>{try{localStorage.setItem("doch_baum_ort",JSON.stringify(ort));}catch(e){}};
  const lage=(x,sanft)=>{P.classList.toggle("sanft",!!sanft);S.classList.toggle("sanft",!!sanft);P.style.transform="translateX("+VZ_()*x+"px)";S.style.opacity=String(Math.max(0,1-x/WB()));};
  let gemerkt=false;/* beim Öffnen steht immer der Inhalt da; neu gezeichnet wird nur, wenn sich etwas geändert hat */
- const frisch=()=>{if(V.querySelector(".nkzk")||RT||filt||I.value||stand===null&&!V.firstChild||stand!==thema()||V.querySelector('[aria-expanded="true"]')){I.value="";RT=0;filt="";zeigen();}};
- const hierEinmal=()=>{if(!gemerkt){gemerkt=true;frisch();B.scrollTop=0;const on=V.querySelector(".nkW.nkon");if(on){const o=on.getBoundingClientRect(),u=B.getBoundingClientRect();if(o.bottom>u.bottom-60)B.scrollTop=on.closest(".nkG").getBoundingClientRect().top-u.top-KO.offsetHeight;}}};
+ const frisch=()=>{if(V.querySelector(".nkzk")||RT||filt||I.value||stand!==hier()||V.querySelector('[aria-expanded="true"]')){I.value="";RT=0;filt="";zeigen();}};
+ const hierEinmal=()=>{if(!gemerkt){gemerkt=true;frisch();B.scrollTop=0;}};
  function oeffne(){if(!auf)hierEinmal();auf=true;P.classList.add("an");S.classList.add("an");P.offsetWidth;lage(0,true);G.classList.add("weg");APP.inert=true;NAV.inert=true;q("bmX").focus({preventScroll:true});if(window.AppBack)AppBack.sync();}
  function schliesse(){auf=false;gemerkt=false;lage(WB()*1.05,true);P.classList.remove("an");S.classList.remove("an");APP.inert=false;NAV.inert=false;if(R0.activeElement)R0.activeElement.blur();griff();if(window.AppBack)AppBack.sync();}
  window.bmAuf=()=>auf;window.bmZu=schliesse;window.nkSuche=suche;window.nkTab=i=>{I.value="";RT=i;zeigen();};
@@ -272,7 +263,7 @@ function los(){
  window.nkHaus=R0;
  /* Wortkarte (2697): derselbe Eintrag wie in A–Z, für ein Wort im Text */
  window.wkQuelle={da:w=>W.find(x=>x.w===w)||W.find(x=>x.w===w.toLowerCase()),html:eWort,stil:ST.textContent,gehe:t=>{if(thema())$("back").click();setTimeout(seite(t,"learn"),80);}};
- platz();addEventListener("resize",platz);griff();setInterval(griff,300);SC.addEventListener("scroll",()=>requestAnimationFrame(griff),{passive:true});
+ let rb=0;platz();addEventListener("resize",()=>{platz();if(innerWidth!==rb){rb=innerWidth;if(!RT&&V.querySelector(".nkB0"))vInhalt();}});griff();setInterval(griff,300);SC.addEventListener("scroll",()=>requestAnimationFrame(griff),{passive:true});
 }
 los();
 })();

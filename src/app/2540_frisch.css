@@ -2,7 +2,7 @@
    --kf = Kapitelfarbe = dieselbe Farbe wie der aktive Reiter unten. (:not(#x1…#x20) ist nur Gewicht gegen alte Regeln.) */
 html body #hscroll>:is(h2[data-kk=g],#p-home):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#b2cff1}
 html body #hscroll>:is(h2[data-kk=t],#p-test):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#f3dd72}
-html body #hscroll>:is(h2[data-kk=w],#p-gram,#p-rede):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#a5d9c3}
+html body #hscroll>:is(h2[data-kk=w],#p-gram,#p-rede,#p-kur):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#a5d9c3}
 html body #hscroll>:is(h2[data-kk=z],#p-hist):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#c9bae6}
 html body #hscroll>:is(h2[data-kk=h],#p-links):not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20){--kf:#dededb}
 /* 1. zwischen den Kapiteln (Steuart 22.12., 16 h): nur die Punktlinie (L2), ohne Schatten, ohne Farbstreifen */

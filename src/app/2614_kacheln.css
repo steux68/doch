@@ -1,0 +1,17 @@
+/* 2614 Grammatik-Seite: acht Kacheln mit Bild statt der Kreise 01–07 (01.01.2027, Steuart). Zwei Spalten, Schachbrett; die Themen klappen unter der Zeile über die volle Breite auf.
+   Das HTML bleibt wie bisher (0650): .grp ist hier nur eine Klammer (display:contents), die Reihenfolge kommt aus --z (2614_kacheln.js). */
+html body #hscroll #groups:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important}
+html body #hscroll #groups .grp:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){display:contents!important}
+html body #hscroll #groups .grh:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){order:calc(var(--z)*2);position:relative!important;display:block!important;width:auto!important;height:104px!important;min-height:0!important;margin:0!important;padding:12px 8px 8px!important;background:#fff!important;text-align:left}
+html body #hscroll #groups .grp:is(:nth-child(4n+1),:nth-child(4n)) .grh:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){background:#f4f4f2!important}
+#groups .grh .grbild{display:block;width:128px;height:28px}
+html body #hscroll #groups .grh b:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){display:inline-block!important;margin:0!important;font-size:16px!important;line-height:22px!important;white-space:nowrap}
+html body #hscroll #groups .grh small:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){display:block!important;margin:0!important;font-size:14px!important;line-height:17px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #hscroll #groups .grh .prog:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){position:absolute!important;left:8px!important;right:40px!important;bottom:13px!important;width:auto!important;margin:0!important}
+html body #hscroll #groups .grh .pm:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){position:absolute!important;right:8px!important;bottom:2px!important;width:24px!important;height:24px!important;margin:0!important}
+/* nur das Offene ist eine Karte: Kachel & Themen zusammen */
+html body #hscroll #groups .grp.open .grh:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){z-index:1;background:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important;clip-path:inset(-8px -8px 0)}
+html body #hscroll #groups .grp.open .grh b:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){background:#cdff3e!important;box-shadow:-4px 0 #cdff3e,4px 0 #cdff3e}
+html body #hscroll #groups .gl:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13#x14#x15#x16#x17#x18#x19#x20#x21#x22){order:calc(var(--z)*2 + 1);grid-column:1/-1;margin:0!important;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important}
+/* kein Thema auf diesem Niveau: blass, an seinem Platz */
+#groups .grh.leer>:not(.pm){opacity:.35}
