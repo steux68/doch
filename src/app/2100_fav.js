@@ -5,7 +5,7 @@
  function F(){return store.fav||(store.fav={});}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function heart(k){var b=document.createElement("span");b.className="fvh";b.setAttribute("role","button");b.tabIndex=0;b.dataset.k=k;paint(b);b.innerHTML=SVG;return b;}
- function paint(b){var on=!!F()[b.dataset.k];b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Aus Favoriten entfernen":"Zu Favoriten hinzufügen");b.title=b.getAttribute("aria-label");}
+ function paint(b){var on=!!F()[b.dataset.k];b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Nicht mehr merken":"Merken");b.title=b.getAttribute("aria-label");}
  function T(e){return e?e.textContent.trim():"";}
  /* Herz neben die Karte statt hinein (kein Knopf im Knopf/Link); die Hülle hält es an derselben Stelle */
  function huelle(a,h){var d=document.createElement("div");d.className="fvw";a.parentNode.insertBefore(d,a);d.appendChild(a);d.appendChild(h);}
@@ -17,7 +17,7 @@
   if(!box){box=document.createElement("div");box.className="tc df";box.id="favL";var f=L.querySelector(".tc");f?L.insertBefore(box,f):L.appendChild(box);}
   var ks=Object.keys(F()),h='<h3>Meine Favoriten</h3>';
   if(!ks.length)h+='<p class="memo">Tippe bei Redewendungen oder Zitaten auf ♡. Deine Favoriten erscheinen hier.</p>';
-  else{h+='<div class="rows">'+ks.map(function(k){var v=F()[k];return '<div><span>'+esc(v.t)+'</span><span><span class="fvn">'+esc(v.s||"")+'</span><span class="fvh" role="button" tabindex="0" data-k="'+esc(k)+'" aria-pressed="true" aria-label="Aus Favoriten entfernen" title="Aus Favoriten entfernen">'+SVG+'</span></span></div>';}).join("")+'</div>';}
+  else{h+='<div class="rows">'+ks.map(function(k){var v=F()[k];return '<div><span>'+esc(v.t)+'</span><span><span class="fvn">'+esc(v.s||"")+'</span><span class="fvh" role="button" tabindex="0" data-k="'+esc(k)+'" aria-pressed="true" aria-label="Nicht mehr merken" title="Nicht mehr merken">'+SVG+'</span></span></div>';}).join("")+'</div>';}
   box.innerHTML=h;}
  function toggle(b){var k=b.dataset.k,f=F();if(f[k])delete f[k];else{var src=document.querySelector('.fvh[data-k="'+k.replace(/"/g,'\\"')+'"][data-t]');f[k]={t:(src&&src.dataset.t)||k.slice(2),s:(src&&src.dataset.s)||""};}
   try{save();}catch(e){}

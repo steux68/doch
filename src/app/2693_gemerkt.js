@@ -18,7 +18,7 @@
    if(q&&q.o.length===3)out.push(Object.assign(q,{c:0,lv}));});
   return out;}
  const zahl=()=>Object.keys(store.fav||{}).length;
- window.merkZeile=()=>zahl()?zahl()+" mit Herz":"noch nichts mit ♡";
+ window.merkZeile=()=>zahl()?zahl()+" mit Herz":"zuerst ♡ antippen";
  window.merkZahl=()=>{const s=document.querySelector("#goMerk small");if(s)s.textContent=merkZeile();};
  function weg(){if(!GT.merk)return;delete GT.merk;const i=TOPICS.findIndex(x=>x.t==="merk");if(i>=0)TOPICS.splice(i,1);doc.classList.remove("merk");MC=null;}
  const oT=window.openTopic,gH=window.goHome;

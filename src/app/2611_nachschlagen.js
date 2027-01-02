@@ -222,7 +222,7 @@ function los(){
  let auf=false;const WB=()=>P.offsetWidth;
  let ort={s:"l",y:.6};try{const o=JSON.parse(localStorage.getItem("doch_baum_ort"));if(o&&(o.s==="l"||o.s==="r")&&o.y>=0&&o.y<=1)ort=o;}catch(e){}
  const VZ_=()=>ort.s==="l"?-1:1,OBEN=68,UNTEN=()=>innerHeight-84-72;
- function platz(){const l=ort.s==="l";G.classList.toggle("li",l);P.classList.toggle("li",l);G.style.left=l?"0px":(innerWidth-44)+"px";G.style.top=Math.round(Math.min(UNTEN(),Math.max(OBEN,ort.y*innerHeight)))+"px";
+ function platz(){const l=ort.s==="l";G.classList.toggle("li",l);P.classList.toggle("li",l);const k=innerWidth>=620?(innerWidth-520)/2:0;/* breit: neben der 520-px-Spalte, wie 2641 */G.style.left=(k?(l?k-48:innerWidth-k+4):l?0:innerWidth-44)+"px";G.style.top=Math.round(Math.min(UNTEN(),Math.max(OBEN,ort.y*innerHeight)))+"px";
   if(!auf)lage(WB()*1.05,false);}
  const merken=()=>{try{localStorage.setItem("doch_baum_ort",JSON.stringify(ort));}catch(e){}};
  const lage=(x,sanft)=>{P.classList.toggle("sanft",!!sanft);S.classList.toggle("sanft",!!sanft);P.style.transform="translateX("+VZ_()*x+"px)";S.style.opacity=String(Math.max(0,1-x/WB()));};

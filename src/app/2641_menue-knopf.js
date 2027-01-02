@@ -18,17 +18,19 @@
  let wunsch=null,finger=false,uhr=0,neu=true,zuletzt=0;
  const RUHE=700,MERK='menue_knopf_y';
  try{const v=+localStorage.getItem(MERK);if(v>0)wunsch=v;}catch(e){}
+ /* 02.01.2027: ab 620 px Breite steht der Knopf 12 px neben der Spalte (520 px), nicht am Fensterrand */
+ const orte=W=>{const k=W>=620?(W-520)/2:0;return k?[k-48,W-k+4]:[4,W-48];};
  let war=false,heim=(parseFloat(G.style.top)||innerHeight*.45)+14;
  function platz(){if(finger||G.classList.contains('weg'))return;
   if(G.classList.contains('titel')){war=false;const li=G.classList.contains('li'),re=!li;if(G.classList.contains('rechts')!==re)G.classList.toggle('rechts');
-   G.style.left=(li?4:document.documentElement.clientWidth-48)+'px';G.style.top=(wunsch===null?heim:wunsch)+'px';if(G.classList.contains('voll'))G.classList.remove('voll');return;}
+   G.style.left=orte(document.documentElement.clientWidth)[li?0:1]+'px';G.style.top=(wunsch===null?heim:wunsch)+'px';if(G.classList.contains('voll'))G.classList.remove('voll');return;}
   if(!war){war=true;neu=true;}
-  const li=G.classList.contains('li'),W=document.documentElement.clientWidth,xs=li?[4,W-48]:[W-48,4],oben=68,unten=innerHeight-84-48;
+  const li=G.classList.contains('li'),W=document.documentElement.clientWidth,xs=li?orte(W):orte(W).reverse(),oben=68,unten=innerHeight-84-48;
   const w=Math.min(unten,Math.max(oben,wunsch===null?oben:wunsch));let best=null;
   /* stehen bleiben, wenn der Platz frei ist: nach dem Scrollen nur im oberen Drittel (oder am selbst gewählten Platz), sonst immer */
   const jx=parseFloat(G.style.left),jy=parseFloat(G.style.top),steht=xs.includes(jx)&&jy>=oben&&jy<=unten;
   const oft=neu;neu=false;
-  if(steht&&last(jx,jy)<1&&(!oft||(wunsch===null?jy<=innerHeight/3:Math.abs(jy-w)<13))){if(G.classList.contains('voll'))G.classList.remove('voll');return;}
+  if(steht&&last(jx,jy)<1&&(!oft||(wunsch===null?jy<=innerHeight/3:Math.abs(jy-w)<13))){const r=jx>W/2;if(G.classList.contains('rechts')!==r)G.classList.toggle('rechts');if(G.classList.contains('voll'))G.classList.remove('voll');return;}
   /* erst der eigene Rand; nur wenn dort alles belegt ist, der andere */
   for(let s=0;s<2&&!(best&&best.n<1);s++){const x=xs[s];for(let a=0;a<=unten-oben;a+=12){for(const y of a?[w+a,w-a]:[w]){if(y<oben||y>unten)continue;const n=last(x,y)+a/10000+s/2;if(!best||n<best.n)best={n,x,y};}if(best&&best.n<1+s/2)break;}}
   const re=best.x>W/2;if(G.classList.contains('rechts')!==re)G.classList.toggle('rechts');G.style.left=best.x+'px';G.style.top=Math.round(best.y)+'px';if(G.classList.contains('voll')!==(best.n>=1))G.classList.toggle('voll');}
@@ -43,7 +45,7 @@
  addEventListener('click',e=>{if(!G.contains(e.target))neu=true;bald();},true);
  new MutationObserver(bald).observe(document.querySelector('.app')||document.body,{childList:true,subtree:true});
  new MutationObserver(bald).observe(G,{attributes:true,attributeFilter:['class']});
- const selbst=()=>{if(G.classList.contains('titel'))G.style.left=(G.classList.contains('li')?4:document.documentElement.clientWidth-48)+'px';wunsch=parseFloat(G.style.top);try{localStorage.setItem(MERK,wunsch);}catch(e){}neu=false;bald();};
+ const selbst=()=>{if(G.classList.contains('titel'))G.style.left=orte(document.documentElement.clientWidth)[G.classList.contains('li')?0:1]+'px';wunsch=parseFloat(G.style.top);try{localStorage.setItem(MERK,wunsch);}catch(e){}neu=false;bald();};
  let x0=null,y0=0,t0=0;
  G.addEventListener('pointerdown',e=>{finger=true;x0=e.clientX;y0=e.clientY;t0=Date.now();});
  G.addEventListener('pointermove',e=>{if(x0===null||G.classList.contains('hoch'))return;const dx=(e.clientX-x0)*(G.getBoundingClientRect().left<innerWidth/2?1:-1);if(dx>28&&Math.abs(e.clientY-y0)<40&&Date.now()-t0<400){x0=null;finger=false;G.click();}});

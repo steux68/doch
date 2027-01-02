@@ -1,0 +1,18 @@
+/* Alles in der Spalte (02.01.2027): Ab 620 px Breite (Tablet, quer, Computer) liegt auch das in der 520-px-Spalte, was lose am Fensterrand hing. Aufrechte Handys bleiben, wie sie sind. Der Menü-Knopf steht in 2641. */
+@media (min-width:620px){
+:root{--sp:calc((100vw - 520px) / 2)}
+/* Leiste © & Impressum: 5 px vom Spaltenrand, wie am Handy (2220 wollte das schon, 2420 überschrieb es) */
+html body footer.copy:not(.ch):not(.inpop):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){right:calc(var(--sp) + 5px)!important}
+/* Pop-ups: Kopf & Text in der Spalte */
+html body :is(#setpop,#pop) .pbar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin:8px calc(var(--sp) + 8px) 0!important}
+html body :is(#setpop,#pop) .pbody:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){max-width:520px!important}
+/* Untere Leiste & „Theorie“: so breit wie die Karte */
+html body nav.tabA:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){left:calc(var(--sp) + 8px)!important;right:calc(var(--sp) + 8px)!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important;padding-left:0!important;padding-right:0!important}
+html body #tabar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4){left:calc(var(--sp) + 8px)!important;right:calc(var(--sp) + 8px)!important;width:auto!important;margin:0!important}
+/* Mein Ziel & Bausteine: so breit wie jede andere Seite */
+html body #mzPop .w,html body #bzPop .bzpw{max-width:520px!important}
+}
+/* Niedrige, aufrechte Handys: „Weiter“ bleibt über der Zeile „Theorie“ sichtbar, statt darunter zu verschwinden */
+@media (max-height:700px) and (orientation:portrait){
+html body #sxW:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){position:sticky;bottom:4px;z-index:2}
+}

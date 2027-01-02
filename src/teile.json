@@ -1306,5 +1306,6 @@
  {"art": "style", "tag": "<style id=\"wortkarte-css\">", "datei": "2697_wortkarte.css", "danach": "\n"},
  {"art": "script", "tag": "<script id=\"wortkarte-js\">", "datei": "2697_wortkarte.js", "danach": "\n"},
  {"art": "style", "tag": "<style id=\"karten-css\">", "datei": "2720_karten.css", "danach": "\n"},
- {"art": "script", "tag": "<script id=\"karten-js\">", "datei": "2720_karten.js", "danach": "\n"}
+ {"art": "script", "tag": "<script id=\"karten-js\">", "datei": "2720_karten.js", "danach": "\n"},
+ {"art": "style", "tag": "<style id=\"spalte-css\">", "datei": "2730_spalte.css", "danach": "\n"}
 ]

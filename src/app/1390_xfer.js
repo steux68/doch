@@ -4,7 +4,7 @@ var m=function(t){document.getElementById("xm").textContent=t};
 function enc(){var o={v:1,s:JSON.parse(localStorage.getItem("deutsch.v1")||"{}"),b:localStorage.getItem("doch-best")||""};return "DOCH1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 document.getElementById("xc").onclick=function(){var c;try{c=enc()}catch(e){m("Kein Fortschritt gefunden.");return}
 var t=document.getElementById("xt");t.hidden=false;t.value=c;t.focus();t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(function(){m("Code kopiert.")},function(){m(ok?"Code kopiert.":"Code markiert: bitte selbst kopieren.")})}else m(ok?"Code kopiert.":"Code markiert: bitte selbst kopieren.")};
-document.getElementById("xi").onclick=function(){var t=document.getElementById("xt");t.hidden=false;t.value="";document.getElementById("xg").hidden=false;m("Code einfügen und Übernehmen tippen. Der Fortschritt auf diesem Gerät wird ersetzt.");t.focus()};
+document.getElementById("xi").onclick=function(){var t=document.getElementById("xt");t.hidden=false;t.value="";document.getElementById("xg").hidden=false;m("Code einfügen & Übernehmen tippen. Der Fortschritt auf diesem Gerät wird ersetzt.");t.focus()};
 var armed=false;document.getElementById("xg").onclick=function(){var v=document.getElementById("xt").value.trim();if(v.indexOf("DOCH1:")!==0){m("Das ist kein DOCH-Code.");return}
 var o;try{o=JSON.parse(decodeURIComponent(escape(atob(v.slice(6)))))}catch(e){m("Code beschädigt.");return}if(!o||o.v!==1||typeof o.s!=="object"){m("Code beschädigt.");return}
 if(!armed){armed=true;m("Nochmal tippen: Fortschritt auf diesem Gerät wird ersetzt.");return}

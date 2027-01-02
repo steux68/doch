@@ -68,7 +68,7 @@
   const p=gs[0].textContent,noch0=!+((gs[0].nextSibling&&gs[0].nextSibling.textContent.match(/\d+/))||p.match(/\d+$/)||[0])[0];   /* 24.12.: keine Nullen, solange nichts beantwortet ist */
   set($('sxP'),'textContent',noch0?'–':p.includes('/')?p:p+' / '+(gs[0].nextSibling?(gs[0].nextSibling.textContent.match(/\d+/)||['0'])[0]:'0'));
   const panel=$('panel');
-  if(!rows){rows=document.createElement('div');rows.id='sxRows';rows.innerHTML='<div class="sx-reg"><span class="sx-k">Regel</span><button type="button">ansehen →</button></div><div><span class="sx-k">Stand</span><span id="sxS"></span><button type="button" class="sx-neu">Neu</button></div><div class="sx-far"><span class="sx-k">Farben</span><span class="sx-f"></span></div>';
+  if(!rows){rows=document.createElement('div');rows.id='sxRows';rows.innerHTML='<div class="sx-reg"><span class="sx-k">Regel</span><button type="button">ansehen →</button></div><div><span class="sx-k">Stand</span><span id="sxS"></span><button type="button" class="sx-neu">Neue Runde</button></div><div class="sx-far"><span class="sx-k">Farben</span><span class="sx-f"></span></div>';
    panel.appendChild(rows);
    rows.querySelector('.sx-reg button').onclick=()=>$('mTheo').click();
    rows.querySelector('.sx-neu').onclick=()=>{const b=$('srow').querySelector('.gn');b&&b.click();};}

@@ -51,10 +51,10 @@ function wahl(){
  const l=neu&&neu.l,m=neu&&neu.m,G=l?aufStufe(l):[],n=G.reduce((a,g)=>a+g.t.length,0),z=m==="a"?n:m==="b"?neu.t.length:0,y=IN.scrollTop;
  const zw=(k,b,s)=>'<button type="button" data-m="'+k+'" aria-pressed="'+(m===k)+'" class="'+(m===k?"on":"")+'"><b>'+b+'</b><small>'+s+'</small></button>';
  const leer=t=>'<div class="leer">'+IKON+'<p>'+t+'</p></div>';
- IN.innerHTML='<section class="sf g">'+kopf(1,"Stufe",'<div class="stu" role="group" aria-label="Stufe">'+LV.map(x=>'<button type="button" data-l="'+x+'" aria-pressed="'+(x===l)+'" class="'+(x===l?"on":"")+'">'+x+'</button>').join("")+'</div>')+'</section>'+
+ IN.innerHTML='<section class="sf g">'+kopf(1,"Niveau",'<div class="stu" role="group" aria-label="Niveau">'+LV.map(x=>'<button type="button" data-l="'+x+'" aria-pressed="'+(x===l)+'" class="'+(x===l?"on":"")+'">'+x+'</button>').join("")+'</div>')+'</section>'+
  '<div class="ab'+(l&&!m?" ruf":"")+'">'+AB+'</div>'+
  '<section class="sf'+(l?"":" aus")+'">'+kopf(2,"Themen",l?'<div class="zw" role="group" aria-label="Themen">'+zw("a","Alle",n+" Themen")+zw("b","Bestimmte","selbst wählen")+'</div>':"")+
-  (!l?leer("Welche Stufe willst du üben?"):!m?leer("Alle Themen auf "+l+"<br>oder nur bestimmte?"):m==="a"?leer("Alle "+n+" Themen auf "+l+",<br>eins nach dem anderen."+(l==="A1"?"":"<br>Dazu etwas Leichteres zum Wiederholen.")):
+  (!l?leer("Welches Niveau willst du üben?"):!m?leer("Alle Themen auf "+l+"<br>oder nur bestimmte?"):m==="a"?leer("Alle "+n+" Themen auf "+l+",<br>eins nach dem anderen."+(l==="A1"?"":"<br>Dazu etwas Leichteres zum Wiederholen.")):
   '<div class="gr">'+G.map(g=>{const an=g.t.every(t=>neu.t.includes(t));return '<div class="gz"><button type="button" class="gn" data-g="'+E(g.t.join(" "))+'" aria-pressed="'+an+'">'+E(g.n)+'</button>'+g.t.map(t=>{const o=neu.t.includes(t);return '<button type="button" class="ch'+(o?" on":"")+'" data-t="'+t+'" aria-pressed="'+o+'"'+(KURZ[t]?' aria-label="'+E(KURZ[t]+" – "+name(t))+'"':'')+'>'+E(KURZ[t]||name(t))+'</button>';}).join("")+'</div>';}).join("")+'</div>')+'</section>';
  IN.scrollTop=y;
  BAR.hidden=false;BAR.className="bar sf g"+(z?"":" aus");
@@ -87,7 +87,7 @@ function planSeite(){
   '<p class="lab">Dein Weg</p><ol class="weg">'+L.map(zeile).join("")+'</ol>'+
   (rest>0||alle&&S.length>N?'<button type="button" class="mehr" data-a="mehr" aria-expanded="'+alle+'"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(alle?"M5 15l7-7 7 7":"M5 9l7 7 7-7")+'"/></svg>'+(alle?"Weniger …":"Mehr … noch "+rest)+'</button>':"")+
   '<p class="regel">Sicher = mindestens 5 Antworten, 4 von 5 richtig.</p>'+
-  '<p class="lab">Ziel ändern</p><button type="button" class="r g" data-a="dazu"><span class="t"><b>Noch etwas dazu</b><small>eine andere Stufe oder ein anderer Bereich</small></span>'+PF+'</button><button type="button" class="r" data-a="neu"><span class="t"><b>Neu wählen</b><small>Was du kannst, bleibt gespeichert</small></span>'+PF+'</button>';
+  '<p class="lab">Ziel ändern</p><button type="button" class="r g" data-a="dazu"><span class="t"><b>Noch etwas dazu</b><small>ein anderes Niveau oder ein anderer Bereich</small></span>'+PF+'</button><button type="button" class="r" data-a="neu"><span class="t"><b>Neu wählen</b><small>Was du kannst, bleibt gespeichert</small></span>'+PF+'</button>';
  IN.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>los(...S[+b.dataset.s]));
  IN.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{store.ziel=ziel().filter(p=>p.l!==b.dataset.x);save();knopf();planSeite();});
  IN.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="mehr"){alle=!alle;const y=IN.scrollTop;planSeite();IN.scrollTop=y;}else{ersetzen=a==="neu"?ziel():null;if(a==="neu"){store.ziel=[];}neuWahl();}});
